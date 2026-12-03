@@ -1,4 +1,4 @@
--- AstaPS 7.1 compatibility reward gadget for fallback waves.
+-- Grasscutter 7.1 compatibility reward gadget for fallback waves.
 -- DomainRewardStatueHelper enables claiming only on successful completion.
 local base_info = { group_id = 240770004 }
 monsters = {}

@@ -1,9 +1,52 @@
-# AstaPS Resource
+# Grasscutter Resource 7.2.0
 
-Version-bound resource data used by AstaPS. Characters, weapons, monsters, scene points, abilities, and talents have received a 7.2 runtime update on the existing 7.1.0 baseline.
+The resource pack for [Grasscutter 7.2.0](https://github.com/propanisen/Grasscutter): the
+version-bound game data the server reads at runtime (Excel tables, BinOutput configs, scene
+scripts and text maps).
 
-This update adds two characters, one weapon, 109 monster definitions, and 99 overworld points, together with their runtime dependencies. See the [update notes](docs/runtime-7.2-update.md), [manifest](docs/runtime-7.2-manifest.json), and [validation results](docs/runtime-7.2-validation.json) for coverage and pending definitions.
+Characters, weapons, monsters, scene points, abilities and talents have a 7.2 runtime update on top
+of a 7.1.0 baseline: two characters, one weapon, 109 monster definitions and 99 open-world points,
+together with their runtime dependencies. See the [update notes](docs/runtime-7.2-update.md),
+[manifest](docs/runtime-7.2-manifest.json) and [validation results](docs/runtime-7.2-validation.json)
+for coverage and what is still missing.
 
-Place this repository's contents under the server's `resources/` directory so paths such as `resources/BinOutput/`, `resources/ExcelBinOutput/`, `resources/ScriptSceneData/`, and `resources/Server/` are available at runtime.
+## Use
 
-Reverse-engineering evidence, protocol research, sample fingerprints, reproducibility tooling, and investigation history live in [RinoPaw/Genshin-Reverse](https://github.com/RinoPaw/Genshin-Reverse). Keep this repository focused on resources consumed by the server.
+Put the contents of this repository into the server's `resources/` directory, so that paths such as
+`resources/BinOutput/`, `resources/ExcelBinOutput/`, `resources/ScriptSceneData/` and
+`resources/Server/` exist. The easiest way is to clone it there, which also makes updates a
+`git pull`:
+
+```sh
+cd /opt/grasscutter
+git clone --depth 1 https://github.com/propanisen/Grasscutter-Resource.git resources
+# later: git -C resources pull
+```
+
+Restart the server after updating the resources.
+
+## Contents
+
+| Path | What it is |
+| --- | --- |
+| `ExcelBinOutput/` | Game data tables (characters, weapons, quests, items, …) |
+| `BinOutput/` | Configs: abilities, talents, quests, avatars, monsters, scene points |
+| `Scripts/` | Lua scene and quest scripts |
+| `ScriptSceneData/`, `Server/` | Extra data used by quest and scene logic |
+| `TextMap/` | Display texts |
+| `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
+| `docs/` | Update notes and compatibility notes |
+
+Fixes in this pack are aimed at playing the story: quest prerequisites, quest rows and scene
+scripts that block progress. Reverse-engineering evidence and research live elsewhere, for example
+in [RinoPaw/Genshin-Reverse](https://github.com/RinoPaw/Genshin-Reverse); this repository keeps
+only what the server consumes.
+
+## Credits
+
+This pack is forked from [AstaPS-Resource](https://github.com/MeChen618/AstaPS-Resource) by
+MeChen618 (Asta) and contributors, the resources of the [AstaPS](https://github.com/MeChen618/AstaPS)
+server that Grasscutter 7.2.0 continues. Released under the MIT License, see [LICENSE](LICENSE).
+
+The game data itself belongs to HoYoverse / miHoYo. This project is not affiliated with or
+endorsed by them and is for research and preservation, not commercial use.

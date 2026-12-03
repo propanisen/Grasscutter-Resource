@@ -1,55 +1,74 @@
-# 7.2 运行资源更新
+# 7.2 runtime resource update
 
-本次在现有资源基线上增量更新角色、武器、怪物、锚点、Ability 和 Talent，并补齐这些内容使用的技能、突破、材料、奖励、Gadget 和副本记录。现有记录、任务条件、Lua、掉落与刷怪组保持原样。
+This update adds characters, weapons, monsters, scene points, abilities and talents on top of the
+existing resource baseline, together with the skills, ascensions, materials, rewards, gadgets and
+dungeon records they use. Existing records, quest conditions, Lua scripts, drops and spawn groups
+are unchanged.
 
-## 更新内容
+## Contents
 
-| 内容 | 本次变化 |
+| Content | Change |
 | --- | --- |
-| 角色 | 新增 `10000136`（Mitya）、`10000137`（Valeriy）及技能、命座、突破与好感奖励配置 |
-| 武器 | 新增法器 `14525`（Catalyst_Chernaya）、7 条突破记录及 5 条精炼词条 |
-| 怪物 | 新增 109 条记录、109 个模型配置和 2 个预览配置；怪物表共 3,517 条 |
-| 怪物模型索引 | 补入 109 个新增怪物的映射，另补齐 5 个已有怪物的缺失索引；全部 3,517 个怪物均可找到模型文件 |
-| 角色配置 | 新增 6 个文件，包含角色、看板和展示模型配置 |
-| Ability | 新增 57 个文件；AstaPS 对其中 625 条 Temp Ability 定义完成解析和初始化 |
-| Talent | 新增 2 个角色文件，102 条天赋动作可按 AstaPS 的类型解析 |
-| 大世界点位 | Scene3 新增 99 个点位，1,720 → 1,819 |
-| 其他场景 | 新增 48 个点位配置文件及对应场景索引 |
-| 运行依赖 | 按实际引用补入 75 条 Gadget 和 12 条副本记录 |
+| Characters | Added `10000136` (Mitya) and `10000137` (Valeriy) with skills, constellations, ascension and friendship rewards |
+| Weapons | Added catalyst `14525` (Catalyst_Chernaya), 7 ascension records and 5 refinement affixes |
+| Monsters | Added 109 records, 109 model configs and 2 preview configs; the monster table now has 3,517 entries |
+| Monster model index | Mappings for the 109 new monsters, plus 5 missing entries for existing monsters; all 3,517 monsters resolve to a model file |
+| Character configs | 6 new files: character, showcase and display model configs |
+| Abilities | 57 new files; the server parses and initialises 625 temp ability definitions from them |
+| Talents | 2 new character files; 102 talent actions resolve to the server's types |
+| Open-world points | 99 new points in scene 3, from 1,720 to 1,819 |
+| Other scenes | 48 new point config files with their scene indexes |
+| Runtime dependencies | 75 gadget and 12 dungeon records added where they are actually referenced |
 
-99 个大世界点位包括 41 个 `SceneTransPoint`、36 个 `VirtualTransPoint`、9 个 `DungeonEntry`、9 个 `DungeonExit`、2 个 `PersonalSceneJumpPoint` 和 2 个 `SceneBuildingPoint`。
+The 99 open-world points are 41 `SceneTransPoint`, 36 `VirtualTransPoint`, 9 `DungeonEntry`,
+9 `DungeonExit`, 2 `PersonalSceneJumpPoint` and 2 `SceneBuildingPoint`.
 
-合计新增 226 个资源 JSON 文件、更新 37 个已有资源文件；35 张已有 Excel 表追加 1,394 条记录，另新增 2 张表、3 条记录。完整 ID、文件和结果校验值见 [更新清单](runtime-7.2-manifest.json)。
+In total 226 resource JSON files were added and 37 existing ones updated; 35 existing Excel tables
+received 1,394 records, and 2 new tables with 3 records were added. Full IDs, files and checksums
+are in the [manifest](runtime-7.2-manifest.json).
 
-## 合并与读取
+## Merging and loading
 
-Excel 以明确的主键合并，突破记录使用角色或武器编号与突破等级组成的联合键，好感奖励使用角色编号与好感等级。旧行的值、类型和顺序均保留。
+Excel tables are merged on explicit primary keys. Ascension records use the character or weapon ID
+together with the ascension level; friendship rewards use the character ID and friendship level.
+Values, types and order of existing rows are kept.
 
-现有点位按点位 ID 追加；坐标、传送位置和类型随配置保留，原有点位和顶层配置保持不变。怪物模型索引使用 `monsterName + monsterId` 与真实文件名逐项核对。
+Points are appended by point ID; coordinates, teleport positions and types are kept with the config,
+and existing points and top-level settings are unchanged. The monster model index is checked entry
+by entry against `monsterName + monsterId` and the real file names.
 
-Ability、Talent 和角色模型保留原有目录结构，现有定义保持不变。未确认字段继续保留原名称。
+Abilities, talents and character models keep the existing directory layout, and existing
+definitions are unchanged. Fields that are not understood yet keep their original names.
 
-## 校验
+## Validation
 
-- 全部 263 个变更资源 JSON 均可解析，226 个新增文件逐字节核对通过。
-- 99,176 条原有记录和 1,720 个原有大世界点位的值及类型保持一致。
-- 全部 3,517 个怪物模型索引、点位使用的副本引用核对通过。
-- 使用 AstaPS 的 `JsonUtils`、`ResourceLoader` 和 `onLoad` 实际读取配置；两名新角色的技能组、命座材料、90 级属性、默认 Ability 和好感名片均通过检查。
-- Scene3 经实际点位加载器读取到 1,819 个点位。
-- 重复运行同步检查不会产生资源改动。
+- All 263 changed resource JSON files parse, and the 226 new files match byte for byte.
+- Values and types of 99,176 existing records and 1,720 existing open-world points are unchanged.
+- All 3,517 monster model index entries and the dungeon references used by points resolve.
+- The configs were loaded through the server's own `JsonUtils`, `ResourceLoader` and `onLoad`; skill
+  sets, constellation materials, level 90 stats, default abilities and friendship name cards of both
+  new characters pass.
+- The scene point loader reads 1,819 points for scene 3.
+- Running the sync check again produces no resource changes.
 
-结果见 [校验记录](runtime-7.2-validation.json)。这些检查覆盖资源结构、依赖和服务端读取，尚未进行真实客户端的完整玩法验证。
+Results are in the [validation record](runtime-7.2-validation.json). These checks cover resource
+structure, dependencies and server-side loading; full gameplay has not been verified in a real
+client yet.
 
-## 待补项
+## Still missing
 
-- 新武器 `14525` 的词条引用 `Weapon_Catalyst_Chernaya`，目前缺少对应的被动 Ability/Talent 定义。武器和突破数据已加入，被动效果仍待补齐。
-- 活动 Ability `ConfigAbility_Activity_V7_2_STGV2.json` 引用的 Gadget `73206026` 尚缺定义。
-- 5 条新增怪物记录引用了 4 个尚缺失的说明 ID；模型与基础属性可正常读取，具体编号见校验记录。
-- 新角色和新武器的部分中英文显示文本尚缺对应条目。保留原有文本哈希，使用 ID 和内部名称记录新增内容。
+- The affix of the new weapon `14525` references `Weapon_Catalyst_Chernaya`, which has no passive
+  ability/talent definition yet. Weapon and ascension data are in; the passive effect is not.
+- Gadget `73206026`, referenced by the event ability `ConfigAbility_Activity_V7_2_STGV2.json`, has
+  no definition yet.
+- 5 new monster records reference 4 description IDs that do not exist yet; models and base stats
+  load normally. The IDs are listed in the validation record.
+- Some English and Chinese display texts of the new characters and weapon have no entries yet.
+  Existing text hashes are kept, and new content is recorded by ID and internal name.
 
-## 同步检查
+## Sync check
 
-通用同步脚本接受本地快照路径和本地 Git 引用：
+The sync script takes a local snapshot path and a local Git ref:
 
 ```sh
 python3 scripts/sync_runtime_resources.py \
@@ -58,4 +77,5 @@ python3 scripts/sync_runtime_resources.py \
   --check
 ```
 
-使用 `--apply` 应用增量。同步脚本不会修改已有记录；运行状态保存在本地 `.git` 中。
+Use `--apply` to apply the changes. The script never modifies existing records; its state is kept
+in the local `.git`.

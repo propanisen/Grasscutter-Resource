@@ -1,4 +1,4 @@
--- AstaPS 7.1 compatibility group, not a recovered native domain script.
+-- Grasscutter 7.1 compatibility group, not a recovered native domain script.
 -- Monster waves are created by MissingDomainFallbackManager after option 7.
 local base_info = { group_id = 240772001 }
 monsters = {

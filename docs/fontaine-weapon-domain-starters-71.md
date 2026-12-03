@@ -6,7 +6,7 @@ Consequently, entering dungeon 4473 reported missing
 `scene40773_block40773.lua`, no combat/reward groups, and no starter key.
 
 These **synthetic compatibility** scripts provide the minimal block and groups
-expected by AstaPS `MissingDomainFallbackManager` for scenes 40770–40773:
+expected by Grasscutter `MissingDomainFallbackManager` for scenes 40770–40773:
 combat group `24077N001`, reward group `24077N004`, starter key config
 `9001` (gadget 70360010, worktop option 7), and reward configs `5001` (gadget 70340012) and `5002` (gadget 70350008). Monster configs correspond to the Java fallback waves.
 These scripts are **not native 7.1 group reconstructions**. Combat monsters,
@@ -18,7 +18,7 @@ combat waves, success settlement, the reward gadget, and resin deduction.
 Run `python scripts/validate_fontaine_weapon_domains.py` for static checks.
 
 Deploy only under `resources/Scripts/Scene/{40770..40773}` from this
-resource branch alongside the AstaPS test build. Restart the server so its
+resource branch alongside the Grasscutter test build. Restart the server so its
 Lua group/block metadata is reloaded.
 
 ## Visible challenge-key prefab

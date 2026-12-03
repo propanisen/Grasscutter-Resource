@@ -204,7 +204,7 @@ def main():
             # 现有能力、天赋等定义可能含手工修正，不做整文件替换。
             retained.append(dict(path=path, reason='Existing non-Excel definition preserved'))
 
-    # AstaPS 按 monsterId 找模型；由已有的 monsterName 和真实文件名补索引。
+    # Grasscutter 按 monsterId 找模型；由已有的 monsterName 和真实文件名补索引。
     monster_file = 'ExcelBinOutput/MonsterExcelConfigData.json'
     monsters = load(current(monster_file))
     if not args.apply:

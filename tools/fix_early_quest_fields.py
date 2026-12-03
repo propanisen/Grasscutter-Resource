@@ -231,7 +231,7 @@ def patch_record(obj: dict) -> list[str]:
         if current_execs == expected_normalized:
             pass
         elif not current_execs:
-            # Drop converter placeholder entries that have no type. AstaPS filters them at load
+            # Drop converter placeholder entries that have no type. Grasscutter filters them at load
             # time, and retaining them only hides the missing semantic execs.
             obj["beginExec"] = expected_execs
             changes.append(
