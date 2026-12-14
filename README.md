@@ -48,5 +48,5 @@ This pack is forked from [AstaPS-Resource](https://github.com/MeChen618/AstaPS-R
 MeChen618 (Asta) and contributors, the resources of the [AstaPS](https://github.com/MeChen618/AstaPS)
 server that Grasscutter 7.2.0 continues. Released under the MIT License, see [LICENSE](LICENSE).
 
-The game data itself belongs to HoYoverse / miHoYo. This project is not affiliated with or
-endorsed by them and is for research and preservation, not commercial use.
+Unofficial fan project for research and preservation, not for commercial use. The game data belongs
+to its owners.
