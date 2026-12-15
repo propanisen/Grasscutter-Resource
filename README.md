@@ -48,5 +48,9 @@ This pack is forked from [AstaPS-Resource](https://github.com/MeChen618/AstaPS-R
 MeChen618 (Asta) and contributors, the resources of the [AstaPS](https://github.com/MeChen618/AstaPS)
 server that Grasscutter 7.2.0 continues. Released under the MIT License, see [LICENSE](LICENSE).
 
+About 11,500 scene scripts, mostly open-world groups, come from
+[Open-Shen-Resources](https://gitlab.com/ys4e/open-shen-resources) and stay under its AGPL-3.0
+licence. See [docs/open-shen-scripts.md](docs/open-shen-scripts.md).
+
 Unofficial fan project for research and preservation, not for commercial use. The game data belongs
 to its owners.

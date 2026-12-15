@@ -15,5 +15,8 @@ groups = {
 	{ id = 201004903, pos = { x = -21.137, y = 0.000, z = 15.444 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 99 } },
 	{ id = 201004904, pos = { x = 16.095, y = 0.000, z = 7.747 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 99 } },
 	{ id = 201004905, refresh_id = 999999, pos = { x = -27.907, y = -5.000, z = 2.555 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 99 } },
-	{ id = 201004906, refresh_id = 999999, pos = { x = -14.204, y = -6.000, z = 19.046 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 99 } }
+	{ id = 201004906, refresh_id = 999999, pos = { x = -14.204, y = -6.000, z = 19.046 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 99 } },
+	{ id = 201004014, pos = { x = -17.317, y = -5.126, z = -16.468 }, dynamic_load = true },
+	{ id = 201004018, pos = { x = 20.467, y = 0.770, z = 6.904 }, dynamic_load = true },
+	{ id = 201004015, pos = { x = -14.135, y = 0.905, z = -3.879 }, dynamic_load = true }
 }

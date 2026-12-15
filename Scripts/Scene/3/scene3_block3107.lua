@@ -314,5 +314,16 @@ groups = {
 	{ id = 133107950, refresh_id = 1, area = 7, pos = { x = -629.608, y = 322.278, z = 616.214 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } },
 	{ id = 133107951, area = 7, pos = { x = -626.867, y = 226.665, z = 335.155 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 133107952, refresh_id = 1002, area = 7, pos = { x = -632.243, y = 321.946, z = 615.108 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } },
-	{ id = 133107953, area = 7, pos = { x = -590.816, y = 335.576, z = 564.652 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } }
+	{ id = 133107953, area = 7, pos = { x = -590.816, y = 335.576, z = 564.652 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } },
+	{ id = 133107270, pos = { x = -679.749, y = 219.692, z = 226.338 } },
+	{ id = 133107271, pos = { x = -678.448, y = 219.692, z = 223.333 }, dynamic_load = true },
+	{ id = 133107292, pos = { x = -501.568, y = 210.761, z = 332.870 } },
+	{ id = 133107293, pos = { x = -404.562, y = 210.391, z = 187.281 } },
+	{ id = 133107304, pos = { x = -482.393, y = 210.269, z = 329.345 }, dynamic_load = true },
+	{ id = 133107286, pos = { x = -265.611, y = 246.700, z = 308.752 } },
+	{ id = 133107303, pos = { x = -678.448, y = 219.692, z = 223.333 }, dynamic_load = true },
+	{ id = 133107319, pos = { x = -500.137, y = 210.022, z = 350.806 }, dynamic_load = true },
+	{ id = 133107320, pos = { x = -657.620, y = 222.396, z = 243.934 } },
+	{ id = 133107305, pos = { x = -678.448, y = 219.692, z = 223.333 }, dynamic_load = true },
+	{ id = 133107306, pos = { x = -421.741, y = 214.030, z = 173.656 }, dynamic_load = true }
 }

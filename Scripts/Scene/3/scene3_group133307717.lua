@@ -1,0 +1,43 @@
+local base_info = {
+	group_id = 133307717
+}
+
+monsters = {
+}
+
+npcs = {
+}
+
+gadgets = {
+	{ config_id = 717001, gadget_id = 70520001, pos = { x = -1264.470, y = 49.144, z = 5412.155 }, rot = { x = 6.302, y = 280.090, z = 0.215 }, level = 1, point_type = 1001, is_enable_interact = false },
+	{ config_id = 717002, gadget_id = 70520001, pos = { x = -1259.312, y = 49.252, z = 5410.952 }, rot = { x = 358.757, y = 82.391, z = 357.459 }, level = 1, point_type = 1001, is_enable_interact = false },
+	{ config_id = 717003, gadget_id = 70520003, pos = { x = -1264.062, y = 49.118, z = 5413.089 }, rot = { x = 357.663, y = 77.266, z = 357.778 }, level = 1, point_type = 1003, is_enable_interact = false },
+	{ config_id = 717004, gadget_id = 70520003, pos = { x = -1259.104, y = 49.184, z = 5412.234 }, rot = { x = 358.010, y = 333.130, z = 2.011 }, level = 1, point_type = 1003, is_enable_interact = false },
+	{ config_id = 717005, gadget_id = 70520003, pos = { x = -1265.219, y = 49.145, z = 5411.474 }, rot = { x = 3.847, y = 0.049, z = 40.764 }, level = 1, point_type = 1003, is_enable_interact = false }
+}
+
+regions = {
+}
+
+triggers = {
+}
+
+variables = {
+}
+
+init_config = {
+	suite = 1,
+	end_suite = 0,
+	rand_suite = false
+}
+
+suites = {
+	{
+		monsters = { },
+		gadgets = { 717001, 717002, 717003, 717004, 717005 },
+		npcs = { },
+		regions = { },
+		triggers = { },
+		rand_weight = 100
+	}
+}

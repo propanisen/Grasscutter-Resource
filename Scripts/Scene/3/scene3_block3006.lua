@@ -9,5 +9,6 @@ groups = {
 	{ id = 133006007, area = 1, pos = { x = 2208.886, y = 262.385, z = -1727.452 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 133006008, area = 1, pos = { x = 2627.329, y = 202.807, z = -2372.315 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 133006009, refresh_id = 1000, area = 1, pos = { x = 2688.000, y = 200.000, z = -2176.000 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
-	{ id = 133006010, refresh_id = 1000, area = 1, pos = { x = 2688.000, y = 200.000, z = -2432.000 }, is_replaceable = { value = false, version = 0, new_bin_only = true } }
+	{ id = 133006010, refresh_id = 1000, area = 1, pos = { x = 2688.000, y = 200.000, z = -2432.000 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
+	{ id = 133006011, pos = { x = 2628.303, y = 200.663, z = -2364.088 }, dynamic_load = true }
 }

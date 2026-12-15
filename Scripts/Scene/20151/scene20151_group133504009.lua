@@ -1,0 +1,39 @@
+local base_info = {
+	group_id = 133504009
+}
+
+monsters = {
+}
+
+npcs = {
+}
+
+gadgets = {
+	{ config_id = 9011, gadget_id = 70290196, pos = { x = -1256.935, y = 26.396, z = 9118.829 }, rot = { x = 0.000, y = 0.000, z = 0.000 }, level = 1 }
+}
+
+regions = {
+}
+
+triggers = {
+}
+
+variables = {
+}
+
+init_config = {
+	suite = 1,
+	end_suite = 0,
+	rand_suite = false
+}
+
+suites = {
+	{
+		monsters = { },
+		gadgets = { 9011 },
+		npcs = { },
+		regions = { },
+		triggers = { },
+		rand_weight = 100
+	}
+}

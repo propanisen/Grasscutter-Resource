@@ -202,5 +202,21 @@ groups = {
     { id = 133521111, area = 5, pos = { x = 452.516998, y = 200.026993, z = 14280.940430 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133521081, area = 5, pos = { x = 751.515015, y = 203.932007, z = 14510.860352 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133521059, area = 5, pos = { x = 779.309998, y = 200.000000, z = 14533.410156 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
-    { id = 133521083, area = 5, pos = { x = 737.544983, y = 241.759995, z = 14573.320312 }, is_replaceable = { value = true, version = 0, new_bin_only = false } }
+    { id = 133521083, area = 5, pos = { x = 737.544983, y = 241.759995, z = 14573.320312 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
+    { id = 133521114, pos = { x = 956.648, y = 229.794, z = 14434.323 }, dynamic_load = true },
+    { id = 133521003, pos = { x = 691.509, y = 217.620, z = 14594.788 }, dynamic_load = true },
+    { id = 133521014, pos = { x = 678.577, y = 212.965, z = 14588.162 }, dynamic_load = true },
+    { id = 133521053, pos = { x = 487.630, y = 200.620, z = 14344.819 }, dynamic_load = true },
+    { id = 133521065, pos = { x = 676.438, y = 233.123, z = 14750.005 }, dynamic_load = true },
+    { id = 133521019, pos = { x = 635.070, y = 271.213, z = 14775.230 }, dynamic_load = true },
+    { id = 133521022, pos = { x = 718.605, y = 264.217, z = 14797.677 }, dynamic_load = true },
+    { id = 133521015, pos = { x = 900.847, y = 227.429, z = 14479.871 }, dynamic_load = true },
+    { id = 133521018, pos = { x = 687.433, y = 267.438, z = 14781.060 }, dynamic_load = true },
+    { id = 133521135, pos = { x = 703.178, y = 205.070, z = 14909.560 } },
+    { id = 133521073, pos = { x = 650.723, y = 237.605, z = 14614.474 }, dynamic_load = true },
+    { id = 133521074, pos = { x = 612.821, y = 199.840, z = 14639.700 } },
+    { id = 133521153, pos = { x = 455.897, y = 118.048, z = 14739.650 } },
+    { id = 133521180, pos = { x = 1606.356, y = 236.984, z = 15024.940 }, dynamic_load = true },
+    { id = 133521021, pos = { x = 522.416, y = 120.241, z = 14741.120 }, dynamic_load = true },
+    { id = 133521025, pos = { x = 753.934, y = 241.447, z = 14743.938 } }
 }

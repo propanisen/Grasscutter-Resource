@@ -656,5 +656,17 @@ groups = {
 	{ id = 133102926, refresh_id = 1, area = 5, pos = { x = 1537.896, y = 235.551, z = 502.022 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 133102927, refresh_id = 1, area = 5, pos = { x = 1616.130, y = 288.290, z = 365.776 }, dynamic_load = true, is_replaceable = { value = true, version = 2, new_bin_only = false }, business = { type = 1 } },
 	{ id = 133102928, area = 5, pos = { x = 1495.118, y = 239.660, z = 75.276 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } },
-	{ id = 133102929, refresh_id = 1001, area = 5, pos = { x = 1824.625, y = 210.859, z = 662.954 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } }
+	{ id = 133102929, refresh_id = 1001, area = 5, pos = { x = 1824.625, y = 210.859, z = 662.954 }, dynamic_load = true, is_replaceable = { value = true, version = 0, new_bin_only = true }, business = { type = 1 } },
+	{ id = 133102248, pos = { x = 1704.017, y = 282.768, z = 306.856 }, dynamic_load = true },
+	{ id = 133102252, pos = { x = 1790.610, y = 239.154, z = 473.769 }, dynamic_load = true },
+	{ id = 133102238, pos = { x = 1763.310, y = 209.786, z = 938.084 }, dynamic_load = true },
+	{ id = 133102242, pos = { x = 1753.760, y = 211.441, z = 937.545 }, dynamic_load = true },
+	{ id = 133102243, pos = { x = 1683.322, y = 210.256, z = 868.059 }, dynamic_load = true },
+	{ id = 133102305, pos = { x = 1776.302, y = 222.453, z = 682.382 }, dynamic_load = true },
+	{ id = 133102308, pos = { x = 1776.302, y = 222.453, z = 682.382 } },
+	{ id = 133102304, pos = { x = 1743.890, y = 274.676, z = 464.674 }, dynamic_load = true },
+	{ id = 133102307, pos = { x = 1142.542, y = 208.087, z = 274.189 } },
+	{ id = 133102306, pos = { x = 1142.661, y = 208.789, z = 274.242 }, dynamic_load = true },
+	{ id = 133102309, pos = { x = 1734.457, y = 276.538, z = 473.243 }, dynamic_load = true },
+	{ id = 133102310, pos = { x = 1743.299, y = 275.316, z = 477.589 }, dynamic_load = true }
 }

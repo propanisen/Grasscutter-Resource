@@ -7,5 +7,6 @@ groups = {
 	{ id = 201205007 , pos = { x = 5.924, y = 1.547, z = -44.338 } , is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 201205008 , pos = { x = 11.302, y = 1.21, z = -41.554 } , is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 201205009 , pos = { x = 9.047, y = 0.993, z = -52.991 } , is_replaceable = { value = false, version = 0, new_bin_only = true } },
-	{ id = 201205010 , pos = { x = -7.906, y = 0.28, z = -33.799 } , is_replaceable = { value = false, version = 0, new_bin_only = true } }
+	{ id = 201205010 , pos = { x = -7.906, y = 0.28, z = -33.799 } , is_replaceable = { value = false, version = 0, new_bin_only = true } },
+	{ id = 201205006, pos = { x = 17.256, y = 1.089, z = -51.882 }, dynamic_load = true }
 }

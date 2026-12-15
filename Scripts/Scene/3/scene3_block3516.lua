@@ -45,5 +45,6 @@ groups = {
     { id = 133516011, area = 5, pos = { x = -2954.180, y = 260.745, z = 9911.493 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133516042, area = 5, pos = { x = -2964.370, y = 318.698, z = 10013.290 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133516059, area = 5, pos = { x = -3057.504, y = 327.033, z = 10022.110 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
+    { id = 133516014, area = 5, pos = { x = -2938.821, y = 327.325, z = 9986.842 }, dynamic_load = true }
 
 }

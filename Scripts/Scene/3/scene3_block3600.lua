@@ -37,5 +37,11 @@ groups = {
     { id = 133600007, area = 5, pos = { x = 1677.873047, y = 200.106003, z = 9899.094727 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133600044, area = 5, pos = { x = 1754.144043, y = 231.794998, z = 9780.528320 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
     { id = 133600027, area = 5, pos = { x = 2315.032959, y = 200.011993, z = 10756.839844 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
-    { id = 133600014, area = 5, pos = { x = 3725.000000, y = 201.778000, z = 9281.000000 }, is_replaceable = { value = true, version = 0, new_bin_only = false } }
+    { id = 133600014, area = 5, pos = { x = 3725.000000, y = 201.778000, z = 9281.000000 }, is_replaceable = { value = true, version = 0, new_bin_only = false } },
+    { id = 133600006, area = 5, pos = { x = 3231.859, y = 204.189, z = 9326.078 }, dynamic_load = true },
+    { id = 133600012, area = 5, pos = { x = 2536.900, y = 225.300, z = 9043.100 }, dynamic_load = true },
+    { id = 133600013, area = 5, pos = { x = 2246.900, y = 270.098, z = 9222.201 }, dynamic_load = true },
+    { id = 133600002, area = 5, pos = { x = 1658.004, y = 222.154, z = 10417.000 }, dynamic_load = true },
+    { id = 133600035, area = 5, pos = { x = 2377.769, y = 101.794, z = 9915.820 } },
+    { id = 133600001, area = 5, pos = { x = 2113.881, y = 200.000, z = 8799.911 } }
 }

@@ -815,5 +815,6 @@ groups = {
 	{ id = 133309814, refresh_id = 1000, area = 27, pos = { x = -2852.295, y = 173.363, z = 5173.458 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, vision_type = 33090026 },
 	{ id = 133309815, refresh_id = 99999, area = 27, pos = { x = -2256.444, y = -37.767, z = 5892.422 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
 	{ id = 133309816, area = 27, pos = { x = -2344.817, y = -268.907, z = 5558.182 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
-	{ id = 133309817, refresh_id = 1, area = 27, pos = { x = -2244.352, y = -105.301, z = 5993.978 }, is_replaceable = { value = false, version = 0, new_bin_only = true } }
+	{ id = 133309817, refresh_id = 1, area = 27, pos = { x = -2244.352, y = -105.301, z = 5993.978 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
+	{ id = 133309819, pos = { x = -2829.874, y = 200.474, z = 5704.484 }, dynamic_load = true }
 }

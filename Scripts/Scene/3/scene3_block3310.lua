@@ -620,5 +620,7 @@ groups = {
 	{ id = 133310623, area = 27, pos = { x = -2503.493, y = 114.606, z = 4804.801 }, dynamic_load = true, is_replaceable = { value = false, version = 0, new_bin_only = true }, business = { type = 1 } },
 	{ id = 133310624, refresh_id = 1002, area = 27, pos = { x = -2950.733, y = 248.584, z = 5186.321 }, is_replaceable = { value = true, version = 0, new_bin_only = true } },
 	{ id = 133310625, refresh_id = 1, area = 28, pos = { x = -2909.325, y = 264.335, z = 4920.683 }, is_replaceable = { value = false, version = 0, new_bin_only = true } },
-	{ id = 133310626, refresh_id = 1001, area = 26, pos = { x = -2162.409, y = 211.350, z = 4507.533 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, vision_type = 33100013 }
+	{ id = 133310626, refresh_id = 1001, area = 26, pos = { x = -2162.409, y = 211.350, z = 4507.533 }, is_replaceable = { value = false, version = 0, new_bin_only = true }, vision_type = 33100013 },
+	{ id = 133310076, pos = { x = -2426.628, y = 255.071, z = 4256.541 }, dynamic_load = true },
+	{ id = 133310522, pos = { x = -2395.894, y = 265.982, z = 4192.820 } }
 }
