@@ -8,7 +8,7 @@ function OnClientExecuteReq(context, param1, param2, param3)
 		ScriptLib.SetGroupGadgetStateByConfigId(context, this_group, this_config, GadgetState.Default)]]
 
 		ScriptLib.SetGadgetState(context, GadgetState.Default)
-	elseif param1 == 1 then
+	elseif param1 == 1 or param1 == 201 then
 		ScriptLib.SetGadgetState(context, GadgetState.GearStart)
 	end 
 end

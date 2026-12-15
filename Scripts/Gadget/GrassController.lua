@@ -10,3 +10,8 @@ function OnBeHurt(context, element_type, unkParam, is_host)
         end
     end
 end
+
+-- The grass branch 70330463 reports its own state changes.
+function OnClientExecuteReq(context, param1, param2, param3)
+    ScriptLib.SetGadgetState(context, param1)
+end
