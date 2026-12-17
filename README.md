@@ -1,8 +1,8 @@
-# Grasscutter Resource 7.2.0
+# Grasscutter Resource
 
-The resource pack for [Grasscutter 7.2.0](https://github.com/propanisen/Grasscutter): the
+The resource pack for [Grasscutter](https://github.com/propanisen/Grasscutter): the
 version-bound game data the server reads at runtime (Excel tables, BinOutput configs, scene
-scripts and text maps).
+scripts and text maps). Its data is from game version 7.2; Grasscutter 7.3.0 uses the same pack.
 
 Characters, weapons, monsters, scene points, abilities and talents have a 7.2 runtime update on top
 of a 7.1.0 baseline: two characters, one weapon, 109 monster definitions and 99 open-world points,
@@ -46,7 +46,7 @@ only what the server consumes.
 
 This pack is forked from [AstaPS-Resource](https://github.com/MeChen618/AstaPS-Resource) by
 MeChen618 (Asta) and contributors, the resources of the [AstaPS](https://github.com/MeChen618/AstaPS)
-server that Grasscutter 7.2.0 continues. Released under the MIT License, see [LICENSE](LICENSE).
+server that Grasscutter continues. Released under the MIT License, see [LICENSE](LICENSE).
 
 About 11,500 scene scripts, mostly open-world groups, come from
 [Open-Shen-Resources](https://gitlab.com/ys4e/open-shen-resources) and stay under its AGPL-3.0
