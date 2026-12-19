@@ -2,7 +2,9 @@
 
 The resource pack for [Grasscutter](https://github.com/propanisen/Grasscutter): the
 version-bound game data the server reads at runtime (Excel tables, BinOutput configs, scene
-scripts and text maps). Its data is from game version 7.2; Grasscutter 7.3.0 uses the same pack.
+scripts and text maps). Its base is game version 7.2, with the 7.3.0 data update merged in: 7.3
+Excel tables, quest and monster configs, two new characters and one weapon. That update has no new scene scripts and
+only Chinese text maps, so 7.3 quests that need their own scripts cannot be played yet.
 
 Characters, weapons, monsters, scene points, abilities and talents have a 7.2 runtime update on top
 of a 7.1.0 baseline: two characters, one weapon, 109 monster definitions and 99 open-world points,
