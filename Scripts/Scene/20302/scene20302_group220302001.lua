@@ -23,6 +23,9 @@ regions = {
 }
 
 triggers = {
+	{ config_id = 1001020, name = "ANY_MONSTER_DIE_1020", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_1020", action = "action_ANY_MONSTER_DIE_1020", trigger_count = 0 },
+	{ config_id = 1001021, name = "TIMER_EVENT_1021", event = EventType.EVENT_TIMER_EVENT, source = "step2", condition = "", action = "action_TIMER_EVENT_1021", trigger_count = 0 },
+	{ config_id = 1001022, name = "TIMER_EVENT_1022", event = EventType.EVENT_TIMER_EVENT, source = "step3", condition = "", action = "action_TIMER_EVENT_1022", trigger_count = 0 }
 }
 
 variables = {
@@ -36,11 +39,40 @@ init_config = {
 
 suites = {
 	{
-		monsters = { 1001, 1002, 1006, 1007, 1008, 1009, 1010, 1011 },
+		monsters = { },
 		gadgets = { },
 		npcs = { },
 		regions = { },
 		triggers = { },
 		rand_weight = 100
+	},
+	{
+		monsters = { 1001, 1002, 1006, 1007, 1008, 1009, 1010, 1011 },
+		gadgets = { },
+		npcs = { },
+		regions = { },
+		triggers = { "ANY_MONSTER_DIE_1020", "TIMER_EVENT_1021", "TIMER_EVENT_1022" },
+		rand_weight = 100
 	}
 }
+
+function condition_ANY_MONSTER_DIE_1020(context, evt)
+	return ScriptLib.GetGroupMonsterCount(context) == 0
+end
+
+function action_ANY_MONSTER_DIE_1020(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q1000603")
+	ScriptLib.CreateGroupTimerEvent(context, 220302001, "step2", 2)
+	ScriptLib.CreateGroupTimerEvent(context, 220302001, "step3", 4)
+	return 0
+end
+
+function action_TIMER_EVENT_1021(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q1000604")
+	return 0
+end
+
+function action_TIMER_EVENT_1022(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q1000605")
+	return 0
+end

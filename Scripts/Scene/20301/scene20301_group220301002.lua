@@ -21,6 +21,7 @@ regions = {
 }
 
 triggers = {
+	{ config_id = 1002030, name = "ANY_MONSTER_DIE_2030", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_2030", action = "action_ANY_MONSTER_DIE_2030", trigger_count = 0 }
 }
 
 variables = {
@@ -34,11 +35,28 @@ init_config = {
 
 suites = {
 	{
-		monsters = { 2013, 2014, 2015, 2017, 2018, 2020 },
+		monsters = { 2014, 2015, 2017, 2018, 2020 },
 		gadgets = { },
 		npcs = { },
 		regions = { },
 		triggers = { },
 		rand_weight = 100
+	},
+	{
+		monsters = { 2013, 2014, 2015, 2017, 2018, 2020 },
+		gadgets = { },
+		npcs = { },
+		regions = { },
+		triggers = { "ANY_MONSTER_DIE_2030" },
+		rand_weight = 100
 	}
 }
+
+function condition_ANY_MONSTER_DIE_2030(context, evt)
+	return evt.param1 == 2013
+end
+
+function action_ANY_MONSTER_DIE_2030(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q1000808")
+	return 0
+end

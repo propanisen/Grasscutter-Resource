@@ -23,6 +23,7 @@ regions = {
 }
 
 triggers = {
+	{ config_id = 1155040, name = "ANY_MONSTER_DIE_155040", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_155040", action = "action_ANY_MONSTER_DIE_155040", trigger_count = 0 }
 }
 
 variables = {
@@ -40,7 +41,17 @@ suites = {
 		gadgets = { 155020, 155025, 155034 },
 		npcs = { },
 		regions = { },
-		triggers = { },
+		triggers = { "ANY_MONSTER_DIE_155040" },
 		rand_weight = 100
 	}
 }
+
+function condition_ANY_MONSTER_DIE_155040(context, evt)
+	return ScriptLib.GetGroupMonsterCount(context) == 0
+end
+
+function action_ANY_MONSTER_DIE_155040(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q100100401")
+	ScriptLib.AddQuestProgress(context, "Q100100402")
+	return 0
+end

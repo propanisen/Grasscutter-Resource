@@ -20,6 +20,7 @@ regions = {
 }
 
 triggers = {
+	{ config_id = 1003020, name = "ANY_MONSTER_DIE_3020", event = EventType.EVENT_ANY_MONSTER_DIE, source = "", condition = "condition_ANY_MONSTER_DIE_3020", action = "action_ANY_MONSTER_DIE_3020", trigger_count = 0 }
 }
 
 variables = {
@@ -33,11 +34,28 @@ init_config = {
 
 suites = {
 	{
-		monsters = { 3001, 3006, 3007, 3008, 3009 },
+		monsters = { },
 		gadgets = { },
 		npcs = { },
 		regions = { },
 		triggers = { },
 		rand_weight = 100
+	},
+	{
+		monsters = { 3001, 3006, 3007, 3008, 3009 },
+		gadgets = { },
+		npcs = { },
+		regions = { },
+		triggers = { "ANY_MONSTER_DIE_3020" },
+		rand_weight = 100
 	}
 }
+
+function condition_ANY_MONSTER_DIE_3020(context, evt)
+	return ScriptLib.GetGroupMonsterCount(context) == 0
+end
+
+function action_ANY_MONSTER_DIE_3020(context, evt)
+	ScriptLib.AddQuestProgress(context, "Q1000805")
+	return 0
+end

@@ -52,8 +52,8 @@ triggers = {
 	{ config_id = 1001021, name = "VARIABLE_CHANGE_1021", event = EventType.EVENT_VARIABLE_CHANGE, source = "count", condition = "", action = "", trigger_count = 0, tag = "1021" },
 	{ config_id = 1001022, name = "GADGET_STATE_CHANGE_1022", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1022", action = "action_EVENT_GADGET_STATE_CHANGE_1022", trigger_count = 0 },
 	{ config_id = 1001023, name = "GADGET_STATE_CHANGE_1023", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1023", action = "action_EVENT_GADGET_STATE_CHANGE_1023", trigger_count = 0 },
-	{ config_id = 1001024, name = "CHALLENGE_SUCCESS_1024", event = EventType.EVENT_CHALLENGE_SUCCESS, source = "100", condition = "", action = "action_EVENT_CHALLENGE_SUCCESS_1024", trigger_count = 0 },
-	{ config_id = 1001025, name = "CHALLENGE_FAIL_1025", event = EventType.EVENT_CHALLENGE_FAIL, source = "100", condition = "", action = "action_EVENT_CHALLENGE_FAIL_1025", trigger_count = 0 },
+	{ config_id = 1001024, name = "CHALLENGE_SUCCESS_1024", event = EventType.EVENT_CHALLENGE_SUCCESS, source = "103", condition = "", action = "action_EVENT_CHALLENGE_SUCCESS_1024", trigger_count = 0 },
+	{ config_id = 1001025, name = "CHALLENGE_FAIL_1025", event = EventType.EVENT_CHALLENGE_FAIL, source = "103", condition = "", action = "action_EVENT_CHALLENGE_FAIL_1025", trigger_count = 0 },
 	{ config_id = 1001026, name = "SELECT_OPTION_1026", event = EventType.EVENT_SELECT_OPTION, source = "", condition = "condition_EVENT_SELECT_OPTION_1026", action = "action_EVENT_SELECT_OPTION_1026", trigger_count = 0 },
 	{ config_id = 1001027, name = "GADGET_STATE_CHANGE_1027", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1027", action = "action_EVENT_GADGET_STATE_CHANGE_1027", trigger_count = 0 },
 	{ config_id = 1001028, name = "GADGET_STATE_CHANGE_1028", event = EventType.EVENT_GADGET_STATE_CHANGE, source = "", condition = "condition_EVENT_GADGET_STATE_CHANGE_1028", action = "action_EVENT_GADGET_STATE_CHANGE_1028", trigger_count = 0 },
@@ -294,7 +294,7 @@ end
 -- 触发操作
 function action_EVENT_VARIABLE_CHANGE_1013(context, evt)
 	-- 终止识别id为100的挑战，并判定成功
-		ScriptLib.StopChallenge(context, 100, 1)
+		ScriptLib.StopChallenge(context, 103, 1)
 	
 	return 0
 end
@@ -314,7 +314,7 @@ end
 -- 触发操作
 function action_EVENT_VARIABLE_CHANGE_1014(context, evt)
 	-- 创建编号为100（该挑战的识别id),挑战内容为50的区域挑战，具体参数填写方式，见DungeonChallengeData表中的注释，所有填写的值都必须是int类型
-	if 0 ~= ScriptLib.ActiveChallenge(context, 100, 50, 100, 3, 1021, 4) then
+	if 0 ~= ScriptLib.ActiveChallenge(context, 103, 50, 100, 3, 1021, 4) then
 	  ScriptLib.PrintContextLog(context, "@@ LUA_WARNING : active_challenge")
 		return -1
 	end
@@ -442,7 +442,7 @@ end
 -- 触发操作
 function action_EVENT_GADGET_STATE_CHANGE_1018(context, evt)
 	-- 终止识别id为100的挑战，并判定失败
-		ScriptLib.StopChallenge(context, 100, 0)
+		ScriptLib.StopChallenge(context, 103, 0)
 	
 	return 0
 end
@@ -470,7 +470,7 @@ end
 -- 触发操作
 function action_EVENT_GADGET_STATE_CHANGE_1019(context, evt)
 	-- 终止识别id为100的挑战，并判定失败
-		ScriptLib.StopChallenge(context, 100, 0)
+		ScriptLib.StopChallenge(context, 103, 0)
 	
 	return 0
 end
@@ -498,7 +498,7 @@ end
 -- 触发操作
 function action_EVENT_GADGET_STATE_CHANGE_1020(context, evt)
 	-- 终止识别id为100的挑战，并判定失败
-		ScriptLib.StopChallenge(context, 100, 0)
+		ScriptLib.StopChallenge(context, 103, 0)
 	
 	return 0
 end
@@ -556,7 +556,7 @@ end
 -- 触发操作
 function action_EVENT_GADGET_STATE_CHANGE_1023(context, evt)
 	-- 终止识别id为100的挑战，并判定失败
-		ScriptLib.StopChallenge(context, 100, 0)
+		ScriptLib.StopChallenge(context, 103, 0)
 	
 	return 0
 end

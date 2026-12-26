@@ -16,6 +16,8 @@ regions = {
 }
 
 triggers = {
+	{ config_id = 1309005, name = "GADGET_CREATE_309005", event = EventType.EVENT_GADGET_CREATE, source = "", condition = "condition_GADGET_CREATE_309005", action = "action_GADGET_CREATE_309005", trigger_count = 0 },
+	{ config_id = 1309006, name = "SELECT_OPTION_309006", event = EventType.EVENT_SELECT_OPTION, source = "", condition = "condition_SELECT_OPTION_309006", action = "action_SELECT_OPTION_309006", trigger_count = 0 }
 }
 
 variables = {
@@ -33,7 +35,26 @@ suites = {
 		gadgets = { 309004 },
 		npcs = { },
 		regions = { },
-		triggers = { },
+		triggers = { "GADGET_CREATE_309005", "SELECT_OPTION_309006" },
 		rand_weight = 100
 	}
 }
+
+function condition_GADGET_CREATE_309005(context, evt)
+	return 309004 == evt.param1
+end
+
+function action_GADGET_CREATE_309005(context, evt)
+	ScriptLib.SetWorktopOptionsByGroupId(context, 133102309, 309004, { 171 })
+	return 0
+end
+
+function condition_SELECT_OPTION_309006(context, evt)
+	return 309004 == evt.param1 and 171 == evt.param2
+end
+
+function action_SELECT_OPTION_309006(context, evt)
+	ScriptLib.DelWorktopOptionByGroupId(context, 133102309, 309004, 171)
+	ScriptLib.AddQuestProgress(context, "Q1000303")
+	return 0
+end

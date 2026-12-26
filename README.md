@@ -46,9 +46,8 @@ only what the server consumes.
 
 ## Credits
 
-This pack is forked from [AstaPS-Resource](https://github.com/MeChen618/AstaPS-Resource) by
-MeChen618 (Asta) and contributors, the resources of the [AstaPS](https://github.com/MeChen618/AstaPS)
-server that Grasscutter continues. Released under the MIT License, see [LICENSE](LICENSE).
+This pack continues AstaPS-Resource by MeChen618 (Asta) and contributors. Released under the MIT
+License, see [LICENSE](LICENSE).
 
 About 11,500 scene scripts, mostly open-world groups, come from
 [Open-Shen-Resources](https://gitlab.com/ys4e/open-shen-resources) and stay under its AGPL-3.0
