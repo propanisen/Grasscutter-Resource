@@ -34,7 +34,7 @@ Restart the server after updating the resources.
 | `ExcelBinOutput/` | Game data tables (characters, weapons, quests, items, …) |
 | `BinOutput/` | Configs: abilities, talents, quests, avatars, monsters, scene points |
 | `Scripts/` | Lua scene and quest scripts |
-| `ScriptSceneData/`, `Server/` | Extra data used by quest and scene logic |
+| `ScriptSceneData/`, `Server/` | Extra data used by quest and scene logic, spawns, drops and the map points for chests, oculi and local specialties |
 | `TextMap/` | Display texts |
 | `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
 | `docs/` | Update notes and compatibility notes |
