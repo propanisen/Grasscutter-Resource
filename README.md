@@ -35,6 +35,7 @@ Restart the server after updating the resources.
 | `BinOutput/` | Configs: abilities, talents, quests, avatars, monsters, scene points |
 | `Scripts/` | Lua scene and quest scripts |
 | `ScriptSceneData/`, `Server/` | Extra data used by quest and scene logic, spawns, drops and the map points for chests, oculi and local specialties |
+| `Server/Wonderlands/` | Own Miliastra Wonderland levels; [how to add one](https://github.com/propanisen/Grasscutter/blob/main/docs/wonderlands.md#share) |
 | `TextMap/` | Display texts |
 | `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
 | `docs/` | Update notes and compatibility notes |
