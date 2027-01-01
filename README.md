@@ -39,6 +39,7 @@ Restart the server after updating the resources.
 | `Server/gift_shop.json` | Rare items the gift shop sells |
 | `Server/world_quest_starts.json` | When world quests start that have no start condition in the data |
 | `Server/exploration.json` | Chests and oculi that count for the exploration progress of an area (from Fontaine on with the usual points of their kind), written by `tools/build_exploration.py` |
+| `Server/quest_hand_in_items.json` | Quest items a hand-in asks for that nothing else gives, written by `tools/build_hand_in_items.py` |
 | `TextMap/` | Display texts |
 | `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
 | `docs/` | Update notes and compatibility notes |
