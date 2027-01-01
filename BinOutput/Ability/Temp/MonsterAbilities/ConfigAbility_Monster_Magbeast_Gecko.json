@@ -2846,168 +2846,243 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "ShieldTimer": 25
-      },
-      "abilityName": "Monster_Magbeast_Gecko_01_ChargeStage",
-      "modifiers": {
-        "Gecko_AniState_Stage02_Standby": {
-          "onAdded": [
-            {
-              "$type": "Summon",
-              "AKMNMNKJHFP": true,
-              "sightGroupWithOwner": true,
-              "CKEDDBOLAJE": true,
-              "DFDDJPCLJPJ": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "ELJJHIPAFKC": true,
-              "FCLMJDMLPMI": {
-                "SGV_MONSTER_Gecko_SummonNum": 1
-              },
-              "IILDDEANKCL": "SelfAttackTarget",
-              "JHMJHBBABKJ": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "ServantSlot01"
-              },
-              "KBKCMPMOKGM": true,
-              "monsterId": 26302103,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "summonTag": 26302103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Summon",
-              "AKMNMNKJHFP": true,
-              "sightGroupWithOwner": true,
-              "CKEDDBOLAJE": true,
-              "DFDDJPCLJPJ": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "ELJJHIPAFKC": true,
-              "FCLMJDMLPMI": {
-                "SGV_MONSTER_Gecko_SummonNum": 2
-              },
-              "IILDDEANKCL": "SelfAttackTarget",
-              "JHMJHBBABKJ": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "ServantSlot02"
-              },
-              "KBKCMPMOKGM": true,
-              "monsterId": 26302103,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "summonTag": 26302103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Summon",
-              "AKMNMNKJHFP": true,
-              "sightGroupWithOwner": true,
-              "CKEDDBOLAJE": true,
-              "DFDDJPCLJPJ": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "ELJJHIPAFKC": true,
-              "FCLMJDMLPMI": {
-                "SGV_MONSTER_Gecko_SummonNum": 3
-              },
-              "IILDDEANKCL": "SelfAttackTarget",
-              "JHMJHBBABKJ": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "ServantSlot03"
-              },
-              "KBKCMPMOKGM": true,
-              "monsterId": 26302103,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "summonTag": 26302103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_MONSTER_Gecko_SummonAudioManager",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_Gecko_InvisibleControl",
+          "modifierNameSteps": [
+            "Gecko_InvisibleControl"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_AniState_Stage02_Standby",
+          "stateIDs": [
+            "Stage02_Standby"
+          ]
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_AniState_Summon_02_RushMove",
+          "stateIDs": [
+            "Stage02_Summon_02"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_InvisibleControl",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
             },
             {
-              "$type": "SetGlobalValue",
-              "key": "_MONSTER_Gecko_EnterInvisibleState",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "LeyLineChallenge",
+                  "value": true
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Gecko_WeakStateTimer_LeyLineChallenge"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Gecko_WeakStateTimer"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "StageChangeReady"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ReconnectProtect"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Stage02Start"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Stage02ShieldEnd"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "SummonDone"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "stateIDs": [
+            "Stage02_Weak_BS"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Gecko_KillAllSummon",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 26302103
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Gecko_CloseSummonAudioDelay"
+            }
+          ],
+          "stateIDs": [
+            "Stage02_UltimateAttack",
+            "Stage02_Weak_BS"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Gecko_UltimateAttackResistanceUp",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_MONSTER_Gecko_CombatStyle",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "stateIDs": [
+            "Stage02_UltimateAttack"
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_CoreManager",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.28,
+              "stateID": "Stage02_Summon_02"
+            },
+            {
+              "stateID": "Stage02_Summon_03"
+            },
+            {
+              "normalizeEnd": 99.0,
+              "stateID": "Stage02_Standby"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_FootEff",
+          "normalizeEnd": 0.5,
+          "normalizeStart": 0.1,
+          "stateID": "Stage02_UltimateAttack"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_Stage02_UltimateAttackChangePose",
+          "normalizeStart": 0.45,
+          "stateID": "Stage02_UltimateAttack"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_HideDither",
+          "normalizeStart": 0.85,
+          "stateID": "Stage02_Summon_03"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_Stage01_Pounce_PoseChange",
+          "normalizeStart": 0.8,
+          "stateID": "Stage01_Pounce_03"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_KillRockSummonStage",
+          "stateIDs": [
+            "Stage01_Pounce",
+            "Stage02_UltimateAttack",
+            "Stage02_Weak_BS",
+            "Stage02_Summon"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_Gecko_OverrideAttachPoint",
+          "modifierNameSteps": [
+            "Gecko_OverrideAttachPointToCore"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_Gecko_SummonAudioManager",
+          "modifierNameSteps": [
+            "Gecko_SummonAudioManager"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_Magbeast_Gecko_01_ChargeStage",
+      "abilitySpecials": {
+        "ShieldTimer": 25.0
+      },
+      "modifiers": {
+        "Gecko_AniState_Stage02_Standby": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_Head",
                     "PushCollider_Fore",
@@ -3018,13 +3093,10 @@
                     "PushColliderExtra_Fore",
                     "PushColliderExtra_Hind",
                     "PushCollider_Occluder"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "EnableHitBoxByName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "hitBoxNames": [
                     "HitBox_Head",
                     "HitBox_Fore",
@@ -3035,24 +3107,16 @@
                     "HitBox_Fin_02",
                     "HitBox_Tail_01",
                     "HitBox_TailCentre"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "TriggerSetCastShadow",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FPHLCIJKILF": true,
-                  "canBeHandledOnRecover": true
+                  "affectFakeShadow": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_Head",
                     "PushCollider_Fore",
@@ -3064,13 +3128,10 @@
                     "PushColliderExtra_Hind",
                     "PushCollider_Occluder"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnableHitBoxByName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "hitBoxNames": [
                     "HitBox_Head",
                     "HitBox_Fore",
@@ -3082,1449 +3143,969 @@
                     "HitBox_Tail_01",
                     "HitBox_TailCentre"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "TriggerSetCastShadow",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FPHLCIJKILF": true,
-                  "JFNMFCIOABE": true,
-                  "canBeHandledOnRecover": true
+                  "affectFakeShadow": true,
+                  "castShadow": true
                 }
               ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Summon",
+              "KKIEMHEJMHG": true,
+              "ODMJLJOHHCN": true,
+              "PFNAPOHLIJJ": {
+                "SGV_MONSTER_Gecko_SummonNum": 1.0
+              },
+              "PJEGBFJJDOB": true,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ServantSlot01",
+                "attachPointTargetType": "Self",
+                "useRotation": true
+              },
+              "monsterID": 26302103,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_In302Pose",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "sightGroupWithOwner": true,
+              "summonTag": 26302103
+            },
+            {
+              "$type": "Summon",
+              "KKIEMHEJMHG": true,
+              "ODMJLJOHHCN": true,
+              "PFNAPOHLIJJ": {
+                "SGV_MONSTER_Gecko_SummonNum": 2.0
+              },
+              "PJEGBFJJDOB": true,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ServantSlot02",
+                "attachPointTargetType": "Self",
+                "useRotation": true
+              },
+              "monsterID": 26302103,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_In302Pose",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "sightGroupWithOwner": true,
+              "summonTag": 26302103
+            },
+            {
+              "$type": "Summon",
+              "KKIEMHEJMHG": true,
+              "ODMJLJOHHCN": true,
+              "PFNAPOHLIJJ": {
+                "SGV_MONSTER_Gecko_SummonNum": 3.0
+              },
+              "PJEGBFJJDOB": true,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ServantSlot03",
+                "attachPointTargetType": "Self",
+                "useRotation": true
+              },
+              "monsterID": 26302103,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_In302Pose",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "sightGroupWithOwner": true,
+              "summonTag": 26302103
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_SummonAudioManager",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_InvisibleControl",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_EnterInvisibleState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_InvisibleControl",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_EnterInvisibleState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_AniState_Summon_02_RushMove": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_UltimateAttackResistanceUp",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Gecko_UltimateAttackResistanceUp"
             },
             {
               "$type": "FixedMonsterRushMove",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_MONSTER_Gecko_CenterPos",
-                "useRotation": true,
-                "KBOBCHGAMFB": "Self",
-                "onGround": true
-              },
-              "GKOFKDIFIMA": -1,
               "animatorStateIDs": [
                 "Stage02_Summon_02"
               ],
-              "maxRange": 1,
-              "PGLJIHAEIAD": -1,
-              "canBeHandledOnRecover": true,
-              "timeRange": 0.4000000059604645
+              "maxRange": 1.0,
+              "overrideMoveCollider": "",
+              "timeRange": 0.4,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "KDDKHCDOGNI": "Self",
+                "directionKey": "",
+                "onGround": true,
+                "positionKey": "_MONSTER_Gecko_CenterPos",
+                "useRotation": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_BarrierBornEffDelay": {
-          "duration": 0.44999998807907104,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.45,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Gecko_CorePos",
                 "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Barrier",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_CloseSummonAudioDelay": {
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_SummonAudioManager",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_CoreManager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Gecko_MoveCollider01Manager",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Gecko_MoveCollider02Manager",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "ShieldTimer",
+                  "value": 35.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "LeyLineChallenge_MonsterLevelHigh",
                   "target": "Team",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": 35,
-                  "overrideMapKey": "ShieldTimer",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_EnterInvisibleState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_RemoveRockResistance",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetLockingV3Config",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "SummonState",
-              "value": 1,
-              "canBeHandledOnRecover": true
+              "frameDelay": 1,
+              "lockTrans": "",
+              "specialCameraName": "SummonState"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Gecko_StageTimer_Manager",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Gecko_SummonSkill_Manager",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "SummonDone",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_MONSTER_Gecko_CorePos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": 1.0499999523162842
+                  "x": 0.0,
+                  "y": 1.05,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_MONSTER_Gecko_CorePos"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Gecko_BarrierBornEffDelay",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Gecko_CorePos",
                 "useRotation": true
               },
+              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_In302Pose",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_OverrideAttachPoint",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_OverrideAttachPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Gecko_MoveCollider01Manager",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Gecko_MoveCollider02Manager",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_FootEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Foot_LF"
+                "attachPointName": "Foot_LF",
+                "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Foot_LF",
-              "doOffStage": false,
               "attachPoint": "Foot_LF",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "canBeHandledOnRecover": true
+              "followPath": "Foot_LF"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Foot_LB"
+                "attachPointName": "Foot_LB",
+                "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Foot_LB",
-              "doOffStage": false,
               "attachPoint": "Foot_LB",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "canBeHandledOnRecover": true
+              "followPath": "Foot_LB"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Foot_RF"
+                "attachPointName": "Foot_RF",
+                "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Foot_RF",
-              "doOffStage": false,
               "attachPoint": "Foot_RF",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "canBeHandledOnRecover": true
+              "followPath": "Foot_RF"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Foot_RB"
+                "attachPointName": "Foot_RB",
+                "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Foot_RB",
-              "doOffStage": false,
               "attachPoint": "Foot_RB",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Footprint",
-              "canBeHandledOnRecover": true
+              "followPath": "Foot_RB"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_HideDither": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "StartDither",
-              "CJKPCCEKEGA": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 0.6000000238418579,
-              "canBeHandledOnRecover": true
+              "duration": 0.6
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": 4.5
+                  "x": 0.0,
+                  "y": 4.5,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Summon",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_InvisibleControl": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "actorIceSubHurtDelta": -1,
-              "disableAudio": true,
-              "reason": "Mixin",
-              "LMCPBHECDEI": true
+              "LPGPGFJFFAC": false,
+              "reason": "Mixin"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Gecko_KillAllSummon": {
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "ECGCMJJJFLI": true,
-              "ELJJHIPAFKC": true,
-              "HIBDOLDJAKP": true,
-              "JFPOJJMMION": true,
+              "FEFHBHCKEPE": true,
+              "HGOINIMHFCJ": true,
+              "KKIEMHEJMHG": true,
+              "banHPPercentageDrop": true,
               "configIdArray": [
                 26302103
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_KillRockSummonStage": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_BulletKillSummon_Clear",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": true,
+              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "bulletID": 42630035,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "trackTarget": "Self"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_BulletKillSummon_Clear",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_OverrideAttachPointToCore": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "OverrideBillboardAttachPointMixin",
-              "actorIceSubHurtDelta": -1,
               "attachPointName": "Fx_CoreBillboardNode"
             },
             {
               "$type": "OverrideAttachPointMixin",
-              "CHHHPDPKOMP": true,
-              "actorIceSubHurtDelta": -1,
-              "FPABOCLBMOL": [
-                "RootNode",
-                "Fx_ChestNode",
-                "Fx_HeadNode",
-                "View"
-              ],
-              "NANFPLLHDEC": [
+              "ANNLFCODAMN": true,
+              "BNMKDGPNJCM": [
                 "Fx_CoreNode",
                 "Fx_CoreNode",
                 "Fx_CoreNode",
                 "Fx_CoreNode"
+              ],
+              "FHIKCONAFCN": [
+                "RootNode",
+                "Fx_ChestNode",
+                "Fx_HeadNode",
+                "View"
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Gecko_SkillStateEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_LaserReady",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_Stage01_Pounce_PoseChange": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage02Start",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_Stage02_UltimateAttackChangePose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage02UltEnd",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "StageChangeReady",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "StageChangeReady"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "ReconnectProtect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "ReconnectProtect"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage02Start",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage02Start"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage02ShieldEnd",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage02ShieldEnd"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "SummonDone",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "SummonDone"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_StageTimer_Manager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Gecko_KillAllSummon",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 26302103
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Gecko_CloseSummonAudioDelay"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_UltimateAttackBS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_Gecko_ShieldEndDelay"
+            }
+          ],
           "thinkInterval": [
             "ShieldTimer",
             0.75,
             "SUB"
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 26302103
-              },
-              "modifierName": "Gecko_KillAllSummon",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gecko_CloseSummonAudioDelay",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_UltimateAttackBS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_ShieldEndDelay",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_SummonAudioManager": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerAudioMixin",
+              "BPDEBANNBBB": "Caster",
               "onAdded": [
                 "v6_4_Gecko_Stage02_SummonStage_Start"
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 "v6_4_Gecko_Stage02_SummonStage_Stop"
-              ],
-              "OBCCPKDLNJO": "Caster"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "Gecko_SummonEffDelay": {
-          "duration": 0.8500000238418579,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.85,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": 4.5
+                  "x": 0.0,
+                  "y": 4.5,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
+              "doAfterDie": false,
+              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Summon02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_OutCombatKillAllSummon",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Summon02",
-              "effectTempleteID": -1
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_SummonSkill_Manager": {
-          "thinkInterval": [
-            "ShieldTimer",
-            5,
-            "SUB"
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Gecko_SkillStateEnd",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 26302103
-              },
-              "modifierName": "Gecko_SkillStateEnd",
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": [
+            "ShieldTimer",
+            5.0,
+            "SUB"
+          ]
         },
         "Gecko_UltimateAttackDelay": {
-          "thinkInterval": 1.097000002861023,
+          "GIJKMFOJHFA": 0.0,
           "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_UltimateAttack",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "forceCameraShake": true,
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV6",
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.23999999463558197,
-                    "shakeRange": 2.4000000953674316,
-                    "shakeDir": {
-                      "y": 1,
-                      "z": -1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Rock",
-                    "elementDurability": 50,
-                    "enBreak": 500,
-                    "elementRank": 1,
+                    "DIEKDGNBHLH": 0.0,
                     "attackType": "Melee",
-                    "strikeType": "Blunt",
-                    "damagePercentage": 2
+                    "damagePercentage": 2.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Rock",
+                    "enBreak": 500.0,
+                    "strikeType": "Blunt"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": 1.0,
+                      "z": -1.0
+                    },
+                    "shakeRange": 2.4,
+                    "shakeTime": 0.24,
+                    "shakeType": "CustomVector"
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "LV6",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 4.5,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0
                     },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 24,
-                  "massiveAttackRatio": 1
+                  "height": 4.5,
+                  "radius": 24.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gecko_SummonEffDelay",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gecko_SummonEffDelay"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gecko_WalkDownFromAirDelay",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gecko_WalkDownFromAirDelay"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_OverrideAttachPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.097
         },
         "Gecko_WalkDownFromAirDelay": {
-          "duration": 0.6499999761581421,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.65,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "StartDither",
-              "CJKPCCEKEGA": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 1.5,
+              "doAfterDie": false,
+              "duration": 1.5,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Gecko_OutCombatKillAllSummon",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "OEOPALKJLEK": true
+              "reverse": true
             },
             {
               "$type": "SetAISkillCDAvailableNow",
               "skillIDs": [
                 341
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_WeakStateTimer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 6.36,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "duration": 6.360000133514404,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gecko_WeakStateTimer_LeyLineChallenge": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.36,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "duration": 4.360000133514404,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Gecko_ShieldEndDelay": {
-          "stacking": "Unique",
-          "thinkInterval": 0.75,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Gecko_UltimateAttackStart",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_ShieldReaction",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Gecko_ShieldReaction"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_ShieldManager",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Gecko_ShieldReaction_ActivityMultiHP"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Gecko_ShieldManager"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Gecko_ShieldManager_ActivityMultiHP"
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage02ShieldEnd",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Gecko_CorePos",
                 "useRotation": true
               },
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_BarrierAS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "AS",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
-              "canBeHandledOnRecover": true
+              "parameter": "AS"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gecko_UltimateAttackDelay",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gecko_UltimateAttackDelay"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_ShieldEndDelay",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Gecko_ShieldEndDelay"
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.75
         },
         "UNIQUE_Gecko_UltimateAttackResistanceUp": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
-            "Actor_ElecSubHurtDelta": 0.6000000238418579,
-            "Actor_FireSubHurtDelta": 0.6000000238418579,
-            "Actor_GrassSubHurtDelta": 0.6000000238418579,
-            "Actor_IceSubHurtDelta": 0.6000000238418579,
-            "Actor_PhysicalSubHurtDelta": 0.6000000238418579,
-            "Actor_RockSubHurtDelta": 0.6000000238418579,
-            "Actor_WaterSubHurtDelta": 0.6000000238418579,
-            "Actor_WindSubHurtDelta": 0.6000000238418579
-          }
+            "Actor_ElecSubHurtDelta": 0.6,
+            "Actor_FireSubHurtDelta": 0.6,
+            "Actor_GrassSubHurtDelta": 0.6,
+            "Actor_IceSubHurtDelta": 0.6,
+            "Actor_PhysicalSubHurtDelta": 0.6,
+            "Actor_RockSubHurtDelta": 0.6,
+            "Actor_WaterSubHurtDelta": 0.6,
+            "Actor_WindSubHurtDelta": 0.6
+          },
+          "stacking": "Unique"
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Gecko_InvisibleControl"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_Gecko_InvisibleControl"
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "Stage02_Standby"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_AniState_Stage02_Standby",
-          "value": -1
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "Stage02_Summon_02"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_AniState_Summon_02_RushMove",
-          "value": -1
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "Stage02_Weak_BS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enterActions": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_MONSTER_Gecko_InvisibleControl",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "LeyLineChallenge_MonsterLevelHigh",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "value": true,
-                  "boolID": "LeyLineChallenge",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Gecko_WeakStateTimer_LeyLineChallenge",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Gecko_WeakStateTimer",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "boolID": "StageChangeReady",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "boolID": "ReconnectProtect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Stage02Start",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Stage02ShieldEnd",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "SummonDone",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "value": -1
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "Stage02_UltimateAttack",
-            "Stage02_Weak_BS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enterActions": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 26302103
-              },
-              "modifierName": "Gecko_KillAllSummon",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gecko_CloseSummonAudioDelay",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "value": -1
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "Stage02_UltimateAttack"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enterActions": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Gecko_UltimateAttackResistanceUp",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Gecko_CombatStyle",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Stage02_Summon_02",
-              "normalizeStart": 0.2800000011920929,
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Stage02_Summon_03",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Stage02_Standby",
-              "normalizeEnd": 99
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_CoreManager",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Stage02_UltimateAttack",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_FootEff",
-          "normalizeStart": 0.10000000149011612,
-          "normalizeEnd": 0.5,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Stage02_UltimateAttack",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_Stage02_UltimateAttackChangePose",
-          "normalizeStart": 0.44999998807907104,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Stage02_Summon_03",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_HideDither",
-          "normalizeStart": 0.8500000238418579,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Stage01_Pounce_03",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_Stage01_Pounce_PoseChange",
-          "normalizeStart": 0.800000011920929,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Stage01_Pounce",
-            "Stage02_UltimateAttack",
-            "Stage02_Weak_BS",
-            "Stage02_Summon"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Gecko_KillRockSummonStage",
-          "value": -1
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Gecko_OverrideAttachPointToCore"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_Gecko_OverrideAttachPoint"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Gecko_SummonAudioManager"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_Gecko_SummonAudioManager"
-        }
-      ]
+      }
     }
   },
   {
@@ -10240,6 +9821,1061 @@
         "minus_one": -1,
         "IAKPBCLBNKF": -1,
         "isLimitedProperties": true
+      }
+    }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "_MONSTER_Gecko_MulShieldMaxCount",
+        "_MONSTER_Gecko_MulShieldCurCount",
+        "_MONSTER_Gecko_MulShieldDurability",
+        "_MONSTER_Gecko_MulShieldInterval",
+        "_MONSTER_Gecko_DamageDuringMulShield",
+        "_MONSTER_Gecko_FinalDamageDuringMulShield",
+        "_MONSTER_Gecko_DamageDuringElementShield",
+        "_MONSTER_Gecko_DamageDuringWhiteShield",
+        "_MONSTER_Gecko_MaxHp",
+        "_MONSTER_Gecko_DamageDuringElementShield_LeyLineRock",
+        "_MONSTER_Gecko_DamageDuringWhiteShield_LeyLineRock"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Gecko_Stage02_ShieldGeneral",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.28,
+              "stateID": "Stage02_Summon_02"
+            },
+            {
+              "stateID": "Stage02_Summon_03"
+            },
+            {
+              "normalizeEnd": 99.0,
+              "stateID": "Stage02_Standby"
+            }
+          ]
+        }
+      ],
+      "abilityName": "Monster_Magbeast_Gecko_01_MultipleRockShieldManager_ActivityMultiHP",
+      "abilitySpecials": {
+        "final_damage_cap_ratio_leyline": 0.0,
+        "final_damage_cap_ratio_tower": 0.0,
+        "final_damage_hp_ratio_tower": 0.0,
+        "final_damage_hp_ratio_world": 0.0,
+        "leyline_element_absorb_ratio": 0.0,
+        "leyline_rock_absorb_ratio": 0.0,
+        "leyline_white_absorb_ratio": 0.0,
+        "mul_shield_durability": 0.0,
+        "mul_shield_durability_leyline": 100.0,
+        "mul_shield_init_count": 9.0,
+        "mul_shield_interval": 0.1,
+        "process_lose_hp_ratio_tower": 0.0,
+        "process_lose_hp_ratio_world": 0.0,
+        "shield_hp_ratio": 1.0
+      },
+      "modifiers": {
+        "Gecko_BarrierBrokenEffDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.085,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_MONSTER_Gecko_CorePos",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_BarrierBroken",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Gecko_Stage02_DitherBS": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EntityDitherMixinV2",
+              "BKMMGCEHEPP": "",
+              "OHEFPDFLIGG": 0.0,
+              "cutInTime": 0.15,
+              "cutOutTime": 0.15,
+              "ditherValue": 0.5
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "SummonDone",
+              "value": true
+            },
+            {
+              "$type": "AddGlobalValue",
+              "key": "_MONSTER_Gecko_InvisibleControl",
+              "maxValue": 1.0,
+              "minValue": -1.0,
+              "useLimitRange": true,
+              "value": -1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_DitherASDone",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "mpTriggerOnRemote": true,
+              "triggerID": "ShakeTrigger"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValue",
+              "key": "_MONSTER_Gecko_InvisibleControl",
+              "maxValue": 1.0,
+              "minValue": -1.0,
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Gecko_Stage02_DitherAS_ActivityMultiHP",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_DitherASDone",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_DitherASDone",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 0.15
+        },
+        "Gecko_Stage02_ShieldGeneral": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_DamageDuringMulShield",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_FinalDamageDuringMulShield",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_MulShieldInterval",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "mul_shield_interval"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_MulShieldDurability",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "mul_shield_durability"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_MulShieldCurCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "mul_shield_init_count"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_RockShieldRemovedBySelf",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_UltimateAttackStart",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_MONSTER_Gecko_MulShieldDurability",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": "mul_shield_durability_leyline"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Gecko_ShieldManager_ActivityMultiHP",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_In302Pose",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Gecko_ShieldReaction_ActivityMultiHP",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Gecko_In302Pose",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_Gecko_RockShieldRemovedBySelf",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "elementType": "Rock",
+          "isElementDurabilityMutable": false,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "_MONSTER_Gecko_DamageDuringWhiteShield",
+              "CAOFDIEGBJL": [
+                [
+                  {
+                    "$type": "ByHitElement",
+                    "element": "Rock"
+                  }
+                ]
+              ],
+              "CMCJMGAHLJE": true,
+              "DMICMGBEAFA": [
+                "_MONSTER_Gecko_DamageDuringWhiteShield_LeyLineRock"
+              ],
+              "EKIEBAKLLJF": true,
+              "damageRatio": 0.0,
+              "elementType": "Rock",
+              "shieldAngle": 360.0,
+              "shieldHPRatio": "shield_hp_ratio",
+              "showDamageText": ""
+            }
+          ],
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_MONSTER_Gecko_DamageDuringMulShield",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": [
+                    "_MONSTER_Gecko_DamageDuringWhiteShield",
+                    "leyline_white_absorb_ratio",
+                    "MUL",
+                    "_MONSTER_Gecko_DamageDuringWhiteShield_LeyLineRock",
+                    "leyline_rock_absorb_ratio",
+                    "MUL",
+                    "ADD"
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_MONSTER_Gecko_DamageDuringMulShield",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": "_MONSTER_Gecko_DamageDuringWhiteShield"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Gecko_RockShield_ActivityMultiHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": "_MONSTER_Gecko_MulShieldDurability",
+          "elementType": "Rock",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "_MONSTER_Gecko_DamageDuringElementShield",
+              "CAOFDIEGBJL": [
+                [
+                  {
+                    "$type": "ByHitElement",
+                    "element": "Rock"
+                  }
+                ]
+              ],
+              "CMCJMGAHLJE": true,
+              "DMICMGBEAFA": [
+                "_MONSTER_Gecko_DamageDuringElementShield_LeyLineRock"
+              ],
+              "EKIEBAKLLJF": true,
+              "damageRatio": 0.0,
+              "elementType": "Rock",
+              "onShieldBroken": [
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_MONSTER_Gecko_MulShieldCurCount",
+                  "maxValue": "mul_shield_init_count",
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": -1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": "shield_hp_ratio",
+              "showDamageText": "",
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_MONSTER_Gecko_DamageDuringMulShield",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": [
+                    "_MONSTER_Gecko_DamageDuringElementShield",
+                    "leyline_element_absorb_ratio",
+                    "MUL",
+                    "_MONSTER_Gecko_DamageDuringElementShield_LeyLineRock",
+                    "leyline_rock_absorb_ratio",
+                    "MUL",
+                    "ADD"
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_MONSTER_Gecko_DamageDuringMulShield",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": "_MONSTER_Gecko_DamageDuringElementShield"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Gecko_ShieldManager_ActivityMultiHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "MultiElementShieldUIMixin",
+              "CCKEKPKMNKA": "_MONSTER_Gecko_MulShieldCurCount",
+              "CJBAKEDKGLD": [
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShield_ActivityMultiHP"
+              ],
+              "GGLKBOOCAJL": [
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP",
+                "UNIQUE_Gecko_RockShieldDelay_ActivityMultiHP"
+              ],
+              "GHADLMNJDIC": "_MONSTER_Gecko_MulShieldIsInInterval",
+              "INCGHPAKHLP": [
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock",
+                "Rock"
+              ],
+              "JMLDHGAGAPF": [
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval",
+                "_MONSTER_Gecko_MulShieldInterval"
+              ],
+              "MKCIGOJPGFC": "",
+              "MLLJHGCIJCI": ""
+            },
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Core",
+                    "PushColliderExtra_Core",
+                    "PushCollider_Occluder_Core"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox_Core"
+                  ],
+                  "setEnable": true
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Core",
+                    "PushColliderExtra_Core",
+                    "PushCollider_Occluder_Core"
+                  ]
+                },
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox_Core"
+                  ]
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ServerMonsterLog",
+              "doOffStage": true,
+              "paramList": [
+                0,
+                1
+              ],
+              "target": "Caster"
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Gecko_ShieldReaction_ActivityMultiHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "AIIHGIPLJNE": true,
+              "CBKANACMONH": true,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "ActCameraShake",
+                      "cameraShake": {
+                        "CPJLIDMLMCA": "",
+                        "extension": {
+                          "baseCycle": 0.16,
+                          "cycleDamping": 0.2,
+                          "rangeAttenuation": 0.1
+                        },
+                        "shakeDir": {
+                          "y": -1.0,
+                          "z": -1.0
+                        },
+                        "shakeDistance": 12.0,
+                        "shakeRange": 0.4,
+                        "shakeTime": 0.12,
+                        "shakeType": "CustomVector"
+                      }
+                    },
+                    {
+                      "$type": "FireEffect",
+                      "OGLGNHNJHHO": "",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "directionKey": "",
+                        "positionKey": "_MONSTER_Gecko_CorePos",
+                        "useRotation": true
+                      },
+                      "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_BarrierHitH",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
+                    },
+                    {
+                      "$type": "FireEffect",
+                      "OGLGNHNJHHO": "",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "directionKey": "",
+                        "positionKey": "_MONSTER_Gecko_CorePos",
+                        "useRotation": true
+                      },
+                      "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_CoreHit",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "modifierName": "Gecko_Stage02_DitherBS"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "Gecko_Stage02_DitherBS",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "_MONSTER_Gecko_EnterInvisibleState",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "Predicated",
+                      "successActions": [
+                        {
+                          "$type": "RemoveUniqueModifier",
+                          "modifierName": "UNIQUE_Gecko_ShieldEndDelay"
+                        },
+                        {
+                          "$type": "GetFightProperty",
+                          "fightProp": "FIGHT_PROP_MAX_HP",
+                          "globalValueKey": "_MONSTER_Gecko_MaxHp"
+                        },
+                        {
+                          "$type": "Predicated",
+                          "failActions": [
+                            {
+                              "$type": "SetGlobalValue",
+                              "key": "_MONSTER_Gecko_FinalDamageDuringMulShield",
+                              "maxValue": [
+                                "_MONSTER_Gecko_MaxHp",
+                                "final_damage_cap_ratio_leyline",
+                                "MUL"
+                              ],
+                              "minValue": 0.0,
+                              "useLimitRange": true,
+                              "value": "_MONSTER_Gecko_DamageDuringMulShield"
+                            },
+                            {
+                              "$type": "DamageByAttackValue",
+                              "attackInfo": {
+                                "attackProperty": {
+                                  "CEAMICLIFNE": 1.0,
+                                  "DBLPBKKFJCD": 0.0,
+                                  "DIEKDGNBHLH": 0.0,
+                                  "damageExtra": "_MONSTER_Gecko_FinalDamageDuringMulShield",
+                                  "damagePercentageRatio": 0.0,
+                                  "elementDurability": 0.0,
+                                  "enBreak": 0.0,
+                                  "ignoreAttackerProperty": true,
+                                  "ignoreModifyDamage": true,
+                                  "strikeType": "Blunt",
+                                  "trueDamage": true
+                                },
+                                "attackTag": "",
+                                "attenuationGroup": "default",
+                                "attenuationTag": "",
+                                "hitPattern": {
+                                  "FOGPDBKAEMP": "",
+                                  "hitImpulseType": "LV1",
+                                  "onHitEffectName": "none"
+                                }
+                              }
+                            }
+                          ],
+                          "successActions": [
+                            {
+                              "$type": "SetGlobalValue",
+                              "key": "_MONSTER_Gecko_FinalDamageDuringMulShield",
+                              "maxValue": [
+                                "_MONSTER_Gecko_MaxHp",
+                                "final_damage_cap_ratio_tower",
+                                "MUL"
+                              ],
+                              "minValue": 0.0,
+                              "useLimitRange": true,
+                              "value": "_MONSTER_Gecko_DamageDuringMulShield"
+                            },
+                            {
+                              "$type": "Predicated",
+                              "canBeHandledOnRecover": true,
+                              "failActions": [
+                                {
+                                  "$type": "DamageByAttackValue",
+                                  "attackInfo": {
+                                    "attackProperty": {
+                                      "CEAMICLIFNE": 1.0,
+                                      "DBLPBKKFJCD": 0.0,
+                                      "DIEKDGNBHLH": 0.0,
+                                      "damageExtra": [
+                                        "_MONSTER_Gecko_MaxHp",
+                                        "final_damage_hp_ratio_world",
+                                        "MUL"
+                                      ],
+                                      "damagePercentageRatio": 0.0,
+                                      "elementDurability": 0.0,
+                                      "enBreak": 0.0,
+                                      "ignoreAttackerProperty": true,
+                                      "ignoreModifyDamage": true,
+                                      "strikeType": "Blunt",
+                                      "trueDamage": true
+                                    },
+                                    "attackTag": "",
+                                    "attenuationGroup": "default",
+                                    "attenuationTag": "",
+                                    "hitPattern": {
+                                      "FOGPDBKAEMP": "",
+                                      "hitImpulseType": "LV1",
+                                      "onHitEffectName": "none"
+                                    }
+                                  }
+                                }
+                              ],
+                              "successActions": [
+                                {
+                                  "$type": "DamageByAttackValue",
+                                  "attackInfo": {
+                                    "attackProperty": {
+                                      "CEAMICLIFNE": 1.0,
+                                      "DBLPBKKFJCD": 0.0,
+                                      "DIEKDGNBHLH": 0.0,
+                                      "damageExtra": [
+                                        "_MONSTER_Gecko_MaxHp",
+                                        "final_damage_hp_ratio_tower",
+                                        "MUL"
+                                      ],
+                                      "damagePercentageRatio": 0.0,
+                                      "elementDurability": 0.0,
+                                      "enBreak": 0.0,
+                                      "ignoreAttackerProperty": true,
+                                      "ignoreModifyDamage": true,
+                                      "strikeType": "Blunt",
+                                      "trueDamage": true
+                                    },
+                                    "attackTag": "",
+                                    "attenuationGroup": "default",
+                                    "attenuationTag": "",
+                                    "hitPattern": {
+                                      "FOGPDBKAEMP": "",
+                                      "hitImpulseType": "LV1",
+                                      "onHitEffectName": "none"
+                                    }
+                                  }
+                                }
+                              ],
+                              "targetPredicates": [
+                                {
+                                  "$type": "ByTargetGlobalValue",
+                                  "key": "_MONSTER_Gecko_CombatStyle",
+                                  "target": "Self",
+                                  "value": 1.0
+                                }
+                              ]
+                            }
+                          ],
+                          "targetPredicates": [
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "compareType": "NoneOrEqual",
+                              "key": "LeyLineChallenge_MonsterLevelHigh",
+                              "target": "Team",
+                              "value": 0.0
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "ActCameraShake",
+                          "cameraShake": {
+                            "CPJLIDMLMCA": "",
+                            "extension": {
+                              "baseCycle": 0.16,
+                              "cycleDamping": 0.2,
+                              "rangeAttenuation": 0.1
+                            },
+                            "shakeDir": {
+                              "y": -1.0,
+                              "z": -1.0
+                            },
+                            "shakeDistance": 36.0,
+                            "shakeRange": 1.2,
+                            "shakeTime": 0.24,
+                            "shakeType": "CustomVector"
+                          }
+                        },
+                        {
+                          "$type": "ApplyModifier",
+                          "modifierName": "Gecko_BarrierBrokenEffDelay"
+                        },
+                        {
+                          "$type": "FireEffect",
+                          "OGLGNHNJHHO": "",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "directionKey": "",
+                            "positionKey": "_MONSTER_Gecko_CorePos",
+                            "useRotation": true
+                          },
+                          "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_CoreBroken",
+                          "effectTempleteID": -1.0,
+                          "scale": 1.0
+                        },
+                        {
+                          "$type": "SendEffectTrigger",
+                          "attachPoint": "",
+                          "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
+                          "floatValue": 3.0,
+                          "parameter": "Broken",
+                          "type": "Float"
+                        },
+                        {
+                          "$type": "StartDither",
+                          "duration": 0.25,
+                          "reverse": true
+                        },
+                        {
+                          "$type": "SetAnimatorTrigger",
+                          "mpTriggerOnRemote": true,
+                          "triggerID": "WeakTrigger"
+                        },
+                        {
+                          "$type": "DoWatcherSystemAction",
+                          "inThreatListOnly": true,
+                          "predicates": [
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "compareType": "NoneOrEqual",
+                              "key": "_MONSTER_IN_LEYLINECHALLENGE",
+                              "target": "Self",
+                              "value": 0.0
+                            }
+                          ],
+                          "watcherId": 82307
+                        },
+                        {
+                          "$type": "ServerMonsterLog",
+                          "doOffStage": true,
+                          "paramList": [
+                            0,
+                            2
+                          ],
+                          "target": "Caster"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "_MONSTER_Gecko_UltimateAttackStart",
+                          "target": "Self",
+                          "value": 0.0
+                        }
+                      ]
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_Gecko_MulShieldCurCount",
+                      "target": "Self",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_Gecko_RockShieldRemovedBySelf",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SendEffectTrigger",
+                      "attachPoint": "",
+                      "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
+                      "floatValue": 1.0,
+                      "parameter": "Broken",
+                      "type": "Float"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "canBeHandledOnRecover": true,
+                      "failActions": [
+                        {
+                          "$type": "LoseHP",
+                          "HGDKJCAEHDO": "Critical",
+                          "OBLDOGGKKMI": "",
+                          "PKFEKIACDAG": "",
+                          "amountByTargetMaxHPRatio": "process_lose_hp_ratio_world"
+                        }
+                      ],
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "LeyLineChallenge_MonsterLevelHigh",
+                          "target": "Team",
+                          "value": 0.0
+                        }
+                      ],
+                      "successActions": [
+                        {
+                          "$type": "LoseHP",
+                          "HGDKJCAEHDO": "Critical",
+                          "OBLDOGGKKMI": "",
+                          "PKFEKIACDAG": "",
+                          "amountByTargetMaxHPRatio": "process_lose_hp_ratio_tower"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "_MONSTER_Gecko_CombatStyle",
+                          "target": "Self",
+                          "value": 1.0
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ActCameraShake",
+                      "cameraShake": {
+                        "CPJLIDMLMCA": "",
+                        "extension": {
+                          "baseCycle": 0.16,
+                          "cycleDamping": 0.2,
+                          "rangeAttenuation": 0.1
+                        },
+                        "shakeDir": {
+                          "y": -1.0,
+                          "z": -1.0
+                        },
+                        "shakeDistance": 24.0,
+                        "shakeRange": 0.8,
+                        "shakeTime": 0.18,
+                        "shakeType": "CustomVector"
+                      }
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_Gecko_MulShieldCurCount",
+                      "target": "Self",
+                      "value": 6.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_Gecko_RockShieldRemovedBySelf",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SendEffectTrigger",
+                      "attachPoint": "",
+                      "effectPattern": "Eff_Monster_Magbeast_Gecko_Stage02_Core",
+                      "floatValue": 2.0,
+                      "parameter": "Broken",
+                      "type": "Float"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "canBeHandledOnRecover": true,
+                      "failActions": [
+                        {
+                          "$type": "LoseHP",
+                          "HGDKJCAEHDO": "Critical",
+                          "OBLDOGGKKMI": "",
+                          "PKFEKIACDAG": "",
+                          "amountByTargetMaxHPRatio": "process_lose_hp_ratio_world"
+                        }
+                      ],
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "LeyLineChallenge_MonsterLevelHigh",
+                          "target": "Team",
+                          "value": 0.0
+                        }
+                      ],
+                      "successActions": [
+                        {
+                          "$type": "LoseHP",
+                          "HGDKJCAEHDO": "Critical",
+                          "OBLDOGGKKMI": "",
+                          "PKFEKIACDAG": "",
+                          "amountByTargetMaxHPRatio": "process_lose_hp_ratio_tower"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "_MONSTER_Gecko_CombatStyle",
+                          "target": "Self",
+                          "value": 1.0
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ActCameraShake",
+                      "cameraShake": {
+                        "CPJLIDMLMCA": "",
+                        "extension": {
+                          "baseCycle": 0.16,
+                          "cycleDamping": 0.2,
+                          "rangeAttenuation": 0.1
+                        },
+                        "shakeDir": {
+                          "y": -1.0,
+                          "z": -1.0
+                        },
+                        "shakeDistance": 24.0,
+                        "shakeRange": 0.8,
+                        "shakeTime": 0.18,
+                        "shakeType": "CustomVector"
+                      }
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_Gecko_MulShieldCurCount",
+                      "target": "Self",
+                      "value": 3.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_Gecko_RockShieldRemovedBySelf",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "globalValueKey": "_MONSTER_Gecko_MulShieldCurCount"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Gecko_Stage02_DitherAS_ActivityMultiHP": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.25,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "EntityDitherMixinV2",
+              "BKMMGCEHEPP": "",
+              "OHEFPDFLIGG": 0.5,
+              "cutInTime": 0.25,
+              "cutOutTime": 0.25
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        }
       }
     }
   }

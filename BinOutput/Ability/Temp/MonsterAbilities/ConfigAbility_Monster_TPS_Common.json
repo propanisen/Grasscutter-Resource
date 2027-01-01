@@ -1451,5 +1451,45 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAbility_TPS_PluginMove_Manager",
+      "modifiers": {
+        "Modifier_TPS_PluginMove_Manager_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EnablePluginMoveMixin",
+              "moveType": "Follow"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetTargetToTargetKey",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              },
+              "targetKey": "_MonsterFollowTarget"
+            }
+          ],
+          "thinkInterval": 0.25
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Modifier_TPS_PluginMove_Manager_Handler"
+        }
+      ]
+    }
   }
 ]

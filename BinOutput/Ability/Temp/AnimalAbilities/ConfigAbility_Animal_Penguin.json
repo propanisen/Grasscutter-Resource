@@ -287,176 +287,132 @@
   },
   {
     "Default": {
-      "isDynamicAbility": true,
-      "abilityName": "Animal_Penguin_NeuronManager",
-      "modifiers": {
-        "ActionPointManager": {
-          "onAdded": [
-            {
-              "$type": "ReleaseAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "SleepPoint",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "SleepPoint",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "SleepPoint",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Penguin_FleeKillSelf": {
-          "onAdded": [
-            {
-              "$type": "StartDither",
-              "CJKPCCEKEGA": 10,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configIdArray": [
-                28030903
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Penguin_FleeState": {
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "Flee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Penguin_ToSitState": {
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ActionPointReacting",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetNeuronEnable",
-              "enable": true,
-              "DFNFOFLHGGO": "SURROUND",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_Animal_Penguin_ControlState",
           "modifierNameSteps": [
             "Empty",
             "Penguin_ToSitState",
             "Penguin_FleeState"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_Animal_Penguin_ControlState"
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ]
         },
         {
           "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "ReactActionPoint_Sit"
-          ],
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "enterActions": [
             {
               "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1203,
-              "canBeHandledOnRecover": true,
-              "intID": "RandomPose"
+              "intID": "RandomPose",
+              "value": 1203
             }
           ],
-          "value": -1
+          "stateIDs": [
+            "ReactActionPoint_Sit"
+          ]
         },
         {
           "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
+          "modifierName": "ActionPointManager",
           "poseIDs": [
             1203
-          ],
-          "modifierName": "ActionPointManager"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Penguin_FleeKillSelf",
           "stateIDs": [
             "Flee"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Penguin_FleeKillSelf",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "Animal_Penguin_NeuronManager",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "ActionPointManager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RegisterAIActionPoint",
+              "pointType": "SleepPoint"
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "SleepPoint"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "SleepPoint"
+            }
+          ]
+        },
+        "Empty": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Penguin_FleeKillSelf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "StartDither",
+              "FMHBIIFFMFB": 10.0,
+              "duration": 1.0
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                28030903
+              ]
+            }
+          ]
+        },
+        "Penguin_FleeState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Flee",
+              "value": true
+            }
+          ]
+        },
+        "Penguin_ToSitState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ActionPointReacting",
+              "value": true
+            },
+            {
+              "$type": "SetNeuronEnable",
+              "enable": true,
+              "neuronName": "SURROUND"
+            }
+          ]
+        }
+      }
     }
   },
   {

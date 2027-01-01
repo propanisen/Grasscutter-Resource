@@ -1,129 +1,166 @@
 [
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DispatchBattle_TSkill_Manager_1_Team",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_1",
+      "abilitySpecials": {
+        "EnergyMax": 6000.0,
+        "EnergyTimeCD": 1.0,
+        "EnergyTimeDelta": 140.0,
+        "EnergyTriggerCD": 6.0,
+        "EnergyTriggerDelta": 1500.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "DispatchBattle_TSkill_Manager_1_LocalAvatars": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DispatchBattle_TSkill_Type_1_Trigger"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DispatchBattle_TSkill_Manager_1_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_TSkillEnergy"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_BattleScore"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "AMPBGBFMKOB",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LocalAvatarsMixin",
               "modifierName": "DispatchBattle_TSkill_Manager_1_LocalAvatars"
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_TSkillEnergy"
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_BattleScore"
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_Team_Buff_TSkill",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_DispatchBattle_TSkill_Type_1_Appear"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ],
               "valueSteps": [
                 [
                   "EnergyMax",
                   0.5,
                   "SUB"
                 ],
-                9999
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "TSkillReady"
-              ],
-              "PNELLOCFHCP": true
+                9999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         },
         "DispatchBattle_TSkill_Type_1_Trigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergy_TriggerCD",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "LILEOFHCOJG"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "TSkillEnergy_TriggerCD",
+                          "target": "Team"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy",
+                          "target": "Team",
+                          "value": "EnergyMax"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "Overdose",
                 "OverdoseElectric",
@@ -150,190 +187,101 @@
                 "MoonCrystallizeWater",
                 "StarSuperconductor",
                 "StarSwirlIce"
-              ],
-              "actions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "FCFFCIKEOKH",
-                      "target": "Target"
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "TSkillEnergy_TriggerCD"
-                        }
-                      ]
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "compareType": "MoreThanAndEqual",
-                          "value": "EnergyMax",
-                          "key": "GV_DispatchBattle_TSkillEnergy"
-                        }
-                      ]
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
-                      "doOffStage": true
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergy_TriggerCD",
-                      "doOffStage": true
-                    }
-                  ]
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HideAction_T": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotCharge"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TSkillEnergyWatcher_ByTime": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTimeDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTimeDelta",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergyWatcher_ByTrigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTriggerDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
-              "param2": 1,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTriggerDelta",
+              "param2": 1.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergy_TriggerCD": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
           "duration": "EnergyTriggerCD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "TSkillReady": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_TSkillReady",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TSkillReady"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "target": "Team"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_DispatchBattle_TSkill_Type_1_Appear": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "LessAndEqual",
-                  "value": "EnergyMax",
-                  "key": "GV_DispatchBattle_TSkillEnergy"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "TSkillEnergyWatcher_ByTime",
-              "doOffStage": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": "EnergyTimeCD",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20227
+              "LEHNJIFHLOH": 20227,
+              "priority": "Auto"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ],
               "valueSteps": [
                 -0.5,
                 [
@@ -341,345 +289,300 @@
                   0.5,
                   "SUB"
                 ]
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "HideAction_T"
-              ],
-              "PNELLOCFHCP": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "TSkillEnergyWatcher_ByTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy",
+                  "target": "Team",
+                  "value": "EnergyMax"
+                }
+              ],
+              "target": "Team"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": "EnergyTimeCD"
         }
       },
-      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_1",
-      "abilitySpecials": {
-        "EnergyMax": 6000,
-        "EnergyTimeCD": 1,
-        "EnergyTimeDelta": 140,
-        "EnergyTriggerCD": 6,
-        "EnergyTriggerDelta": 1500
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DispatchBattle_TSkill_Manager_1_Team",
+          "target": "Team"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DispatchBattle_TSkill_Manager_2_Team",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_2",
+      "abilitySpecials": {
+        "EnergyMax": 6000.0,
+        "EnergyTimeCD": 1.0,
+        "EnergyTimeDelta": 140.0,
+        "EnergyTriggerCD": 6.0,
+        "EnergyTriggerDelta": 1500.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "DispatchBattle_TSkill_Manager_2_LocalAvatars": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DispatchBattle_TSkill_Type_2_Trigger"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DispatchBattle_TSkill_Manager_2_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_TSkillEnergy"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_BattleScore"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "AMPBGBFMKOB",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LocalAvatarsMixin",
               "modifierName": "DispatchBattle_TSkill_Manager_2_LocalAvatars"
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_TSkillEnergy"
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_BattleScore"
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_Team_Buff_TSkill",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_DispatchBattle_TSkill_Type_2_Appear"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ],
               "valueSteps": [
                 [
                   "EnergyMax",
                   0.5,
                   "SUB"
                 ],
-                9999
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "TSkillReady"
-              ],
-              "PNELLOCFHCP": true
+                9999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         },
         "DispatchBattle_TSkill_Type_2_Trigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergy_TriggerCD",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "TSkillEnergy_TriggerCD",
+                          "target": "Team"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy",
+                          "target": "Team",
+                          "value": "EnergyMax"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "CrystallizeFire",
                 "CrystallizeWater",
                 "CrystallizeElectric",
                 "CrystallizeIce",
                 "MoonCrystallizeWater"
-              ],
-              "actions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "TSkillEnergy_TriggerCD"
-                        }
-                      ]
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "compareType": "MoreThanAndEqual",
-                          "value": "EnergyMax",
-                          "key": "GV_DispatchBattle_TSkillEnergy"
-                        }
-                      ]
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
-                      "doOffStage": true
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergy_TriggerCD",
-                      "doOffStage": true
-                    }
-                  ]
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HideAction_T": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotCharge"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TSkillEnergyWatcher_ByTime": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTimeDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTimeDelta",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergyWatcher_ByTrigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTriggerDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
-              "param2": 2,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTriggerDelta",
+              "param2": 2.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergy_TriggerCD": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
           "duration": "EnergyTriggerCD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "TSkillReady": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_TSkillReady",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TSkillReady"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "target": "Team"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_DispatchBattle_TSkill_Type_2_Appear": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "LessAndEqual",
-                  "value": "EnergyMax",
-                  "key": "GV_DispatchBattle_TSkillEnergy"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "TSkillEnergyWatcher_ByTime",
-              "doOffStage": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": "EnergyTimeCD",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20228
+              "LEHNJIFHLOH": 20228,
+              "priority": "Auto"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ],
               "valueSteps": [
                 -0.5,
                 [
@@ -687,345 +590,300 @@
                   0.5,
                   "SUB"
                 ]
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "HideAction_T"
-              ],
-              "PNELLOCFHCP": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "TSkillEnergyWatcher_ByTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy",
+                  "target": "Team",
+                  "value": "EnergyMax"
+                }
+              ],
+              "target": "Team"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": "EnergyTimeCD"
         }
       },
-      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_2",
-      "abilitySpecials": {
-        "EnergyMax": 6000,
-        "EnergyTimeCD": 1,
-        "EnergyTimeDelta": 140,
-        "EnergyTriggerCD": 6,
-        "EnergyTriggerDelta": 1500
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DispatchBattle_TSkill_Manager_2_Team",
+          "target": "Team"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DispatchBattle_TSkill_Manager_3_Team",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_3",
+      "abilitySpecials": {
+        "EnergyMax": 6000.0,
+        "EnergyTimeCD": 1.0,
+        "EnergyTimeDelta": 140.0,
+        "EnergyTriggerCD": 6.0,
+        "EnergyTriggerDelta": 1500.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "DispatchBattle_TSkill_Manager_3_LocalAvatars": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DispatchBattle_TSkill_Type_3_Trigger"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DispatchBattle_TSkill_Manager_3_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_TSkillEnergy"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_BattleScore"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "AMPBGBFMKOB",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LocalAvatarsMixin",
               "modifierName": "DispatchBattle_TSkill_Manager_3_LocalAvatars"
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_TSkillEnergy"
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_BattleScore"
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_Team_Buff_TSkill",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_DispatchBattle_TSkill_Type_3_Appear"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ],
               "valueSteps": [
                 [
                   "EnergyMax",
                   0.5,
                   "SUB"
                 ],
-                9999
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "TSkillReady"
-              ],
-              "PNELLOCFHCP": true
+                9999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         },
         "DispatchBattle_TSkill_Type_3_Trigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "TSkillEnergy_TriggerCD",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "TSkillEnergy_TriggerCD",
+                          "target": "Team"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "GV_DispatchBattle_TSkillEnergy",
+                          "target": "Team",
+                          "value": "EnergyMax"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "Overgrow",
                 "MoonOvergrow",
                 "Overdose",
                 "OverdoseElectric",
                 "OverdoseGrass"
-              ],
-              "actions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "TSkillEnergy_TriggerCD"
-                        }
-                      ]
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "compareType": "MoreThanAndEqual",
-                          "value": "EnergyMax",
-                          "key": "GV_DispatchBattle_TSkillEnergy"
-                        }
-                      ]
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergyWatcher_ByTrigger",
-                      "doOffStage": true
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TSkillEnergy_TriggerCD",
-                      "doOffStage": true
-                    }
-                  ]
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HideAction_T": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotCharge"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TSkillEnergyWatcher_ByTime": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTimeDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTimeDelta",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergyWatcher_ByTrigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTriggerDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
-              "param2": 3,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTriggerDelta",
+              "param2": 3.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergy_TriggerCD": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
           "duration": "EnergyTriggerCD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "TSkillReady": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_TSkillReady",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TSkillReady"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "target": "Team"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_DispatchBattle_TSkill_Type_3_Appear": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "LessAndEqual",
-                  "value": "EnergyMax",
-                  "key": "GV_DispatchBattle_TSkillEnergy"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "TSkillEnergyWatcher_ByTime",
-              "doOffStage": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": "EnergyTimeCD",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20229
+              "LEHNJIFHLOH": 20229,
+              "priority": "Auto"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ],
               "valueSteps": [
                 -0.5,
                 [
@@ -1033,390 +891,347 @@
                   0.5,
                   "SUB"
                 ]
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "HideAction_T"
-              ],
-              "PNELLOCFHCP": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "TSkillEnergyWatcher_ByTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy",
+                  "target": "Team",
+                  "value": "EnergyMax"
+                }
+              ],
+              "target": "Team"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": "EnergyTimeCD"
         }
       },
-      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_3",
-      "abilitySpecials": {
-        "EnergyMax": 6000,
-        "EnergyTimeCD": 1,
-        "EnergyTimeDelta": 140,
-        "EnergyTriggerCD": 6,
-        "EnergyTriggerDelta": 1500
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DispatchBattle_TSkill_Manager_3_Team",
+          "target": "Team"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DispatchBattle_TSkill_Manager_4_Team",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_4",
+      "abilitySpecials": {
+        "EnergyMax": 6000.0,
+        "EnergyTimeCD": 1.0,
+        "EnergyTimeDelta": 140.0,
+        "EnergyTriggerCD": 6.0,
+        "EnergyTriggerDelta": 1500.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "DispatchBattle_TSkill_Manager_4_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_TSkillEnergy_NyxCostAccum"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DispatchBattle_TSkill_Type_4_Trigger"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
-        },
-        "DispatchBattle_TSkill_Manager_4_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
+              "$type": "SetGlobalValue",
               "doOffStage": true,
-              "key": "GV_DispatchBattle_TSkillEnergy"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_DispatchBattle_BattleScore"
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
+          ]
+        },
+        "DispatchBattle_TSkill_Manager_4_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "DispatchBattle_TSkill_Manager_4_Avatar"
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_TSkillEnergy"
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_DispatchBattle_BattleScore"
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_Team_Buff_TSkill",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_DispatchBattle_TSkill_Type_4_Appear"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "TSkillReady"
+              ],
               "valueSteps": [
                 [
                   "EnergyMax",
                   0.5,
                   "SUB"
                 ],
-                9999
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "TSkillReady"
-              ],
-              "PNELLOCFHCP": true
+                9999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_TSkillEnergy",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "GV_DispatchBattle_BattleScore",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         },
         "DispatchBattle_TSkill_Type_4_Trigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "NyxValueMonitorMixin",
-              "actorIceSubHurtDelta": -1,
+              "HGEKKODLBAG": true,
+              "IOPIGLDBFBN": "GV_TSkillEnergy_NyxCostAccum",
+              "OOGIFOPNIJF": 1.0,
+              "maxValue": 999.0,
+              "minValue": 0.0,
+              "ratio": 1.0,
               "target": "CurLocalAvatar",
-              "MLFIAAKKLPH": 1,
-              "ratio": 1,
-              "DPNLHBANFBN": "GV_TSkillEnergy_NyxCostAccum",
-              "type": "Reduce",
-              "AACDBJJHBBO": true,
-              "maxValue": 999
+              "type": "Reduce"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "enable": true,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
               "globalValueKey": "GV_TSkillEnergy_NyxCostAccum",
-              "valueSteps": [
-                0.8999999761581421,
-                1000
-              ],
               "modifierNameSteps": [
                 "TSkillEnergyWatcher_ByNyxCost_Handler"
+              ],
+              "valueSteps": [
+                0.9,
+                1000.0
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HideAction_T": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurTeamAvatars",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_TSkillEnergy_NyxCostAccum"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotCharge"
             }
           ],
-          "isLimitedProperties": true
-        },
-        "TSkillEnergyWatcher_ByNyxCost_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "$type": "SetGlobalValue",
               "doOffStage": true,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "target": "Team",
-                      "modifierName": "TSkillEnergy_TriggerCD"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "EnergyMax",
-                      "key": "GV_DispatchBattle_TSkillEnergy"
-                    }
-                  ]
-                }
-              ],
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "CurTeamAvatars",
+              "value": 0.0
+            }
+          ]
+        },
+        "TSkillEnergyWatcher_ByNyxCost_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
                   "modifierName": "TSkillEnergyWatcher_ByTrigger",
-                  "doOffStage": true
+                  "target": "Team"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
                   "modifierName": "TSkillEnergy_TriggerCD",
-                  "doOffStage": true
+                  "target": "Team"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "TSkillEnergy_TriggerCD",
+                      "target": "Team"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "GV_DispatchBattle_TSkillEnergy",
+                      "target": "Team",
+                      "value": "EnergyMax"
+                    }
+                  ]
                 }
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TSkillEnergyWatcher_ByTime": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTimeDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTimeDelta",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergyWatcher_ByTrigger": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "param1": "EnergyTriggerDelta",
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 2,
-              "canBeHandledOnRecover": true,
-              "param2": 4,
               "doOffStage": true,
+              "funcName": "SLC_TriggerEnergyWatcher",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TriggerEnergyWatcher"
+              "param1": "EnergyTriggerDelta",
+              "param2": 4.0,
+              "param3": 0.0,
+              "paramNum": 2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillEnergy_TriggerCD": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
+          "duration": "EnergyTriggerCD",
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurLocalAvatar",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_TSkillEnergy_NyxCostAccum"
+              "key": "GV_TSkillEnergy_NyxCostAccum",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "CurLocalAvatar",
+              "value": 0.0
             }
           ],
-          "duration": "EnergyTriggerCD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TSkillReady": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_TSkillReady",
               "luaCallType": "CurGalleryControlGroup",
-              "funcName": "SLC_TSkillReady"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "target": "Team"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_DispatchBattle_TSkill_Type_4_Appear": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "LessAndEqual",
-                  "value": "EnergyMax",
-                  "key": "GV_DispatchBattle_TSkillEnergy"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "TSkillEnergyWatcher_ByTime",
-              "doOffStage": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": "EnergyTimeCD",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20230
+              "LEHNJIFHLOH": 20230,
+              "priority": "Auto"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_DispatchBattle_TSkillEnergy",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "HideAction_T"
+              ],
               "valueSteps": [
                 -0.5,
                 [
@@ -1424,32 +1239,38 @@
                   0.5,
                   "SUB"
                 ]
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "HideAction_T"
-              ],
-              "PNELLOCFHCP": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "TSkillEnergyWatcher_ByTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "GV_DispatchBattle_TSkillEnergy",
+                  "target": "Team",
+                  "value": "EnergyMax"
+                }
+              ],
+              "target": "Team"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": "EnergyTimeCD"
         }
       },
-      "abilityName": "ActivityAbility_DispatchBattle_TSkill_Manager_4",
-      "abilitySpecials": {
-        "EnergyMax": 6000,
-        "EnergyTimeCD": 1,
-        "EnergyTimeDelta": 140,
-        "EnergyTriggerCD": 6,
-        "EnergyTriggerDelta": 1500
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DispatchBattle_TSkill_Manager_4_Team",
+          "target": "Team"
+        }
+      ]
     }
   }
 ]

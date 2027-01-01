@@ -587,132 +587,114 @@
       "abilityName": "Monster_Vulture_Eremite_Wind_WindAreaHandle_MvM",
       "modifiers": {
         "Monster_Vulture_Eremite_Wind_CreateWindArea": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CreateGadget",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "alongGround": true,
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
                 "onGround": true
               },
               "campID": 3001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_CampMark",
-                  "target": "Owner"
-                }
-              ],
-              "value": true,
               "gadgetID": 42550011,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            },
-            {
-              "$type": "CreateGadget",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "alongGround": true,
-                "onGround": true
-              },
-              "campID": 4001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "lifeByOwnerV2": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_CampMark",
                   "target": "Owner",
-                  "value": 1
+                  "value": 0.0
                 }
               ],
-              "value": true,
+              "target": "SelfAttackTarget"
+            },
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "alongGround": true,
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true
+              },
+              "campID": 4001,
               "gadgetID": 42550011,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "lifeByOwnerV2": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_CampMark",
+                  "target": "Owner",
+                  "value": 1.0
+                }
+              ],
+              "target": "SelfAttackTarget"
             }
-          ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Vulture_Eremite_Wind_Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Vulture_Eremite_Wind_WindArea_Effect01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Monster_Vulture_Eremite_Wind_MonsterChessPve": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_DisappearState_MonsterChessPve",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_DisappearState_MonsterChessPve",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Monster_Vulture_Eremite_Wind_CreateWindArea",
-          "canBeHandledOnRecover": true
+          "modifierName": "Monster_Vulture_Eremite_Wind_CreateWindArea"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Vulture_Eremite_Wind_MonsterChessPve"
+        }
+      ]
     }
   },
   {

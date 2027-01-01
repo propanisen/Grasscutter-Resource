@@ -4755,5 +4755,84 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelAbility_Challenge_RecoverAllState_NoEnergy",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "RecoverAllState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ReviveDeadAvatar",
+              "AMAHJLOKEIE": "",
+              "amountByTargetMaxHPRatio": 1.0,
+              "cdRatio": 1.0,
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 12.0
+                }
+              ],
+              "target": "AllPlayerAvatars"
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "RecoverHpElemEnergy",
+              "predicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 12.0
+                }
+              ],
+              "target": "AllPlayerAvatars"
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "RecoverHpElemEnergy": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "HealHP",
+              "AMAHJLOKEIE": "",
+              "amountByTargetMaxHPRatio": 1.0,
+              "doOffStage": true
+            },
+            {
+              "$type": "ReviveElemEnergy",
+              "doOffStage": true,
+              "ratio": -1.0
+            },
+            {
+              "$type": "ReviveSpecialEnergy",
+              "doOffStage": true,
+              "ratio": -1.0
+            }
+          ],
+          "stacking": "Multiple"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "RecoverAllState"
+        }
+      ]
+    }
   }
 ]

@@ -83,228 +83,21 @@
   },
   {
     "Default": {
-      "isDynamicAbility": true,
-      "abilityName": "SceneAbility_LiquidPhlogistonArea",
-      "modifiers": {
-        "LiquidPhlogistonAreaModifier": {
-          "elementType": "Fire",
-          "stacking": "RefreshAndAddDurability",
-          "duration": 8,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "LiquidPhlogistonAreaModifier_UI": {
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_MONSTER_IGNORE_LIQUIDPHLISTON_",
-                      "target": "Target",
-                      "value": 1
-                    },
-                    {
-                      "$type": "ByAnd",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByEntityTypes",
-                          "target": "Target",
-                          "value": -1,
-                          "entityTypes": [
-                            "Avatar"
-                          ]
-                        },
-                        {
-                          "$type": "INDLMKKFAEP",
-                          "target": "Target",
-                          "DDLICCNDEHK": true
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByAny",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByAnd",
-                          "target": "Target",
-                          "predicates": [
-                            {
-                              "$type": "AGEJCAIBJJD",
-                              "target": "Target"
-                            },
-                            {
-                              "$type": "ByEntityTypes",
-                              "target": "Target",
-                              "value": -1,
-                              "entityTypes": [
-                                "Vehicle"
-                              ]
-                            },
-                            {
-                              "$type": "ByHasFeatureTag",
-                              "featureTagIDs": [
-                                30013
-                              ],
-                              "target": "Target"
-                            }
-                          ]
-                        },
-                        {
-                          "$type": "ByAnd",
-                          "target": "Target",
-                          "predicates": [
-                            {
-                              "$type": "ByEntityTypes",
-                              "target": "Target",
-                              "value": -1,
-                              "entityTypes": [
-                                "Vehicle"
-                              ]
-                            },
-                            {
-                              "$type": "ByTargetGlobalValue",
-                              "key": "_ABILITY_Vehicle_Driving_Flag",
-                              "target": "Target"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "failActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "target": "Team",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Team",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "UNIQUE_LiquidPhlogistonAreaModifier_Eff": {
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShowPriorityUIMixin",
-              "actorIceSubHurtDelta": -1,
-              "uiType": "DUNGEON_FACTOR_LIKE",
-              "OPJBJBEIEJG": "LIQUID_PHLOGISTON"
-            },
-            {
-              "$type": "TriggerPostProcessEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "postEffectAssetName": "PostEffect_Scene_LiquidPhlogiston_Hurt",
-              "PKDEDKLIHKD": true
-            },
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "CameraScreenEffect",
-                  "enable": true,
-                  "muteRemoteAction": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "effectName": "Eff_UI_LiquidPhlogiston_Screen_Hurt",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "CameraScreenEffect",
-                  "muteRemoteAction": true,
-                  "DGBMDJJBNIG": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "enable": true,
-                  "effectName": "Eff_UI_LiquidPhlogiston_Screen_Hurt",
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToSurfaceTypeMixin",
-          "ADIPGFCBHCD": [
+          "CMFFLMLOOHM": "",
+          "MCECKHDFKHM": "",
+          "MOBAAHPMPHJ": "",
+          "modifiersWithPredicates": [
             {
               "modifierName": "LiquidPhlogistonAreaModifier",
-              "LMHPANBAOIA": true,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Equip"
                       ]
@@ -313,12 +106,10 @@
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByCurrentSceneTypes",
-                      "target": "Target",
-                      "SceneTypes": [
+                      "sceneTypes": [
                         "SCENE_HOME_WORLD",
                         "SCENE_HOME_ROOM"
                       ]
@@ -329,24 +120,19 @@
             },
             {
               "modifierName": "LiquidPhlogistonAreaModifier",
-              "LMHPANBAOIA": true,
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "MonsterEquip"
                   ]
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByCurrentSceneTypes",
-                      "target": "Target",
-                      "SceneTypes": [
+                      "sceneTypes": [
                         "SCENE_HOME_WORLD",
                         "SCENE_HOME_ROOM"
                       ]
@@ -357,12 +143,9 @@
             },
             {
               "modifierName": "LiquidPhlogistonAreaModifier_UI",
-              "LMHPANBAOIA": true,
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar",
                     "Vehicle"
@@ -370,12 +153,10 @@
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByCurrentSceneTypes",
-                      "target": "Target",
-                      "SceneTypes": [
+                      "sceneTypes": [
                         "SCENE_HOME_WORLD",
                         "SCENE_HOME_ROOM"
                       ]
@@ -385,10 +166,298 @@
               ]
             }
           ],
-          "actorIceSubHurtDelta": -1,
           "surfaceType": "LiquidPhlogiston"
         }
-      ]
+      ],
+      "abilityName": "SceneAbility_LiquidPhlogistonArea",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LiquidPhlogistonAreaModifier": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_Is_In_LiquidPhlogiston",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "DoWatcherSystemAction",
+              "target": "CurLocalAvatar",
+              "watcherId": 10244
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "GV_Is_In_LiquidPhlogiston",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "_LiquidPhlogistonAreaModifier"
+                },
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "LoseHP",
+                      "BAHHAKMGIDA": "Phlogiston",
+                      "OBLDOGGKKMI": "",
+                      "PKFEKIACDAG": "",
+                      "amountByTargetMaxHPRatio": 0.05,
+                      "disableWhenLoading": true,
+                      "enableInvincible": true
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "ChangePhlogiston",
+                      "value": 0.5
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "FEBCKFNGNOJ",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Vehicle"
+                      ]
+                    },
+                    {
+                      "$type": "ByHasFeatureTag",
+                      "featureTagIDs": [
+                        30013
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_IGNORE_LIQUIDPHLISTON_",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByAnd",
+                      "predicates": [
+                        {
+                          "$type": "ByEntityTypes",
+                          "entityTypes": [
+                            "Avatar"
+                          ]
+                        },
+                        {
+                          "$type": "ByAvatarInVehicleType",
+                          "EPMJGKPPPLL": true
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByAnd",
+                      "predicates": [
+                        {
+                          "$type": "ByEntityTypes",
+                          "entityTypes": [
+                            "Vehicle"
+                          ]
+                        },
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "_ABILITY_Vehicle_Driving_Flag",
+                          "value": 0.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.25
+        },
+        "LiquidPhlogistonAreaModifier_UI": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
+              "target": "Team"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAny",
+                      "predicates": [
+                        {
+                          "$type": "ByAnd",
+                          "predicates": [
+                            {
+                              "$type": "FEBCKFNGNOJ",
+                              "value": 0.0
+                            },
+                            {
+                              "$type": "ByEntityTypes",
+                              "entityTypes": [
+                                "Vehicle"
+                              ]
+                            },
+                            {
+                              "$type": "ByHasFeatureTag",
+                              "featureTagIDs": [
+                                30013
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "ByAnd",
+                          "predicates": [
+                            {
+                              "$type": "ByEntityTypes",
+                              "entityTypes": [
+                                "Vehicle"
+                              ]
+                            },
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "key": "_ABILITY_Vehicle_Driving_Flag",
+                              "value": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LiquidPhlogistonAreaModifier_Eff",
+                  "target": "Team"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_MONSTER_IGNORE_LIQUIDPHLISTON_",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByAnd",
+                      "predicates": [
+                        {
+                          "$type": "ByEntityTypes",
+                          "entityTypes": [
+                            "Avatar"
+                          ]
+                        },
+                        {
+                          "$type": "ByAvatarInVehicleType",
+                          "EPMJGKPPPLL": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.25
+        },
+        "UNIQUE_LiquidPhlogistonAreaModifier_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ShowPriorityUIMixin",
+              "ACMECEDNADI": "LIQUID_PHLOGISTON",
+              "CAIHFDNCBEE": "DUNGEON_FACTOR_LIKE"
+            },
+            {
+              "$type": "TriggerPostProcessEffectMixin",
+              "duration": 0.0,
+              "forceFadeOut": true,
+              "postEffectAssetName": "PostEffect_Scene_LiquidPhlogiston_Hurt"
+            },
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "CameraScreenEffect",
+                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
+                  "effectName": "Eff_UI_LiquidPhlogiston_Screen_Hurt",
+                  "enable": true,
+                  "muteRemoteAction": true
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "CameraScreenEffect",
+                  "FFHABGDNEJC": true,
+                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
+                  "effectName": "Eff_UI_LiquidPhlogiston_Screen_Hurt",
+                  "muteRemoteAction": true
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "_LiquidPhlogistonAreaModifier": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 10.0,
+          "elementType": "Fire",
+          "maxElementDurability": 50.0,
+          "modifierName": "",
+          "stacking": "RefreshAndAddDurability"
+        }
+      }
     }
   },
   {

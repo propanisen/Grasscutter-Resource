@@ -516,60 +516,43 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "DogFeedPointRegister",
+          "stateIDs": [
+            "HungryAction",
+            "HungryAfterAction"
+          ]
+        }
+      ],
       "abilityName": "Animal_DogPrick_DogFeedPointRegister",
       "modifiers": {
         "DogFeedPointRegister": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ReleaseAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "DogFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "RegisterAIActionPoint",
+              "pointType": "DogFeedPoint"
             }
           ],
           "onKill": [
             {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "DogFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "DogFeedPoint"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "DogFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "DogFeedPoint"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "HungryAction",
-            "HungryAfterAction"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "DogFeedPointRegister",
-          "value": -1
-        }
-      ]
+      }
     }
   }
 ]

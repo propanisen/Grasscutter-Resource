@@ -1,1152 +1,896 @@
 [
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_DetectAngle_To_Player"
-      ],
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_HasTarget"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_PageActive"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_FireInput"
-        }
       ],
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TPSMachineGun_Active_Enemy_Normal",
-          "gadgetState": 201
+          "gadgetState": 201,
+          "modifierName": "TPSMachineGun_Active_Enemy_Normal"
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TPSMachineGun_Active_Enemy_LockLevelGadgetTarget",
-          "gadgetState": 203
+          "gadgetState": 203,
+          "modifierName": "TPSMachineGun_Active_Enemy_LockLevelGadgetTarget"
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
           "modifierName": "TPSMachineGun_Silent"
         }
       ],
+      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_EnemySystem",
       "modifiers": {
         "EnemyTriggerFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "LPFPKHHKGIB": "Other"
+              "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot"
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "logic": "Equal",
-                  "parameter": "ShootOrder",
-                  "value": 1
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "ShootOrder",
+                  "value": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetAnimatorInt",
+                  "doOffStage": true,
                   "intID": "ShootOrder",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true
+                  "value": 0.0
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "SetAnimatorInt",
-                  "intID": "ShootOrder",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
+                  "$type": "ByAnimatorInt",
+                  "logic": "Equal",
+                  "parameter": "ShootOrder",
                   "value": 1
                 }
               ]
             }
           ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         },
         "KeepFireState_LockLevelGadgetTarget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "KeepFireState_LockLevelGadgetTarget_Triggered"
+              "key": "KeepFireState_LockLevelGadgetTarget_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "_KeepFireState"
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "SingleFireAction_LockLevelGadgetTarget",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "KeepFireState_LockLevelGadgetTarget_Triggered"
+                  "key": "KeepFireState_LockLevelGadgetTarget_Triggered",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "SingleFireAction_LockLevelGadgetTarget",
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "KeepFireState_LockLevelGadgetTarget_Triggered"
+              "key": "KeepFireState_LockLevelGadgetTarget_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
           "stacking": "MultipleRefresh",
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_KeepFireState"
-            }
-          ],
-          "thinkInterval": 1,
-          "minus_one": -1,
           "stackingOption": {
-            "maxModifierNumForMultipleType": 1
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
           },
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "KeepFireState_Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_KeepFireState"
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "SingleFireAction_EnemyNormal",
-              "doOffStage": false
+              "modifierName": "SingleFireAction_EnemyNormal"
             }
           ],
           "stacking": "MultipleRefresh",
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_KeepFireState"
-            }
-          ],
-          "thinkInterval": 6,
-          "minus_one": -1,
           "stackingOption": {
-            "maxModifierNumForMultipleType": 1
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
           },
-          "isLimitedProperties": true
+          "thinkInterval": 6.0
         },
         "MachineGunHasTargetEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Quest_AbyssWarFireBuff",
-              "scale": 5,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 5.0
             },
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
               "authorityOnly": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_Disable_Tutorial"
+                  "key": "SGV_Disable_Tutorial",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "watcherId": 10593
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SingleFireAction_EnemyNormal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_ShootCount"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": true,
-              "boolID": "IsFiring"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "intID": "ShootOrder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
-            }
-          ],
-          "stacking": "MultipleRefresh",
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "boolID": "IsFiring"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "intID": "ShootOrder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
-            }
-          ],
-          "duration": 3,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "AHFDAOCMIHF": 1,
+              "LPBKMDAAMFD": "",
               "isCheckOnAttach": true,
-              "value": 1,
+              "modifierName": "EnemyTriggerFire",
               "stateIDs": [
                 "FireLoop_0",
                 "FireLoop_1"
-              ],
-              "modifierName": "EnemyTriggerFire"
+              ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "globalValueKey": "_ShootCount",
+              "AIIHGIPLJNE": true,
               "actions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
+                  "modifierName": "SingleFireAction_EnemyNormal",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
                       "compareType": "MoreThanAndEqual",
-                      "value": 40,
-                      "key": "_ShootCount"
+                      "key": "_ShootCount",
+                      "value": 40.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "SingleFireAction_EnemyNormal",
-                  "doOffStage": false
+                  ]
                 }
-              ]
+              ],
+              "globalValueKey": "_ShootCount"
             }
           ],
-          "stackingOption": {
-            "maxModifierNumForMultipleType": 1
-          },
-          "isLimitedProperties": true
-        },
-        "SingleFireAction_LockLevelGadgetTarget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_ShootCount"
+              "key": "_ShootCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "boolID": "IsFiring",
               "doOffStage": true,
-              "value": true,
-              "boolID": "IsFiring"
+              "value": true
             },
             {
               "$type": "SetAnimatorInt",
+              "doOffStage": true,
               "intID": "ShootOrder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "value": 0.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "boolID": "IsFiring"
+              "boolID": "IsFiring",
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorInt",
+              "doOffStage": true,
               "intID": "ShootOrder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "value": 0.0
             }
           ],
-          "minus_one": -1,
+          "stacking": "MultipleRefresh",
+          "stackingOption": {
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
+          }
+        },
+        "SingleFireAction_LockLevelGadgetTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "AHFDAOCMIHF": 1,
+              "LPBKMDAAMFD": "",
               "isCheckOnAttach": true,
-              "value": 1,
+              "modifierName": "EnemyTriggerFire",
               "stateIDs": [
                 "FireLoop_0",
                 "FireLoop_1"
-              ],
-              "modifierName": "EnemyTriggerFire"
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShootCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsFiring",
+              "doOffStage": true,
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "ShootOrder",
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsFiring",
+              "doOffStage": true
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "ShootOrder",
+              "value": 0.0
+            }
+          ]
         },
         "TPSMachineGun_Active_ClearTarget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "Stay",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "doOnUnEabled": "Stay",
               "partRootNames": [
                 "HorizontalRotateBone"
               ]
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "Stay",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "doOnUnEabled": "Stay",
               "partRootNames": [
                 "VerticalRotateBone"
               ]
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "ToForwardImmediately",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "doOnUnEabled": "ToForwardImmediately",
               "partRootNames": [
                 "ShootPoint"
               ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_TPSMachineGunEnemyTarget_0"
+              "key": "_TPSMachineGunEnemyTarget_0",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_TPSMachineGunEnemyTarget_1"
+              "key": "_TPSMachineGunEnemyTarget_1",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_HasTarget"
+              "key": "GV_HasTarget",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "duration": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSMachineGun_Active_Enemy_LockLevelGadgetTarget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_HasTarget",
+              "modifierNameSteps": [
+                "MachineGunHasTargetEffect"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_HasTarget",
+              "modifierNameSteps": [
+                "KeepFireState_LockLevelGadgetTarget"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "$type": "EnableColliderByName",
               "transformNames": [
                 "Shield_AirWall"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Active",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Active",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "SmokeEffect",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "SmokeEffect"
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "floatID": "UD",
-              "doOffStage": false,
-              "PDIFFCBMGMO": 1
+              "value": 1.0
             },
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_HasTarget",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsFiring",
+              "doOffStage": true
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "HorizontalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "VerticalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnablePartControl",
+              "doOnUnEabled": "ToForwardImmediately",
+              "partRootNames": [
+                "ShootPoint"
+              ]
             }
           ],
           "onThinkInterval": [
             {
               "$type": "SetTargetToTargetKey",
-              "actorIceSubHurtDelta": -1,
-              "targetKey": "_TPSMachineGunEnemyTarget",
               "otherTargets": {
-                "$type": "FODOKCBNJJH"
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "targetKey": "_TPSMachineGunEnemyTarget"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget",
-              "doOffStage": false
+              "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget"
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 6,
-              "key": "_LockModeState"
+              "key": "_LockModeState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 6.0
             }
           ],
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_HasTarget"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_KeepFireState"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "boolID": "IsFiring"
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "HorizontalRotateBone"
-              ]
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "VerticalRotateBone"
-              ]
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "ToForwardImmediately",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "ShootPoint"
-              ]
-            }
-          ],
-          "thinkInterval": 0.5,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_HasTarget",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "MachineGunHasTargetEffect"
-              ],
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_HasTarget",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "KeepFireState_LockLevelGadgetTarget"
-              ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "TPSMachineGun_Active_Enemy_Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
-              "setEnable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "Shield_AirWall"
-              ],
-              "doOffStage": false
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Active",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "SmokeEffect",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "followPath": "SmokeEffect"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "floatID": "UD",
-              "doOffStage": false,
-              "PDIFFCBMGMO": 1
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_MarkLockThisTick"
-            },
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "otherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "campTargetType": "All",
-                "entityTypePriority": [
-                  "Avatar"
-                ],
-                "topLimit": 8,
-                "sortType": "Nearest"
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "GV_AvatarMarkedByTPSMachineGun"
-                },
-                {
-                  "$type": "BySelfForwardAndTargetPosition",
-                  "target": "Target",
-                  "namedTransform": "BaseNode",
-                  "logic": "LesserOrEqual",
-                  "PDIFFCBMGMO": 75,
-                  "PHIEPIGPOGA": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetTargetToTargetKey",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Other",
-                  "targetKey": "_TPSMachineGunEnemyTarget",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget",
-                  "doOffStage": false
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "_LockModeState"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "_MarkLockThisTick"
-                }
-              ]
-            },
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_MarkLockThisTick"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SightObstructDetect",
-                  "actorIceSubHurtDelta": -1,
-                  "index": 1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                }
-              ]
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_HasTarget"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_KeepFireState"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "boolID": "IsFiring"
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "HorizontalRotateBone"
-              ]
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "VerticalRotateBone"
-              ]
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "ToForwardImmediately",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "partRootNames": [
-                "ShootPoint"
-              ]
-            }
-          ],
-          "thinkInterval": 0.30000001192092896,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_HasTarget",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "MachineGunHasTargetEffect"
               ],
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_HasTarget",
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "MAEJHFJIKDH": true,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_HasTarget",
               "modifierNameSteps": [
                 "KeepFireState_Normal"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "SightObstructDetectMixin",
-              "actorIceSubHurtDelta": -1,
+              "DKAOBLFAIPO": "TPSHitbox_TPS_Chest",
+              "EKIPAACOCEI": "SightDetect",
+              "FGAFLIFKAPC": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "TPSMachineGun_Active_ClearTarget"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_LockModeState",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 5.0
+                }
+              ],
+              "GCCFNNFGGLM": true,
               "actionQueue": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Other",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
+                  "$type": "Predicated",
+                  "failActions": [
                     {
-                      "$type": "BySelfForwardAndTargetPosition",
-                      "target": "Target",
-                      "namedTransform": "BaseNode",
-                      "logic": "LesserOrEqual",
-                      "PDIFFCBMGMO": "SGV_DetectAngle_To_Player",
-                      "PHIEPIGPOGA": true
+                      "$type": "AttachModifier",
+                      "modifierName": "TPSMachineGun_Active_ClearTarget"
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "_LockModeState",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 4.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetTargetToTargetKey",
-                      "actorIceSubHurtDelta": -1,
-                      "BDHBNCEEPPK": "Other",
-                      "targetKey": "_TPSMachineGunEnemyTarget",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false
+                      "target": "Other",
+                      "targetKey": "_TPSMachineGunEnemyTarget"
                     },
                     {
                       "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget",
-                      "doOffStage": false
+                      "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget"
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 3,
-                      "key": "_LockModeState"
+                      "key": "_LockModeState",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 3.0
                     }
                   ],
-                  "failActions": [
+                  "target": "Other",
+                  "targetPredicates": [
                     {
-                      "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TPSMachineGun_Active_ClearTarget",
-                      "doOffStage": false
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 4,
-                      "key": "_LockModeState"
+                      "$type": "BySelfForwardAndTargetPosition",
+                      "isXZ": false,
+                      "logic": "LesserOrEqual",
+                      "namedTransform": "BaseNode",
+                      "value": "SGV_DetectAngle_To_Player"
                     }
                   ]
                 }
               ],
               "index": 1,
               "otherTargets": {
-                "$type": "LKMPMCNIGCC",
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
                 ],
-                "topLimit": 1,
-                "sortType": "Nearest"
+                "sortType": "Nearest",
+                "topLimit": 1
+              }
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableColliderByName",
+              "setEnable": true,
+              "transformNames": [
+                "Shield_AirWall"
+              ]
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootPoint",
+                "useRotation": true
               },
-              "FGLEFHBNKHG": [
+              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Active",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "SmokeEffect",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_RobotHand_01_Smoke",
+              "followPath": "SmokeEffect"
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "UD",
+              "value": 1.0
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_HasTarget",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_KeepFireState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsFiring",
+              "doOffStage": true
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "HorizontalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "VerticalRotateBone"
+              ]
+            },
+            {
+              "$type": "EnablePartControl",
+              "doOnUnEabled": "ToForwardImmediately",
+              "partRootNames": [
+                "ShootPoint"
+              ]
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_MarkLockThisTick",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByLCTrigger",
+                "campTargetType": "All",
+                "entityTypePriority": [
+                  "Avatar"
+                ],
+                "sortType": "Nearest",
+                "topLimit": 8
+              },
+              "successActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "target": "Other",
+                  "targetKey": "_TPSMachineGunEnemyTarget"
+                },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "TPSMachineGun_Active_ClearTarget",
-                  "doOffStage": false
+                  "modifierName": "TPSMachineGun_Active_LockSelfAttackTarget"
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 5,
-                  "key": "_LockModeState"
+                  "key": "_LockModeState",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_MarkLockThisTick",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 }
               ],
-              "HPKPAGODBEJ": "SightDetect",
-              "BGIFGLNHCAL": "TPSHitbox_TPS_Chest",
-              "LJJIMILNCKG": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_AvatarMarkedByTPSMachineGun",
+                  "value": 1.0
+                },
+                {
+                  "$type": "BySelfForwardAndTargetPosition",
+                  "isXZ": false,
+                  "logic": "LesserOrEqual",
+                  "namedTransform": "BaseNode",
+                  "value": 75.0
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SightObstructDetect",
+                  "index": 1
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_MarkLockThisTick",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.3
         },
         "TPSMachineGun_Active_LockSelfAttackTarget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPartControlTarget",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "TPSHitbox_TPS_Chest",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "_TPSMachineGunEnemyTarget"
               },
-              "canBeHandledOnRecover": true,
-              "attachPoint": "TPSHitbox_TPS_Chest",
-              "doOffStage": false,
-              "targetType": "ActionSetTarget",
               "partRootNames": [
                 "HorizontalRotateBone"
               ]
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
               "enable": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "partRootNames": [
                 "HorizontalRotateBone"
               ]
             },
             {
               "$type": "SetPartControlTarget",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "TPSHitbox_TPS_Chest",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "_TPSMachineGunEnemyTarget"
               },
-              "canBeHandledOnRecover": true,
-              "attachPoint": "TPSHitbox_TPS_Chest",
-              "doOffStage": false,
-              "targetType": "ActionSetTarget",
               "partRootNames": [
                 "VerticalRotateBone"
               ]
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
               "enable": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "partRootNames": [
                 "VerticalRotateBone"
               ]
             },
             {
               "$type": "SetPartControlTarget",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "TPSHitbox_TPS_Chest",
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "_TPSMachineGunEnemyTarget"
               },
-              "canBeHandledOnRecover": true,
-              "attachPoint": "TPSHitbox_TPS_Chest",
-              "doOffStage": false,
-              "targetType": "ActionSetTarget",
               "partRootNames": [
                 "ShootPoint"
               ]
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
               "enable": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "partRootNames": [
                 "ShootPoint"
               ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_HasTarget"
+              "key": "GV_HasTarget",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "duration": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSMachineGun_Silent": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "$type": "EnableColliderByName",
               "transformNames": [
                 "Shield_AirWall"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "TPSMachineGun_Active_ClearTarget",
-              "doOffStage": false
+              "modifierName": "TPSMachineGun_Active_ClearTarget"
             },
             {
               "$type": "NotifyUI",
-              "uiContextName": "InLevelMachineGunDialog",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "message": "Exit",
-              "doOffStage": false
+              "stringParam": "",
+              "uiContextName": "InLevelMachineGunDialog"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_EnemySystem",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_HasTarget",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_PageActive",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_FireInput",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
     }
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_PlayerHeat_AddValue",
         "SGV_PlayerHeat_DecValue",
         "SGV_PlayerHeat_MaxValue",
@@ -1154,480 +898,294 @@
         "_Ratio_UD",
         "_Player_Distance"
       ],
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_TPSMachineGun_PlayerHeat"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_TPSMachineGun_PlayerOverheated"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "TPSMachineGun_CoolDown",
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "GV_PageActive",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "PlayerControlDeactive",
             "PlayerControlActive"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TPSMachineGun_Active_Player",
-          "gadgetState": 202
+          "gadgetState": 202,
+          "modifierName": "TPSMachineGun_Active_Player"
         }
       ],
+      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_PlayerSystem",
       "modifiers": {
         "OverheatedEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CameraScreenEffect",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "DGBMDJJBNIG": true,
-              "muteRemoteAction": true,
-              "GKJHPJKDANC": true,
+              "FFHABGDNEJC": true,
               "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "effectName": "Eff_UI_ScreenEffect_Common_RedBlood_Flicker"
+              "effectName": "Eff_UI_ScreenEffect_Common_RedBlood_Flicker",
+              "enable": true,
+              "muteRemoteAction": true
             }
           ],
           "onRemoved": [
             {
               "$type": "CameraScreenEffect",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "DGBMDJJBNIG": true,
-              "muteRemoteAction": true,
+              "FFHABGDNEJC": true,
               "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "effectName": "Eff_UI_ScreenEffect_Common_RedBlood_Flicker"
+              "effectName": "Eff_UI_ScreenEffect_Common_RedBlood_Flicker",
+              "muteRemoteAction": true
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PlayerControlActive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Using"
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "value": 202,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "LDPMNAIJEDC",
-              "JCFNCIDCOKC": true,
-              "ABCOMOGLLBM": 701,
-              "actorIceSubHurtDelta": -1,
-              "prefabPath": "ART/UI/Menus/Widget/InLevel/Crosshair/InLevel_Crosshair_Cross",
-              "MGAANIJBODK": 100
+              "$type": "CrossHairMixin",
+              "ENMMDAJCEND": 701,
+              "JCGEPOAPFAA": 100.0,
+              "prefabPath": "ART/UI/Menus/Widget/InLevel/Crosshair/InLevel_Crosshair_Cross"
             },
             {
-              "$type": "MNJFENNOBHH",
-              "actorIceSubHurtDelta": -1,
-              "JFJJGOMDKPK": true,
-              "LOPJOBECMFH": true
+              "$type": "TpsHideCombatBarMixin",
+              "CHEGNGOIIMC": true,
+              "JFFODLENPHE": true
+            },
+            {
+              "$type": "StageReadyMixin",
+              "onStageReady": [
+                {
+                  "$type": "NotifyUI",
+                  "message": "Exit",
+                  "stringParam": "",
+                  "uiContextName": "InLevelMachineGunDialog"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Using",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_PageActive",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
-        },
-        "PlayerControlDeactive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
+              "$type": "ApplyModifier",
+              "modifierName": "_Avatar_TPSToggleAimInput",
+              "target": "CurLocalAvatar"
+            },
+            {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Using"
+              "key": "GV_Using",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "state": 202
+            }
+          ]
+        },
+        "PlayerControlDeactive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Using",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 202
               ]
             },
             {
               "$type": "NotifyUI",
-              "uiContextName": "InLevelMachineGunDialog",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "message": "Exit",
-              "doOffStage": false
+              "stringParam": "",
+              "uiContextName": "InLevelMachineGunDialog"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PlayerFire_CameraShake": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "cameraShake": {
-                "shakeType": "CustomVector",
-                "extension": {
-                  "cycleDamping": 0.11999999731779099,
-                  "baseOnCamera": true,
-                  "rangeAttenuation": 0.5,
-                  "KDDPAEKEAPE": true,
-                  "baseCycle": 0.11999999731779099
-                },
-                "shakeTime": 0.10000000149011612,
-                "shakeDir": {
-                  "_x": -0.5,
-                  "_y": -1,
-                  "_z": -1
-                },
-                "shakeDistance": 5,
-                "shakeRange": 0.019999999552965164
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CameraShakeMixin",
-              "actorIceSubHurtDelta": -1,
-              "ACAPGGAFIGF": [
+              "GFBNEKHHHCA": [
                 {
-                  "AKALJBDOFGB": 0.10000000149011612,
-                  "JAJNLIIENME": {
-                    "_y": 10,
-                    "_z": 15
+                  "ACGFAHDBGAJ": 0.1,
+                  "IAGLGIHGNFN": {
+                    "y": 10.0,
+                    "z": 15.0
                   },
-                  "JEGCIPNMLNP": {
-                    "_y": 0.10000000149011612,
-                    "_z": 0.30000001192092896
+                  "PPOKDCMGEGO": {
+                    "y": 0.1,
+                    "z": 0.3
                   },
-                  "duHPRation": 0.10000000149011612
+                  "duration": 0.1
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ActCameraShake",
+              "cameraShake": {
+                "CPJLIDMLMCA": "",
+                "extension": {
+                  "baseOnCamera": true
+                },
+                "shakeDir": {
+                  "x": -0.5,
+                  "y": -1.0,
+                  "z": -1.0
+                },
+                "shakeDistance": 5.0,
+                "shakeRange": 0.02,
+                "shakeTime": 0.1,
+                "shakeType": "CustomVector"
+              }
+            }
+          ],
+          "stacking": "Multiple"
         },
         "PlayerInputFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "gvInTalk": true,
-              "EECIIMBIDGB": true,
+              "AIIHGIPLJNE": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "_TPSMachineGun_PlayerOverheated",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "PlayerKeepFire"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "PlayerKeepFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "boolID": "IsFiring",
               "doOffStage": true,
-              "value": true,
-              "boolID": "IsFiring"
+              "value": true
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "boolID": "IsFiring"
+              "boolID": "IsFiring",
+              "doOffStage": true
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PlayerTriggerFire": {
-          "onThinkIntervalIsFixedUpdate": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByAnimatorBool",
-                  "target": "Target",
-                  "logic": "Equal",
-                  "parameter": "IsFiring",
-                  "value": true
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "AddGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "useLimitRange": true,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
+                  "key": "_TPSMachineGun_PlayerHeat",
                   "maxValue": "SGV_PlayerHeat_MaxValue",
-                  "value": "SGV_PlayerHeat_AddValue",
-                  "key": "_TPSMachineGun_PlayerHeat"
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": "SGV_PlayerHeat_AddValue"
                 },
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "SGV_PlayerHeat_MaxValue",
-                      "key": "_TPSMachineGun_PlayerHeat"
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_TPSMachineGun_PlayerOverheated"
+                      "key": "_TPSMachineGun_PlayerOverheated",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_TPSMachineGun_PlayerHeat",
+                      "value": "SGV_PlayerHeat_MaxValue"
                     }
                   ]
                 },
                 {
                   "$type": "TriggerAudioV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "pattern": "v7_0_TPS_FirstShot",
+                  "AACNIJNDHPI": "v7_0_TPS_FirstShot",
                   "doOffStage": true
                 },
                 {
                   "$type": "TriggerAudioV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "pattern": "V_7_2_TPS_MachineGun_PostMidi_Fire",
+                  "AACNIJNDHPI": "V_7_2_TPS_MachineGun_PostMidi_Fire",
                   "doOffStage": true
                 },
                 {
                   "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "LPFPKHHKGIB": "Other"
+                  "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "PlayerFire_CameraShake",
-                  "doOffStage": false
+                  "modifierName": "PlayerFire_CameraShake"
                 },
                 {
                   "$type": "SetAnimatorInt",
+                  "doOffStage": true,
                   "intID": "ShootOrder",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true
+                  "value": 0.0
                 }
-              ]
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              ],
+              "targetPredicates": [
                 {
                   "$type": "ByAnimatorBool",
-                  "target": "Target",
                   "logic": "Equal",
                   "parameter": "IsFiring",
                   "value": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "AddGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "useLimitRange": true,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "maxValue": "SGV_PlayerHeat_MaxValue",
-                  "value": "SGV_PlayerHeat_AddValue",
-                  "key": "_TPSMachineGun_PlayerHeat"
-                },
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "SGV_PlayerHeat_MaxValue",
-                      "key": "_TPSMachineGun_PlayerHeat"
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_TPSMachineGun_PlayerOverheated"
-                    }
-                  ]
-                },
-                {
-                  "$type": "TriggerAudioV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "pattern": "v7_0_TPS_OtherShot",
-                  "doOffStage": true
-                },
-                {
-                  "$type": "TriggerAudioV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "pattern": "V_7_2_TPS_MachineGun_PostMidi_Fire",
-                  "doOffStage": true
-                },
-                {
-                  "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "LPFPKHHKGIB": "Other"
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "PlayerFire_CameraShake",
-                  "doOffStage": false
-                },
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "logic": "Equal",
-                      "parameter": "ShootOrder",
-                      "value": 1
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "SetAnimatorInt",
-                      "intID": "ShootOrder",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": true
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "SetAnimatorInt",
-                      "intID": "ShootOrder",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": true,
-                      "value": 1
-                    }
-                  ]
                 }
               ]
             }
@@ -1635,1625 +1193,1344 @@
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
+              "doOffStage": true,
               "intID": "ShootOrder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "value": 0.0
             }
           ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddGlobalValueV2",
+                  "key": "_TPSMachineGun_PlayerHeat",
+                  "maxValue": "SGV_PlayerHeat_MaxValue",
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": "SGV_PlayerHeat_AddValue"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "_TPSMachineGun_PlayerOverheated",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_TPSMachineGun_PlayerHeat",
+                      "value": "SGV_PlayerHeat_MaxValue"
+                    }
+                  ]
+                },
+                {
+                  "$type": "TriggerAudioV2",
+                  "AACNIJNDHPI": "v7_0_TPS_OtherShot",
+                  "doOffStage": true
+                },
+                {
+                  "$type": "TriggerAudioV2",
+                  "AACNIJNDHPI": "V_7_2_TPS_MachineGun_PostMidi_Fire",
+                  "doOffStage": true
+                },
+                {
+                  "$type": "TriggerAbility",
+                  "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "PlayerFire_CameraShake"
+                },
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetAnimatorInt",
+                      "doOffStage": true,
+                      "intID": "ShootOrder",
+                      "value": 1.0
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetAnimatorInt",
+                      "doOffStage": true,
+                      "intID": "ShootOrder",
+                      "value": 0.0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "ShootOrder",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAnimatorBool",
+                  "logic": "Equal",
+                  "parameter": "IsFiring",
+                  "value": true
+                }
+              ]
+            }
+          ],
+          "onThinkIntervalIsFixedUpdate": true,
+          "thinkInterval": 0.1
         },
         "TPSMachineGun_Active_Player": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "TPSGadgetShootMixin",
+              "AALDAHEPLJI": 1.0,
+              "AIKPEPKFJDK": 3,
+              "CFFMGGFEFFE": 101,
+              "CHDKEBIMOCC": 100.0,
+              "CHPMFLEADOA": true,
+              "DOHOLCBMEBC": 2.0,
+              "EDINBCMDLJJ": 1.5,
+              "FBEHANHBJOK": 0.2,
+              "FGOPLIGBEFD": 0.4,
+              "FHGPFGHONIH": 3.75,
+              "FKCPGDEHDPJ": 0.3,
+              "GDMHKALMLAO": 0.1,
+              "HJIOLCBHFDC": 2.0,
+              "HOPGDOLGDCN": "",
+              "IEAAFKAELBA": "",
+              "JEHDKCJNGLD": "",
+              "JHFBNICJIMI": 1.0,
+              "NIFFAAILLOC": 701,
+              "PMHJNACFFLC": 1.8,
+              "campID": 1001
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "AIIHGIPLJNE": true,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_FireInput",
+              "modifierNameSteps": [
+                "PlayerInputFire"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "$type": "AttachToAnimatorStateIDMixin",
+              "AHFDAOCMIHF": 1,
+              "LPBKMDAAMFD": "",
+              "isCheckOnAttach": true,
+              "modifierName": "PlayerTriggerFire",
+              "stateIDs": [
+                "FireLoop_0",
+                "FireLoop_1"
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_TPSMachineGun_PlayerOverheated",
+              "modifierNameSteps": [
+                "OverheatedEffect"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
               "authorityOnly": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_Disable_Tutorial"
+                  "key": "SGV_Disable_Tutorial",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "watcherId": 10594
             },
             {
               "$type": "TriggerAudioV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "pattern": "V_7_2_TPS_MachineGun_MidiCreate",
+              "AACNIJNDHPI": "V_7_2_TPS_MachineGun_MidiCreate",
               "doOffStage": true
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "ChangeGadgetState",
+              "state": 202
             }
           ],
           "onRemoved": [
             {
               "$type": "TriggerAudioV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "pattern": "V_7_2_TPS_MachineGun_MidiDestroy",
+              "AACNIJNDHPI": "V_7_2_TPS_MachineGun_MidiDestroy",
               "doOffStage": true
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "LKGAJLGDDEB",
-              "AKBGGHLNGGL": 2,
-              "actorIceSubHurtDelta": -1,
-              "BCMNMBCDJHI": 2,
-              "BFBBDBHCPBN": 0.10000000149011612,
-              "BPHLINKNONG": 1,
-              "CMKEIPMIJEC": true,
-              "DIJOPALEAPK": 3.75,
-              "ECFHJMLNDCG": 100,
-              "GAHAPPNCLMD": true,
-              "FDEMCPFAFOC": 701,
-              "HJOFDBJIBKO": 1.7999999523162842,
-              "HLPFNLMDBLH": 1.5,
-              "HNIOFBHKECD": 101,
-              "ICPLOODMHGF": 1,
-              "IKGMCDJDPMP": 0.30000001192092896,
-              "NKGKMLNEPBN": 1,
-              "OEANJKIGMPB": 3,
-              "OMJJFHBNPKI": 0.4000000059604645,
-              "PJPGPILLDKF": 0.20000000298023224
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "gvInTalk": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_FireInput",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "PlayerInputFire"
-              ],
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachToAnimatorStateIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "isCheckOnAttach": true,
-              "value": 1,
-              "stateIDs": [
-                "FireLoop_0",
-                "FireLoop_1"
-              ],
-              "modifierName": "PlayerTriggerFire"
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "_TPSMachineGun_PlayerOverheated",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "OverheatedEffect"
-              ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "TPSMachineGun_CoolDown": {
-          "onThinkIntervalIsFixedUpdate": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "useLimitRange": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "key": "_TPSMachineGun_PlayerHeat",
               "maxValue": "SGV_PlayerHeat_MaxValue",
-              "value": "SGV_PlayerHeat_DecValue",
-              "key": "_TPSMachineGun_PlayerHeat"
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": "SGV_PlayerHeat_DecValue"
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "_TPSMachineGun_PlayerOverheated"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "value": "SGV_PlayerHeat_CoolDownValue",
-                  "key": "_TPSMachineGun_PlayerHeat"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "_TPSMachineGun_PlayerOverheated"
+                  "key": "_TPSMachineGun_PlayerOverheated",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_TPSMachineGun_PlayerOverheated",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_TPSMachineGun_PlayerHeat",
+                  "value": "SGV_PlayerHeat_CoolDownValue"
                 }
               ]
             }
           ],
+          "onThinkIntervalIsFixedUpdate": true,
           "stacking": "Unique",
-          "thinkInterval": 0.032999999821186066,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.033
+        },
+        "_Avatar_TPSToggleAimInput": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TPSToggleAimInput"
+            }
+          ],
+          "stacking": "Multiple"
         }
       },
-      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_PlayerSystem",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_TPSMachineGun_PlayerHeat",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_TPSMachineGun_PlayerOverheated",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TPSMachineGun_CoolDown"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAbilityStart": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "NextBullet",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "predicates": [
-            {
-              "$type": "ByAny",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Target",
-                  "gadgetState": 201
-                },
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Target",
-                  "gadgetState": 203
-                }
-              ]
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "modifierName": "NextBullet_Audio",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot",
       "modifiers": {
         "NextBullet": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_ShootCount"
+              "key": "_ShootCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "AMLFGOALBEN",
-              "actorIceSubHurtDelta": -1,
-              "FDEMCPFAFOC": 701,
+              "$type": "TPSGadgetShoot",
+              "NIFFAAILLOC": 701,
               "predicates": [
                 {
                   "$type": "ByTargetGadgetState",
-                  "gadgetState": 202
+                  "gadgetState": 202,
+                  "target": "Self"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Monster_Soldier_Rifle_Base_MuzzleVFX_01",
-              "scale": 3,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Monster_Soldier_Rifle_Base_MuzzleVFX_01",
+              "effectTempleteID": -1.0,
+              "scale": 3.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_TPSMachineGun_02_Hit",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Soldier_Rifle_Base_MuzzleVFX_01",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "ShootPoint"
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "DynamicAbility_TheGrey_TPSMercenaries_Team"
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": 0.0,
+                        "damagePercentage": "SGV_Damage_To_Player",
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "Elemental_Art",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 1,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
+                        {
+                          "maxDistance": 100.0,
+                          "radius": 0.5
+                        }
+                      ],
+                      "LKHJLMIHDDC": true,
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "attachPointName": "ShootPoint",
+                        "attachPointTargetType": "Self",
+                        "direction": {
+                          "$type": "ConfigDirectionByAttachPoint",
+                          "attachPointName": "ShootPoint",
+                          "attachPointTargetType": "Self"
+                        },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
+                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Fire_Hit_Water"
+                        }
+                      }
+                    }
+                  },
+                  "campBasedOnID": 4001,
+                  "predicates": [
+                    {
+                      "$type": "ByAny",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGadgetState",
+                          "gadgetState": 201,
+                          "target": "Self"
+                        },
+                        {
+                          "$type": "ByTargetGadgetState",
+                          "gadgetState": 203,
+                          "target": "Self"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "SGV_TheGreyProtection_LevelDifficulty",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "targetType": "Enemy"
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": 1000.0,
+                        "damagePercentage": "SGV_Damage_To_Monster",
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 0,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
+                        {
+                          "maxDistance": 100.0,
+                          "radius": 0.5
+                        }
+                      ],
+                      "LKHJLMIHDDC": true,
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "attachPointName": "ShootPoint",
+                        "attachPointTargetType": "Self",
+                        "direction": {
+                          "$type": "NOPKDFMNONK",
+                          "NIFFAAILLOC": 701
+                        },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
+                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Fire_Hit_Water"
+                        }
+                      },
+                      "triggerType": "TriggerAlways"
+                    }
+                  },
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 202,
+                      "target": "Self"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "SGV_TheGreyProtection_LevelDifficulty",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "targetType": "All"
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": 0.0,
+                        "damagePercentage": "SGV_Damage_To_Player_EasyMode",
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "Elemental_Art",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 1,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
+                        {
+                          "maxDistance": 100.0,
+                          "radius": 0.5
+                        }
+                      ],
+                      "LKHJLMIHDDC": true,
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "attachPointName": "ShootPoint",
+                        "attachPointTargetType": "Self",
+                        "direction": {
+                          "$type": "ConfigDirectionByAttachPoint",
+                          "attachPointName": "ShootPoint",
+                          "attachPointTargetType": "Self"
+                        },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
+                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Fire_Hit_Water"
+                        }
+                      }
+                    }
+                  },
+                  "campBasedOnID": 4001,
+                  "predicates": [
+                    {
+                      "$type": "ByAny",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGadgetState",
+                          "gadgetState": 201,
+                          "target": "Self"
+                        },
+                        {
+                          "$type": "ByTargetGadgetState",
+                          "gadgetState": 203,
+                          "target": "Self"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SGV_TheGreyProtection_LevelDifficulty",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ],
+                  "targetType": "Enemy"
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": 1000.0,
+                        "damagePercentage": "SGV_Damage_To_Monster_EasyMode",
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 0,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
+                        {
+                          "maxDistance": 100.0,
+                          "radius": 0.5
+                        }
+                      ],
+                      "LKHJLMIHDDC": true,
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "attachPointName": "ShootPoint",
+                        "attachPointTargetType": "Self",
+                        "direction": {
+                          "$type": "NOPKDFMNONK",
+                          "NIFFAAILLOC": 701
+                        },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
+                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Fire_Hit_Water"
+                        }
+                      },
+                      "triggerType": "TriggerAlways"
+                    }
+                  },
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 202,
+                      "target": "Self"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SGV_TheGreyProtection_LevelDifficulty",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ],
+                  "targetType": "All"
                 }
               ],
               "successActions": [
                 {
                   "$type": "GetFightProperty",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "CurLocalAvatar",
+                  "doOffStage": true,
                   "fightProp": "FIGHT_PROP_MAX_HP",
-                  "canBeHandledOnRecover": true,
-                  "globalValueKey": "_MaxHP_CurLocalAvatar",
-                  "doOffStage": true
+                  "fightPropSourceTarget": "CurLocalAvatar",
+                  "globalValueKey": "_MaxHP_CurLocalAvatar"
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "ONBKHMOBGLD": 4001,
                   "attackEvent": {
-                    "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "LODCGFMONNO": 1,
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "JHGJLDPNJHG": {
-                          "Water": "Eff_Arrow_Fire_Hit_Water"
-                        }
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": [
+                          "_MaxHP_CurLocalAvatar",
+                          0.03,
+                          "MUL"
+                        ],
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default",
+                        "trueDamage": true
                       },
-                      "EBAKOIEIHKH": true,
-                      "FGLJONOKGPO": [
+                      "attackTag": "Elemental_Art",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 1,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
                         {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
+                          "maxDistance": 100.0,
+                          "radius": 0.5
                         }
                       ],
-                      "checkHitLayerType": "Both",
+                      "LKHJLMIHDDC": true,
                       "born": {
                         "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
                         "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
                         "attachPointTargetType": "Self",
                         "direction": {
                           "$type": "ConfigDirectionByAttachPoint",
                           "attachPointName": "ShootPoint",
-                          "attachPointTargetType": "Self",
-                          "maxAngle": 180
+                          "attachPointTargetType": "Self"
+                        },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
+                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                        "surfaceEffect": {
+                          "Water": "Eff_Arrow_Fire_Hit_Water"
                         }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "HJHPJLGAHHP": true,
-                        "damageExtra": [
-                          "_MaxHP_CurLocalAvatar",
-                          0.029999999329447746,
-                          "MUL"
-                        ],
-                        "elementRank": 1,
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "attackTag": "Elemental_Art",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
                       }
                     }
                   },
+                  "campBasedOnID": 4001,
                   "predicates": [
                     {
                       "$type": "ByAny",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByTargetGadgetState",
-                          "gadgetState": 201
+                          "gadgetState": 201,
+                          "target": "Self"
                         },
                         {
                           "$type": "ByTargetGadgetState",
-                          "gadgetState": 203
+                          "gadgetState": 203,
+                          "target": "Self"
                         }
                       ]
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "targetType": "Enemy"
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
                   "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "attackType": "Range",
+                        "damageExtra": 150.0,
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 0.0,
+                        "strikeType": "Default",
+                        "trueDamage": true
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "hitPattern": {
+                        "CJNKDCOGDIF": 3.0,
+                        "FOGPDBKAEMP": "",
+                        "PGGGPBMMHPC": true,
+                        "forceRetreat": true,
+                        "hitHaltTimeScale": 0.2,
+                        "hitImpulseType": "LV5",
+                        "hitLevel": "Shake",
+                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
+                        "retreatType": "ByHitDirection"
+                      }
+                    },
                     "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
+                      "$type": "OPBMGELHHAK",
+                      "APIJNANAEPL": 0,
+                      "BKONFBEIFEN": "",
+                      "HFMHIMEAGJF": "",
+                      "JJFHJPEBJMP": [
+                        {
+                          "maxDistance": 100.0,
+                          "radius": 0.5
+                        }
+                      ],
+                      "LKHJLMIHDDC": true,
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "attachPointName": "ShootPoint",
+                        "attachPointTargetType": "Self",
+                        "direction": {
+                          "$type": "NOPKDFMNONK",
+                          "NIFFAAILLOC": 701
                         },
+                        "useRotation": true
+                      },
+                      "checkHitLayerType": "Both",
+                      "hitScene": {
                         "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "JHGJLDPNJHG": {
+                        "surfaceEffect": {
                           "Water": "Eff_Arrow_Fire_Hit_Water"
                         }
                       },
-                      "EBAKOIEIHKH": true,
-                      "triggerType": "TriggerAlways",
-                      "FGLJONOKGPO": [
-                        {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
-                        }
-                      ],
-                      "checkHitLayerType": "Both",
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "attachPointTargetType": "Self",
-                        "direction": {
-                          "$type": "EFPHBDKCPEJ",
-                          "FDEMCPFAFOC": 701,
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "HJHPJLGAHHP": true,
-                        "damageExtra": 150,
-                        "elementRank": 1,
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
-                      }
+                      "triggerType": "TriggerAlways"
                     }
                   },
                   "predicates": [
                     {
                       "$type": "ByTargetGadgetState",
-                      "gadgetState": 202
+                      "gadgetState": 202,
+                      "target": "Self"
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "targetType": "All"
                 }
               ],
-              "failActions": [
+              "target": "Team",
+              "targetPredicates": [
                 {
-                  "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "ONBKHMOBGLD": 4001,
-                  "attackEvent": {
-                    "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "LODCGFMONNO": 1,
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "JHGJLDPNJHG": {
-                          "Water": "Eff_Arrow_Fire_Hit_Water"
-                        }
-                      },
-                      "EBAKOIEIHKH": true,
-                      "FGLJONOKGPO": [
-                        {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
-                        }
-                      ],
-                      "checkHitLayerType": "Both",
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "attachPointTargetType": "Self",
-                        "direction": {
-                          "$type": "ConfigDirectionByAttachPoint",
-                          "attachPointName": "ShootPoint",
-                          "attachPointTargetType": "Self",
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "elementRank": 1,
-                        "damagePercentage": "SGV_Damage_To_Player",
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "attackTag": "Elemental_Art",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
-                      }
-                    }
-                  },
-                  "predicates": [
-                    {
-                      "$type": "ByAny",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGadgetState",
-                          "gadgetState": 201
-                        },
-                        {
-                          "$type": "ByTargetGadgetState",
-                          "gadgetState": 203
-                        }
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "compareType": "NoneOrEqual",
-                      "key": "SGV_TheGreyProtection_LevelDifficulty"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "targetType": "Enemy"
-                },
-                {
-                  "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "attackEvent": {
-                    "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "JHGJLDPNJHG": {
-                          "Water": "Eff_Arrow_Fire_Hit_Water"
-                        }
-                      },
-                      "EBAKOIEIHKH": true,
-                      "triggerType": "TriggerAlways",
-                      "FGLJONOKGPO": [
-                        {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
-                        }
-                      ],
-                      "checkHitLayerType": "Both",
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "attachPointTargetType": "Self",
-                        "direction": {
-                          "$type": "EFPHBDKCPEJ",
-                          "FDEMCPFAFOC": 701,
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "damageExtra": 1000,
-                        "elementRank": 1,
-                        "damagePercentage": "SGV_Damage_To_Monster",
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
-                      }
-                    }
-                  },
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 202
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "compareType": "NoneOrEqual",
-                      "key": "SGV_TheGreyProtection_LevelDifficulty"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "targetType": "All"
-                },
-                {
-                  "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "ONBKHMOBGLD": 4001,
-                  "attackEvent": {
-                    "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "LODCGFMONNO": 1,
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "JHGJLDPNJHG": {
-                          "Water": "Eff_Arrow_Fire_Hit_Water"
-                        }
-                      },
-                      "EBAKOIEIHKH": true,
-                      "FGLJONOKGPO": [
-                        {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
-                        }
-                      ],
-                      "checkHitLayerType": "Both",
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "attachPointTargetType": "Self",
-                        "direction": {
-                          "$type": "ConfigDirectionByAttachPoint",
-                          "attachPointName": "ShootPoint",
-                          "attachPointTargetType": "Self",
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "elementRank": 1,
-                        "damagePercentage": "SGV_Damage_To_Player_EasyMode",
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "attackTag": "Elemental_Art",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
-                      }
-                    }
-                  },
-                  "predicates": [
-                    {
-                      "$type": "ByAny",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGadgetState",
-                          "gadgetState": 201
-                        },
-                        {
-                          "$type": "ByTargetGadgetState",
-                          "gadgetState": 203
-                        }
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 1,
-                      "key": "SGV_TheGreyProtection_LevelDifficulty"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "targetType": "Enemy"
-                },
-                {
-                  "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "attackEvent": {
-                    "attackPattern": {
-                      "$type": "OPHIMIHJCEM",
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "JHGJLDPNJHG": {
-                          "Water": "Eff_Arrow_Fire_Hit_Water"
-                        }
-                      },
-                      "EBAKOIEIHKH": true,
-                      "triggerType": "TriggerAlways",
-                      "FGLJONOKGPO": [
-                        {
-                          "LGBDNEOBPFK": 100,
-                          "sceneID": 0.5
-                        }
-                      ],
-                      "checkHitLayerType": "Both",
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "useRotation": true,
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "attachPointName": "ShootPoint",
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "attachPointTargetType": "Self",
-                        "direction": {
-                          "$type": "EFPHBDKCPEJ",
-                          "FDEMCPFAFOC": 701,
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "damageExtra": 1000,
-                        "elementRank": 1,
-                        "damagePercentage": "SGV_Damage_To_Monster_EasyMode",
-                        "attackType": "Range"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.20000000298023224,
-                        "NJPABFHMINE": true,
-                        "hitLevel": "Shake",
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit",
-                        "LCEFDGADADG": 3,
-                        "retreatType": "ByHitDirection",
-                        "IHGPBNIKGIB": true,
-                        "hitImpulseType": "LV5"
-                      }
-                    }
-                  },
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 202
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 1,
-                      "key": "SGV_TheGreyProtection_LevelDifficulty"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "targetType": "All"
+                  "$type": "ByHasModifier",
+                  "modifierName": "DynamicAbility_TheGrey_TPSMercenaries_Team"
                 }
               ]
             },
             {
               "$type": "TriggerAttackEvent",
-              "actorIceSubHurtDelta": -1,
               "attackEvent": {
-                "attackPattern": {
-                  "$type": "OPHIMIHJCEM",
-                  "LODCGFMONNO": 1,
-                  "massiveAttackRatio": 1,
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                    "JHGJLDPNJHG": {
-                      "Water": "Eff_Arrow_Fire_Hit_Water"
-                    }
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Range",
+                    "damageExtra": 1000.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "enBreak": 0.0
                   },
-                  "EBAKOIEIHKH": true,
-                  "FGLJONOKGPO": [
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "canBeModifiedBy": "OriginOwner",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "",
+                    "muteHitText": true,
+                    "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "OPBMGELHHAK",
+                  "APIJNANAEPL": 1,
+                  "BKONFBEIFEN": "",
+                  "HFMHIMEAGJF": "",
+                  "JJFHJPEBJMP": [
                     {
-                      "LGBDNEOBPFK": 100,
-                      "sceneID": 0.5
+                      "maxDistance": 100.0,
+                      "radius": 0.5
                     }
                   ],
-                  "checkHitLayerType": "Both",
+                  "LKHJLMIHDDC": true,
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
                     "attachPointName": "ShootPoint",
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
                     "attachPointTargetType": "Self",
                     "direction": {
                       "$type": "ConfigDirectionByAttachPoint",
                       "attachPointName": "ShootPoint",
-                      "attachPointTargetType": "Self",
-                      "maxAngle": 180
+                      "attachPointTargetType": "Self"
+                    },
+                    "useRotation": true
+                  },
+                  "checkHitLayerType": "Both",
+                  "hitScene": {
+                    "defaultEffect": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
+                    "surfaceEffect": {
+                      "Water": "Eff_Arrow_Fire_Hit_Water"
                     }
-                  }
-                },
-                "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "attackProperty": {
-                    "damageExtra": 1000,
-                    "strikeType": "None",
-                    "elementRank": 1,
-                    "attackType": "Range"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "attenuationGroup": "default",
-                  "canBeModifiedBy": "OriginOwner",
-                  "cameraShake": {
-                    "extension": {
-                      "cycleDamping": 0.11999999731779099,
-                      "baseOnCamera": true,
-                      "rangeAttenuation": 0.5,
-                      "baseCycle": 0.11999999731779099
-                    },
-                    "shakeDistance": 20
-                  },
-                  "hitPattern": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "Eff_SceneObj_TPSMachineGun_01_Hit_Small",
-                    "muteHitText": true
                   }
                 }
               },
-              "predicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 201
-                    },
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 203
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
               "entityTypes": [
                 "Avatar",
                 "Monster"
               ],
-              "doOffStage": false,
-              "targetType": "All",
-              "CNADKGOCFAK": true
+              "isReject": true,
+              "predicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 201,
+                      "target": "Self"
+                    },
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 203,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ],
+              "targetType": "All"
             },
             {
               "$type": "SetCollisionPointToGlobalPos",
-              "actorIceSubHurtDelta": -1,
-              "LANEADNAMOA": {
+              "MIKFGOLKPAH": "BulletHit",
+              "key": "_ABILITY_Raycast_ShootPoint",
+              "origin": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
+                "attachPointTargetType": "Self",
+                "direction": {
+                  "$type": "ConfigDirectionByAttachPoint",
+                  "attachPointName": "ShootPoint",
+                  "attachPointTargetType": "Self"
+                },
+                "useRotation": true
+              },
+              "raycastLength": 100.0
+            },
+            {
+              "$type": "FireLineEffect",
+              "IHKHIPNAEPC": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_ABILITY_Raycast_ShootPoint"
+              },
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootPoint",
                 "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
                   "attachPointName": "ShootPoint",
                   "attachPointTargetType": "Self",
-                  "maxAngle": 180
-                }
-              },
-              "GIIKFCBIECE": 100,
-              "canBeHandledOnRecover": true,
-              "setTarget": true,
-              "doOffStage": false,
-              "IFAGEOOENNG": "BulletHit",
-              "key": "_ABILITY_Raycast_ShootPoint"
-            },
-            {
-              "$type": "HJKGDODIDPE",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
-              "LAMIHJFLBMA": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Raycast_ShootPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                  "randomAngleVer": 0.1
                 },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
+                "useRotation": true
               },
-              "scale": 1,
+              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGadgetState",
-                      "gadgetState": 201
+                      "gadgetState": 201,
+                      "target": "Self"
                     },
                     {
                       "$type": "ByTargetGadgetState",
-                      "gadgetState": 203
+                      "gadgetState": 203,
+                      "target": "Self"
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireLineEffect",
+              "IHKHIPNAEPC": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_ABILITY_Raycast_ShootPoint"
+              },
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
-                  "MMDMEINCOMO": 0.10000000149011612,
                   "attachPointName": "ShootPoint",
                   "attachPointTargetType": "Self",
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "HJKGDODIDPE",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
-              "LAMIHJFLBMA": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Raycast_ShootPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                  "randomAngleHor": 0.2
                 },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
+                "useRotation": true
               },
-              "scale": 1,
+              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGadgetState",
-                      "gadgetState": 201
+                      "gadgetState": 201,
+                      "target": "Self"
                     },
                     {
                       "$type": "ByTargetGadgetState",
-                      "gadgetState": 203
+                      "gadgetState": 203,
+                      "target": "Self"
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "attachPointTargetType": "Self",
-                "direction": {
-                  "$type": "ConfigDirectionByAttachPoint",
-                  "attachPointName": "ShootPoint",
-                  "attachPointTargetType": "Self",
-                  "randomAngleHor": 0.20000000298023224,
-                  "maxAngle": 180
-                }
-              }
+              "scale": 1.0
             },
             {
-              "$type": "HJKGDODIDPE",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
-              "LAMIHJFLBMA": {
-                "$type": "FGNJFMIDAOF",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "FDEMCPFAFOC": 701,
-                "direction": {
-                  "maxAngle": 180
-                }
+              "$type": "FireLineEffect",
+              "IHKHIPNAEPC": {
+                "$type": "FEFBPNDLKND",
+                "NIFFAAILLOC": 701
               },
-              "scale": 1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootPoint",
+                "attachPointTargetType": "Self",
+                "direction": {
+                  "$type": "NOPKDFMNONK",
+                  "NIFFAAILLOC": 701
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Bullet",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGadgetState",
-                  "gadgetState": 202
+                  "gadgetState": 202,
+                  "target": "Self"
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "attachPointTargetType": "Self",
-                "direction": {
-                  "$type": "EFPHBDKCPEJ",
-                  "FDEMCPFAFOC": 701,
-                  "maxAngle": 180
-                }
-              }
+              "scale": 1.0
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "NextBullet_Audio": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAudioV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "pattern": "V_7_2_TPS_MachineGun_3P",
+              "AACNIJNDHPI": "V_7_2_TPS_MachineGun_3P",
               "doOffStage": true
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "SceneObj_Property_Ani_Prop_TPSMachineGun_Shoot",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAbilityStart": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "NextBullet"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "NextBullet_Audio",
+          "predicates": [
+            {
+              "$type": "ByAny",
+              "predicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 201
+                },
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 203
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_CameraRadiusEnum",
         "SGV_CameraPivot_Y"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "EnableController_TPSMachineGun",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ShieldEffect_TPSMachineGun",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "AbstractComponent_TargetLine_IControlable_TPSMachineGun",
       "modifiers": {
         "Back_Monster_Detect_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "FGDBFNPOELJ",
-              "PEKHKMILCOE": [
+              "$type": "CollisionHelperMixin",
+              "AELEHBKGAGK": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "Back_Monster_Detect_TPSMachineGun --> onHitOtherEntity",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "content": "Back_Monster_Detect_TPSMachineGun --> onHitOtherEntity"
                 },
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "Monster"
-                      ]
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "NotifyUI",
-                      "uiContextName": "InLevelMachineGunDialog",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
                       "message": "Exit",
-                      "doOffStage": false
+                      "stringParam": "",
+                      "uiContextName": "InLevelMachineGunDialog"
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Monster"
+                      ]
                     }
                   ]
                 },
                 {
                   "$type": "ServerLuaTriggerEvent",
-                  "sourceName": "ExitMachineGun",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup"
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "sourceName": "ExitMachineGun"
                 },
                 {
                   "$type": "ShowReminder",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "JJIKHLPFJMK": true,
                   "id": 1004390136,
-                  "doOffStage": false
+                  "localOnly": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
-              "triggerType": "TriggerAlways",
-              "MDGNDIKMCDP": {
+              "JNCJBINKLMN": "collisionDetect",
+              "ccd": {
                 "type": "Never"
               },
-              "JIKGKHNOFFK": "collisionDetect",
-              "triggerCD": 0.10000000149011612,
               "targetType": "AllExceptSelf",
-              "IGKGIJKGCDI": true
+              "triggerCD": 0.1,
+              "triggerType": "TriggerAlways"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "CameraState_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SpawnCameraStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "sceneID": -1,
-              "HHDAFCDMDLO": {
-                "duHPRation": 1
-              },
-              "AFDENKPAECI": {
-                "$type": "JNEOLFPBKBG",
-                "NFMCBONAMOF": "CameraPivot",
-                "GJBAJGLBEBK": {
-                  "_y": 1.600000023841858
+              "GEFPBMLMKJN": {
+                "$type": "AKGKDCFCPIG",
+                "BJKPCLNNCJE": 2.8,
+                "BKPHHMDFPEO": {
+                  "y": 1.6
                 },
-                "BKKBOKOBELI": 75,
-                "POIDNBJALBF": 4.411799907684326,
-                "IDIKEPGBBOM": 2.799999952316284,
-                "PPBNMJKIJMD": -1,
-                "CMJBOELEJPF": -75,
-                "GMJMBMFOJLD": true,
-                "EKDCFEFJCBE": 45,
-                "BABKMAAEDIA": 1,
-                "MBILMDAEMAG": 150,
-                "fov": 50
+                "DJDMIPEEFDC": -75.0,
+                "DMDGHKIBHHH": 150.0,
+                "DMHEFGODALG": 4.4118,
+                "ICEAPACFOLO": 75.0,
+                "IEFFAJAJEPA": 45.0,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "CameraPivot",
+                "OLINOJLBCNG": true,
+                "POALAPDFOEJ": 1.0,
+                "fov": 50.0
               },
-              "DGPDJMGNEHP": {
-                "blendType": 1,
-                "BNIOJKMBGLJ": true,
-                "DAGICMOAFJP": 2,
-                "duHPRation": 0.5
+              "KAFPNDIGBKK": {
+                "FAIOEAPBGOH": true,
+                "HAJOANJHPHJ": 2,
+                "NJGJJMFKJPC": 1,
+                "duration": 0.5
               }
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ControllerCameraPart_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "CameraState_TPSMachineGun",
-              "doOffStage": false
+              "modifierName": "CameraState_TPSMachineGun"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "RotateWithCamera_TPSMachineGun",
-              "doOffStage": false
+              "modifierName": "RotateWithCamera_TPSMachineGun"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurLocalAvatar",
-              "canBeHandledOnRecover": true,
               "modifierName": "LockAvatarInCannon_TPSMachineGun",
-              "doOffStage": false
+              "target": "CurLocalAvatar"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Back_Monster_Detect_TPSMachineGun",
-              "doOffStage": false
+              "modifierName": "Back_Monster_Detect_TPSMachineGun"
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "sourceName": "StartMachineGun",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "StartMachineGun"
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "EnableController_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Using",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "ControllerCameraPart_TPSMachineGun"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "LockAvatarInCannon_TPSMachineGun": {
-          "state": "IsGhostToEnemy",
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
-              "authorityOnly": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "key": "SGV_Disable_Tutorial"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "watcherId": 81739
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "reason": "Mixin",
-              "actorIceSubHurtDelta": -1,
-              "LMCPBHECDEI": true,
-              "disableAudio": true,
-              "AAHPKGHIPPG": {
-                "EAEPMBENPPN": true
-              }
+              "LPGPGFJFFAC": true,
+              "reason": "Mixin"
             },
             {
-              "$type": "BONBLHALJBI",
-              "actorIceSubHurtDelta": -1,
-              "EIPHAHAIEPL": "TargetLineControllerLimit_MachineGun"
+              "$type": "DisableMainPageMixin",
+              "OLLAJMHIOMA": "TargetLineControllerLimit_MachineGun"
+            },
+            {
+              "$type": "HideActionSlotMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot3"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot4"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotLeft"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DoWatcherSystemAction",
+              "authorityOnly": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_Disable_Tutorial",
+                  "value": 0.0
+                }
+              ],
+              "watcherId": 81739
+            }
+          ],
+          "state": "IsGhostToEnemy"
         },
         "RotateWithCamera_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "RotationFollowCameraMixin",
-              "actorIceSubHurtDelta": -1,
-              "DACCMDDFMMF": "HorizontalRotateBone",
-              "PHHFOAFDFPA": true,
-              "LMMEOLFOKMH": [
+              "DHNCLLJEFKN": [
                 "Cannon"
               ],
-              "EIMPBGKFPCN": "VerticalRotateBone"
+              "HPHCNANLIPD": true,
+              "IEAAFKAELBA": "HorizontalRotateBone",
+              "JEHDKCJNGLD": "VerticalRotateBone"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ShieldEffect_TPSMachineGun": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Idle",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_TPSMachineGun_01_Idle",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "shield_Effect"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "AbstractComponent_TargetLine_IControlable_TPSMachineGun",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "EnableController_TPSMachineGun"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ShieldEffect_TPSMachineGun"
+        }
+      ]
     }
   },
   {

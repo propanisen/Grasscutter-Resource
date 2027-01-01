@@ -420,38 +420,26 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "HitWhiteBox",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_RotateTower_02",
       "modifiers": {
         "HitWhiteBox": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_RotateTower_SpeedRatio",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "$type": "AttachModifier",
+                  "modifierName": "RotateTower_NotifyStop",
+                  "target": "Target"
                 }
               ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "DBPHPMIHBCO",
-                "topLimit": 1,
-                "tag": "RotateTower"
+                "$type": "SelectTargetsByTag",
+                "tag": "RotateTower",
+                "topLimit": 1
               },
               "predicates": [
                 {
@@ -459,96 +447,82 @@
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "modifierName": "HitWhiteBox_CD"
+                      "modifierName": "HitWhiteBox_CD",
+                      "target": "Self"
                     }
-                  ]
+                  ],
+                  "target": "Self"
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "RotateTower_Mute",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "RotateTower_NotifyStop",
-                  "canBeHandledOnRecover": true
+                  "value": 0.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "RotateTower_NotifyRotate",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HitWhiteBox_CD": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "RotateTower_NotifyRotate": {
-          "onAdded": [
-            {
-              "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                0
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_RotateTower_SpeedRatio",
+                  "value": 0.0
+                }
               ]
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
-        "RotateTower_NotifyStop": {
+        "HitWhiteBox_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "RotateTower_NotifyRotate": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
+              "state": 201
+            }
+          ]
+        },
+        "RotateTower_NotifyStop": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "HitWhiteBox"
+        }
+      ]
     }
   },
   {
@@ -3204,456 +3178,351 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TsarStatusBase_EffHandle",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TsarStatusBase_StateHandle",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Is_TsarStatusBase",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_Invisible",
+          "modifierNameSteps": [
+            "Invisible"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TsarStatusBase_01",
       "modifiers": {
         "Invisible": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Base"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_Active": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_TsarStatus_EnableAutoActive",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_BSHstatue_Active_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Active_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
               "parameter": "GadgetState",
-              "value": 201,
-              "type": "Int",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
-              "canBeHandledOnRecover": true
+              "type": "Int",
+              "value": 201
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_Default": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_TsarStatus_EnableAutoActive",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
               "parameter": "GadgetState",
-              "type": "Int",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
-              "canBeHandledOnRecover": true
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_EffHandle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_EnableAutoActive": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                99
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_Is_TsarStatus_InField",
               "modifierNameSteps": [
                 "TsarStatusBase_TryOff",
                 "TsarStatusBase_TryOn"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Is_TsarStatus_InField"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                99.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TsarStatusBase_Lock": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_TsarStatus_EnableAutoActive",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_BSHstatue_Active_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Active_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
               "parameter": "GadgetState",
-              "value": 201,
-              "type": "Int",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_Invisible",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_SceneObj_BSHstatue_Wall_02",
-              "canBeHandledOnRecover": true
+              "type": "Int",
+              "value": 201
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_Mute": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_TsarStatus_EnableAutoActive",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_StateHandle": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "TsarStatusBase_Default"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "TsarStatusBase_Active",
-              "gadgetState": 201
+              "gadgetState": 201,
+              "modifierName": "TsarStatusBase_Active"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "TsarStatusBase_Mute",
-              "gadgetState": 202
+              "gadgetState": 202,
+              "modifierName": "TsarStatusBase_Mute"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "TsarStatusBase_Lock",
-              "gadgetState": 203
+              "gadgetState": 203,
+              "modifierName": "TsarStatusBase_Lock"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                0.5,
-                99
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_TsarStatus_EnableAutoActive",
               "modifierNameSteps": [
                 "TsarStatusBase_EnableAutoActive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TsarStatus_EnableAutoActive"
+              "valueSteps": [
+                0.5,
+                99.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TsarStatusBase_TryOff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
-              ]
+              ],
+              "target": "Caster"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TsarStatusBase_TryOn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201,
+              "target": "Caster"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_Is_TsarStatus",
-              "target": "Target",
-              "value": 1
-            }
-          ],
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "successActions": [
-            {
-              "$type": "AddGlobalValueV2",
-              "key": "_Is_TsarStatus_InField",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
+          "$type": "AttachModifier",
+          "modifierName": "TsarStatusBase_EffHandle"
+        },
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Invisible"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_Invisible"
+          "$type": "AttachModifier",
+          "modifierName": "TsarStatusBase_StateHandle"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_Is_TsarStatusBase",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ],
       "onFieldEnter": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_Is_TsarStatus",
-              "target": "Target",
-              "value": 1
-            }
-          ],
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "successActions": [
             {
               "$type": "AddGlobalValueV2",
               "key": "_Is_TsarStatus_InField",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "canBeHandledOnRecover": true
+          "target": "Target",
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_Is_TsarStatus",
+              "value": 1.0
+            }
+          ]
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Is_TsarStatus_InField",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            }
+          ],
+          "target": "Target",
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_Is_TsarStatus",
+              "value": 1.0
+            }
+          ]
         }
       ]
     }

@@ -8430,5 +8430,757 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityName": "SupportSkill_Tartaglia_Harbinger_RushAtk",
+      "modifiers": {
+        "SupportSkill_Tartaglia_Harbinger_RushAtk_TickCheckEnermy": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_HAS_ENERMY_ALREADY",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "shapeName": "CircleR20",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 1
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "Attack1"
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_HAS_ENERMY_ALREADY",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "SupportSkill_Tartaglia_Harbinger_RushAtk_TickCheckEnermy"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.2
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "SupportSkill_Tartaglia_Harbinger_RushAtk_TickCheckEnermy"
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Tartaglia_Harbinger_ChangePositionBS",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Gadget_Tartaglia_Harbinger_NormalAttack03_Bullet",
+      "abilitySpecials": {
+        "DamageSystemValue": 0.0,
+        "ElementalBurst_CoAttack_DamageRatio": 0.0
+      },
+      "modifiers": {
+        "Gadget_Tartaglia_Harbinger_NormalAttack03_WindZone": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "WindZoneMixin",
+              "attenuation": 2.0,
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_WINDZONE_POS"
+              },
+              "innerRadius": 0.5,
+              "modifierName": "",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                }
+              ],
+              "shapeName": "CircleR7",
+              "strength": 10.0,
+              "targetType": "Enemy"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "DamageByAttackValue",
+          "attackInfo": {
+            "attackProperty": {
+              "CEAMICLIFNE": 1.0,
+              "DIEKDGNBHLH": 0.0,
+              "damageExtra": [
+                "DamageSystemValue",
+                "ElementalBurst_CoAttack_DamageRatio",
+                "MUL"
+              ],
+              "damagePercentage": 0.0,
+              "damagePercentageRatio": 0.0,
+              "elementDurability": 100.0,
+              "elementType": "Electric",
+              "enBreak": 1000.0,
+              "strikeType": "Default",
+              "trueDamage": true
+            },
+            "attackTag": "",
+            "attenuationGroup": "default",
+            "attenuationTag": "",
+            "cameraShake": {
+              "CPJLIDMLMCA": "",
+              "shakeRange": 0.24,
+              "shakeTime": 0.36
+            },
+            "hitPattern": {
+              "FOGPDBKAEMP": "",
+              "hitImpulseType": "LV7",
+              "onHitEffectName": "default"
+            }
+          },
+          "target": "Target"
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "onGround": true,
+            "useRotation": true
+          },
+          "key": "_WINDZONE_POS"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "key": "DamageSystemValue",
+          "type": "ElementLevelCo"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Gadget_Tartaglia_Harbinger_NormalAttack03_SetPos",
+      "onAbilityStart": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Tartaglia_Harbinger_NormalAttack03_BS",
+          "effectTempleteID": -1.0,
+          "otherTargets": {
+            "$type": "SelectTargetsByEquipParts",
+            "equipPartNames": [
+              "equip04"
+            ]
+          },
+          "scale": 1.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_MONSTER_NEAR",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "Predicated",
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campBasedOn": "CurLocalAvatar",
+            "campTargetType": "Enemy",
+            "centerBasedOn": "CurLocalAvatar",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR30",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 1
+          },
+          "predicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "SetTargetToTargetKey",
+              "target": "Other",
+              "targetKey": "_RUSHATK_TARGET"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_RUSHATK_TARGET"
+              },
+              "born": {
+                "$type": "ConfigBornByTargetLinearPoint",
+                "IBEKGADHOJN": "",
+                "LFINNIMIBKI": "",
+                "linearMax": 35.0,
+                "linearMin": 10.0,
+                "linearOffset": 5.0,
+                "onGround": true
+              },
+              "key": "_MONSTER_TARTAGLIA_HARBINGER_NORMALATTACK03_POS",
+              "setTarget": false,
+              "target": "TempTarget"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_MONSTER_NEAR",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_MONSTER_TARTAGLIA_HARBINGER_NORMALATTACK03_POS"
+              }
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": -15.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "key": "_MONSTER_TARTAGLIA_HARBINGER_NORMALATTACK03_POS"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_MONSTER_NEAR",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "TurnDirectionToPos",
+          "toPos": {
+            "$type": "ConfigBornByGlobalValue",
+            "directionKey": "",
+            "positionKey": "_MONSTER_TARTAGLIA_HARBINGER_NORMALATTACK03_POS"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "NormalAttack03_Bullet_AttackOver",
+          "normalizeStart": 0.7,
+          "stateID": "RushAtk5"
+        }
+      ],
+      "abilityName": "Gadget_Tartaglia_Harbinger_NormalAttack03",
+      "modifiers": {
+        "NormalAttack03_Bullet_AttackOver": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Tartaglia_Harbinger_ChangePositionAS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "GadgetRushMove",
+          "maxRange": 40.0,
+          "timeRange": 0.2,
+          "toPos": {
+            "$type": "ConfigBornByGlobalValue",
+            "directionKey": "",
+            "positionKey": "_MONSTER_TARTAGLIA_HARBINGER_NORMALATTACK03_POS"
+          }
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Tartaglia_Harbinger_NormalAttack03",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "TriggerBullet",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "useRotation": true
+          },
+          "bulletID": 42903220,
+          "lifeByOwnerV2": true,
+          "trackTarget": "Self"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Gadget_Tartaglia_Harbinger_RushAtk_CreateGadget",
+      "abilitySpecials": {
+        "Xoffset": 0.0
+      },
+      "isDynamicAbility": true,
+      "onAbilityStart": [
+        {
+          "$type": "Randomed",
+          "chance": 0.5,
+          "failActions": [
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Xoffset",
+              "value": 4.0
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Xoffset",
+              "value": -4.0
+            }
+          ]
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "LNHBJIOONDE",
+            "HIANIMFLELF": {
+              "$type": "ConfigBornByCamera",
+              "alongGround": true,
+              "direction": {
+                "$type": "ConfigDirectionByCamera",
+                "HIJNANOGABI": 0.0
+              },
+              "onGround": true
+            },
+            "offset": {
+              "x": 10.0,
+              "y": 0.0,
+              "z": "Xoffset"
+            }
+          },
+          "key": "_HARBINGER_RUSHATK_CREATE_POS",
+          "target": "CurLocalAvatar"
+        },
+        {
+          "$type": "KillGadgetV2",
+          "gadgetInfo": {
+            "configID": 42903219
+          }
+        },
+        {
+          "$type": "CreateGadget",
+          "born": {
+            "$type": "ConfigBornByGlobalValue",
+            "directionKey": "",
+            "positionKey": "_HARBINGER_RUSHATK_CREATE_POS"
+          },
+          "gadgetID": 42903219,
+          "target": "CurLocalAvatar"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor_CreateAttack",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor_CreateNear": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_MONSTER_NEAR_POS"
+              },
+              "doOffStage": true,
+              "gadgetID": 42903218
+            }
+          ]
+        },
+        "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor_CreateNotarget": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 10.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "doOffStage": true,
+              "gadgetID": 42903218
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_MONSTER_NEAR",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "successActions": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_MONSTER_NEAR",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalPos",
+              "AGMDJPOEKDD": true,
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "direction": {
+                  "$type": "ConfigDirectionByDefault",
+                  "HIJNANOGABI": 0.0
+                },
+                "onGround": true
+              },
+              "doOffStage": true,
+              "dstTarget": "CurLocalAvatar",
+              "key": "_MONSTER_NEAR_POS",
+              "target": "SelfAttackTarget"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByHasAttackTarget",
+              "target": "CurLocalAvatar"
+            }
+          ]
+        },
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campBasedOn": "CurLocalAvatar",
+            "campTargetType": "Enemy",
+            "centerBasedOn": "CurLocalAvatar",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR15",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 1
+          },
+          "successActions": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_MONSTER_NEAR",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalPos",
+              "AGMDJPOEKDD": true,
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "direction": {
+                  "$type": "ConfigDirectionByDefault",
+                  "HIJNANOGABI": 0.0
+                },
+                "onGround": true
+              },
+              "doOffStage": true,
+              "dstTarget": "CurLocalAvatar",
+              "key": "_MONSTER_NEAR_POS",
+              "target": "Other"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_MONSTER_NEAR",
+              "target": "Self",
+              "value": 0.0
+            },
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "failActions": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor_CreateNear",
+              "target": "CurLocalAvatar"
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor_CreateNotarget",
+              "target": "CurLocalAvatar"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_MONSTER_NEAR",
+              "value": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor",
+      "abilitySpecials": {
+        "DamageSystemValue": 0.0,
+        "TSkill_AOEDamageRatio": 0.0
+      },
+      "modifiers": {
+        "SideAnchor_Damage_Timer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Tartaglia_Harbinger_Bow_CoverAttackAlert",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Tartaglia_Harbinger_Bow_CoverAttack",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "CEAMICLIFNE": 1.0,
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Range",
+                    "damageExtra": [
+                      "DamageSystemValue",
+                      "TSkill_AOEDamageRatio",
+                      "MUL"
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Water",
+                    "enBreak": 0.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "strikeType": "Slash",
+                    "trueDamage": true
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "extension": {
+                      "baseCycle": 0.24,
+                      "cycleDamping": 0.0,
+                      "rangeAttenuation": 0.3
+                    },
+                    "shakeDir": {
+                      "y": -1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.55,
+                    "shakeTime": 0.24,
+                    "shakeType": "CustomVector"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "LV7",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "height": 7.0,
+                  "radius": 12.5,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "doOffStage": true,
+              "targetType": "Enemy"
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "key": "DamageSystemValue",
+          "type": "ElementLevelCo"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "SideAnchor_Damage_Timer"
+        }
+      ]
+    }
   }
 ]

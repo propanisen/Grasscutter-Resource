@@ -852,147 +852,126 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "SpacialSteerAttackMixin",
+          "DKFBGHKFGGL": -70.0,
+          "EEJBDNAAFEB": 70.0,
+          "PLCLHEPOPFD": [
+            "UltBlade_BS",
+            "UltBlade_Mirror_BS"
+          ],
+          "angularSpeed": 76.0,
+          "attackTrigger": ""
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UltBlade_BS_VFX",
+          "stateIDs": [
+            "UltBlade_BS",
+            "UltBlade_Mirror_BS"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR70H70C",
+                "sizeRatio": 1.0
+              },
+              "predicates": [
+                {
+                  "$type": "ByHasFeatureTag",
+                  "featureTagIDs": [
+                    4038,
+                    4032
+                  ]
+                }
+              ],
+              "triggerID": "StartComboSkill"
+            }
+          ],
+          "stateIDs": [
+            "UltBlade_BS"
+          ]
+        }
+      ],
       "abilityName": "Monster_FauneAbyssale_MantaRay_CreateSlashPoint",
       "modifiers": {
         "UltBlade_BS_VFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_FauneAbyssale_MantaRay_Ult_UltBlade_BS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
-              "$type": "RefreshUICombatBarLayout",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "RefreshUICombatBarLayout"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
-          "$type": "GCICPMKOFPI",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "ClearPos"
         },
         {
-          "$type": "HDJEHGPAILL",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "FBDOCJGGAID": "Caster",
-          "PBGDCKPLHAM": {
+          "$type": "PushPos",
+          "BEILIKAOKKE": {
             "$type": "ConfigBornBySelf",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
             "useRotation": true
-          },
-          "canBeHandledOnRecover": true
+          }
         },
         {
-          "$type": "HDJEHGPAILL",
+          "$type": "PushPos",
+          "BEILIKAOKKE": {
+            "$type": "ConfigBornByTarget"
+          },
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "Alliance",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR70H70C",
+            "sizeRatio": 1.0
+          },
           "predicatesForeach": [
             {
               "$type": "ByHasFeatureTag",
               "featureTagIDs": [
                 4038,
                 4032
-              ],
-              "target": "Target"
+              ]
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "FBDOCJGGAID": "Caster",
-          "otherTargets": {
-            "$type": "SelectTargetsByShape",
-            "shapeName": "CircleR70H70C",
-            "campTargetType": "Alliance",
-            "entityTypePriority": [
-              "Monster"
-            ],
-            "sizeRatio": 1,
-            "NLNIBNNOOCK": {
-              "APKLAIJMEIL": {
-                "HHNLJKNBKPP": 180
-              },
-              "value": 10,
-              "direction": {
-                "maxAngle": 180
-              },
-              "onGroundRaycastUpDist": 2
-            }
-          },
-          "PBGDCKPLHAM": {
-            "$type": "ConfigBornByTarget",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
-          "canBeHandledOnRecover": true
+          ]
         },
         {
-          "$type": "MPOOABONECP",
-          "key": "CENTER_POS",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "GetPos",
+          "key": "CENTER_POS"
         },
         {
           "$type": "CreateGadget",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "born": {
             "$type": "ConfigBornByGlobalValue",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
+            "directionKey": "",
             "positionKey": "CENTER_POS"
           },
-          "KLGHKKGGHEA": {
-            "CBLLACNAMON": true,
-            "DBOLJFPPFGI": 0.5,
-            "JOCOGLBCMEJ": 0.5,
-            "LKEBJHCDOHB": true
-          },
-          "value": true,
           "gadgetID": 42615018,
-          "canBeHandledOnRecover": true,
           "lifeByOwnerV2": true
         },
         {
@@ -1001,88 +980,7 @@
             0,
             0,
             0
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "SpacialSteerAttackMixin",
-          "CAIABIOOIDD": -70,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "GKIDEIHLIIG": 70,
-          "angularSpeed": 76,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 1,
-          "MMOIKBAADLE": [
-            "UltBlade_BS",
-            "UltBlade_Mirror_BS"
           ]
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "UltBlade_BS",
-            "UltBlade_Mirror_BS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UltBlade_BS_VFX",
-          "value": -1
-        },
-        {
-          "$type": "DoActionByAnimatorStateIDMixin",
-          "stateIDs": [
-            "UltBlade_BS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enterActions": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR70H70C",
-                "campTargetType": "Alliance",
-                "entityTypePriority": [
-                  "Monster"
-                ],
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "triggerID": "StartComboSkill",
-              "predicates": [
-                {
-                  "$type": "ByHasFeatureTag",
-                  "featureTagIDs": [
-                    4038,
-                    4032
-                  ],
-                  "target": "Target"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "value": -1
         }
       ]
     }

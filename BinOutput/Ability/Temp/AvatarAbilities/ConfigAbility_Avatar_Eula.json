@@ -3601,119 +3601,106 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "DamoclesSword_Fx",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_DamoclesSword_Timer",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ChangeFollowDampTime_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": "DamoclesSword_Max_Damage_Ratio"
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-          "useLimitRange": true,
-          "value": "Eula_Constellation_6_DamoclesSword_Ratio",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByUnlockTalentParam",
-              "talentParam": "Eula_Constellation_6",
-              "target": "Target"
-            }
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "actionQueues": [
+            [],
+            [
+              {
+                "$type": "SendEffectTrigger",
+                "attachPoint": "",
+                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
+                "parameter": "Level_2"
+              }
+            ],
+            [
+              {
+                "$type": "SendEffectTrigger",
+                "attachPoint": "",
+                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
+                "parameter": "Level_3"
+              }
+            ],
+            [
+              {
+                "$type": "SendEffectTrigger",
+                "attachPoint": "",
+                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
+                "parameter": "Level_4"
+              }
+            ],
+            [
+              {
+                "$type": "SendEffectTrigger",
+                "attachPoint": "",
+                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
+                "parameter": "Level_5"
+              }
+            ]
           ],
-          "canBeHandledOnRecover": true,
-          "maxValue": "DamoclesSword_Max_Damage_Ratio"
-        },
-        {
-          "$type": "AttachModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Eula_EelementalBurst_ClearEndura",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Eula_Detector",
-          "canBeHandledOnRecover": true
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
+          "modifierNameSteps": [
+            "Blank",
+            "Blank",
+            "Blank",
+            "Blank",
+            "Blank"
+          ],
+          "removeAppliedModifier": false,
+          "valueSteps": [
+            -1.0,
+            3.5,
+            7.5,
+            10.5,
+            15.5,
+            20.5
+          ]
         }
       ],
-      "abilitySpecials": {
-        "ComboCount": 0,
-        "DamoclesSword_Max_Damage_Ratio": 0,
-        "Elemental_Burst_Judgment_BaseDamage": 0,
-        "Elemental_Burst_Judgment_Damage_Factor": 0,
-        "Elemental_Burst_Judgment_Ratio": 0,
-        "Eula_Constellation_6_DamoclesSword_Ratio": 0
-      },
       "abilityName": "Avatar_Eula_ElementalBurst_Judgment",
+      "abilitySpecials": {
+        "ComboCount": 0.0,
+        "DamoclesSword_Max_Damage_Ratio": 0.0,
+        "Elemental_Burst_Judgment_BaseDamage": 0.0,
+        "Elemental_Burst_Judgment_Damage_Factor": 0.0,
+        "Elemental_Burst_Judgment_Ratio": 0.0,
+        "Eula_Constellation_6_DamoclesSword_Ratio": 0.0
+      },
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ChangeFollowDampTime": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "KGIOEABMKCJ",
-              "CCNGDFGLNPO": 4,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "$type": "ChangeFollowDampTime",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-              "canBeHandledOnRecover": true
+              "positionDampTime": 4.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "KGIOEABMKCJ",
-              "CCNGDFGLNPO": 0.20000000298023224,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "$type": "ChangeFollowDampTime",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-              "canBeHandledOnRecover": true
+              "positionDampTime": 0.2
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ChangeFollowDampTime_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ChangeFollowDampTime",
               "stateIDs": [
                 "Attack01",
                 "Attack02",
@@ -3730,571 +3717,430 @@
                 "Eula_ElementalArt_Click_AS",
                 "Eula_ElementalArt_Burst",
                 "Eula_ElementalArt_Burst_AS"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ChangeFollowDampTime",
-              "value": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DamoclesSword_Damage": {
-          "thinkInterval": 0.550000011920929,
-          "duration": 0.800000011920929,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.8,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "Elemental_Burst",
-                  "forceCameraShake": true,
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV6",
-                    "hitHaltTimeScale": 0.019999999552965164,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "canBeModifiedBy": "Owner",
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.11999999731779099,
-                    "shakeRange": 0.36000001430511475,
-                    "shakeDir": {
-                      "x": -1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementDurability": 50,
-                    "enBreak": 400,
-                    "elementRank": 1,
+                    "DIEKDGNBHLH": 0.0,
                     "attackType": "Range",
-                    "strikeType": "Blunt",
                     "damagePercentage": [
                       "Elemental_Burst_Judgment_BaseDamage",
                       "Elemental_Burst_Judgment_Ratio",
                       "Elemental_Burst_Judgment_Damage_Factor",
                       "MUL",
                       "ADD"
-                    ]
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "enBreak": 400.0,
+                    "strikeType": "Blunt"
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "x": -1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.36,
+                    "shakeTime": 0.12,
+                    "shakeType": "CustomVector"
+                  },
+                  "canBeModifiedBy": "Owner",
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.02,
+                    "hitImpulseType": "LV6",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
                   "radius": 6.5,
-                  "massiveAttackRatio": 1
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "Owner",
+              "targetType": "Enemy"
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 0.5,
-              "canBeHandledOnRecover": true
+              "duration": 0.5
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamoclesSword_Damage",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamoclesSword_Damage"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.55
         },
         "DamoclesSword_Fx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword_Explode",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Eula_Detector": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Is_Eula",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "duHPRation": 2,
-                  "canBeHandledOnRecover": true
+                  "duration": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_Is_Eula",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "Eula_EelementalBurst_ClearEndura": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ClearEndura",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true
+              "$type": "ClearEndura"
             }
           ],
-          "duration": 8,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Eula_ElementalBurst_KeepCombo_Handler": {
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "PushCombo",
               "stateIDs": [
                 "Eula_ElementalArt_BS",
                 "Eula_ElementalArt_Click",
                 "Eula_ElementalArt_Burst"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "PushCombo",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "PopCombo",
               "stateIDs": [
                 "Eula_ElementalArt_Click_AS",
                 "Eula_ElementalArt_Burst_AS"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "PopCombo",
-              "value": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "PopCombo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "ComboCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Eula_ComboCount",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "ComboCount"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": "ComboCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "ComboCount"
+              "intID": "ComboCount",
+              "value": "ComboCount"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "ComboCount"
+              "intID": "ComboCount",
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PushCombo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
+                  "logic": "LesserOrEqual",
                   "parameter": "ComboCount",
-                  "logic": "LesserOrEqual"
+                  "value": 0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "useLimitRange": true,
+              "value": 0.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 1,
+                  "logic": "Equal",
                   "parameter": "ComboCount",
-                  "logic": "Equal"
+                  "value": 1
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 2.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 2,
+                  "logic": "Equal",
                   "parameter": "ComboCount",
-                  "logic": "Equal"
+                  "value": 2
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 2
+              "useLimitRange": true,
+              "value": 2.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 3.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 3,
+                  "logic": "Equal",
                   "parameter": "ComboCount",
-                  "logic": "Equal"
+                  "value": 3
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "useLimitRange": true,
+              "value": 3.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "value": 4,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 4,
+                  "logic": "Equal",
                   "parameter": "ComboCount",
-                  "logic": "Equal"
+                  "value": 4
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true,
+              "value": 4.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Eula_ComboCount",
-              "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 5,
+                  "logic": "GreaterOrEqual",
                   "parameter": "ComboCount",
-                  "logic": "GreaterOrEqual"
+                  "value": 5
                 }
               ],
-              "canBeHandledOnRecover": true
+              "useLimitRange": true,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_DamoclesSword_Timer": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 7.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "Elemental_Burst_Judgment_Ratio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "Elemental_Burst_Judgment_Ratio"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamoclesSword_Damage",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamoclesSword_Damage"
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "attachPoint": "",
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
               "parameter": "Attack01",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-                  "value": 6,
-                  "compareType": "LessAndEqual"
+                  "target": "Self",
+                  "value": 6.0
                 }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "attachPoint": "",
+              "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword_Explode",
               "parameter": "Attack01",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-                  "value": 6,
-                  "compareType": "LessAndEqual"
+                  "target": "Self",
+                  "value": 6.0
                 }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword_Explode",
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Attack02",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-                  "value": 7,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
+              "attachPoint": "",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "parameter": "Attack02",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-                  "value": 7,
-                  "compareType": "MoreThanAndEqual"
+                  "target": "Self",
+                  "value": 7.0
                 }
-              ],
+              ]
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
               "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword_Explode",
-              "canBeHandledOnRecover": true
+              "parameter": "Attack02",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
+                  "target": "Self",
+                  "value": 7.0
+                }
+              ]
             },
             {
               "$type": "DummyAction",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -1,
-            3.5,
-            7.5,
-            10.5,
-            15.5,
-            20.5
+          "$type": "AttachModifier",
+          "modifierName": "DamoclesSword_Fx"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_DamoclesSword_Timer"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ChangeFollowDampTime_Handler",
+          "target": "Owner"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
+          "maxValue": "DamoclesSword_Max_Damage_Ratio",
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": 0.0
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
+          "maxValue": "DamoclesSword_Max_Damage_Ratio",
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByUnlockTalentParam",
+              "talentParam": "Eula_Constellation_6"
+            }
           ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Blank",
-            "Blank",
-            "Blank",
-            "Blank",
-            "Blank"
-          ],
-          "globalValueKey": "_ABILITY_DAMOCLESSWORD_DAMAGE_RATIO",
-          "actionQueues": [
-            [],
-            [
-              {
-                "$type": "SendEffectTrigger",
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false,
-                "parameter": "Level_2",
-                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-                "canBeHandledOnRecover": true
-              }
-            ],
-            [
-              {
-                "$type": "SendEffectTrigger",
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false,
-                "parameter": "Level_3",
-                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-                "canBeHandledOnRecover": true
-              }
-            ],
-            [
-              {
-                "$type": "SendEffectTrigger",
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false,
-                "parameter": "Level_4",
-                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-                "canBeHandledOnRecover": true
-              }
-            ],
-            [
-              {
-                "$type": "SendEffectTrigger",
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false,
-                "parameter": "Level_5",
-                "effectPattern": "Eff_Avatar_Lady_Claymore_Eula_EelementalBurst_DamoclesSword",
-                "canBeHandledOnRecover": true
-              }
-            ]
-          ]
+          "useLimitRange": true,
+          "value": "Eula_Constellation_6_DamoclesSword_Ratio"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Eula_EelementalBurst_ClearEndura",
+          "target": "Owner"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Eula_Detector"
         }
       ]
     }

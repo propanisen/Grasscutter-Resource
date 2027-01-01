@@ -407,105 +407,90 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Riftstalker_Rock_BodyEff",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Riftstalker_Rock_EyeEff",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Monster_Hound_Riftstalker_Rock_AddBodyEff",
       "modifiers": {
         "UNIQUE_Riftstalker_Rock_BodyEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Monster_Riftstalker_Rock_Body",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Riftstalker_BodyFake_Trail",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Riftstalker_Rock_Body",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_RIFTSTALKER_ROCK_IN_STORYV71",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Riftstalker_Rock_EyeEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "Mouth"
+                "attachPointName": "Mouth",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
               "effectPattern": "Eff_Monster_Riftstalker_Rock_Eye",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Riftstalker_Rock_BodyEff",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_Riftstalker_Rock_BodyEff"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Riftstalker_Rock_EyeEff",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_Riftstalker_Rock_EyeEff"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Riftstalker_Rock_BodyEff"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Riftstalker_Rock_EyeEff"
+        }
+      ]
     }
   },
   {
@@ -1962,6 +1947,21 @@
         "IAKPBCLBNKF": -1,
         "isLimitedProperties": true
       }
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Hound_Riftstalker_Rock_InStoryV71",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_RIFTSTALKER_ROCK_IN_STORYV71",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ]
     }
   }
 ]

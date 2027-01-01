@@ -839,217 +839,158 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 20623,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "StateMachineHandler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_SkillCD"
       ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_6_1_OpenTheWay_GameLogic_Skill_Ball",
+      "isDynamicAbility": true,
       "modifiers": {
         "Avatar_InitSkill": {
-          "onAdded": [
-            {
-              "$type": "AttachUIEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "Playmode",
               "skillID": 20623,
-              "skillIndex": 1,
-              "priority": "Playmode"
+              "skillIndex": 1
+            },
+            {
+              "$type": "HideActionSlotMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachUIEffect",
+              "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway",
+              "target": "CurLocalAvatar"
+            }
+          ]
         },
         "StateMachineHandler": {
-          "thinkInterval": 0.699999988079071,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "globalValueKey": "GV_OpenTheWay_ActivateSkill_Ball",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "Avatar_InitSkill"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_OpenTheWay_ActivateSkill_Ball",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AddGlobalValueV2",
               "key": "GV_SkillCD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
           ],
-          "isLimitedProperties": true,
-          "state": "Invincible"
+          "state": "Invincible",
+          "thinkInterval": 0.7
         }
       },
       "onAbilityStart": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "GV_SkillCD",
-              "target": "Team",
-              "compareType": "LessAndEqual"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "successActions": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "OpenTheWay_GameLogic_Input ability start",
-              "canBeHandledOnRecover": true
+              "content": "OpenTheWay_GameLogic_Input ability start"
             },
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20623,
-              "canBeHandledOnRecover": true
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
+              "skillID": 20623
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "FLCODCOIDCC",
-                "topLimit": 1,
-                "tag": "NodKrai_MainTag"
-              },
-              "luaCallType": "CurGalleryControlGroup",
               "funcName": "SLC_TriggerPick",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "otherTargets": {
+                "$type": "SelectTargetsByGrapplingHook",
+                "tag": "NodKrai_MainTag",
+                "topLimit": 1
+              },
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_SkillCD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "LessAndEqual",
+              "key": "GV_SkillCD",
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "skillID": 20623
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StateMachineHandler"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 20631,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "StateMachineHandler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_6_1_OpenTheWay_GameLogic_Skill_Slot",
+      "isDynamicAbility": true,
       "modifiers": {
         "Avatar_InitSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "Playmode",
               "skillID": 20631,
-              "skillIndex": 1,
-              "priority": "Playmode"
+              "skillIndex": 1
+            },
+            {
+              "$type": "HideActionSlotMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                200.5,
-                201.5,
-                202.5,
-                203.5,
-                204.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_HoldItem",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "NoBall",
@@ -1058,156 +999,135 @@
                 "HoldIceBall",
                 "HoldHighJumpBall"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_HoldItem",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                200.5,
+                201.5,
+                202.5,
+                203.5,
+                204.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HoldHighJumpBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway_Buff2",
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HoldIceBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway_Buff3",
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HoldSpeedUpBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway_Buff1",
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HoldStoneBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "effectPattern": "Eff_UI_Btn_SumeruAdvTrnPathway_Buff4",
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NoBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "NoBall state activated",
-              "canBeHandledOnRecover": true
+              "content": "NoBall state activated"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "StateMachineHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "globalValueKey": "GV_OpenTheWay_ActivateSkill_Slot",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "Avatar_InitSkill"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_OpenTheWay_ActivateSkill_Slot",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "state": "Invincible"
         }
       },
       "onAbilityStart": [
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "OpenTheWay_GameLogic_Input ability start",
-          "canBeHandledOnRecover": true
+          "content": "OpenTheWay_GameLogic_Input ability start"
         },
         {
           "$type": "AvatarSkillStart",
-          "cdRatio": 1,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20631,
-          "canBeHandledOnRecover": true
+          "NKOFINBNOOK": 1.0,
+          "cdRatio": 1.0,
+          "costStaminaRatio": 1.0,
+          "skillID": 20631
         },
         {
           "$type": "ServerLuaCall",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "otherTargets": {
-            "$type": "FLCODCOIDCC",
-            "topLimit": 1,
-            "tag": "NodKrai_MainTag"
-          },
-          "luaCallType": "CurGalleryControlGroup",
           "funcName": "SLC_TriggerPick",
-          "canBeHandledOnRecover": true
+          "luaCallType": "CurGalleryControlGroup",
+          "otherTargets": {
+            "$type": "SelectTargetsByGrapplingHook",
+            "tag": "NodKrai_MainTag",
+            "topLimit": 1
+          },
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "skillID": 20631
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StateMachineHandler"
+        }
+      ]
     }
   }
 ]

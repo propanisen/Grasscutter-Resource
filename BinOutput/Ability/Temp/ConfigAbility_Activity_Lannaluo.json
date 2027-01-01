@@ -413,390 +413,330 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Lannaluo_SkillState",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ActivityAbility_Lannaluo_Skill_Add",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToWidgetStateMixin",
+          "onActive": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler"
+            }
+          ],
+          "onDisable": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler"
+            }
+          ],
+          "targetWidgetMaterialIDs": [
+            220053,
+            220071
+          ]
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "ActivityAbility_Lannaluo_Skill",
+      "isDynamicAbility": true,
       "modifiers": {
         "ActivityAbility_Lannaluo_Eff_01": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Charge_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Eff_02": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Charge_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Eff_03": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Charge_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Skill_01": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_FURIOUSMONOLITH_THROW_RANGE",
-              "value": 15,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 15.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Line_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Skill_02": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_FURIOUSMONOLITH_THROW_RANGE",
-              "value": 15,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 15.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Line_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Skill_03": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_FURIOUSMONOLITH_THROW_RANGE",
-              "value": 15,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 15.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Lannaluo_Aim_Line_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ActivityAbility_Lannaluo_Skill_Add": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20330,
-              "canBeHandledOnRecover": true
+              "skillID": 20330
             },
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20331,
-              "canBeHandledOnRecover": true
+              "skillID": 20331
             }
           ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "RemoveAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20330,
-              "IOEKFKNMBMH": true,
-              "canBeHandledOnRecover": true
+              "refreshAfterRemove": true,
+              "skillID": 20330
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "RemoveAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20331,
-              "IOEKFKNMBMH": true,
-              "canBeHandledOnRecover": true
+              "refreshAfterRemove": true,
+              "skillID": 20331
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20330,
-              "canBeHandledOnRecover": true
+              "skillID": 20330
             },
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20331,
-              "canBeHandledOnRecover": true
+              "skillID": 20331
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
         },
         "ActivityAbility_Lannaluo_Skill_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ActivityAbility_Lannaluo_SwitchSkill",
               "stateIDs": [
                 "Channel_BS",
                 "Channel_Loop"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ActivityAbility_Lannaluo_SwitchSkill",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler_01",
               "stateIDs": [
                 "Channel_BS",
                 "Channel_Loop"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler_01",
-              "value": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ActivityAbility_Lannaluo_Skill_Handler_01": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_ABILITY_Lannaluo_CD",
               "modifierNameSteps": [
                 "ActivityAbility_Lannaluo_Skill_Handler_02",
                 "Blank"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Lannaluo_CD"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5,
-                2.5,
-                3.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_ABILITY_Lannaluo_SkillState",
               "modifierNameSteps": [
                 "ActivityAbility_Lannaluo_Eff_01",
                 "ActivityAbility_Lannaluo_Eff_02",
                 "ActivityAbility_Lannaluo_Eff_03"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Lannaluo_SkillState"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ActivityAbility_Lannaluo_Skill_Handler_02": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5,
                 2.5,
                 3.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "ActivityAbility_Lannaluo_Skill_Handler_02": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_ABILITY_Lannaluo_SkillState",
               "modifierNameSteps": [
                 "ActivityAbility_Lannaluo_Skill_01",
                 "ActivityAbility_Lannaluo_Skill_02",
                 "ActivityAbility_Lannaluo_Skill_03"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Lannaluo_SkillState"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ActivityAbility_Lannaluo_SwitchSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20330,
-              "priority": "Playmode"
-            },
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20331,
-              "skillIndex": 1,
-              "priority": "Playmode"
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5,
                 2.5,
-                3.5,
-                4.5
+                3.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "ActivityAbility_Lannaluo_SwitchSkill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20330
+            },
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20331,
+              "skillIndex": 1
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "actionQueues": [
+                [
+                  {
+                    "$type": "SetGlobalValue",
+                    "key": "_ABILITY_Lannaluo_SkillState",
+                    "maxValue": 0.0,
+                    "minValue": 0.0,
+                    "value": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "SetGlobalValue",
+                    "key": "_ABILITY_Lannaluo_SkillState",
+                    "maxValue": 0.0,
+                    "minValue": 0.0,
+                    "value": 2.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "SetGlobalValue",
+                    "key": "_ABILITY_Lannaluo_SkillState",
+                    "maxValue": 0.0,
+                    "minValue": 0.0,
+                    "value": 3.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "SetGlobalValue",
+                    "key": "_ABILITY_Lannaluo_SkillState",
+                    "maxValue": 0.0,
+                    "minValue": 0.0,
+                    "predicates": [
+                      {
+                        "$type": "ByTargetGlobalValue",
+                        "compareType": "NoneOrEqual",
+                        "key": "_ABILITY_Lannaluo_SkillState",
+                        "value": 0.0
+                      }
+                    ],
+                    "value": 1.0
+                  }
+                ]
               ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "globalValueKey": "SGV_LanlaluoCommander",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "ActivityAbility_Lannaluo_Switch_Forbid",
@@ -804,164 +744,83 @@
                 "ActivityAbility_Lannaluo_Switch_Forbid",
                 "Blank"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_LanlaluoCommander",
-              "actionQueues": [
-                [
-                  {
-                    "$type": "SetGlobalValue",
-                    "key": "_ABILITY_Lannaluo_SkillState",
-                    "value": 1,
-                    "actorIceSubHurtDelta": -1,
-                    "doOffStage": false,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "SetGlobalValue",
-                    "key": "_ABILITY_Lannaluo_SkillState",
-                    "value": 2,
-                    "actorIceSubHurtDelta": -1,
-                    "doOffStage": false,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "SetGlobalValue",
-                    "key": "_ABILITY_Lannaluo_SkillState",
-                    "value": 3,
-                    "actorIceSubHurtDelta": -1,
-                    "doOffStage": false,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "SetGlobalValue",
-                    "key": "_ABILITY_Lannaluo_SkillState",
-                    "value": 1,
-                    "actorIceSubHurtDelta": -1,
-                    "doOffStage": false,
-                    "predicates": [
-                      {
-                        "$type": "ByTargetGlobalValue",
-                        "key": "_ABILITY_Lannaluo_SkillState",
-                        "target": "Target",
-                        "compareType": "NoneOrEqual"
-                      }
-                    ],
-                    "canBeHandledOnRecover": true
-                  }
-                ]
-              ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ActivityAbility_Lannaluo_Switch_Forbid": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot2"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
       },
       "onAbilityStart": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_ABILITY_Lannaluo_SkillState",
-              "target": "Target",
-              "value": 3
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "failActions": [
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Lannaluo_SkillState",
+              "maxValue": 3.0,
+              "minValue": 1.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "minValue": 1,
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "value": 1.0
             }
           ],
           "successActions": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Lannaluo_SkillState",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ABILITY_Lannaluo_SkillState",
+              "value": 3.0
+            }
+          ]
         },
         {
           "$type": "AvatarSkillStart",
+          "NKOFINBNOOK": 1.0,
           "cdRatio": 0.5,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20331,
-          "canBeHandledOnRecover": true
+          "costStaminaRatio": 1.0,
+          "skillID": 20331
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToWidgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "onActive": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "targetWidgetMaterialIDs": [
-            220053,
-            220071
-          ],
-          "onDisable": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "ActivityAbility_Lannaluo_Skill_Handler",
-              "canBeHandledOnRecover": true
-            }
-          ]
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Lannaluo_SkillState",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ActivityAbility_Lannaluo_Skill_Add"
         }
       ]
     }

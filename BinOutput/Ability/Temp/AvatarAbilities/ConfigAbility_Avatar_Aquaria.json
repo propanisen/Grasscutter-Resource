@@ -2361,44 +2361,33 @@
       "abilityName": "Avatar_Aquaria_IceVirus",
       "modifiers": {
         "IceVirus_Disable_MainInterface": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "IILAEBCFFIL",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "EnableMainInterface"
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "IILAEBCFFIL",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
           "onAvatarIn": [
             {
-              "$type": "IILAEBCFFIL",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "$type": "EnableMainInterface",
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "enable": true
             }
           ],
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
-              "$type": "IILAEBCFFIL",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "$type": "EnableMainInterface",
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "enable": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnableMainInterface",
+              "enable": true
             }
           ]
         }
@@ -2406,43 +2395,21 @@
       "onAbilityStart": [
         {
           "$type": "TriggerBullet",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "born": {
             "$type": "ConfigBornBySelf",
             "offset": {
-              "x": 1.2000000476837158,
-              "z": 1
-            },
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
+              "x": 1.0,
+              "y": 1.2,
+              "z": 0.0
+            }
           },
-          "trackTarget": "SelfAttackTarget",
-          "bulletID": 41025001,
-          "value": true,
-          "canBeHandledOnRecover": true,
-          "lifeByOwnerV2": true
+          "bulletID": 41025001
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceVirus_Disable_MainInterface",
-          "canBeHandledOnRecover": true
+          "modifierName": "IceVirus_Disable_MainInterface"
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {

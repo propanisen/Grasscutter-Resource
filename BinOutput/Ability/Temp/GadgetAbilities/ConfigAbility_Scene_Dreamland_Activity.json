@@ -4992,559 +4992,436 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Near_Engine_Controller",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "SGV_Engine_Energy",
+          "modifierNameSteps": [
+            "ShrinkState",
+            "ExpandState"
+          ],
+          "valueSteps": [
+            -0.5,
+            49.5,
+            100.5
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Engine_BeingHit",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "NormalState"
         },
         {
-          "$type": "ShowProgressBarAction",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "show": true,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "RepairState"
         }
       ],
-      "abilitySpecials": {
-        "AvatarNum": 0
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_Boat_Engine_01",
+      "abilitySpecials": {
+        "AvatarNum": 0.0
+      },
       "modifiers": {
         "CalculateAvatarNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "Avatar_Num_Near_Engine",
-              "useLimitRange": true,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "topLimit": 4,
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
-                ]
+                ],
+                "topLimit": 4
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarNum",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "Avatar_Num_Near_Engine",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarNum"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ExpandState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "Shrink"
+              "intID": "Shrink",
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Part1_Alive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part1"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part1_Die": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part1"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part2_Alive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part2"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part2_Die": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part2"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part3_Alive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part3"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part3_Die": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part3"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part4_Alive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part4"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Part4_Die": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Part4"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "RepairState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShrinkState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "Shrink"
+              "intID": "Shrink",
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Engine_BeingHit": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "funcName": "SLC_Try_Hit_Engine",
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "funcName": "SLC_Try_Hit_Engine_By_Cloud_Net",
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "CloudNetAttack"
                   ]
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "funcName": "SLC_Try_Hit_Engine",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "funcName": "SLC_Try_Hit_Engine_By_Cloud_Net",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Exhibition_Repair_Time_1": {
-          "stacking": "Prolong",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
-              "paramNum": 1,
               "funcName": "SLC_Exhibition_Repair_Time",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Prolong",
+          "thinkInterval": 1.0
         },
         "UNIQUE_Near_Engine_Controller": {
-          "stacking": "Unique",
-          "thinkInterval": 1,
-          "onReconnect": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CalculateAvatarNum",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "globalValueKey": "SGV_Part_1_Alive",
               "modifierNameSteps": [
                 "Part1_Die",
                 "Part1_Alive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Part_1_Alive",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueKey": "SGV_Part_2_Alive",
               "modifierNameSteps": [
                 "Part2_Die",
                 "Part2_Alive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Part_2_Alive",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueKey": "SGV_Part_3_Alive",
               "modifierNameSteps": [
                 "Part3_Die",
                 "Part3_Alive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Part_3_Alive",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueKey": "SGV_Part_4_Alive",
               "modifierNameSteps": [
                 "Part4_Die",
                 "Part4_Alive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Part_4_Alive",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "CalculateAvatarNum"
+            }
+          ],
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "Avatar_Num_Near_Engine",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "ExecuteGadgetLua",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ExecuteGadgetLua"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "funcName": "SLC_Try_Recover_Engine",
                   "luaCallType": "FromGroup",
                   "param1": "AvatarNum",
-                  "paramNum": 1,
-                  "funcName": "SLC_Try_Recover_Engine",
-                  "canBeHandledOnRecover": true
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "paramNum": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "Avatar_Num_Near_Engine",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 1.0
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Avatar_Num_Near_Engine",
-          "useLimitRange": true,
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Near_Engine_Controller"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "Avatar_Num_Near_Engine",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Engine_BeingHit"
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            49.5,
-            100.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "ShrinkState",
-            "ExpandState"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_Engine_Energy"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NormalState"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RepairState",
-          "gadgetState": 201
+          "$type": "ShowProgressBarAction"
         }
       ],
       "onFieldEnter": [
         {
           "$type": "AddGlobalValue",
           "key": "Avatar_Num_Near_Engine",
+          "maxValue": 4.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 1.0
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "Avatar_Num_Near_Engine",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "AvatarNum"
         },
         {
           "$type": "AttachModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "Avatar_Num_Near_Engine",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": -1.0
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "Avatar_Num_Near_Engine",
+          "overrideMapKey": "AvatarNum"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
+          "target": "Target"
         }
       ]
     }
@@ -6177,195 +6054,150 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_On_Part_Controller",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "CompleteState",
+            "AlmostCompleteState",
+            "DamagedState"
+          ],
+          "valueSteps": [
+            0.99,
+            0.8
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_RAFT_PART",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "NormalState"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_INIT",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "RepairState"
         }
       ],
-      "abilitySpecials": {
-        "AvatarNum": 0,
-        "part_heal_ratio": 0.009999999776482582
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_Boat_Part_01",
+      "abilitySpecials": {
+        "AvatarNum": 0.0,
+        "part_heal_ratio": 0.01
+      },
       "modifiers": {
         "AlmostCompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CalculateAvatarNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "Avatar_Num_On_Part",
-              "useLimitRange": true,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "topLimit": 4,
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
-                ]
+                ],
+                "topLimit": 4
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarNum",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "Avatar_Num_On_Part",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarNum"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_CompleteEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_CompleteEffect"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -6373,127 +6205,73 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_06",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
@@ -6501,9 +6279,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -6511,481 +6286,349 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "RepairState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_05",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_CompleteEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_08",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "is_part_damaged",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Exhibition_Repair_Time_1": {
-          "stacking": "Prolong",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 1,
-              "paramNum": 1,
               "funcName": "SLC_Exhibition_Repair_Time",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 1.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Prolong",
+          "thinkInterval": 1.0
         },
         "UNIQUE_On_Part_Controller": {
-          "stacking": "Unique",
-          "thinkInterval": 0.5,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CalculateAvatarNum",
-              "canBeHandledOnRecover": true
+              "modifierName": "CalculateAvatarNum"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "logic": "Lesser",
-                  "HPRatio": 1
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "Avatar_Num_On_Part",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "ExecuteGadgetLua",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ExecuteGadgetLua"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "param2": "AvatarNum",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "param1": 1,
-                  "paramNum": 2,
                   "funcName": "SLC_Try_Recover_Part_Hp",
-                  "canBeHandledOnRecover": true
+                  "luaCallType": "FromGroup",
+                  "param1": 1.0,
+                  "param2": "AvatarNum",
+                  "param3": 0.0,
+                  "paramNum": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "hpRatio": 1.0,
+                  "logic": "Lesser",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "Avatar_Num_On_Part",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Avatar_Num_On_Part",
-          "useLimitRange": true,
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_On_Part_Controller"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "$type": "SetGlobalValue",
+          "key": "_IS_RAFT_PART",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToHPPercentMixin",
-          "valueSteps": [
-            0.9900000095367432,
-            0.800000011920929
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "CompleteState",
-            "AlmostCompleteState",
-            "DamagedState"
-          ]
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NormalState"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RepairState",
-          "gadgetState": 201
+          "$type": "SetGlobalValue",
+          "key": "_IS_INIT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ],
       "onFieldEnter": [
         {
           "$type": "AddGlobalValue",
           "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 1.0
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "AvatarNum"
         },
         {
           "$type": "AttachModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": -1.0
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "Avatar_Num_On_Part",
+          "overrideMapKey": "AvatarNum"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Exhibition_Repair_Time_1",
+          "target": "Target"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_On_Part_Controller",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "CompleteState",
+            "AlmostCompleteState",
+            "DamagedState"
+          ],
+          "valueSteps": [
+            0.99,
+            0.8
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_RAFT_PART",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "NormalState"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_INIT",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "RepairState"
         }
       ],
-      "abilitySpecials": {
-        "AvatarNum": 0,
-        "part_heal_ratio": 0.009999999776482582
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_Boat_Part_02",
+      "abilitySpecials": {
+        "AvatarNum": 0.0,
+        "part_heal_ratio": 0.01
+      },
       "modifiers": {
         "AlmostCompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CalculateAvatarNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "Avatar_Num_On_Part",
-              "useLimitRange": true,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "topLimit": 4,
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
-                ]
+                ],
+                "topLimit": 4
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarNum",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "Avatar_Num_On_Part",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarNum"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_CompleteEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_CompleteEffect"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -6993,127 +6636,73 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_06",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
@@ -7121,9 +6710,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -7131,481 +6717,349 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "RepairState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_05",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_CompleteEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_08",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "is_part_damaged",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Exhibition_Repair_Time_2": {
-          "stacking": "Prolong",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 2,
-              "paramNum": 1,
               "funcName": "SLC_Exhibition_Repair_Time",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 2.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Prolong",
+          "thinkInterval": 1.0
         },
         "UNIQUE_On_Part_Controller": {
-          "stacking": "Unique",
-          "thinkInterval": 0.5,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CalculateAvatarNum",
-              "canBeHandledOnRecover": true
+              "modifierName": "CalculateAvatarNum"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "logic": "Lesser",
-                  "HPRatio": 1
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "Avatar_Num_On_Part",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "ExecuteGadgetLua",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ExecuteGadgetLua"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "param2": "AvatarNum",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "param1": 2,
-                  "paramNum": 2,
                   "funcName": "SLC_Try_Recover_Part_Hp",
-                  "canBeHandledOnRecover": true
+                  "luaCallType": "FromGroup",
+                  "param1": 2.0,
+                  "param2": "AvatarNum",
+                  "param3": 0.0,
+                  "paramNum": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "hpRatio": 1.0,
+                  "logic": "Lesser",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "Avatar_Num_On_Part",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Avatar_Num_On_Part",
-          "useLimitRange": true,
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_On_Part_Controller"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "$type": "SetGlobalValue",
+          "key": "_IS_RAFT_PART",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Exhibition_Repair_Time_2",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToHPPercentMixin",
-          "valueSteps": [
-            0.9900000095367432,
-            0.800000011920929
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "CompleteState",
-            "AlmostCompleteState",
-            "DamagedState"
-          ]
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NormalState"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RepairState",
-          "gadgetState": 201
+          "$type": "SetGlobalValue",
+          "key": "_IS_INIT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ],
       "onFieldEnter": [
         {
           "$type": "AddGlobalValue",
           "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 1.0
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "AvatarNum"
         },
         {
           "$type": "AttachModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Exhibition_Repair_Time_2",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": -1.0
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "Avatar_Num_On_Part",
+          "overrideMapKey": "AvatarNum"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Exhibition_Repair_Time_2",
+          "target": "Target"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_On_Part_Controller",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "CompleteState",
+            "AlmostCompleteState",
+            "DamagedState"
+          ],
+          "valueSteps": [
+            0.99,
+            0.8
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_RAFT_PART",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "NormalState"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_INIT",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "RepairState"
         }
       ],
-      "abilitySpecials": {
-        "AvatarNum": 0,
-        "part_heal_ratio": 0.009999999776482582
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_Boat_Part_03",
+      "abilitySpecials": {
+        "AvatarNum": 0.0,
+        "part_heal_ratio": 0.01
+      },
       "modifiers": {
         "AlmostCompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CalculateAvatarNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "Avatar_Num_On_Part",
-              "useLimitRange": true,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "topLimit": 4,
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
-                ]
+                ],
+                "topLimit": 4
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarNum",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "Avatar_Num_On_Part",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarNum"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_CompleteEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_CompleteEffect"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -7613,127 +7067,73 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_06",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
@@ -7741,9 +7141,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -7751,481 +7148,349 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "RepairState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_05",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_CompleteEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_08",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "is_part_damaged",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Exhibition_Repair_Time_3": {
-          "stacking": "Prolong",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 3,
-              "paramNum": 1,
               "funcName": "SLC_Exhibition_Repair_Time",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 3.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Prolong",
+          "thinkInterval": 1.0
         },
         "UNIQUE_On_Part_Controller": {
-          "stacking": "Unique",
-          "thinkInterval": 0.5,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CalculateAvatarNum",
-              "canBeHandledOnRecover": true
+              "modifierName": "CalculateAvatarNum"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "logic": "Lesser",
-                  "HPRatio": 1
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "Avatar_Num_On_Part",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "ExecuteGadgetLua",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ExecuteGadgetLua"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "param2": "AvatarNum",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "param1": 3,
-                  "paramNum": 2,
                   "funcName": "SLC_Try_Recover_Part_Hp",
-                  "canBeHandledOnRecover": true
+                  "luaCallType": "FromGroup",
+                  "param1": 3.0,
+                  "param2": "AvatarNum",
+                  "param3": 0.0,
+                  "paramNum": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "hpRatio": 1.0,
+                  "logic": "Lesser",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "Avatar_Num_On_Part",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Avatar_Num_On_Part",
-          "useLimitRange": true,
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_On_Part_Controller"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "$type": "SetGlobalValue",
+          "key": "_IS_RAFT_PART",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Exhibition_Repair_Time_3",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToHPPercentMixin",
-          "valueSteps": [
-            0.9900000095367432,
-            0.800000011920929
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "CompleteState",
-            "AlmostCompleteState",
-            "DamagedState"
-          ]
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NormalState"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RepairState",
-          "gadgetState": 201
+          "$type": "SetGlobalValue",
+          "key": "_IS_INIT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ],
       "onFieldEnter": [
         {
           "$type": "AddGlobalValue",
           "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 1.0
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "AvatarNum"
         },
         {
           "$type": "AttachModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Exhibition_Repair_Time_3",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": -1.0
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "Avatar_Num_On_Part",
+          "overrideMapKey": "AvatarNum"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Exhibition_Repair_Time_3",
+          "target": "Target"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_On_Part_Controller",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "CompleteState",
+            "AlmostCompleteState",
+            "DamagedState"
+          ],
+          "valueSteps": [
+            0.99,
+            0.8
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_RAFT_PART",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "NormalState"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_IS_INIT",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "RepairState"
         }
       ],
-      "abilitySpecials": {
-        "AvatarNum": 0,
-        "part_heal_ratio": 0.009999999776482582
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_Boat_Part_04",
+      "abilitySpecials": {
+        "AvatarNum": 0.0,
+        "part_heal_ratio": 0.01
+      },
       "modifiers": {
         "AlmostCompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_SceneObj_CloudRaft_04",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CalculateAvatarNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "Avatar_Num_On_Part",
-              "useLimitRange": true,
+              "maxValue": 4.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "LKMPMCNIGCC",
-                "topLimit": 4,
+                "$type": "SelectTargetsByLCTrigger",
                 "campTargetType": "All",
                 "entityTypePriority": [
                   "Avatar"
-                ]
+                ],
+                "topLimit": 4
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
+              "useLimitRange": true
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarNum",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "Avatar_Num_On_Part",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarNum"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_CompleteEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_CompleteEffect"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CompleteState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "CompleteState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CompleteState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -8233,127 +7498,73 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_06",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DamagedState_Delay2",
-              "canBeHandledOnRecover": true
+              "modifierName": "DamagedState_Delay2"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DamagedState_Delay2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "CompletePart"
               ]
@@ -8361,9 +7572,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "DamagedPart"
               ]
@@ -8371,286 +7579,199 @@
             {
               "$type": "SetGlobalValue",
               "key": "is_part_damaged",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "RepairState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CloudRaft_05",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_CompleteEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "is_part_damaged",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_08",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_CloudRaft_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "is_part_damaged",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Exhibition_Repair_Time_4": {
-          "stacking": "Prolong",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
-              "param1": 4,
-              "paramNum": 1,
               "funcName": "SLC_Exhibition_Repair_Time",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 4.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Prolong",
+          "thinkInterval": 1.0
         },
         "UNIQUE_On_Part_Controller": {
-          "stacking": "Unique",
-          "thinkInterval": 0.5,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CalculateAvatarNum",
-              "canBeHandledOnRecover": true
+              "modifierName": "CalculateAvatarNum"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetHPRatio",
-                  "logic": "Lesser",
-                  "HPRatio": 1
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "Avatar_Num_On_Part",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "ExecuteGadgetLua",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ExecuteGadgetLua"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "param2": "AvatarNum",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "param1": 4,
-                  "paramNum": 2,
                   "funcName": "SLC_Try_Recover_Part_Hp",
-                  "canBeHandledOnRecover": true
+                  "luaCallType": "FromGroup",
+                  "param1": 4.0,
+                  "param2": "AvatarNum",
+                  "param3": 0.0,
+                  "paramNum": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetHPRatio",
+                  "hpRatio": 1.0,
+                  "logic": "Lesser",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "Avatar_Num_On_Part",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
+      "onAdded": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Avatar_Num_On_Part",
-          "useLimitRange": true,
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_On_Part_Controller"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "$type": "SetGlobalValue",
+          "key": "_IS_RAFT_PART",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Exhibition_Repair_Time_4",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToHPPercentMixin",
-          "valueSteps": [
-            0.9900000095367432,
-            0.800000011920929
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "CompleteState",
-            "AlmostCompleteState",
-            "DamagedState"
-          ]
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NormalState"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RepairState",
-          "gadgetState": 201
+          "$type": "SetGlobalValue",
+          "key": "_IS_INIT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ],
       "onFieldEnter": [
         {
           "$type": "AddGlobalValue",
           "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 1.0
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "AvatarNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "Avatar_Num_On_Part",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "AvatarNum"
         },
         {
           "$type": "AttachModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Exhibition_Repair_Time_4",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "Avatar_Num_On_Part",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": -1.0
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "Avatar_Num_On_Part",
+          "overrideMapKey": "AvatarNum"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Exhibition_Repair_Time_4",
+          "target": "Target"
         }
       ]
     }

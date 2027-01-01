@@ -3146,506 +3146,340 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Tornado_Eff",
+          "stateIDs": [
+            "Mona_StarChart",
+            "Mona_StarChart_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "isGhost",
+          "stateIDs": [
+            "Mona_StarChart"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Mona_StarChart_HideWeapon",
+          "stateIDs": [
+            "Mona_StarChart"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "invincible",
+          "stateIDs": [
+            "Mona_StarChart"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "camera",
+          "stateIDs": [
+            "Mona_StarChart",
+            "Mona_StarChart_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "camera_extra",
+          "stateIDs": [
+            "Mona_StarChart"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "SetEmission",
+          "normalizeEnd": 0.95,
+          "normalizeStart": 0.16,
+          "stateID": "Mona_StarChart"
+        }
+      ],
       "abilityName": "Avatar_Mona_StarChart_Camera",
       "modifiers": {
         "Mona_StarChart_HideWeapon": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "visible": true,
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "sheathPoint"
               ],
-              "canBeHandledOnRecover": true
+              "visible": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SetEmission": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 15,
+              "$type": "SetEmissionScaler",
+              "duration": 0.3,
               "materialType": "Weapon",
-              "duHPRation": 0.30000001192092896,
-              "canBeHandledOnRecover": true
+              "value": 15.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.6,
               "materialType": "Weapon",
-              "duHPRation": 0.6000000238418579,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Tornado_Eff": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 360,
-                    "height": 2,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 0.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackBox",
-                    "size": {
-                      "x": 20.200000762939453,
-                      "z": 5,
-                      "y": 5
-                    },
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 8.8100004196167,
-                        "z": -5.260000228881836,
-                        "y": -5.730000019073486
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "$type": "ConfigDirectionByEntity",
-                        "maxAngle": 180,
-                        "angleOffset": {
-                          "x": 20.299999237060547,
-                          "y": -50
-                        }
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_Girl_Catalyst_Mona_StarChart_Self_BS_Thirdparty",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_Girl_Catalyst_Mona_StarChart_Self_BS",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "All",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR2",
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "forceType": "WindZoneType",
+              "attenuation": 0.0,
+              "innerRadius": 0.0,
+              "modifierName": "",
               "predicates": [
                 {
                   "$type": "ByTargetWeight",
-                  "target": "Target",
                   "logic": "LesserOrEqual",
-                  "weight": 100
+                  "weight": 100.0
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ],
                   "reject": true
                 }
               ],
-              "strength": -2,
-              "OCHPMJCHEIE": 100
+              "shapeName": "CircleR2",
+              "strength": -2.0,
+              "targetType": "All"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "camera": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Avatar_Girl_Catalyst_Mona_StarChart_Self_BS_Thirdparty",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Avatar_Girl_Catalyst_Mona_StarChart_Self_BS",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.5,
+                        "z": 0.0
+                      }
+                    },
+                    "height": 2.0,
+                    "radius": 1.0,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackBox",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "direction": {
+                        "$type": "ConfigDirectionByEntity",
+                        "angleOffset": {
+                          "x": 0.0,
+                          "y": 20.3,
+                          "z": -50.0
+                        }
+                      },
+                      "offset": {
+                        "x": -5.26,
+                        "y": 8.81,
+                        "z": -5.73
+                      }
+                    },
+                    "size": {
+                      "x": 5.0,
+                      "y": 20.2,
+                      "z": 5.0
+                    },
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "camera": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.6000000238418579,
+              "duration": 2.5,
+              "transDuration": 0.6,
               "type": "Skill",
-              "duHPRation": 2.5,
               "weatherPattern": "Weather_Mona_StarChart"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ControlEmotion",
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
+            }
+          ],
+          "onAvatarOut": [
+            {
+              "$type": "SetEmissionScaler",
+              "duration": 0.3,
+              "materialType": "Weapon",
+              "value": -1.0
+            },
+            {
+              "$type": "AvatarCameraParam",
+              "cameraParam": {
+                "forceRadius": 4.3
+              }
+            },
+            {
+              "$type": "ControlEmotion",
+              "doOffStage": true
+            },
+            {
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": true
             }
           ],
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.3,
               "materialType": "Weapon",
-              "duHPRation": 0.30000001192092896,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             },
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "onAvatarOut": [
-            {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
-              "materialType": "Weapon",
-              "duHPRation": 0.30000001192092896,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 4.300000190734863
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "$type": "AvatarExitCameraShot"
             }
           ]
         },
         "camera_extra": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 4.300000190734863
-              },
-              "canBeHandledOnRecover": true
+                "forceRadius": 4.3,
+                "shouldKeepForceRadius": true
+              }
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "invincible": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "Invincible"
         },
         "isGhost": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
-          "$type": "AvatarExitCameraShot",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AvatarExitCameraShot"
         },
         {
           "$type": "AvatarEnterCameraShot",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "cameraMoveCfgPath": "Camera_Mona_StarChart",
-          "enable": true,
           "predicates": [
             {
               "$type": "ByAttackNotHitScene",
-              "target": "Target",
               "attackPattern": {
                 "$type": "ConfigAttackCircle",
-                "fanAngle": 30,
-                "height": 0.20000000298023224,
                 "born": {
                   "$type": "ConfigBornBySelf",
                   "offset": {
-                    "x": 1.2000000476837158
-                  },
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                },
-                "MPNIJNGFBIH": {
-                  "INOCAOHPEBB": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
+                    "x": 0.0,
+                    "y": 1.2,
+                    "z": 0.0
                   }
                 },
-                "triggerType": "TriggerNoRepeat",
-                "radius": 0.800000011920929,
-                "massiveAttackRatio": 1
+                "fanAngle": 30.0,
+                "height": 0.2,
+                "radius": 0.8,
+                "triggerType": "TriggerNoRepeat"
               }
             }
-          ],
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart",
-            "Mona_StarChart_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Tornado_Eff",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "isGhost",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Mona_StarChart_HideWeapon",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "invincible",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart",
-            "Mona_StarChart_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "camera",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Mona_StarChart"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "camera_extra",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Mona_StarChart",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "SetEmission",
-          "normalizeStart": 0.1599999964237213,
-          "normalizeEnd": 0.949999988079071,
-          "value": -1
+          ]
         }
       ]
     }

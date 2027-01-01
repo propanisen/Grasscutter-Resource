@@ -4,6 +4,7 @@
 Usage: tools/list_unlisted_groups.py SCENE [SCENE ...]
 A group that a quest puts up or takes down as a dynamic group only loads for that quest. Doors are left out:
 nothing opens them, so they would block the way.
+So are groups numbered for another scene: animals of the open world whose places are not in the room.
 """
 import json
 import pathlib
@@ -33,7 +34,8 @@ def dynamic_groups():
 
 def door_ids():
     gadgets = json.loads((ROOT / "ExcelBinOutput/GadgetExcelConfigData.json").read_text("utf-8"))
-    return {str(g["id"]) for g in gadgets if "door" in g.get("jsonName", "").lower()}
+    return {str(g["id"]) for g in gadgets if "door" in g.get("jsonName", "").lower()
+            and "Racing" not in g["jsonName"]}
 
 
 def main():
@@ -50,6 +52,8 @@ def main():
         rows = {}
         for path in sorted(folder.glob(f"scene{scene}_group*.lua")):
             group = re.search(r"group(\d+)", path.name)[1]
+            if not group.startswith(f"2{int(scene):05d}"):
+                continue
             script = path.read_text("utf-8")
             pos = POS.search(script)
             if group not in dynamic and doors & set(re.findall(r"gadget_id\s*=\s*(\d+)", script)):

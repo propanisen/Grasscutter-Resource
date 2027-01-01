@@ -1,0 +1,888 @@
+[
+  {
+    "Default": {
+      "abilityName": "DynamicAbility_HPBoss_SpaceStage_Camera_Team",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "SpaceStage_Camera_Delay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_SpaceStage_Camera"
+            }
+          ],
+          "thinkInterval": 1.4
+        },
+        "SpaceStage_Camera_FadeOut": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.35,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "FFAECJLPHCG",
+                "AEGJNKINOHE": 0.01,
+                "EGJIBFONPLM": 1.0,
+                "HPPPMENMFOF": {
+                  "$type": "GBFJPBALDMO",
+                  "FIBHEBFPGGD": {
+                    "x": 1794.569,
+                    "y": 226.151,
+                    "z": -12321.51
+                  },
+                  "FLGOMJAKNFJ": {
+                    "y": -0.99999887,
+                    "z": 0.001500983
+                  }
+                },
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "BossAdjust"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "SpaceStage_Camera_Reconnect_Helper": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_SpaceStage_Camera"
+            }
+          ]
+        },
+        "UNIQUE_SpaceStage_Camera": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "FFAECJLPHCG",
+                "AEGJNKINOHE": 0.25,
+                "EGJIBFONPLM": 1.0,
+                "HPPPMENMFOF": {
+                  "$type": "GBFJPBALDMO",
+                  "FIBHEBFPGGD": {
+                    "x": 1794.569,
+                    "y": 226.151,
+                    "z": -12321.51
+                  },
+                  "FLGOMJAKNFJ": {
+                    "y": -0.99999887,
+                    "z": 0.001500983
+                  }
+                },
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "BossAdjust"
+              ]
+            },
+            {
+              "$type": "TailListenerToMainCameraMixin"
+            }
+          ],
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "SpaceStage_Camera_FadeOut"
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SpaceStage_Camera_Delay"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SpaceStage_Camera_Reconnect_Helper"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_SpaceStage_Camera"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "SGV_Probe_Index"
+      ],
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_SpaceStageOrb_Probe",
+      "modifiers": {
+        "Check_CameraView": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "funcName": "SLC_HeavenlyPrinciples_ProbeMoonOrbSuccess",
+              "luaCallType": "FromGroup",
+              "param1": "SGV_Probe_Index",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1,
+              "predicates": [
+                {
+                  "$type": "GICMKEIGKGN",
+                  "target": "Self"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Check_CameraView"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "DynamicAbility_HPBoss_DualOceanCurrent_SoundControls_Team",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Avatar_Limbo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "Limbo"
+        },
+        "Init_SoundGadgets": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_01",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_01"
+                  },
+                  "target": "CurLocalAvatar",
+                  "targetKey": "_Follow_Target"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Sound_Type",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_01"
+                  },
+                  "value": 0.0
+                }
+              ],
+              "campID": 1001,
+              "gadgetID": 73193042
+            },
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_02",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_02"
+                  },
+                  "target": "CurLocalAvatar",
+                  "targetKey": "_Follow_Target"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Sound_Type",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_02"
+                  },
+                  "value": 1.0
+                }
+              ],
+              "campID": 1001,
+              "gadgetID": 73193043
+            },
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_03",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_03"
+                  },
+                  "target": "CurLocalAvatar",
+                  "targetKey": "_Follow_Target"
+                }
+              ],
+              "gadgetID": 73193044
+            },
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_04",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_04"
+                  },
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "HJDLLKDKMGA": "Team",
+                    "targetKey": "_Control_Curve_Follow"
+                  },
+                  "targetKey": "_Follow_Target"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Sound_Type",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_04"
+                  },
+                  "value": 1.0
+                }
+              ],
+              "campID": 1001,
+              "gadgetID": 73193042
+            },
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_05",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_05"
+                  },
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "HJDLLKDKMGA": "Team",
+                    "targetKey": "_Control_Curve_Follow"
+                  },
+                  "targetKey": "_Follow_Target"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Sound_Type",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_05"
+                  },
+                  "value": 2.0
+                }
+              ],
+              "campID": 1001,
+              "gadgetID": 73193043
+            },
+            {
+              "$type": "PlayerChildGadgetHelperMixin",
+              "BEOCBOIMAOH": "_Avatar_Sound_Objs_06",
+              "DOPIDEPEHDN": "",
+              "JGGKMEGIMIO": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "LDADGAIOGGJ": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_Avatar_Sound_Objs_06"
+                  },
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "HJDLLKDKMGA": "Team",
+                    "targetKey": "_Control_Curve_Follow"
+                  },
+                  "targetKey": "_Follow_Target"
+                }
+              ],
+              "gadgetID": 73193044
+            },
+            {
+              "$type": "TailListenerToMainCameraMixin",
+              "KIKDCNABLPB": {
+                "x": 500.0
+              }
+            }
+          ],
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_01"
+              },
+              "target": "CurLocalAvatar",
+              "targetKey": "_Follow_Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_02"
+              },
+              "target": "CurLocalAvatar",
+              "targetKey": "_Follow_Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_03"
+              },
+              "target": "CurLocalAvatar",
+              "targetKey": "_Follow_Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_04"
+              },
+              "otherTargets": {
+                "$type": "IJIALHOBAAE",
+                "HJDLLKDKMGA": "Team",
+                "targetKey": "_Control_Curve_Follow"
+              },
+              "targetKey": "_Follow_Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_05"
+              },
+              "otherTargets": {
+                "$type": "IJIALHOBAAE",
+                "HJDLLKDKMGA": "Team",
+                "targetKey": "_Control_Curve_Follow"
+              },
+              "targetKey": "_Follow_Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "LDADGAIOGGJ": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_Avatar_Sound_Objs_06"
+              },
+              "otherTargets": {
+                "$type": "IJIALHOBAAE",
+                "HJDLLKDKMGA": "Team",
+                "targetKey": "_Control_Curve_Follow"
+              },
+              "targetKey": "_Follow_Target"
+            }
+          ],
+          "thinkInterval": 0.5
+        },
+        "OceanCurrent_Limbo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "Avatar_Limbo"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Init_SoundGadgets"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "OceanCurrent_Limbo"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_MetatronOCSound_Trigger"
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_Quest_Shooting_MonsterGoal",
+      "onFieldEnter": [
+        {
+          "$type": "DebugLog",
+          "content": "[主线兽潮] - 检测到怪物攻入"
+        },
+        {
+          "$type": "TriggerAudioV2",
+          "AACNIJNDHPI": "v7_3_Audio_MuOuDefense_Creature_Enter"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "SceneObj_Quest_V7_3_BombBox_EnvDamage",
+      "abilitySpecials": {
+        "Damage_Ratio": 0.0,
+        "LevelEntity_SystemValue": 0.0
+      },
+      "modifiers": {
+        "BombBoxLoop": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 1.0,
+          "elementType": "Wood",
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "BombBoxLoop",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHitDamage",
+                      "damage": 0.0,
+                      "logic": "Equal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "onCrash": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "BombBoxLoop"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetSystemValueToOverrideMap",
+              "KKFCNNHEPEL": -1.0,
+              "key": "LevelEntity_SystemValue",
+              "type": "ElementLevelCo"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_BombBarrel_01_Explode_MonsterTide",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireAISoundEvent"
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "CEAMICLIFNE": 1.0,
+                    "DIEKDGNBHLH": 0.0,
+                    "damageExtra": [
+                      "LevelEntity_SystemValue",
+                      "Damage_Ratio",
+                      "MUL"
+                    ],
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Fire",
+                    "enBreak": 9999999.0,
+                    "strikeType": "Blunt",
+                    "trueDamage": true
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeRange": 0.36,
+                    "shakeTime": 0.36
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV6",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.5,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "ignoreMassive": true,
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "AllExceptSelf"
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Fire",
+                    "enBreak": 0.0,
+                    "strikeType": "Blunt"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": ""
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "useRotation": true
+                  },
+                  "radius": 2.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "All"
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                73193040
+              ]
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BombBoxLoop"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_MonsterChessPve_BindTrap_EmptyDamage_01",
+      "abilitySpecials": {
+        "BindTrap_DamageExtra": 2667.0
+      },
+      "modifiers": {
+        "BindTrap_Lifetime": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                73220137
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "BindTrap_WaitDisappearEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "AIIHGIPLJNE": true,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "UNIQUE_BindTrap_Trap"
+                    },
+                    {
+                      "$type": "RemoveModifier",
+                      "modifierName": "BindTrap_WaitDisappearEnd"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_DisappearState_MonsterChessPve",
+                      "target": "Self",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByEntityIsAlive",
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ],
+              "globalValueKey": "GV_DisappearState_MonsterChessPve"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_BindTrap_Trap"
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "BindTrap_WaitDisappearEnd"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_DisappearState_MonsterChessPve",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_BindTrap_Trap": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "RigidBodyFreezeMixin"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DamageByAttackValue",
+              "attackInfo": {
+                "attackProperty": {
+                  "DIEKDGNBHLH": 0.0,
+                  "damageExtra": "BindTrap_DamageExtra",
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 0.0,
+                  "strikeType": "Default"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV1",
+                  "onHitEffectName": "default"
+                }
+              }
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_TowerTrap_01_Confined",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "UNIQUE_BindTrap_Trap"
+            }
+          ],
+          "properties": {
+            "Animator_MoveSpeedRatio": -1.0,
+            "Animator_OverallSpeedRatioMultiplied": 0.0
+          },
+          "state": "ElementDeadTime"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BindTrap_Lifetime"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BindTrap_WaitDisappearEnd",
+          "target": "Owner"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "BindTrap_WaitDisappearEnd",
+          "target": "Owner"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_MonsterChessPve_Defense_EmptyDamage_01",
+      "abilitySpecials": {
+        "DefenseCore_DamageExtra": 100.0
+      },
+      "modifiers": {
+        "DefenseCore_Damage": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "PredicatedBySelectTarget",
+              "EHPLPPELMLJ": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster",
+                    "Partner"
+                  ]
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "shapeName": "CircleR450",
+                "sizeRatio": 1.0,
+                "topLimit": 50
+              },
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "DefenseCore_Debuff",
+                  "target": "Target"
+                },
+                {
+                  "$type": "DamageByAttackValue",
+                  "attackInfo": {
+                    "attackProperty": {
+                      "DIEKDGNBHLH": 0.0,
+                      "damageExtra": "DefenseCore_DamageExtra",
+                      "damagePercentage": 0.0,
+                      "damagePercentageRatio": 0.0,
+                      "elementDurability": 0.0,
+                      "strikeType": "Default"
+                    },
+                    "attackTag": "",
+                    "attenuationGroup": "default",
+                    "attenuationTag": "",
+                    "hitPattern": {
+                      "FOGPDBKAEMP": "",
+                      "hitHaltTimeScale": 0.05,
+                      "hitImpulseType": "LV1",
+                      "onHitEffectName": "default"
+                    }
+                  },
+                  "target": "Target"
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                73220136
+              ]
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "DefenseCore_Debuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "MonsterChessPVEChangeLevel",
+              "CHOJHOONGNM": -10.0,
+              "CIJMCFFOKGO": true
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DefenseCore_Damage"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "TailListenerToContextEntitySphereDistanceMixin",
+          "DDGNNKNDGNI": "",
+          "ECDKGDLFJAE": 10.0,
+          "KNAKBIECIEP": 60.0
+        }
+      ],
+      "abilityName": "SceneObj_Level_Property_Ani_Prop_MonsterChessPve_AudioListener_01"
+    }
+  }
+]

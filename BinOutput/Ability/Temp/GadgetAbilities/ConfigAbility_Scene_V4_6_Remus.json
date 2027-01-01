@@ -1,764 +1,622 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_T_ACTIVE_COPY",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckOpenState",
-          "predicates": [
-            {
-              "$type": "ByHostOrGuest",
-              "target": "Target",
-              "isHost": true
-            }
-          ],
-          "canBeHandledOnRecover": true
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "AvatarHaloHandler"
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "SceneAbility_4_6_RemusMusic",
+      "isDynamicAbility": true,
       "modifiers": {
         "4_6_Music_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_RemusMagic_Idle_Symbol",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AvatarHaloHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "modifierNameSteps": [
+                "UNIQUE_RemusMusic_HoldEff"
+              ],
+              "valueSteps": [
+                0.5,
+                2.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_4_6_RemusMusic_Avatar_HasHoldEffect",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "CurTeamAvatars",
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_ACTIVE",
-              "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "IS_REMUS_T_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                0.5,
-                2.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "UNIQUE_RemusMusic_HoldEff"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_4_6_RemusMusic_Avatar_HasHoldEffect"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "CheckForRemusMusicGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CheckOnceRemusMusicGadget",
-              "canBeHandledOnRecover": true
+              "modifierName": "CheckOnceRemusMusicGadget"
             }
           ],
-          "thinkInterval": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CheckOnceRemusMusicGadget",
-              "canBeHandledOnRecover": true
+              "modifierName": "CheckOnceRemusMusicGadget"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.2
         },
         "CheckOnceRemusMusicGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "_ABILITY_RemusMusic_GadgetCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
-                "$type": "DBPHPMIHBCO",
+                "$type": "SelectTargetsByTag",
                 "tag": "WB46"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 10,
+                  "CIHKOBPDEJF": "Top",
+                  "LMEABIEHPJG": "",
                   "compareType": "XYZ",
                   "logic": "LesserOrEqual",
-                  "NJICAELBCCB": "Top"
+                  "value": 10.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_RemusMusic_GadgetCount",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 8,
-                      "compareType": "XYZ",
-                      "NJICAELBCCB": "Top"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "otherTargets": {
-                    "$type": "DBPHPMIHBCO",
-                    "sortType": "Nearest",
-                    "topLimit": 1,
-                    "tag": "WB46"
-                  },
                   "failActions": [
                     {
                       "$type": "Predicated",
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetPositionToSelfPosition",
-                          "target": "Target",
-                          "value": 6,
-                          "compareType": "XYZ",
-                          "logic": "LesserOrEqual",
-                          "NJICAELBCCB": "Top"
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "otherTargets": {
-                        "$type": "DBPHPMIHBCO",
+                        "$type": "SelectTargetsByTag",
                         "sortType": "Nearest",
-                        "topLimit": 1,
-                        "tag": "WB46"
+                        "tag": "WB46",
+                        "topLimit": 1
                       },
                       "successActions": [
                         {
                           "$type": "SetGlobalValueV2",
                           "key": "IS_REMUS_E_HIGH",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
                           "target": "Team",
-                          "value": 1,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "canBeHandledOnRecover": true
+                          "value": 1.0
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetPositionToSelfPosition",
+                          "CIHKOBPDEJF": "Top",
+                          "LMEABIEHPJG": "",
+                          "compareType": "XYZ",
+                          "logic": "LesserOrEqual",
+                          "value": 6.0
+                        }
+                      ]
                     }
                   ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByTag",
+                    "sortType": "Nearest",
+                    "tag": "WB46",
+                    "topLimit": 1
+                  },
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
                       "key": "IS_REMUS_E_HIGH",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "Top",
+                      "LMEABIEHPJG": "",
+                      "compareType": "XYZ",
+                      "value": 8.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "IS_REMUS_E_HIGH",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_RemusMusic_GadgetCount",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "CheckOpenState": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_E_ACTIVE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToOpenStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "FAFAEGDHAEI": [
-                "Blank"
-              ],
-              "NOOFAHKNMGB": [
+              "ECMCLKAFLPE": "OPEN_STATE_SCENEREMUS_MUSICMECH",
+              "FBCCIAMDFBD": [
                 "UNIQUE_TEAM_TBUTTON_MANAGER"
               ],
-              "OFJCOLHGPOJ": "OPEN_STATE_SCENEREMUS_MUSICMECH"
+              "HEKOOMEEBDM": [
+                "Blank"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_REMUS_E_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
         },
         "REMUS_EB_HIGH_TEAM": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_08",
-              "canBeHandledOnRecover": true
+              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_08"
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_UI_Button_46_Click"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Refresh_ESkill_ForDivingStateChange": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "srcKey": "IS_REMUS_T_ACTIVE",
               "dstKey": "IS_REMUS_T_ACTIVE_COPY",
-              "canBeHandledOnRecover": true
+              "dstTarget": "Self",
+              "srcKey": "IS_REMUS_T_ACTIVE",
+              "srcTarget": "Self"
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_T_ACTIVE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "srcKey": "IS_REMUS_T_ACTIVE_COPY",
               "dstKey": "IS_REMUS_T_ACTIVE",
-              "canBeHandledOnRecover": true
+              "dstTarget": "Self",
+              "srcKey": "IS_REMUS_T_ACTIVE_COPY",
+              "srcTarget": "Self"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ResetTButton": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "SceneAbility_4_6_RemusMusic",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "SceneAbility_4_6_RemusMusic"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "T_Button_ACTIVE": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "DJODCPCBDNE": true,
-                "PHGMKDCPOJO": 20089
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "BABJNIGNIBC": false,
+                "NOKNNCAIFNI": false,
+                "skillId": 20089
               }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "T_Button_Active": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_E_ACTIVE",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_HILIGHT",
-              "target": "Team",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20089
+              "LEHNJIFHLOH": 20089,
+              "priority": "Auto"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "T_Button_Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "T_Button_Deactive": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_E_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_T_HILIGHT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 2.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "T_Button_Blank": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "T_Button_Deactive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WidgetDisableMixin",
-              "actorIceSubHurtDelta": -1,
-              "GMPGCOJICLI": true,
-              "ICHIPOOLHCA": true
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
             },
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20090
+              "LEHNJIFHLOH": 20090,
+              "priority": "Auto"
             },
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "4_6_Music_Eff"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_REMUS_E_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_REMUS_T_HILIGHT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
+            }
+          ]
         },
         "T_Button_Default": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "T_Button_HIDE": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "PHGMKDCPOJO": 20090
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "BABJNIGNIBC": false,
+                "NOKNNCAIFNI": false,
+                "PJFKGAILKAH": false,
+                "skillId": 20090
               }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "T_Button_HIGHLIGHT": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "skillId": 20089
+              }
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_UI_Button_46_Click"
                 }
-              },
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "BMPOOIHCINL": true,
-                "DJODCPCBDNE": true,
-                "OODOMJBBIEB": true,
-                "PHGMKDCPOJO": 20089
               }
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "T_Button_NONE": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_E_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "T_Button_ToActive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_T_ACTIVE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "ByIsCombat",
-                      "target": "Target"
+                      "$type": "ByIsCombat"
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_4_6_SwitchSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20081,
-              "skillIndex": 1,
-              "IINDKNBKEFO": true,
+              "LOICKPHGNCK": true,
+              "MDKIPDPIBFE": 200,
               "priority": "Playmode",
-              "LHOCMGEHNHI": 200
+              "skillID": 20081,
+              "skillIndex": 1
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_4_6_SwitchSkill_UW": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20086,
-              "skillIndex": 1,
-              "IINDKNBKEFO": true,
+              "LOICKPHGNCK": true,
+              "MDKIPDPIBFE": 200,
+              "PNKJBANHMLO": true,
               "priority": "Playmode",
-              "LHOCMGEHNHI": 200,
-              "MPIKIJDMPDB": true
+              "skillID": 20086,
+              "skillIndex": 1
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Avatar_ESkill_Switch": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CheckForRemusMusicGadget",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_ABILITY_Diving_InDive_Mark",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_4_6_SwitchSkill",
                 "UNIQUE_4_6_SwitchSkill_UW"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Diving_InDive_Mark",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                99.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "IS_REMUS_E_HIGH",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "REMUS_EB_HIGH_TEAM"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "IS_REMUS_E_HIGH",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                99.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "CheckForRemusMusicGadget"
+            }
+          ]
         },
         "UNIQUE_RemusMusic_HoldEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_RemusMagic_Atk_01_Loop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_TEAM_TBUTTON_MANAGER": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_REMUS_T_ACTIVE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5,
-                2.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "IS_REMUS_T_ACTIVE",
               "modifierNameSteps": [
                 "T_Button_NONE",
                 "T_Button_Active",
                 "T_Button_Deactive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "IS_REMUS_T_ACTIVE"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5,
-                2.5,
-                3.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+                2.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "IS_REMUS_T_HILIGHT",
               "modifierNameSteps": [
                 "T_Button_Default",
                 "T_Button_HIDE",
                 "T_Button_ACTIVE",
                 "T_Button_HIGHLIGHT"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "IS_REMUS_T_HILIGHT"
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "modifierNameSteps": [
-                "UNIQUE_Team_ESkill_Handler"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "IS_REMUS_E_ACTIVE",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5,
                 2.5,
-                3.5,
-                4.5,
-                5.5
+                3.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "IS_REMUS_E_ACTIVE",
+              "globalValueTarget": "Team",
+              "modifierNameSteps": [
+                "UNIQUE_Team_ESkill_Handler"
               ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_ABILITY_WhiteBox_Dive_Team",
               "modifierNameSteps": [
                 "T_Button_Blank",
                 "T_Button_ToActive",
@@ -767,201 +625,190 @@
                 "T_Button_ToActive",
                 "T_Button_ToActive"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_WhiteBox_Dive_Team"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5
+              ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Refresh_ESkill_ForDivingStateChange",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Refresh_ESkill_ForDivingStateChange"
                 }
               ],
               "globalValueKey": "_ABILITY_Diving_InDive_Mark"
             },
             {
               "$type": "AvatarCombatMixin",
-              "onExitCombat": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "IS_REMUS_T_ACTIVE",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
               "onEnterCombat": [
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "IS_REMUS_T_ACTIVE",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
-              "actorIceSubHurtDelta": -1
+              "onExitCombat": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "IS_REMUS_T_ACTIVE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_REMUS_T_ACTIVE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
         },
         "UNIQUE_Team_ESkill_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "UNIQUE_Avatar_ESkill_Switch"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Team_ESkill_Recover": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "IS_REMUS_E_ACTIVE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": 1.0
                 }
               ],
               "globalValueKey": "IS_REMUS_E_ACTIVE"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "onRemoved": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_T_ACTIVE",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_REMUS_E_ACTIVE",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByHasModifier",
-              "target": "Target",
-              "modifierName": "T_Button_Active"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "failActions": [
             {
-              "$type": "SetExtraAbilityState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "SetExtraAbilityState"
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "IS_REMUS_T_ACTIVE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
           "successActions": [
             {
-              "$type": "SetExtraAbilityState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "SetExtraAbilityState"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "KIJKGDMOAJG",
-                  "target": "Target",
-                  "skillIndex": 1,
-                  "priority": "Playmode",
-                  "LHOCMGEHNHI": 200
-                }
-              ],
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "IS_REMUS_T_ACTIVE",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "ShowReminder",
-                  "id": 404434,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "id": 404434
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "IS_REMUS_T_ACTIVE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "value": 2,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar",
+              "targetPredicates": [
+                {
+                  "$type": "LKBEMPGBDIG",
+                  "MDKIPDPIBFE": 200,
+                  "priority": "Playmode",
+                  "skillIndex": 1
+                }
+              ]
             }
           ],
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByHasModifier",
+              "modifierName": "T_Button_Active"
+            }
+          ]
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "CurLocalAvatarMixinV2",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "AvatarHaloHandler"
+          "$type": "SetGlobalValueV2",
+          "key": "IS_REMUS_T_ACTIVE_COPY",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckOpenState",
+          "predicates": [
+            {
+              "$type": "ByHostOrGuest",
+              "isHost": true
+            }
+          ]
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "IS_REMUS_T_ACTIVE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "IS_REMUS_E_ACTIVE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

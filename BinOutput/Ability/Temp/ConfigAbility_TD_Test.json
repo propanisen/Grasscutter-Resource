@@ -1350,5 +1350,65 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "Ability_TD_Test_Targetting_HostTeam",
+      "modifiers": {
+        "Modifier_TD_Test_Targetting_HostTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "onModifierAdded --> Set AbilityTargetting_HostTeam to 1"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "AbilityTargetting_HostTeam",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "HostTeam",
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "DebugLog",
+              "content": "onModifierRemoved --> Set AbilityTargetting_HostTeam to 0"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "AbilityTargetting_HostTeam",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "HostTeam",
+              "value": 0.0
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "DebugLog",
+          "content": "onAbilityStart --> Set AbilityTargetting_HostTeam to 2"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "AbilityTargetting_HostTeam",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "HostTeam",
+          "value": 2.0
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Modifier_TD_Test_Targetting_HostTeam"
+        }
+      ]
+    }
   }
 ]

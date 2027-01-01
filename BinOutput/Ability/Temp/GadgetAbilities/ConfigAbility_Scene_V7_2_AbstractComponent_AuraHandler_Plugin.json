@@ -89,90 +89,72 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "NearestStableFaerieFireCache_Scanner",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "AbstractComponent_AuraHandler_Plugin_NearestStableFaerieFireCache",
       "modifiers": {
         "NearestStableFaerieFireCache_Scanner": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueListChangeMixin",
+              "AIIHGIPLJNE": true,
+              "HJPAEKAEFOL": [
+                "_HasCarryingFaerieFire",
+                "_HasStableFaerieFire",
+                "_HasCrystalfly"
+              ],
+              "actions": [
+                {
+                  "$type": "TriggerThinkInterval"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onThinkInterval": [
             {
               "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "FHADNGDMJND": [
+              "EHPLPPELMLJ": [
                 {
                   "$type": "FNGLPHOJLLM",
-                  "target": "Target",
-                  "JOCPBNBKLJI": "Target"
+                  "OEONLAOMADG": "Target"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_ForceDisableState",
+                  "value": 0.0
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "DBPHPMIHBCO",
-                "topLimit": 1,
+              "LGHCGDIEKGC": {
+                "$type": "SelectTargetsByTag",
                 "sortType": "Nearest",
-                "tag": "_IsAuraSource_StableFaerieFire"
+                "tag": "_IsAuraSource_StableFaerieFire",
+                "topLimit": 1
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "SetTargetToTargetKey",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Target",
-                  "targetKey": "_HasStableFaerieFire_SourceEntity",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "target": "Target",
+                  "targetKey": "_HasStableFaerieFire_SourceEntity"
                 }
               ]
             }
           ],
-          "thinkInterval": 0.20000000298023224,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "JEGMMGHBFCJ",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "actions": [
-                {
-                  "$type": "TriggerThinkInterval",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                }
-              ],
-              "HPFCGICMFMF": [
-                "_HasCarryingFaerieFire",
-                "_HasStableFaerieFire",
-                "_HasCrystalfly"
-              ]
-            }
-          ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.2
         }
       },
-      "abilityName": "AbstractComponent_AuraHandler_Plugin_NearestStableFaerieFireCache",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "NearestStableFaerieFireCache_Scanner"
+        }
+      ]
     }
   },
   {

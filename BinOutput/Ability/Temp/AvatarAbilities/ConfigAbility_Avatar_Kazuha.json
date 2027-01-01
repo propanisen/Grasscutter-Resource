@@ -3189,250 +3189,225 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kazuha_Reconnect",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_Initialize",
+          "stateIDs": [
+            "Kazuha_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_Camera_Handler",
+          "stateIDs": [
+            "Kazuha_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_EmotionControl",
+          "stateIDs": [
+            "Kazuha_ElementalBurst",
+            "Kazuha_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_Camera_PushTarget",
+          "normalizeEnd": 0.6,
+          "stateID": "Kazuha_ElementalBurst"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_WeatherChange",
+          "stateIDs": [
+            "Kazuha_ElementalBurst",
+            "Kazuha_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_Invincible",
+          "stateIDs": [
+            "Kazuha_ElementalBurst",
+            "Kazuha_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_WeaponEffect",
+          "stateIDs": [
+            "Kazuha_ElementalBurst",
+            "Kazuha_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Kazuha_ElementalBurst_WeaponEmssion",
+          "stateID": "Kazuha_ElementalBurst"
         }
       ],
-      "abilitySpecials": {
-        "ElementalBurst_Strike_Damage": 0
-      },
       "abilityName": "Avatar_Kazuha_ElementalBurst",
+      "abilitySpecials": {
+        "ElementalBurst_Strike_Damage": 0.0
+      },
       "modifiers": {
         "Avatar_Kazuha_ElementalBurst_CameraBlur": {
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CameraBlurMixin",
-              "actorIceSubHurtDelta": -1,
               "cameraRadialBlur": {
-                "fadeTime": 0.10000000149011612,
-                "power": 0.699999988079071
+                "fadeTime": 0.1,
+                "power": 0.7
               }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Kazuha_ElementalBurst_Camera_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Kazuha_NoCamera",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 30,
-                    "height": 0.4000000059604645,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 1.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1.399999976158142,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "AddGlobalValue",
                   "key": "_ABILITY_Kazuha_NoCamera",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Boy_Sword_Kazuha_ElementalBurst_Camera_Thirdparty",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AvatarEnterCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraMoveCfgPath": "Camera_Kazuha_ElementalBurst",
-                  "enable": true,
-                  "canBeHandledOnRecover": true
+                  "cameraMoveCfgPath": "Camera_Kazuha_ElementalBurst"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 1.5,
+                        "z": 0.0
+                      }
+                    },
+                    "fanAngle": 30.0,
+                    "height": 0.4,
+                    "radius": 1.4,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
             },
             {
               "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "blend": false
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Boy_Sword_Kazuha_ElementalBurst_Camera",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
+                "forceRadius": 6.0,
+                "shouldKeepForceRadius": true
               },
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": true
+            },
+            {
+              "$type": "AvatarCameraParam",
+              "cameraParam": {
+                "forceRadius": 6.0,
+                "shouldKeepForceRadius": true
+              }
+            },
+            {
+              "$type": "EnableHeadControl",
+              "enable": true
             }
           ]
         },
         "Avatar_Kazuha_ElementalBurst_Camera_PushTarget": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "Enemy",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR3",
-              "attenuation": 2,
+              "attenuation": 2.0,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "forceType": "WindZoneType",
+              "innerRadius": 0.0,
+              "modifierName": "",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster",
                     "Grass"
@@ -3440,497 +3415,293 @@
                 },
                 {
                   "$type": "ByTargetWeight",
-                  "target": "Target",
                   "logic": "LesserOrEqual",
-                  "weight": 250
+                  "weight": 250.0
                 }
               ],
-              "strength": -3,
-              "OCHPMJCHEIE": 100
+              "shapeName": "CircleR3",
+              "strength": -3.0,
+              "targetType": "Enemy"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Kazuha_ElementalBurst_CreateMist": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "Enemy",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "z": 1
+                  "x": 1.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "onGround": true
               },
               "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 41047004,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "campTargetType": "Enemy",
+              "gadgetID": 41047004
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Kazuha_ElementalBurst_EmotionControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ControlEmotion",
+              "doOffStage": true
             }
           ]
         },
         "Avatar_Kazuha_ElementalBurst_Initialize": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 10475,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "predicates": [
                 {
                   "$type": "BySkillReady",
-                  "target": "Target",
                   "skillID": 10475
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillID": 10475
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
                 "configID": 41047004
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Kazuha_ElementalBurst_CameraEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Kazuha_ElementalBurst_CameraEffect"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Kazuha_ElementalBurst_MixType",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Kazuha_ElementalBurst_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "state": "Invincible"
         },
         "Avatar_Kazuha_ElementalBurst_Strike_Damage": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "Elemental_Burst",
-                  "forceCameraShake": true,
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV5",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "hitHaltTime": 0.05000000074505806,
-                    "overrideHitImpulse": {
-                      "hitImpulseX": 250,
-                      "hitLevel": "Air",
-                      "hitImpulseY": 600
-                    }
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.30000001192092896,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.4000000059604645
-                    },
-                    "shakeTime": 0.30000001192092896,
-                    "shakeRange": 0.800000011920929,
-                    "shakeDir": {
-                      "x": 1,
-                      "y": 1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Wind",
-                    "elementDurability": 50,
-                    "enBreak": 250,
-                    "elementRank": 1,
+                    "DIEKDGNBHLH": 0.0,
                     "attackType": "Range",
-                    "strikeType": "Slash",
-                    "damagePercentage": "ElementalBurst_Strike_Damage"
+                    "damagePercentage": "ElementalBurst_Strike_Damage",
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Wind",
+                    "enBreak": 250.0,
+                    "strikeType": "Slash"
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "extension": {
+                      "baseCycle": 0.4,
+                      "cycleDamping": 0.0,
+                      "rangeAttenuation": 0.3
+                    },
+                    "shakeDir": {
+                      "x": 1.0,
+                      "y": 1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.8,
+                    "shakeTime": 0.3,
+                    "shakeType": "CustomVector"
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTime": 0.05,
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV5",
+                    "onHitEffectName": "default",
+                    "overrideHitImpulse": {
+                      "hitImpulseX": 250.0,
+                      "hitImpulseY": 600.0,
+                      "hitLevel": "Air"
+                    }
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 4,
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "x": -1.5,
-                      "z": 1
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                      "x": 1.0,
+                      "y": -1.5,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 9,
-                  "massiveAttackRatio": 0.5
+                  "height": 4.0,
+                  "massiveAttackRatio": 0.5,
+                  "radius": 9.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Kazuha_ElementalBurst_WeaponEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Boy_Sword_Kazuha_ElementalBurst_Weapon",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Kazuha_ElementalBurst_WeaponEmssion": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 5,
+              "$type": "SetEmissionScaler",
+              "duration": 0.3,
               "materialType": "Weapon",
-              "duHPRation": 0.30000001192092896,
-              "canBeHandledOnRecover": true
+              "value": 5.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.6,
               "materialType": "Weapon",
-              "duHPRation": 0.6000000238418579,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Kazuha_ElementalBurst_WeatherChange": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.30000001192092896,
+              "duration": 1.5,
+              "transDuration": 0.3,
               "type": "Skill",
-              "duHPRation": 1.5,
               "weatherPattern": "Weather_Kazuha_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Kazuha_Reconnect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onReconnect": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": -1,
+              "duration": 0.6,
               "materialType": "Weapon",
-              "duHPRation": 0.6000000238418579,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_Kazuha_ElementalBurst_CameraEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Kazuha_ElementalBurst_CameraEffect"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_Avatar_Boy_Sword_Kazuha_ElementalBurst_Strike",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_CameraBlur",
-          "canBeHandledOnRecover": true
+          "modifierName": "Avatar_Kazuha_ElementalBurst_CameraBlur"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_Strike_Damage",
-          "canBeHandledOnRecover": true
+          "modifierName": "Avatar_Kazuha_ElementalBurst_Strike_Damage"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_CreateMist",
-          "canBeHandledOnRecover": true
+          "modifierName": "Avatar_Kazuha_ElementalBurst_CreateMist"
         },
         {
           "$type": "TriggerAbility",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "abilityName": "Avatar_Kazuha_Constellation_6",
-          "target": "Other",
           "predicates": [
             {
               "$type": "ByUnlockTalentParam",
-              "talentParam": "Kazuha_Constellation_6",
-              "target": "Target"
+              "talentParam": "Kazuha_Constellation_6"
             }
-          ],
-          "canBeHandledOnRecover": true
+          ]
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_Initialize",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_Camera_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst",
-            "Kazuha_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_EmotionControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Kazuha_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_Camera_PushTarget",
-          "normalizeEnd": 0.6000000238418579,
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst",
-            "Kazuha_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_WeatherChange",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst",
-            "Kazuha_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_Invincible",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Kazuha_ElementalBurst",
-            "Kazuha_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_WeaponEffect",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Kazuha_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Kazuha_ElementalBurst_WeaponEmssion",
-          "normalizeEnd": 1,
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Kazuha_Reconnect"
         }
       ]
     }

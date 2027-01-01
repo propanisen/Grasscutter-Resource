@@ -139,135 +139,80 @@
   },
   {
     "Default": {
-      "onAbilityStart": [
-        {
-          "$type": "AvatarSkillStart",
-          "skillID": 20691,
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "cdRatio": 1,
-          "doOffStage": false,
-          "costStaminaRatio": 1,
-          "NKOFINBNOOK": 1
-        },
-        {
-          "$type": "AddGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "useLimitRange": true,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "maxValue": 100,
-          "value": -100,
-          "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "doOffStage": true,
-          "value": 1,
-          "key": "GV_IS_TSkill_Hidden"
-        },
-        {
-          "$type": "ShowExtraAbility",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false
-        },
-        {
-          "$type": "ServerLuaCall",
-          "actorIceSubHurtDelta": -1,
-          "CallParamList": [
-            220374020
-          ],
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "luaCallType": "SpecificGroup",
-          "funcName": "SLC_ClearPoolAndStopSpawn"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "enable": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
           "globalValueKey": "GV_IS_FinalSkill_Ready",
+          "modifierNameSteps": [
+            "Blank",
+            "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Handler"
+          ],
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "modifierNameSteps": [
-            "Blank",
-            "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Handler"
           ]
         }
       ],
+      "abilityName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst",
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_AddSkill": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "skillID": 20691,
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20691
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_SwitchSkill",
-              "doOffStage": true
+              "doOffStage": true,
+              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_SwitchSkill"
             }
           ],
           "onRemoved": [
             {
-              "$type": "AddAvatarSkillInfo",
-              "skillID": 20691,
-              "actorIceSubHurtDelta": -1,
-              "IOEKFKNMBMH": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "$type": "RemoveAvatarSkillInfo",
+              "doOffStage": true,
+              "refreshAfterRemove": true,
+              "skillID": 20691
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Energy_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "Shougun_Super_ElementalBurst_Energy_Recovery"
+                }
+              ],
               "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "NormalAttack_01",
                     "NormalAttack_02",
@@ -282,242 +227,844 @@
                     "Elemental_Burst"
                   ]
                 }
-              ],
-              "successActions": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Shougun_Super_ElementalBurst_Energy_Recovery",
-                  "doOffStage": true
-                }
               ]
             }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "doOffStage": true,
+              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
+              "maxValue": 100.0,
+              "minValue": 0.0,
               "target": "Team",
               "useLimitRange": true,
-              "canBeHandledOnRecover": true,
+              "value": 0.0
+            },
+            {
+              "$type": "AttachModifier",
               "doOffStage": true,
-              "maxValue": 100,
-              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy"
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Energy_Handler",
-              "doOffStage": true
+              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_Energy_Handler"
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy_MaxChargeCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy_MaxChargeCount"
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy_ShowProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy_ShowProgress"
+              "value": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_AddSkill",
-              "doOffStage": true
+              "doOffStage": true,
+              "modifierName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_AddSkill"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_SwitchSkill": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "useLimitRange": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "maxValue": 100,
-              "value": 100,
-              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "skillID": 20691,
-              "actorIceSubHurtDelta": -1,
               "priority": "Playmode",
+              "skillID": 20691,
               "skillIndex": 4
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
-              "valueSteps": [
-                99.5,
-                100.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_UI_Fx"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                99.5,
+                100.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
+              "maxValue": 100.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "useLimitRange": true,
+              "value": 100.0
+            }
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Super_ElementalBurst_UI_Fx": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "target": "Caster",
-              "effectPattern": "Eff_UI_MaxEnergy_Electric_BirdBoss",
-              "enable": true,
-              "effectSlot": "ElementBurst",
               "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "doOffStage": true,
+              "effectPattern": "Eff_UI_MaxEnergy_Electric_BirdBoss",
+              "effectSlot": "ElementBurst",
+              "target": "Caster"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_Super_ElementalBurst_Energy_Recovery": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
+              "maxValue": 100.0,
+              "minValue": 0.0,
               "target": "Team",
               "useLimitRange": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "maxValue": 100,
-              "value": 20,
-              "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy"
+              "value": 20.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "abilityName": "Quest_V7_2_Boss_Shougun_Super_ElementalBurst",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAbilityStart": [
+        {
+          "$type": "AvatarSkillStart",
+          "NKOFINBNOOK": 1.0,
+          "cdRatio": 1.0,
+          "costStaminaRatio": 1.0,
+          "skillID": 20691
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "GV_Quest_7_2_Shougun_Super_ElementalBurst_Energy",
+          "maxValue": 100.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "useLimitRange": true,
+          "value": -100.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "doOffStage": true,
+          "key": "GV_IS_TSkill_Hidden",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 1.0
+        },
+        {
+          "$type": "ShowExtraAbility"
+        },
+        {
+          "$type": "ServerLuaCall",
+          "callParamList": [
+            220374020
+          ],
+          "funcName": "SLC_ClearPoolAndStopSpawn",
+          "luaCallType": "SpecificGroup",
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0
+        }
+      ]
     }
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_SHOUGUN_T_Summon_Skill_Hit_Count",
         "GV_IS_IN_Summon_Skill"
       ],
+      "abilityName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit",
+      "abilitySpecials": {
+        "StateDuration": 4.0,
+        "StateDuration_B": 6.5
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "StateDuration",
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Select_Target"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_HideAvatar"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Invincible"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_BanInput"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Gadget"
+            }
+          ]
+        },
+        "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "StateDuration_B",
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Select_Target"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_HideAvatar"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Invincible"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Shougun_T_Summon_Skill_BanInput"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Gadget_B"
+            }
+          ]
+        },
+        "Shougun_T_Summon_Skill_BanInput": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierMixins": [
+            {
+              "$type": "DisableChangeAvatarMixin"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot1"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot2"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot3"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot4"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot5"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "SlotCharge"
+            },
+            {
+              "$type": "HideActionSlotMixin"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveVelocityForce",
+              "forces": [
+                "RetreatType",
+                "RushMoveType",
+                "AirflowType",
+                "RiseType"
+              ]
+            }
+          ],
+          "properties": {
+            "Animator_MoveSpeedRatio": -1.0,
+            "Animator_OverallSpeedRatioMultiplied": 0.0
+          }
+        },
+        "Shougun_T_Summon_Skill_Camera": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": [
+            "StateDuration",
+            0.1,
+            "SUB"
+          ],
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "OHIMLIBEACB",
+                "CFNDJJKEKFN": 20.0,
+                "HEBMENGLFDG": "EaseOutCubic",
+                "HMGJFMNHHIO": 14.5,
+                "MGINIAALMCE": 0.5,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PNCFECMKPBE": 0.3,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "MGPHPBLNJJD",
+                "MGINIAALMCE": 0.5,
+                "PNCFECMKPBE": 0.3,
+                "fov": 55.0,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "KBMIIECNGKP",
+                "BCEHJBIPIHD": true,
+                "MGINIAALMCE": 0.5,
+                "PNCFECMKPBE": 0.3,
+                "offset": {
+                  "y": 3.2
+                },
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "HECELNJOHJM",
+                "DFONOCCOHEM": "Keep",
+                "DJDIJPGFMEL": true,
+                "FFGPPDIADJK": -10.0,
+                "HEBMENGLFDG": "EaseOutCubic",
+                "JOEDKJDNIHL": "Absolute",
+                "LOOCABBIHKF": "Keep",
+                "MGINIAALMCE": 0.5,
+                "OFMIHCCFAEB": 20.0,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PJAAENBCNAC": "AvatarBack",
+                "PNCFECMKPBE": 0.3,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "Shougun_T_Summon_Skill_Camera_B": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": [
+            "StateDuration_B",
+            0.1,
+            "SUB"
+          ],
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "OHIMLIBEACB",
+                "CFNDJJKEKFN": 14.0,
+                "HEBMENGLFDG": "EaseOutCubic",
+                "HMGJFMNHHIO": 11.5,
+                "MGINIAALMCE": 0.5,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PNCFECMKPBE": 0.3,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "MGPHPBLNJJD",
+                "MGINIAALMCE": 0.5,
+                "PNCFECMKPBE": 0.3,
+                "fov": 50.0,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "KBMIIECNGKP",
+                "BCEHJBIPIHD": true,
+                "MGINIAALMCE": 0.5,
+                "PNCFECMKPBE": 2.2,
+                "offset": {
+                  "x": -1.5,
+                  "y": 2.5,
+                  "z": 2.0
+                },
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "HECELNJOHJM",
+                "DFONOCCOHEM": "Keep",
+                "DJDIJPGFMEL": true,
+                "FFGPPDIADJK": -25.0,
+                "HEBMENGLFDG": "EaseOutCubic",
+                "JOEDKJDNIHL": "Absolute",
+                "LOOCABBIHKF": "Keep",
+                "MGINIAALMCE": 0.5,
+                "OFMIHCCFAEB": 25.0,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PJAAENBCNAC": "AvatarBack",
+                "PNCFECMKPBE": 2.5,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "Shougun_T_Summon_Skill_Camera_B_Delay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.15,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Camera_B"
+            }
+          ],
+          "thinkInterval": 0.1
+        },
+        "Shougun_T_Summon_Skill_Camera_Delay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.15,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Camera"
+            }
+          ],
+          "thinkInterval": 0.1
+        },
+        "Shougun_T_Summon_Skill_Gadget": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "StateDuration",
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "KDDKHCDOGNI": "Caster",
+                "directionKey": "",
+                "positionKey": "_ABILITY_Gadget_CreatePos"
+              }
+            },
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "KDDKHCDOGNI": "Caster",
+                "directionKey": "_ABILITY_Gadget_CreateDir",
+                "onGround": true,
+                "positionKey": "_ABILITY_Gadget_CreatePos",
+                "useRotation": true
+              },
+              "campID": 1001,
+              "campTargetType": "Enemy",
+              "gadgetID": 42906130
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Camera_Delay"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "KillGadgetV2",
+              "doOffStage": true,
+              "gadgetInfo": {
+                "configID": 42906130
+              }
+            }
+          ]
+        },
+        "Shougun_T_Summon_Skill_Gadget_B": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "StateDuration_B",
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TurnDirectionToPos",
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "KDDKHCDOGNI": "Caster",
+                "directionKey": "",
+                "positionKey": "_ABILITY_Gadget_CreatePos"
+              }
+            },
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "KDDKHCDOGNI": "Caster",
+                "directionKey": "_ABILITY_Gadget_CreateDir",
+                "onGround": true,
+                "positionKey": "_ABILITY_Gadget_CreatePos",
+                "useRotation": true
+              },
+              "campID": 1001,
+              "campTargetType": "Enemy",
+              "gadgetID": 42906131
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Shougun_T_Summon_Skill_Camera_B_Delay"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "KillGadgetV2",
+              "doOffStage": true,
+              "gadgetInfo": {
+                "configID": 42906131
+              }
+            }
+          ]
+        },
+        "Shougun_T_Summon_Skill_HideAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "LHLDHHKPKJJ": true,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EntityInVisibleMixin",
+              "JOBAONGHBJP": true,
+              "LPGPGFJFFAC": true,
+              "OGNLPCCKMIN": true,
+              "reason": "Mixin"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_IS_IN_Summon_Skill",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 0.2,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Katana_ExtraAttack_ShowSpark",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_IS_IN_Summon_Skill",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Shougun_T_Summon_Skill_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 11002
+            }
+          ],
+          "state": "Invincible"
+        },
+        "Shougun_T_Summon_Skill_Select_Target": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "!!!!!!!!!!!!!!选目标!!!!!!!!!!!!!!!!!!",
+              "doOffStage": true
+            },
+            {
+              "$type": "PredicatedBySelectTarget",
+              "EHPLPPELMLJ": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                }
+              ],
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "GGFLLMBKNFC",
+                    "offset": {
+                      "x": 0.1,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "key": "_ABILITY_Gadget_CreatePos",
+                  "setTarget": false
+                },
+                {
+                  "$type": "SetGlobalDir",
+                  "born": {
+                    "$type": "GGFLLMBKNFC",
+                    "direction": {
+                      "$type": "ConfigDirectionByCamera",
+                      "ONJHILDMBCJ": true
+                    }
+                  },
+                  "key": "_ABILITY_Gadget_CreateDir"
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "noTargetActions!!!!!!!!!!!无怪：Gadget朝向 = 镜头方向!!!!!!!!!!noTargetActions",
+                  "doOffStage": true
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 1
+              },
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "GGFLLMBKNFC",
+                    "offset": {
+                      "x": 0.1,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "key": "_ABILITY_Gadget_CreatePos",
+                  "setTarget": false
+                },
+                {
+                  "$type": "SetGlobalDir",
+                  "born": {
+                    "$type": "GGFLLMBKNFC",
+                    "direction": {
+                      "$type": "ConfigDirectionByCamera",
+                      "ONJHILDMBCJ": true
+                    }
+                  },
+                  "key": "_ABILITY_Gadget_CreateDir"
+                },
+                {
+                  "$type": "DebugLog",
+                  "content": "!!!!!!!!!!!无怪：Gadget朝向 = 镜头方向!!!!!!!!!!failActions",
+                  "doOffStage": true
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "successActions!!!!!!!!!!!有怪瞄准怪!!!!!!!!!!successActions",
+                  "doOffStage": true
+                },
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "target": "Target",
+                  "targetKey": "_ABILITY_Gadget_Target"
+                },
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 0.1,
+                    "onGround": true
+                  },
+                  "key": "_ABILITY_Gadget_CreatePos",
+                  "setTarget": false,
+                  "target": "Target"
+                },
+                {
+                  "$type": "SetGlobalDir",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "KDDKHCDOGNI": "Caster",
+                    "direction": {
+                      "$type": "ConfigDirectionByLookAtEntity",
+                      "HIJNANOGABI": 0.0,
+                      "namedTransform": ""
+                    },
+                    "directionKey": "",
+                    "positionKey": "_ABILITY_Gadget_CreatePos"
+                  },
+                  "key": "_ABILITY_Gadget_CreateDir",
+                  "setTarget": false,
+                  "target": "Target"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "onAbilityStart": [
         {
-          "$type": "PBIOEEHFHFD",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "MJKPCGCAPLK": [
+          "$type": "Predicated",
+          "failActions": [
             {
-              "$type": "ByTargetGlobalValue",
-              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count"
+              "$type": "RemoveModifier",
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "successActions": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B",
-              "doOffStage": false
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler",
-              "doOffStage": false
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler",
-              "doOffStage": false
+              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler"
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count"
+              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "failActions": [
+          "targetPredicates": [
             {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler",
-              "doOffStage": false
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B",
-              "doOffStage": false
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B",
-              "doOffStage": false
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count"
+              "$type": "ByTargetGlobalValue",
+              "key": "_SHOUGUN_T_Summon_Skill_Hit_Count",
+              "target": "Self",
+              "value": 0.0
             }
           ]
         }
@@ -525,909 +1072,19 @@
       "onAdded": [
         {
           "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_SHOUGUN_T_Summon_Skill_Hit_Count"
+          "key": "_SHOUGUN_T_Summon_Skill_Hit_Count",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
           "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_IS_IN_Summon_Skill"
+          "key": "GV_IS_IN_Summon_Skill",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
-      ],
-      "modifiers": {
-        "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Select_Target",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_HideAvatar",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Invincible",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_BanInput",
-              "doOffStage": false
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Gadget",
-              "doOffStage": false
-            }
-          ],
-          "duration": "StateDuration",
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit_Handler_B": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Select_Target",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_HideAvatar",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Invincible",
-              "doOffStage": false
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_BanInput",
-              "doOffStage": false
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Gadget_B",
-              "doOffStage": false
-            }
-          ],
-          "duration": "StateDuration_B",
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_BanInput": {
-          "reApplyModifierOnStateChange": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "RemoveVelocityForce",
-              "actorIceSubHurtDelta": -1,
-              "forces": [
-                "RetreatType",
-                "RushMoveType",
-                "AirflowType",
-                "RiseType"
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "properties": {
-            "Animator_MoveSpeedRatio": -1,
-            "Animator_OverallSpeedRatioMultiplied": 0
-          },
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DisableChangeAvatarMixin",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "Slot1"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "Slot2"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "Slot3"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "Slot4"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "Slot5"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
-              "slotType": "SlotCharge"
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Camera": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "duration": [
-            "StateDuration",
-            0.10000000149011612,
-            "SUB"
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "MJMJJHBAPOK",
-                "EIFDPLGLJIO": 20,
-                "PGJBNAOBKHH": "EaseOutCubic",
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "HOAHEELCEAB": 14.5,
-                "JJPPJLNBBBB": true,
-                "EBKDPDBDHKC": 6
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "KOPOJKGHLDH",
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "fov": 55
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "IFDOKECLKGI",
-                "OIMLNOHJLDM": true,
-                "offset": {
-                  "_y": 3.200000047683716
-                },
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "DDNKAJMHKJL": true
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "MCCFEMIIPBK",
-                "PGJBNAOBKHH": "EaseOutCubic",
-                "LAEOEBACLCG": 20,
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "IOAEKALCIKA": -10,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "JCBINFMOIHM": 0.5,
-                "CEIAHLAIAIL": "Absolute",
-                "priority": "SkillSpecial",
-                "IJOGKMFMGPP": "Keep",
-                "JJPPJLNBBBB": true,
-                "MKMAFKJCGOE": "Keep",
-                "FLMPEEFNBLF": "AvatarBack"
-              }
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Camera_B": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "duration": [
-            "StateDuration_B",
-            0.10000000149011612,
-            "SUB"
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "MJMJJHBAPOK",
-                "EIFDPLGLJIO": 14,
-                "PGJBNAOBKHH": "EaseOutCubic",
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "HOAHEELCEAB": 11.5,
-                "JJPPJLNBBBB": true,
-                "EBKDPDBDHKC": 6
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "KOPOJKGHLDH",
-                "OIOHDNHEHPE": 0.30000001192092896,
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "fov": 50
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "IFDOKECLKGI",
-                "OIMLNOHJLDM": true,
-                "offset": {
-                  "_x": -1.5,
-                  "_y": 2.5,
-                  "_z": 2
-                },
-                "OIOHDNHEHPE": 2.200000047683716,
-                "JCBINFMOIHM": 0.5,
-                "priority": "SkillSpecial",
-                "DDNKAJMHKJL": true
-              }
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "MCCFEMIIPBK",
-                "PGJBNAOBKHH": "EaseOutCubic",
-                "LAEOEBACLCG": 25,
-                "OIOHDNHEHPE": 2.5,
-                "IOAEKALCIKA": -25,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "JCBINFMOIHM": 0.5,
-                "CEIAHLAIAIL": "Absolute",
-                "priority": "SkillSpecial",
-                "IJOGKMFMGPP": "Keep",
-                "JJPPJLNBBBB": true,
-                "MKMAFKJCGOE": "Keep",
-                "FLMPEEFNBLF": "AvatarBack"
-              }
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Camera_B_Delay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Camera_B",
-              "doOffStage": false
-            }
-          ],
-          "thinkInterval": 0.10000000149011612,
-          "duration": 0.15000000596046448,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Camera_Delay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Camera",
-              "doOffStage": false
-            }
-          ],
-          "thinkInterval": 0.10000000149011612,
-          "duration": 0.15000000596046448,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Gadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "TurnDirectionToPos",
-              "actorIceSubHurtDelta": -1,
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Gadget_CreatePos",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "KBOBCHGAMFB": "Caster",
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "doOffStage": false,
-              "maxAngle": -1
-            },
-            {
-              "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "campTargetType": "Enemy",
-              "gadgetID": 42906130,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
-              },
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "campID": 1001,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Gadget_CreatePos",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "directionKey": "_ABILITY_Gadget_CreateDir",
-                "KBOBCHGAMFB": "Caster",
-                "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Camera_Delay",
-              "doOffStage": false
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "KillGadgetV2",
-              "actorIceSubHurtDelta": -1,
-              "gadgetInfo": {
-                "configID": 42906130
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": true
-            }
-          ],
-          "duration": "StateDuration",
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Gadget_B": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "TurnDirectionToPos",
-              "actorIceSubHurtDelta": -1,
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Gadget_CreatePos",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "KBOBCHGAMFB": "Caster",
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "doOffStage": false,
-              "maxAngle": -1
-            },
-            {
-              "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "campTargetType": "Enemy",
-              "gadgetID": 42906131,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
-              },
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "campID": 1001,
-              "born": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_ABILITY_Gadget_CreatePos",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "directionKey": "_ABILITY_Gadget_CreateDir",
-                "KBOBCHGAMFB": "Caster",
-                "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shougun_T_Summon_Skill_Camera_B_Delay",
-              "doOffStage": false
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "KillGadgetV2",
-              "actorIceSubHurtDelta": -1,
-              "gadgetInfo": {
-                "configID": 42906131
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": true
-            }
-          ],
-          "duration": "StateDuration_B",
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_HideAvatar": {
-          "JBIJJOJPICN": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_IS_IN_Summon_Skill"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Katana_ExtraAttack_ShowSpark",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "offset": {
-                  "z": 0.20000000298023224
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_IS_IN_Summon_Skill"
-            }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "EntityInVisibleMixin",
-              "reason": "Mixin",
-              "actorIceSubHurtDelta": -1,
-              "ECIEGOECCIA": true,
-              "ENMNDHGFGDM": {
-                "EAEPMBENPPN": true
-              },
-              "LMCPBHECDEI": true,
-              "disableAudio": true,
-              "AAHPKGHIPPG": {
-                "EAEPMBENPPN": true
-              }
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Invincible": {
-          "state": "Invincible",
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_T_Summon_Skill_Select_Target": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "!!!!!!!!!!!!!!选目标!!!!!!!!!!!!!!!!!!",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
-            },
-            {
-              "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "FHADNGDMJND": [
-                {
-                  "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                }
-              ],
-              "IPGCOPKAFFH": {
-                "$type": "SelectTargetsByShape",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "entityTypePriority": [
-                  "Monster"
-                ],
-                "topLimit": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "onGroundRaycastUpDist": 2,
-                  "direction": {
-                    "maxAngle": 180
-                  }
-                },
-                "shapeName": "CircleR15",
-                "sortType": "Nearest"
-              },
-              "canBeHandledOnRecover": true,
-              "LAPMNDNLBLI": [
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "CPOBHCODBBO",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "z": 0.10000000149011612
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreatePos"
-                },
-                {
-                  "$type": "SetGlobalDir",
-                  "actorIceSubHurtDelta": -1,
-                  "CKEFLFOBBBL": "Target",
-                  "canBeHandledOnRecover": true,
-                  "setTarget": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "CPOBHCODBBO",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "$type": "CHHJODLLMHA",
-                      "GKKFICOLGAL": true,
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreateDir"
-                },
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "noTargetActions!!!!!!!!!!!无怪：Gadget朝向 = 镜头方向!!!!!!!!!!noTargetActions",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true
-                }
-              ],
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "successActions!!!!!!!!!!!有怪瞄准怪!!!!!!!!!!successActions",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true
-                },
-                {
-                  "$type": "SetTargetToTargetKey",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Target",
-                  "targetKey": "_ABILITY_Gadget_Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                },
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "FGENBFBPMPJ": 50,
-                    "BADHEOCLPAH": true,
-                    "linearOffset": 0.10000000149011612,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreatePos"
-                },
-                {
-                  "$type": "SetGlobalDir",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Target",
-                  "CKEFLFOBBBL": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "positionKey": "_ABILITY_Gadget_CreatePos",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "KBOBCHGAMFB": "Caster",
-                    "direction": {
-                      "$type": "ConfigDirectionByLookAtEntity",
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreateDir"
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "CPOBHCODBBO",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "z": 0.10000000149011612
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreatePos"
-                },
-                {
-                  "$type": "SetGlobalDir",
-                  "actorIceSubHurtDelta": -1,
-                  "CKEFLFOBBBL": "Target",
-                  "canBeHandledOnRecover": true,
-                  "setTarget": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "CPOBHCODBBO",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "$type": "CHHJODLLMHA",
-                      "GKKFICOLGAL": true,
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "_ABILITY_Gadget_CreateDir"
-                },
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "!!!!!!!!!!!无怪：Gadget朝向 = 镜头方向!!!!!!!!!!failActions",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true
-                }
-              ]
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "abilityName": "Quest_V7_2_Boss_Shougun_T_Summon_Skill_Hit",
-      "abilitySpecials": {
-        "StateDuration": 4,
-        "StateDuration_B": 6.5
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      ]
     }
   },
   {
@@ -1522,614 +1179,418 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Handler",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "actorIceSubHurtDelta": -1,
-          "type": "ElementLevelCo",
-          "canBeHandledOnRecover": true,
-          "value": -1,
-          "doOffStage": true,
-          "key": "DamageSystemValue"
-        }
-      ],
+      "abilityName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon",
+      "abilitySpecials": {
+        "CJB_DamageRatio": 65.0,
+        "DamageSystemValue": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Avatar_Select": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "key": "_HELP_SKILL_TYPE"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Ayaka",
-                  "doOffStage": false
+                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Ayaka"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_HELP_SKILL_TYPE",
+                  "value": 0.0
                 }
               ]
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "value": 1,
-                  "key": "_HELP_SKILL_TYPE"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yoimiya",
-                  "doOffStage": false
+                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yoimiya"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_HELP_SKILL_TYPE",
+                  "value": 1.0
                 }
               ]
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "value": 2,
-                  "key": "_HELP_SKILL_TYPE"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yae",
-                  "doOffStage": false
+                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yae"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_HELP_SKILL_TYPE",
+                  "value": 2.0
                 }
               ]
             },
             {
               "$type": "AddGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "maxValue": 3,
-              "value": 1,
-              "key": "_HELP_SKILL_TYPE"
+              "key": "_HELP_SKILL_TYPE",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "key": "_HELP_SKILL_TYPE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 3,
-                  "key": "_HELP_SKILL_TYPE"
+                  "key": "_HELP_SKILL_TYPE",
+                  "value": 3.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HELP_SKILL_TYPE"
+              "value": 0.0
             }
-          ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Ayaka": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ShowReminder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "id": 511140125,
-              "doOffStage": false
+              "id": 511140125
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_HELP_SKILL_TARGET"
+              },
               "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Ayaka_Attack",
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_HELP_SKILL_TARGET"
-              }
+              "target": "TempTarget"
             }
-          ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Ayaka_Attack": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Girl_Sword_Ayaka_ExtraAttack_Constellation_6",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Girl_Sword_Ayaka_ExtraAttack_Constellation_6",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Girl_Sword_Ayaka_Icespine_Field",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Girl_Sword_Ayaka_Icespine_Field",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default"
-                },
                 "attackProperty": {
-                  "HJHPJLGAHHP": true,
+                  "DIEKDGNBHLH": 0.0,
+                  "attackType": "Melee",
                   "damageExtra": [
                     "DamageSystemValue",
                     "CJB_DamageRatio",
                     "MUL"
                   ],
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 0.0,
                   "elementType": "Ice",
+                  "enBreak": 0.0,
                   "strikeType": "Pierce",
-                  "elementRank": 1,
-                  "attackType": "Melee"
+                  "trueDamage": true
                 },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
+                "attackTag": "",
                 "attenuationGroup": "default",
+                "attenuationTag": "",
                 "canBeModifiedBy": "OriginOwner",
-                "cameraShake": {
-                  "extension": {
-                    "cycleDamping": 0.11999999731779099,
-                    "baseOnCamera": true,
-                    "rangeAttenuation": 0.5,
-                    "baseCycle": 0.11999999731779099
-                  },
-                  "shakeDistance": 20
-                },
                 "hitPattern": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default",
-                  "hitImpulseType": "LV0"
+                  "FOGPDBKAEMP": "",
+                  "hitImpulseType": "LV0",
+                  "onHitEffectName": "default"
                 }
               },
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "offset": {
-                  "x": 1.2000000476837158
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
+                  "x": 0.0,
+                  "y": 1.2,
+                  "z": 0.0
                 }
               }
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "OnAvatarUseSkillMixin",
+              "onTriggerSkill": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Avatar_Select"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HELP_SKILL_TYPE"
+              "key": "_HELP_SKILL_TYPE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "minus_one": -1,
           "onAttackLanded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "canBeHandledOnRecover": true,
+              "$type": "Predicated",
               "doOffStage": true,
-              "MJKPCGCAPLK": [
+              "successActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "target": "Other",
+                  "targetKey": "_HELP_SKILL_TARGET"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetTargetToTargetKey",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Other",
-                  "targetKey": "_HELP_SKILL_TARGET",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                }
               ]
             }
-          ],
-          "modifierMixins": [
-            {
-              "$type": "OnAvatarUseSkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "onTriggerSkill": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Avatar_Select",
-                  "doOffStage": false
-                }
-              ]
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yae": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ShowReminder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "id": 481160102,
-              "doOffStage": false
+              "id": 481160102
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_HELP_SKILL_TARGET"
+              },
               "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yae_Attack",
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_HELP_SKILL_TARGET"
-              }
+              "target": "TempTarget"
             }
-          ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yae_Attack": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Lady_Catalyst_Yae_ElementalBurst_Bloom_Fox",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Lady_Catalyst_Yae_ElementalBurst_Bloom_Fox",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Lady_Catalyst_Yae_ElementalBurst_Bloom",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Lady_Catalyst_Yae_ElementalBurst_Bloom",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default"
-                },
                 "attackProperty": {
-                  "HJHPJLGAHHP": true,
+                  "DIEKDGNBHLH": 0.0,
+                  "attackType": "Melee",
                   "damageExtra": [
                     "DamageSystemValue",
                     "CJB_DamageRatio",
                     "MUL"
                   ],
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 0.0,
                   "elementType": "Electric",
+                  "enBreak": 0.0,
                   "strikeType": "Pierce",
-                  "elementRank": 1,
-                  "attackType": "Melee"
+                  "trueDamage": true
                 },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
+                "attackTag": "",
                 "attenuationGroup": "default",
+                "attenuationTag": "",
                 "canBeModifiedBy": "OriginOwner",
-                "cameraShake": {
-                  "extension": {
-                    "cycleDamping": 0.11999999731779099,
-                    "baseOnCamera": true,
-                    "rangeAttenuation": 0.5,
-                    "baseCycle": 0.11999999731779099
-                  },
-                  "shakeDistance": 20
-                },
                 "hitPattern": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default",
-                  "hitImpulseType": "LV0"
+                  "FOGPDBKAEMP": "",
+                  "hitImpulseType": "LV0",
+                  "onHitEffectName": "default"
                 }
               },
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "offset": {
-                  "x": 1.2000000476837158
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
+                  "x": 0.0,
+                  "y": 1.2,
+                  "z": 0.0
                 }
               }
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yoimiya": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ShowReminder",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "id": 511140142,
-              "doOffStage": false
+              "id": 511140142
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_HELP_SKILL_TARGET"
+              },
               "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yoimiya_Attack",
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_HELP_SKILL_TARGET"
-              }
+              "target": "TempTarget"
             }
-          ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Yoimiya_Attack": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_Avatar_Girl_Bow_Yoimiya_ElementalBurst_Explode",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Avatar_Girl_Bow_Yoimiya_ElementalBurst_Explode",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default"
-                },
                 "attackProperty": {
-                  "HJHPJLGAHHP": true,
+                  "DIEKDGNBHLH": 0.0,
+                  "attackType": "Melee",
                   "damageExtra": [
                     "DamageSystemValue",
                     "CJB_DamageRatio",
                     "MUL"
                   ],
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 0.0,
                   "elementType": "Fire",
+                  "enBreak": 0.0,
                   "strikeType": "Pierce",
-                  "elementRank": 1,
-                  "attackType": "Melee"
+                  "trueDamage": true
                 },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
+                "attackTag": "",
                 "attenuationGroup": "default",
+                "attenuationTag": "",
                 "canBeModifiedBy": "OriginOwner",
-                "cameraShake": {
-                  "extension": {
-                    "cycleDamping": 0.11999999731779099,
-                    "baseOnCamera": true,
-                    "rangeAttenuation": 0.5,
-                    "baseCycle": 0.11999999731779099
-                  },
-                  "shakeDistance": 20
-                },
                 "hitPattern": {
-                  "BPIJOAMNKIH": {
-                    "value": 1,
-                    "GGOHGMFHHEC": true
-                  },
-                  "onHitEffectName": "default",
-                  "hitImpulseType": "LV0"
+                  "FOGPDBKAEMP": "",
+                  "hitImpulseType": "LV0",
+                  "onHitEffectName": "default"
                 }
               },
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "offset": {
-                  "x": 1.2000000476837158
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
+                  "x": 0.0,
+                  "y": 1.2,
+                  "z": 0.0
                 }
               }
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon",
-      "abilitySpecials": {
-        "CJB_DamageRatio": 65,
-        "DamageSystemValue": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Quest_V7_2_Boss_Shougun_Inazuma_Summon_Handler"
+        },
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "doOffStage": true,
+          "key": "DamageSystemValue",
+          "type": "ElementLevelCo"
+        }
+      ]
     }
   }
 ]

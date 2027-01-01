@@ -763,234 +763,14 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "isAdd": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "tag": "Elevator"
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TitanElevator_RecoverHandler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "AvatarCount": 0
-      },
-      "abilityName": "SceneObj_Area_Xm_Property_Ani_Prop_TitanElevator_01_Ability",
-      "modifiers": {
-        "ActiveState": {
-          "onAdded": [
-            {
-              "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 5,
-              "matName": "Emission",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "value": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "DBPHPMIHBCO",
-                "sortType": "Nearest",
-                "topLimit": 1,
-                "tag": "ElevatorSeal"
-              },
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "CheckState": {
-          "onAdded": [
-            {
-              "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 5,
-              "matName": "Emission",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "DBPHPMIHBCO",
-                "sortType": "Nearest",
-                "topLimit": 1,
-                "tag": "ElevatorSeal"
-              },
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "HHNMPIONIMG",
-              "key": "AvatarCount_NotOnField",
-              "srcOtherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR5",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
-                {
-                  "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
-                  "entityTypes": [
-                    "Avatar"
-                  ]
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 2.5,
-                  "compareType": "XYZ",
-                  "logic": "GreaterOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "AvatarCount_NotOnField"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "AvatarCount",
-                  "compareType": "MoreThan"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "AvatarCount_OnSeal",
-                  "value": "AvatarCount"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ChangeGadgetState",
-                  "value": 201,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "DeactivateState": {
-          "onAdded": [
-            {
-              "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "matName": "Emission",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "DBPHPMIHBCO",
-                "sortType": "Nearest",
-                "topLimit": 1,
-                "tag": "ElevatorSeal"
-              },
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "TitanElevator_RecoverHandler": {
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "AvatarCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByIsInReconnect",
-                  "target": "Target"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "AvatarCount_OnSeal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByIsInReconnect",
-                  "target": "Target"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201,
+            202
+          ],
           "modifierNames": [
             [
               "DeactivateState"
@@ -1001,47 +781,213 @@
             [
               "CheckState"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201,
-            202
           ]
         },
         {
           "$type": "FieldEntityCountChangeMixin",
+          "campTargetType": "All",
+          "replaceOnAddedInTick": true,
+          "simpleCountGlobaValueKey": "AvatarCount",
+          "simpleCountMaxValue": 4.0,
+          "simpleCountMinValue": 0.0,
+          "simpleCountUseLimitRange": true,
           "targetPredicates": [
             {
               "$type": "ByEntityTypes",
-              "target": "Target",
-              "value": -1,
               "entityTypes": [
                 "Avatar"
               ]
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "simpleCountUseLimitRange": true,
-          "simpleCountGlobaValueKey": "AvatarCount",
-          "campTargetType": "All",
-          "simpleCountMaxValue": 4,
-          "LHEEECGFGJF": true,
-          "PMECOANPKHN": true
+          ]
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
           "actions": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "AvatarCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "AvatarCount",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "AvatarCount"
             }
           ],
           "globalValueKey": "AvatarCount"
+        }
+      ],
+      "abilityName": "SceneObj_Area_Xm_Property_Ani_Prop_TitanElevator_01_Ability",
+      "abilitySpecials": {
+        "AvatarCount": 0.0
+      },
+      "modifiers": {
+        "ActiveState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetMaterialParamFloatByTransform",
+              "matName": "Emission",
+              "patternName": "_EmissionStrength",
+              "value": 5.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "sortType": "Nearest",
+                "tag": "ElevatorSeal",
+                "topLimit": 1
+              },
+              "state": 201
+            }
+          ]
+        },
+        "CheckState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetMaterialParamFloatByTransform",
+              "matName": "Emission",
+              "patternName": "_EmissionStrength",
+              "value": 5.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "sortType": "Nearest",
+                "tag": "ElevatorSeal",
+                "topLimit": 1
+              }
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
+              "key": "AvatarCount_NotOnField",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "srcOtherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "shapeName": "CircleR5",
+                "sizeRatio": 1.0
+              },
+              "srcPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar"
+                  ]
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "logic": "GreaterOrEqual",
+                  "value": 2.5
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "state": 201
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "AvatarCount_NotOnField",
+                  "target": "Self",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "AvatarCount",
+                  "target": "Self",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "AvatarCount_OnSeal",
+                  "target": "Self",
+                  "value": "AvatarCount"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 3.0
+        },
+        "DeactivateState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetMaterialParamFloatByTransform",
+              "matName": "Emission",
+              "patternName": "_EmissionStrength",
+              "value": 0.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "otherTargets": {
+                "$type": "SelectTargetsByTag",
+                "sortType": "Nearest",
+                "tag": "ElevatorSeal",
+                "topLimit": 1
+              }
+            }
+          ]
+        },
+        "TitanElevator_RecoverHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "AvatarCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByIsInReconnect"
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "AvatarCount_OnSeal",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByIsInReconnect"
+                }
+              ],
+              "value": 0.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Elevator"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "TitanElevator_RecoverHandler"
         }
       ]
     }

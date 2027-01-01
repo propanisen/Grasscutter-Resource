@@ -1,434 +1,341 @@
 [
   {
     "Default": {
-      "onKill": [
-        {
-          "$type": "DebugLog",
-          "canBeHandledOnRecover": true,
-          "content": "[载具] - 被杀死了",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "DoActionOnVehicleInteractPostMixin",
           "onVehicleIn": [
             {
               "$type": "AttachModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_BossFight_Drillhead_Core"
             },
             {
               "$type": "AttachModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_BossFight_Drillhead_HideActionSlots"
             },
             {
               "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
+              "doOffStage": true,
               "mpTriggerOnRemote": true,
-              "triggerID": "DrillingEnter",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "triggerID": "DrillingEnter"
             }
           ],
-          "actorIceSubHurtDelta": -1,
-          "NFPAFDMIGFA": [
+          "onVehicleOut": [
             {
               "$type": "DebugLog",
-              "canBeHandledOnRecover": true,
-              "content": "[载具] - 下载具",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
+              "content": "[载具] - 下载具"
             },
             {
               "$type": "AttachModifier",
-              "canBeHandledOnRecover": true,
-              "target": "AllPlayerAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "modifierName": "Death_Awaits",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Team",
                   "compareType": "NoneOrEqual",
-                  "key": "SGV_HPBoss_NormalVehicleExit"
+                  "key": "SGV_HPBoss_NormalVehicleExit",
+                  "target": "Team",
+                  "value": 0.0
                 }
               ],
-              "modifierName": "Death_Awaits"
+              "target": "AllPlayerAvatars"
             }
           ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "actorIceSubHurtDelta": -1,
+          "AHFDAOCMIHF": 0,
+          "LPBKMDAAMFD": "",
           "isCheckOnAttach": true,
+          "modifierName": "UNIQUE_BossFight_Drillhead_InstantEnter",
           "stateIDs": [
             "DrillingEnter",
             "DrillingEnterToClimb"
-          ],
-          "modifierName": "UNIQUE_BossFight_Drillhead_InstantEnter"
+          ]
         }
       ],
       "abilityName": "Vehicle_HeavenlyPrinciples_BossFight_Drillhead",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
+      "modifiers": {
+        "Death_Awaits": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "LoseHP",
+              "IAENPKBJFCK": true,
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 1.0,
+              "doOffStage": true
+            }
+          ]
+        },
+        "UNIQUE_BossFight_Drillhead_BanGetOff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Vehicle_GetOff_WhiteList",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Vehicle_GetOff_DisableButton",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "UNIQUE_BossFight_Drillhead_Core": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "EnableVehicleClimbMixin"
+            },
+            {
+              "$type": "AttachActionToModifierMixin",
+              "BNDAOCIJNIN": true,
+              "onAdded": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "SpecialMoveType",
+                  "persistent": true,
+                  "value": 1.0
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "SpecialMoveType",
+                  "persistent": true,
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_BossFight_Drillhead_HideActionSlots": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot1"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot2"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot3"
+            },
+            {
+              "$type": "HideActionSlotMixin",
+              "slotType": "Slot4"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_BossFight_Drillhead_InstantEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Animator_OverallSpeedRatioMultiplied": 8.0
+          }
+        },
+        "UNIQUE_BossFight_Drillhead_Invisible": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "EntityInVisibleMixin",
+              "JOBAONGHBJP": true,
+              "LPGPGFJFFAC": true,
+              "OGNLPCCKMIN": true,
+              "reason": "Mixin"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_Read_InputMove_Dir": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalDir",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "direction": {
+                          "$type": "BIAPIALAPHF",
+                          "useCorrectDir": true
+                        },
+                        "useRotation": true
+                      },
+                      "key": "GV_VehicleInputDir"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetAnimatorParamToGlobalValue",
+                      "EKBPHBHOKKC": "Float",
+                      "gvKey": "GV_VehicleInputDir_0",
+                      "paramName": "ClimbHor"
+                    },
+                    {
+                      "$type": "SetAnimatorParamToGlobalValue",
+                      "EKBPHBHOKKC": "Float",
+                      "gvKey": "GV_VehicleInputDir_2",
+                      "paramName": "ClimbVer"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "GreaterOrEqual",
+                      "parameter": "MotionFlag",
+                      "value": 3
+                    }
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_VehicleInputDir_0",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_VehicleInputDir_2",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "MotionFlag",
+                      "value": 0
+                    },
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "MotionFlag",
+                      "value": 4
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 0.05
+        }
       },
       "onAdded": [
         {
           "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
           "modifierName": "UNIQUE_BossFight_Drillhead_Invisible"
         },
         {
           "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
           "modifierName": "UNIQUE_BossFight_Drillhead_BanGetOff"
         },
         {
           "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Read_InputMove_Dir"
         }
       ],
-      "modifiers": {
-        "Death_Awaits": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.5,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
-            {
-              "$type": "LoseHP",
-              "amountByTargetMaxHPRatio": 1,
-              "canBeHandledOnRecover": true,
-              "enableInvincible": true,
-              "IAENPKBJFCK": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
-            }
-          ],
-          "minus_one": -1
-        },
-        "UNIQUE_BossFight_Drillhead_BanGetOff": {
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
-            {
-              "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ABILITY_Vehicle_GetOff_WhiteList",
-              "doOffStage": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ABILITY_Vehicle_GetOff_DisableButton",
-              "doOffStage": true
-            }
-          ],
-          "minus_one": -1
-        },
-        "UNIQUE_BossFight_Drillhead_Core": {
-          "modifierMixins": [
-            {
-              "$type": "EnableVehicleClimbMixin",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "AttachActionToModifierMixin",
-              "AHOLNJAFMNO": true,
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "intID": "SpecialMoveType",
-                  "canBeHandledOnRecover": true,
-                  "actorIceSubHurtDelta": -1,
-                  "KPOABNOINPA": true,
-                  "doOffStage": true
-                }
-              ],
-              "onAdded": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "intID": "SpecialMoveType",
-                  "canBeHandledOnRecover": true,
-                  "actorIceSubHurtDelta": -1,
-                  "KPOABNOINPA": true,
-                  "doOffStage": true,
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
-        },
-        "UNIQUE_BossFight_Drillhead_HideActionSlots": {
-          "modifierMixins": [
-            {
-              "$type": "HideActionSlotMixin",
-              "slotType": "Slot1",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "slotType": "Slot2",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "slotType": "Slot3",
-              "actorIceSubHurtDelta": -1
-            },
-            {
-              "$type": "HideActionSlotMixin",
-              "slotType": "Slot4",
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
-        },
-        "UNIQUE_BossFight_Drillhead_InstantEnter": {
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "properties": {
-            "Animator_OverallSpeedRatioMultiplied": 8
-          },
-          "minus_one": -1
-        },
-        "UNIQUE_BossFight_Drillhead_Invisible": {
-          "modifierMixins": [
-            {
-              "$type": "EntityInVisibleMixin",
-              "actorIceSubHurtDelta": -1,
-              "JOBAONGHBJP": true,
-              "disableAudio": true,
-              "AAHPKGHIPPG": {
-                "EAEPMBENPPN": true
-              },
-              "MEKILONEGAD": true,
-              "reason": "Mixin",
-              "ENMNDHGFGDM": {
-                "EAEPMBENPPN": true
-              }
-            }
-          ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
-        },
-        "UNIQUE_Read_InputMove_Dir": {
-          "thinkInterval": 0.05000000074505806,
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "onThinkInterval": [
-            {
-              "$type": "DIECJHJAMLF",
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "canBeHandledOnRecover": true,
-                  "actorIceSubHurtDelta": -1,
-                  "key": "GV_VehicleInputDir_0",
-                  "doOffStage": false
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "canBeHandledOnRecover": true,
-                  "actorIceSubHurtDelta": -1,
-                  "key": "GV_VehicleInputDir_2",
-                  "doOffStage": false
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "MKAKLFHKJHI": [
-                {
-                  "$type": "IGMLPCLNLBL",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "parameter": "MotionFlag",
-                      "target": "Target",
-                      "logic": "Equal"
-                    },
-                    {
-                      "$type": "ByAnimatorInt",
-                      "parameter": "MotionFlag",
-                      "target": "Target",
-                      "logic": "Equal",
-                      "value": 4
-                    }
-                  ]
-                }
-              ],
-              "ONAJJJKDOOF": [
-                {
-                  "$type": "DIECJHJAMLF",
-                  "successActions": [
-                    {
-                      "$type": "HIIKDMPCPIN",
-                      "canBeHandledOnRecover": true,
-                      "MJDJKHCIECH": "Float",
-                      "COFOKMEMHGA": "GV_VehicleInputDir_0",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "paramName": "ClimbHor"
-                    },
-                    {
-                      "$type": "HIIKDMPCPIN",
-                      "canBeHandledOnRecover": true,
-                      "MJDJKHCIECH": "Float",
-                      "COFOKMEMHGA": "GV_VehicleInputDir_2",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "paramName": "ClimbVer"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "MKAKLFHKJHI": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "parameter": "MotionFlag",
-                      "target": "Target",
-                      "logic": "GreaterOrEqual",
-                      "value": 3
-                    }
-                  ],
-                  "ONAJJJKDOOF": [
-                    {
-                      "$type": "SetGlobalDir",
-                      "setTarget": true,
-                      "canBeHandledOnRecover": true,
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "$type": "ECPNEOMIMFD",
-                          "maxAngle": 180,
-                          "useCorrectDir": true,
-                          "GKKFICOLGAL": true
-                        },
-                        "useRotation": true,
-                        "onGroundRaycastUpDist": 2
-                      },
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Target",
-                      "key": "GV_VehicleInputDir",
-                      "doOffStage": false
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "stacking": "Unique"
+      "onKill": [
+        {
+          "$type": "DebugLog",
+          "content": "[载具] - 被杀死了"
         }
-      }
+      ]
     }
   },
   {
     "Default": {
       "abilityName": "Vehicle_HeavenlyPrinciples_BossFight_EffectControls",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Effect_Controls"
-        }
-      ],
       "modifiers": {
         "Idle": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Turn_Down": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Turn_Left": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Turn_Right": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Turn_Up": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_Effect_Controls": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "GHELHGMGNHP",
-              "HPFCGICMFMF": [
+              "$type": "AttachModifierToGVListMixin",
+              "HJPAEKAEFOL": [
                 "GV_VehicleInputDir_0",
                 "GV_VehicleInputDir_2"
               ],
-              "actorIceSubHurtDelta": -1,
               "modifierNameSteps": [
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       -1.5,
                       1.5
@@ -438,10 +345,10 @@
                       1.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "Turn_Up"
+                  "JONMJAJGOGL": "Turn_Up"
                 },
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       -1.5,
                       1.5
@@ -451,10 +358,10 @@
                       -0.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "Turn_Down"
+                  "JONMJAJGOGL": "Turn_Down"
                 },
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       -1.5,
                       -0.5
@@ -464,10 +371,10 @@
                       1.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "Turn_Left"
+                  "JONMJAJGOGL": "Turn_Left"
                 },
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       0.5,
                       1.5
@@ -477,10 +384,10 @@
                       1.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "Turn_Right"
+                  "JONMJAJGOGL": "Turn_Right"
                 },
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       -0.5,
                       0.5
@@ -490,61 +397,39 @@
                       0.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "Idle"
+                  "JONMJAJGOGL": "Idle"
                 }
               ]
             }
           ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
-            {
-              "$type": "FireEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Eff_Skiff_Normal_AvatarOut"
-            }
-          ],
-          "NDJFACCPAGC": [
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Eff_Vehicle_Natsaurus_Drillhead_Drilling_Upward_01"
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Vehicle_Natsaurus_Drillhead_Drilling_Upward_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "minus_one": -1,
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Skiff_Normal_AvatarOut",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
           "stacking": "Unique"
         }
-      }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Effect_Controls"
+        }
+      ]
     }
   }
 ]

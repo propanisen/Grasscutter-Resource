@@ -41,149 +41,109 @@
   },
   {
     "Default": {
-      "isDynamicAbility": true,
       "abilityName": "DynamicAbility_Quest_V7_3_MonsterTide_FengXian_Chase",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FengXian_Chase_Team"
-        }
-      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "FengXian_Chase": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "modifierMixins": [
             {
-              "$type": "RemoveStaminaBasicCostMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "RemoveStaminaBasicCostMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "Slot1",
-              "actorIceSubHurtDelta": -1
+              "slotType": "Slot1"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "Slot2",
-              "actorIceSubHurtDelta": -1
+              "slotType": "Slot2"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "Slot4",
-              "actorIceSubHurtDelta": -1
+              "slotType": "Slot4"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "Slot5",
-              "actorIceSubHurtDelta": -1
+              "slotType": "Slot5"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "SlotCharge",
-              "actorIceSubHurtDelta": -1
+              "slotType": "SlotCharge"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "SlotQuickUse",
-              "actorIceSubHurtDelta": -1
+              "slotType": "SlotQuickUse"
             },
             {
               "$type": "WidgetDisableMixin",
               "ICOECEJNPOA": true,
-              "actorIceSubHurtDelta": -1,
               "MPIGFKIFCMH": true
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "reApplyModifierOnStateChange": true,
-          "IAKPBCLBNKF": -1,
-          "properties": {
-            "Actor_CostStaminaRatio": -2
-          },
-          "NDJFACCPAGC": [
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "ReviveStamina",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 240
+              "value": 240.0
             },
             {
               "$type": "AttachModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "FengXian_TryFlyEnter"
             }
           ],
-          "minus_one": -1,
+          "properties": {
+            "Actor_CostStaminaRatio": -2.0
+          },
           "stacking": "Unique"
         },
         "FengXian_Chase_CurAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToPredicateMixin",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "FengXian_Chase",
               "predicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
-                  "target": "Target",
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     10000143
                   ]
                 }
-              ],
-              "modifierName": "FengXian_Chase"
+              ]
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "modifierName": "",
           "stacking": "Unique"
         },
         "FengXian_Chase_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "CEMHBBDAIOO": true,
-              "actorIceSubHurtDelta": -1,
+              "AMKEMFIPBDC": true,
               "modifierName": "FengXian_Chase_CurAvatar"
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "modifierName": "",
           "stacking": "Unique"
         },
         "FengXian_TryFlyEnter": {
-          "thinkInterval": 0.5,
-          "isLimitedProperties": true,
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ForceTriggerJump",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "Vesna_SpecialMove_Handler"
                     }
                   ]
@@ -192,30 +152,30 @@
             },
             {
               "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
-              "triggerID": "SpecialMove_JumpIn",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "Vesna_SpecialMove_Handler"
                     }
                   ]
                 }
-              ]
+              ],
+              "triggerID": "SpecialMove_JumpIn"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "stacking": "Unique"
+          "stacking": "Unique",
+          "thinkInterval": 0.5
         }
-      }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "FengXian_Chase_Team"
+        }
+      ]
     }
   }
 ]

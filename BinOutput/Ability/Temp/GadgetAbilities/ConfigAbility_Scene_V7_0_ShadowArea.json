@@ -354,48 +354,74 @@
   },
   {
     "Default": {
-      "isDynamicAbility": true,
-      "abilityName": "DynamicAbility_TheGrey_Protection_Team",
-      "modifiers": {
-        "TheGreyProtection_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "OKFGFMFHIJG",
-              "ABLGMENMJKG": {
-                "$type": "GHDMIECKEDB"
-              },
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_TheGreyProtection_LevelDifficulty",
           "modifierNameSteps": [
             "TheGreyProtection_Handler"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_TheGreyProtection_LevelDifficulty",
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5
+          ]
         }
-      ]
+      ],
+      "abilityName": "DynamicAbility_TheGrey_Protection_Team",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "TheGreyProtection_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_TheGreyProtection_IncludeGadget",
+              "modifierNameSteps": [
+                "TheGreyProtection_Handler_OnlyMonster",
+                "TheGreyProtection_Handler_IncludeGadget"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "TheGreyProtection_Handler_IncludeGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ReviveDialogOverrideMixin",
+              "NIICIOMFMBM": {
+                "$type": "NALDPPKHEAI",
+                "HCBLHGGJHOB": "",
+                "JDEBKJHJOIA": true
+              }
+            }
+          ],
+          "modifierName": ""
+        },
+        "TheGreyProtection_Handler_OnlyMonster": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ReviveDialogOverrideMixin",
+              "NIICIOMFMBM": {
+                "$type": "NALDPPKHEAI",
+                "HCBLHGGJHOB": ""
+              }
+            }
+          ],
+          "modifierName": ""
+        }
+      }
     }
   },
   {
@@ -412,27 +438,16 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TPSCover_DurabilityManager",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Area_Zd_Property_Prop_TPSCovers_Basic",
       "modifiers": {
         "TPSCover_DelaySuicide": {
-          "duration": 1.2000000476837158,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 73144024,
                 73144025,
@@ -446,49 +461,63 @@
                 73144033,
                 73144034,
                 73144035
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSCover_DurabilityManager": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToHPPercentMixinV2",
-              "valueSteps": [
-                0.8999999761581421,
-                0.4000000059604645,
-                0.009999999776482582
-              ],
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "modifierNameSteps": [
                 "TPSCover_State_Intact",
                 "TPSCover_State_DamagedMinor",
                 "TPSCover_State_DamagedMid",
                 "TPSCover_State_DamagedSevere"
               ],
-              "MAAICOLCCAI": true
+              "valueSteps": [
+                0.9,
+                0.4,
+                0.01
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
-            "Actor_HpThresholdRatio": 0
+            "Actor_HpThresholdRatio": 0.0
           },
           "state": "Limbo"
         },
+        "TPSCover_DurabilityManager_Shotgun": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "LoseHP",
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 1.0,
+              "predicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "Shotgun"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
         "TPSCover_State_DamagedMid": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -496,9 +525,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -506,9 +532,6 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -517,26 +540,17 @@
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "state": 202
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             }
           ],
           "onReconnect": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -544,9 +558,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -554,9 +565,6 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -565,25 +573,18 @@
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSCover_State_DamagedMinor": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -591,9 +592,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -601,9 +599,6 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -612,18 +607,12 @@
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "state": 201
             }
           ],
           "onReconnect": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -631,9 +620,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -641,28 +627,21 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
                 "TPSCover"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSCover_State_DamagedSevere": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -670,18 +649,12 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
             },
             {
               "$type": "EnableColliderByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -690,33 +663,21 @@
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 203,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 203.0
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 203,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "state": 203
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TPSCover_DelaySuicide",
-              "canBeHandledOnRecover": true
+              "modifierName": "TPSCover_DelaySuicide"
             }
           ],
           "onReconnect": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
@@ -724,18 +685,12 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
             },
             {
               "$type": "EnableColliderByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -744,35 +699,25 @@
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 203,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 203.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TPSCover_State_Intact": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -780,9 +725,6 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
@@ -794,18 +736,12 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Original"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Fracture"
               ]
@@ -813,28 +749,25 @@
             {
               "$type": "EnableColliderByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider",
                 "HitBox",
                 "TPSCover"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TPSCover_DurabilityManager"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TPSCover_DurabilityManager_Shotgun"
+        }
+      ]
     }
   },
   {

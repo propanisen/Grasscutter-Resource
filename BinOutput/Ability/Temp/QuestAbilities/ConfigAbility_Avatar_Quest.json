@@ -665,122 +665,92 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "DeadTime": 5
-      },
-      "isDynamicAbility": true,
-      "abilityName": "Avatar_QuestAbility_DeadTime",
-      "modifiers": {
-        "UNIQUE_QuestAbility_DeadTime": {
-          "onAdded": [
-            {
-              "$type": "CallLuaTask",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GOFAAHKPODF": "12041",
-              "valueString": "ShougunQuest_Timestop",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": "DeadTime",
-          "elementDurability": 350,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "NDFIJFBEEOP",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "state": "ElementDeadTime"
-        }
-      },
-      "onRemoved": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "NDFIJFBEEOP",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onAbilityStart": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_QuestAbility_DeadTime",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "DoActionByEventMixin",
-          "actorIceSubHurtDelta": -1,
-          "onAbilityStateRemoved": [
+          "HDAJAJILCOO": [
             {
+              "abilityState": "ElementDeadTime",
               "actions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
-                  "canBeHandledOnRecover": true
+                  "content": "!!!!!!!!!!!SetAvatarCanShakeOn!!!!!!!!!!",
+                  "doOffStage": true
                 },
                 {
-                  "$type": "NDFIJFBEEOP",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  "$type": "ForceEnableShakeOffButton",
+                  "enable": true
                 }
-              ],
-              "abilityState": "ElementDeadTime"
+              ]
             }
           ],
+          "costEnergyDeltaName": "",
           "onAbilityStateAdded": [
             {
+              "abilityState": "ElementDeadTime",
               "actions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "content": "!!!!!!!!!!!SetAvatarCanShakeOn!!!!!!!!!!",
-                  "canBeHandledOnRecover": true
+                  "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
+                  "doOffStage": true
                 },
                 {
-                  "$type": "NDFIJFBEEOP",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ForceEnableShakeOffButton",
+                  "doOffStage": true
                 }
-              ],
-              "abilityState": "ElementDeadTime"
+              ]
             }
           ]
+        }
+      ],
+      "abilityName": "Avatar_QuestAbility_DeadTime",
+      "abilitySpecials": {
+        "DeadTime": 5.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_QuestAbility_DeadTime": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "DeadTime",
+          "elementDurability": 350.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "CallLuaTask",
+              "targetAlias": "12041",
+              "valueString": "ShougunQuest_Timestop"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "DebugLog",
+              "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
+              "doOffStage": true
+            },
+            {
+              "$type": "ForceEnableShakeOffButton",
+              "doOffStage": true
+            }
+          ],
+          "state": "ElementDeadTime"
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_QuestAbility_DeadTime"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "DebugLog",
+          "content": "!!!!!!!!!!!SetAvatarCanShakeOff!!!!!!!!!!",
+          "doOffStage": true
+        },
+        {
+          "$type": "ForceEnableShakeOffButton",
+          "doOffStage": true
         }
       ]
     }
@@ -1251,143 +1221,101 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "QuestAbility_Discover_SwitchSkillButton",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_QuestAbility_Discover",
+      "isDynamicAbility": true,
       "modifiers": {
         "QuestAbility_Discover_Effect": {
-          "duration": 8,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "QuestDiscoverMixin",
-              "actorIceSubHurtDelta": -1,
-              "shapeName": "CircleR15",
-              "effectPattern": "Eff_QuestDiscover_Tag_NPC_Once"
+              "effectPattern": "Eff_QuestDiscover_Tag_NPC_Once",
+              "shapeName": "CircleR15"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "QuestAbility_Discover_SkillButton": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "Playmode",
               "skillID": 20070,
-              "skillIndex": 1,
-              "priority": "Playmode"
+              "skillIndex": 1
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "QuestAbility_Discover_SwitchSkillButton": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20070,
-              "canBeHandledOnRecover": true
+              "skillID": 20070
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "QuestAbility_Discover_SkillButton",
-              "canBeHandledOnRecover": true
+              "modifierName": "QuestAbility_Discover_SkillButton"
             }
           ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "FireUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "LACIAMEKHMA": "",
+              "effectPattern": "Eff_UI_BtnSprint_Ripples",
               "predicates": [
                 {
                   "$type": "BySkillReady",
-                  "target": "Target",
                   "skillID": 20070
                 }
-              ],
-              "effectPattern": "Eff_UI_BtnSprint_Ripples",
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_QuestDiscover_TriggerSkill",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
-          "modifierName": "QuestAbility_Discover_Effect",
-          "canBeHandledOnRecover": true
+          "modifierName": "QuestAbility_Discover_Effect"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "QuestAbility_Discover_Effect",
-          "canBeHandledOnRecover": true
+          "modifierName": "QuestAbility_Discover_Effect"
         },
         {
           "$type": "AvatarSkillStart",
-          "cdRatio": 1,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20070,
-          "canBeHandledOnRecover": true
+          "NKOFINBNOOK": 1.0,
+          "cdRatio": 1.0,
+          "costStaminaRatio": 1.0,
+          "skillID": 20070
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "QuestAbility_Discover_SwitchSkillButton"
+        }
+      ]
     }
   },
   {
@@ -1435,143 +1363,101 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "QuestAbility_Discover_SwitchSkillButton",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_QuestAbility_DiscoverBig",
+      "isDynamicAbility": true,
       "modifiers": {
         "QuestAbility_Discover_Effect": {
-          "duration": 8,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "QuestDiscoverMixin",
-              "actorIceSubHurtDelta": -1,
-              "shapeName": "CircleR30",
-              "effectPattern": "Eff_QuestDiscover_Tag_NPC_Once"
+              "effectPattern": "Eff_QuestDiscover_Tag_NPC_Once",
+              "shapeName": "CircleR30"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "QuestAbility_Discover_SkillButton": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "Playmode",
               "skillID": 20080,
-              "skillIndex": 1,
-              "priority": "Playmode"
+              "skillIndex": 1
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "QuestAbility_Discover_SwitchSkillButton": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20080,
-              "canBeHandledOnRecover": true
+              "skillID": 20080
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "QuestAbility_Discover_SkillButton",
-              "canBeHandledOnRecover": true
+              "modifierName": "QuestAbility_Discover_SkillButton"
             }
           ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "FireUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "LACIAMEKHMA": "",
+              "effectPattern": "Eff_UI_BtnSprint_Ripples",
               "predicates": [
                 {
                   "$type": "BySkillReady",
-                  "target": "Target",
                   "skillID": 20080
                 }
-              ],
-              "effectPattern": "Eff_UI_BtnSprint_Ripples",
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_QuestDiscover_TriggerSkill_R30",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
-          "modifierName": "QuestAbility_Discover_Effect",
-          "canBeHandledOnRecover": true
+          "modifierName": "QuestAbility_Discover_Effect"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "QuestAbility_Discover_Effect",
-          "canBeHandledOnRecover": true
+          "modifierName": "QuestAbility_Discover_Effect"
         },
         {
           "$type": "AvatarSkillStart",
-          "cdRatio": 1,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20080,
-          "canBeHandledOnRecover": true
+          "NKOFINBNOOK": 1.0,
+          "cdRatio": 1.0,
+          "costStaminaRatio": 1.0,
+          "skillID": 20080
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "QuestAbility_Discover_SwitchSkillButton"
+        }
+      ]
     }
   },
   {
@@ -12185,235 +12071,156 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 20247,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 20248,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "HitRecoverEnergy_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByHasFeatureTag",
-              "featureTagIDs": [
-                10075
-              ],
-              "target": "Target"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "failActions": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "ButtonHandler_Player",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "BurstBuff_Player",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "successActions": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "ButtonHandler_Wander",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "BurstBuff_Wander",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Quest_V6BossRush_SkillCombo",
+      "isDynamicAbility": true,
       "modifiers": {
         "BurstBuff_Player": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "bonusCritical": 1,
-              "damagePercentageRatio": 8,
               "attackTags": [
                 "Elemental_Burst"
-              ]
+              ],
+              "bonusCritical": 1.0,
+              "damagePercentageRatio": 8.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "BurstBuff_Wander": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "bonusCritical": 1,
-              "damagePercentageRatio": 4,
               "attackTags": [
                 "Elemental_Burst"
-              ]
+              ],
+              "bonusCritical": 1.0,
+              "damagePercentageRatio": 4.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ButtonHandler_Player": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20247,
+              "skillIndex": 4
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ReviveElemEnergy",
-              "value": 100,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_ComboSkill_EnergyGVTag_B",
                   "target": "Team",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 100.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_ComboSkill_EnergyGVTag_B",
-              "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_ComboSkill_EnergyGVTag_B",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20247,
-              "skillIndex": 4,
-              "priority": "Playmode"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ButtonHandler_Wander": {
-          "onAdded": [
-            {
-              "$type": "ReviveElemEnergy",
-              "value": 100,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_ComboSkill_EnergyGVTag_A",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_ComboSkill_EnergyGVTag_A",
-              "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "NHICONLENFN": true,
+              "priority": "Playmode",
               "skillID": 20248,
               "skillIndex": 4,
-              "priority": "Playmode",
-              "LMKJCHKJKOH": true,
               "useInAir": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HitRecoverEnergy_CD": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ReviveElemEnergy",
-              "target": "CurTeamAvatars",
-              "value": 4,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_ComboSkill_EnergyGVTag_A",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ],
+              "value": 100.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_ComboSkill_EnergyGVTag_A",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
+            }
+          ]
+        },
+        "HitRecoverEnergy_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ReviveElemEnergy",
+              "doOffStage": true,
+              "target": "CurTeamAvatars",
+              "value": 4.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "HitRecoverEnergy_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "HitRecoverEnergy_CD"
+                }
+              ],
+              "target": "Other",
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "NormalAttack_01",
                     "NormalAttack_02",
@@ -12424,30 +12231,64 @@
                     "ExtraAttack"
                   ]
                 }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "HitRecoverEnergy_CD",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "skillID": 20247
+        },
+        {
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "skillID": 20248
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "HitRecoverEnergy_Handler"
+        },
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "failActions": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "ButtonHandler_Player"
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "BurstBuff_Player"
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "ButtonHandler_Wander"
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "BurstBuff_Wander"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByHasFeatureTag",
+              "featureTagIDs": [
+                10075
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   {

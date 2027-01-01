@@ -1,554 +1,404 @@
 [
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_Ability_Shooter_HeadingPoint_Left",
         "_Ability_Shooter_HeadingPoint_Right",
         "SGV_Shooter_WaveSpeed"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Reconnect_Manager",
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shooter_Mute",
-          "gadgetState": 202
+          "gadgetState": 202,
+          "modifierName": "Shooter_Mute"
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
           "modifierName": "Shooter_Active"
         }
       ],
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooter",
       "modifiers": {
         "Auto_Rotating_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 201
+              "value": 201.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Eff_Manager": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IcePickLauncher_AimLine_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IcePickLauncher_AimLine_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_IcePickLauncher_AimLine_01",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "ShootPoint"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Reconnect_Manager": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "Axe_Is_Destroyed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "Shooter_Shooting"
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "Axe_Is_Destroyed"
+              "value": 1.0
             }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "Shooter_Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shooter_Camera",
-              "doOffStage": false
+              "modifierName": "Shooter_Camera"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Eff_Manager",
-              "doOffStage": false
+              "modifierName": "Eff_Manager"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shooter_Init",
-              "doOffStage": false
+              "modifierName": "Shooter_Init"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shooter_Manager",
-              "doOffStage": false
+              "modifierName": "Shooter_Manager"
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
               "setEnable": true,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Obj"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IcePickLauncher_Hit_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "offset": {
-                  "x": 0.5
-                },
                 "attachPointName": "RotPart",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "offset": {
+                  "y": 0.5
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IcePickLauncher_Hit_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "Shooter_Shooting",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "NoneOrEqual",
-                  "key": "Axe_Is_Destroyed"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shooter_Shooting",
-              "doOffStage": false
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shooter_Camera": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SpawnCameraStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "sceneID": 201,
-              "HHDAFCDMDLO": {
-                "duHPRation": 1
-              },
-              "AFDENKPAECI": {
-                "$type": "JNEOLFPBKBG",
-                "NFMCBONAMOF": "Camera",
-                "IDIKEPGBBOM": 0.10000000149011612,
-                "PPBNMJKIJMD": -1,
-                "MBILMDAEMAG": 100,
-                "fov": 50
-              },
-              "DGPDJMGNEHP": {
-                "duHPRation": 1
-              }
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Shooter_Init": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Is_Shooter"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "Shooter_Is_Auto_Rotating"
-            }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueKey": "SGV_Shooter_WaveSpeed",
-              "actions": [
-                {
-                  "$type": "SetAnimatorFloat",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "floatID": "WaveSpeed",
-                  "doOffStage": false,
-                  "PDIFFCBMGMO": "SGV_Shooter_WaveSpeed"
+                  "key": "Axe_Is_Destroyed",
+                  "value": 0.0
                 }
               ]
             }
+          ]
+        },
+        "Shooter_Camera": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SpawnCameraStateMixin",
+              "GEFPBMLMKJN": {
+                "$type": "AKGKDCFCPIG",
+                "BJKPCLNNCJE": 0.1,
+                "IFKIEKKKJKL": "",
+                "MDPDEEABHKC": "Camera",
+                "fov": 50.0
+              },
+              "priority": 201
+            }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
+        },
+        "Shooter_Init": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "actions": [
+                {
+                  "$type": "SetAnimatorFloat",
+                  "floatID": "WaveSpeed",
+                  "value": "SGV_Shooter_WaveSpeed"
+                }
+              ],
+              "globalValueKey": "SGV_Shooter_WaveSpeed"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Is_Shooter",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "Shooter_Is_Auto_Rotating",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "WaveSpeed",
+              "value": "SGV_Shooter_WaveSpeed"
+            }
+          ]
         },
         "Shooter_Manager": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "Shooter_Is_Auto_Rotating",
-              "valueSteps": [
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Auto_Rotating_Handler"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                999.0
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "Axe_Is_Destroyed",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Shooter_Restart_Ready",
                 "Shooter_Restart"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Shooter_Mute": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "value": 0.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Obj"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Eff_Manager",
-              "doOffStage": false
+              "modifierName": "Eff_Manager"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shooter_Restart": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Shooter_Shooting",
-              "doOffStage": false
+              "modifierName": "Shooter_Shooting"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IcePickLauncher_Hit_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "offset": {
-                  "x": 0.5
-                },
                 "attachPointName": "RotPart",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "offset": {
+                  "y": 0.5
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IcePickLauncher_Hit_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Eff_Manager",
-              "doOffStage": false
+              "modifierName": "Eff_Manager"
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "Obj"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 201
+              "value": 201.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "Axe_Is_Destroyed"
+              "key": "Axe_Is_Destroyed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shooter_Restart_Ready": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Shooter_Shooting": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_IceAxeShooting_ShootOnce_TextCount",
               "luaCallType": "FromGroup",
-              "funcName": "SLC_IceAxeShooting_ShootOnce_TextCount"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IcePickLauncher_Shoot_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "RotPart",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IcePickLauncher_Shoot_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "partRootNames": [
                 "RotPart"
               ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "Shooter_Is_Auto_Rotating"
+              "key": "Shooter_Is_Auto_Rotating",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
-              "bulletID": 73213003,
-              "canBeHandledOnRecover": true,
-              "KGHIIEPKAAM": true,
-              "doOffStage": false,
-              "MLDOBLJCKCK": true,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "offset": {
-                  "x": 0.30000001192092896
-                },
                 "attachPointName": "ShootPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "offset": {
+                  "y": 0.3
+                },
+                "useRotation": true
+              },
+              "bulletID": 73213003
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Eff_Manager",
-              "doOffStage": false
+              "modifierName": "Eff_Manager"
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Obj"
-              ],
-              "doOffStage": false
+              ]
             }
           ],
-          "stacking": "Unique",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "Shooter_Is_Auto_Rotating"
+              "key": "Shooter_Is_Auto_Rotating",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_IceAxeShooting_ShootOnce",
               "luaCallType": "FromGroup",
-              "funcName": "SLC_IceAxeShooting_ShootOnce"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
           ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooter",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Reconnect_Manager"
+        }
+      ]
     }
   },
   {
@@ -841,173 +691,124 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Monitor_Manager",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "OtherKill_Manager",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_Ability_Collision_True"
-        }
-      ],
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Mine_01",
       "modifiers": {
         "Broken_Anim": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 202
+              "value": 202.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_RawOre_Break_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
               "configIdArray": [
                 73213005
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "duration": 1.2000000476837158,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Collision_True": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_IceAxeShooting_Score",
               "luaCallType": "FromGroup",
-              "funcName": "SLC_IceAxeShooting_Score"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Broken_Anim",
-              "doOffStage": false
+              "modifierName": "Broken_Anim"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monitor_Manager": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Ability_Collision_True",
-              "valueSteps": [
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Collision_True"
               ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "OtherKill_Manager": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "onBeingHit": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "IceAxe_Activity_Is_BomoBarrel"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "luaCallType": "FromGroup",
-                  "funcName": "SLC_IceAxeShooting_Score"
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Broken_Anim",
-                  "doOffStage": false
-                }
+              "valueSteps": [
+                0.5,
+                999.0
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
+        },
+        "OtherKill_Manager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ServerLuaCall",
+                  "funcName": "SLC_IceAxeShooting_Score",
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Broken_Anim"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "IceAxe_Activity_Is_BomoBarrel",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Mine_01",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monitor_Manager"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "OtherKill_Manager"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Ability_Collision_True",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
     }
   },
   {
@@ -1232,266 +1033,174 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "DefaultModifier",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Stone_01",
       "modifiers": {
         "Broken_Anim": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_RockObstacle_Break_02",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 202
+              "value": 202.0
             }
           ],
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
               "configIdArray": [
                 73213004
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "duration": 1.2000000476837158,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DefaultModifier": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "renderNames": [
                 "SceneObj_RockObstacle_01_Fracture_Lod0_Damaged"
-              ],
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
-          "onBeingHit": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "IceAxe_Activity_Is_BomoBarrel"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "EnableSceneTransformByName",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "Obj"
-                  ],
-                  "doOffStage": false
-                },
-                {
-                  "$type": "TriggerSetRenderersEnableV2",
-                  "actorIceSubHurtDelta": -1,
-                  "setEnable": true,
-                  "canBeHandledOnRecover": true,
-                  "renderNames": [
-                    "SceneObj_RockObstacle_01_Fracture_Lod0_Damaged"
-                  ],
-                  "doOffStage": false
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Broken_Anim",
-                  "doOffStage": false
-                }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "EnableSceneTransformByName",
+                  "transformNames": [
+                    "Obj"
+                  ]
+                },
+                {
+                  "$type": "TriggerSetRenderersEnableV2",
+                  "renderNames": [
+                    "SceneObj_RockObstacle_01_Fracture_Lod0_Damaged"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Broken_Anim"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "IceAxe_Activity_Is_BomoBarrel",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Stone_01",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DefaultModifier"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "DefaultModifier",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Stone_02",
       "modifiers": {
         "Broken_Anim": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_RockObstacle_Break_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetAnimatorInt",
               "intID": "GadgetState",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 202
+              "value": 202.0
             }
           ],
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
               "configIdArray": [
                 73213007
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "duration": 1.2000000476837158,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DefaultModifier": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "renderNames": [
                 "SceneObj_RockObstacle_02_Fracture_Lod0_Damaged"
-              ],
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
-          "onBeingHit": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "IceAxe_Activity_Is_BomoBarrel"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "EnableSceneTransformByName",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "Obj"
-                  ],
-                  "doOffStage": false
-                },
-                {
-                  "$type": "TriggerSetRenderersEnableV2",
-                  "actorIceSubHurtDelta": -1,
-                  "setEnable": true,
-                  "canBeHandledOnRecover": true,
-                  "renderNames": [
-                    "SceneObj_RockObstacle_02_Fracture_Lod0_Damaged"
-                  ],
-                  "doOffStage": false
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Broken_Anim",
-                  "doOffStage": false
-                }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "EnableSceneTransformByName",
+                  "transformNames": [
+                    "Obj"
+                  ]
+                },
+                {
+                  "$type": "TriggerSetRenderersEnableV2",
+                  "renderNames": [
+                    "SceneObj_RockObstacle_02_Fracture_Lod0_Damaged"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Broken_Anim"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "IceAxe_Activity_Is_BomoBarrel",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
         }
       },
-      "abilityName": "SceneObj_Activity_Common_Property_Ani_Prop_IceAxeShooting_Stone_02",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DefaultModifier"
+        }
+      ]
     }
   },
   {

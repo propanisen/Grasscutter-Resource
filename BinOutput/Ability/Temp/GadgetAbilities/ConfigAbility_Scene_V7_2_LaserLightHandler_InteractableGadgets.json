@@ -1,19 +1,13 @@
 [
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_Progress"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201
+          ],
           "modifierNames": [
             [
               "DefaultState"
@@ -21,304 +15,234 @@
             [
               "ActivatedState"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201
           ]
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ActivedAll",
-          "gadgetState": 301
+          "gadgetState": 301,
+          "modifierName": "ActivedAll"
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalActivationDevice",
       "modifiers": {
         "ActivatedState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_CrystalActivationDevice_Loop_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Progress"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "DJHDHLKIJHO": 1
+              "BKMMGCEHEPP": ""
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_CrystalActivationDevice_Loop_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
         },
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EntityDitherMixinV2",
+              "BKMMGCEHEPP": "",
+              "cutInTime": 2.0,
+              "cutOutTime": 2.0
+            },
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "ALBEHHFBAMO": 0.5,
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": "Default"
+            }
+          ],
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "LessAndEqual",
-                  "value": 1,
-                  "key": "_Progress"
+                  "key": "_Progress",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 0.10000000149011612,
-              "key": "_Progress"
+              "value": 0.1
             },
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "value": 201,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "_Progress"
+                  "key": "_Progress",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "state": 201
             }
           ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
+          "thinkInterval": 0.1
+        },
+        "ActivedAll": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "DJHDHLKIJHO": 1,
-              "cutOutTime": 2,
-              "cutInTime": 2
+              "BKMMGCEHEPP": ""
             },
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "MGLMGICCHHK": "Default",
-              "BGOJEEJGDLD": 1,
-              "LPMBCOFEEFM": -1,
-              "value": 0.5
+              "CKNPPDNDCNG": true,
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "isLimitedProperties": true
-        },
-        "ActivedAll": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CrystalActivationDevice_Loop_02",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_CrystalActivationDevice_Appear",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Progress"
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "EntityDitherMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "DJHDHLKIJHO": 1
-            },
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "BGOJEEJGDLD": 1,
-              "LPMBCOFEEFM": -1,
-              "value": 1,
-              "HIJJCMPHDLA": true
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "DefaultState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_FairyLight_HitByMirror",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Normal",
                 "Active"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 202,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "configIdArray": [
-                73154075
-              ],
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
-              ]
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThan",
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -0.10000000149011612,
-              "key": "_Progress"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Progress"
-            }
-          ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "DJHDHLKIJHO": 1,
-              "ditherValue": 1,
-              "cutOutTime": 2,
-              "cutInTime": 2
+              "BKMMGCEHEPP": "",
+              "cutInTime": 2.0,
+              "cutOutTime": 2.0,
+              "ditherValue": 1.0
             },
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "MGLMGICCHHK": "Default",
-              "LPMBCOFEEFM": -1,
-              "value": 2
+              "ALBEHHFBAMO": 2.0,
+              "IDOEIIEGEIP": "Default"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "configIdArray": [
+                73154075
+              ],
+              "fromStates": [
+                0
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_Progress",
+                  "value": 1.0
+                }
+              ],
+              "state": 202
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_Progress",
+                  "value": 0.0
+                }
+              ],
+              "value": -0.1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_Progress",
+                  "value": 0.0
+                }
+              ],
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 0.1
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalActivationDevice",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_Progress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
     }
   },
   {
@@ -326,7 +250,10 @@
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201
+          ],
           "modifierNames": [
             [
               "NormalState"
@@ -334,657 +261,584 @@
             [
               "ActiveState"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_OldNovokitezhGate",
       "modifiers": {
         "ActiveState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
+              "$type": "EnableColliderByName",
               "transformNames": [
                 "GadgetHandleLightCollider"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 4,
-              "key": "_ShaderTargetState"
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 4.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gem_BeingHit": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_FairyLight_HitByMirror",
-              "valueSteps": [
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "SubState_ActiveHalf"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                999.0
+              ]
             },
             {
-              "$type": "GHELHGMGNHP",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "HPFCGICMFMF": [
+              "$type": "AttachModifierToGVListMixin",
+              "AIIHGIPLJNE": true,
+              "HJPAEKAEFOL": [
                 "_HitCount_Left",
                 "_HitCount_Right"
               ],
               "modifierNameSteps": [
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       0.5,
-                      999
+                      999.0
                     ],
                     [
                       0.5,
-                      999
+                      999.0
                     ]
                   ],
-                  "MPHKAKNKCGC": "SubState_FullCharging"
+                  "JONMJAJGOGL": "SubState_FullCharging"
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Gem_Default": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ChangeProgress"
+              "key": "GV_ChangeProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HitCount_Left"
+              "key": "_HitCount_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HitCount_Right"
+              "key": "_HitCount_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "SubState_ActiveHalf_Left_Triggered"
+              "key": "SubState_ActiveHalf_Left_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "SubState_ActiveHalf_Right_Triggered"
+              "key": "SubState_ActiveHalf_Right_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_GlowEffectSide_Left"
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_GlowEffectSide_Right"
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_ShaderTargetState"
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
-              "setEnable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "GadgetHandleLightCollider"
-              ],
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Gem_BeingHit",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Gem_Default",
                 "Gem_BeingHit"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                999.0
+              ]
             },
             {
-              "$type": "AEJJLCKEIGP",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LaserNamedTransformColliderReceiverMixin",
               "effectPattern": "Eff_SceneObj_SpotlightPlatform_01_Line001",
-              "namedTransform": "GadgetHandleLightCollider",
-              "globalValueKey": "GV_Gem_BeingHit"
+              "globalValueKey": "GV_Gem_BeingHit",
+              "namedTransform": "GadgetHandleLightCollider"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableColliderByName",
+              "setEnable": true,
+              "transformNames": [
+                "GadgetHandleLightCollider"
+              ]
+            }
+          ]
         },
         "SubState_ActiveHalf": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "_LineRaycastTag",
-              "valueSteps": [
-                0.5,
-                1.5,
-                2.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "SubState_ActiveHalf_Left",
                 "SubState_ActiveHalf_Right"
               ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "SubState_ActiveHalf_Left": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Left"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_ShaderTargetState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 3,
-              "key": "_ShaderTargetState"
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_ChangeProgress"
-            },
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "sourceName": "OldNovokitezhGate_Left",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Left"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "SubState_ActiveHalf_Left_Triggered"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -1,
-              "key": "_GlowEffectSide_Left"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 6,
-              "key": "_ShaderTargetState"
-            }
-          ],
-          "thinkInterval": 2,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SubState_ActiveHalf_Right": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Right"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "_ShaderTargetState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 3,
-              "key": "_ShaderTargetState"
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_ChangeProgress"
-            },
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "sourceName": "OldNovokitezhGate_Right",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Right"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "SubState_ActiveHalf_Right_Triggered"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -1,
-              "key": "_GlowEffectSide_Right"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 5,
-              "key": "_ShaderTargetState"
-            }
-          ],
-          "thinkInterval": 2,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SubState_FullCharging": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "GV_ChangeProgress"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Left"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Right"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 3,
-              "key": "_ShaderTargetState"
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "State_FullCharging_Triggered"
-            },
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "sourceName": "OldNovokitezhGate_Left",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Left_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Left"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "SubState_ActiveHalf_Left_Triggered"
-            },
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "sourceName": "OldNovokitezhGate_Right",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "SubState_ActiveHalf_Right_Triggered"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_GlowEffectSide_Right"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "SubState_ActiveHalf_Right_Triggered"
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
+              "valueSteps": [
+                0.5,
+                1.5,
+                2.5
               ]
             }
           ],
+          "modifierName": ""
+        },
+        "SubState_ActiveHalf_Left": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 1.0
+                }
+              ],
+              "value": 3.0
+            }
+          ],
           "onRemoved": [
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -1,
-              "key": "_GlowEffectSide_Left"
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 1.0
+                }
+              ],
+              "value": 6.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ChangeProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "sourceName": "OldNovokitezhGate_Left"
             },
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -1,
-              "key": "_GlowEffectSide_Right"
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "SubState_ActiveHalf_Left_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "thinkInterval": 3,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
+        },
+        "SubState_ActiveHalf_Right": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 2.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 1.0
+                }
+              ],
+              "value": 3.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 1.0
+                }
+              ],
+              "value": 5.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ChangeProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "sourceName": "OldNovokitezhGate_Right"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "SubState_ActiveHalf_Right_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 2.0
+        },
+        "SubState_FullCharging": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ChangeProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ShaderTargetState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "State_FullCharging_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "sourceName": "OldNovokitezhGate_Left"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Left",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Left_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "SubState_ActiveHalf_Left_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "sourceName": "OldNovokitezhGate_Right"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_GlowEffectSide_Right",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SubState_ActiveHalf_Right_Triggered",
+                  "value": 0.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "SubState_ActiveHalf_Right_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
+              "state": 201
+            }
+          ],
+          "thinkInterval": 3.0
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_OldNovokitezhGate",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -993,361 +847,197 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_GlowEffectSide_Left",
-          "valueSteps": [
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "EffectLayer_Left"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            0.5,
+            999.0
+          ]
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_GlowEffectSide_Right",
-          "valueSteps": [
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "EffectLayer_Right"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            0.5,
+            999.0
+          ]
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "State_FullCharging_Triggered",
-          "valueSteps": [
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "EffectOpenEffect"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            0.5,
+            999.0
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_OldNovokitezhGate_Effect",
       "modifiers": {
         "EffectLayer_Left": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Glow",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Glow",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "LeftPart"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectLayer_Right": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Glow",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Glow",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "RightPart"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectOpenEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "EffectOpenEffect_Triggered"
+              "key": "EffectOpenEffect_Triggered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Line",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Line",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "LeftPart"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Line",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Line",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "RightPart"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Smoke",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Smoke",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "LeftPart"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Smoke",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Smoke",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "followPath": "RightPart"
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_OldNovokitezhGate_Smoke",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_OldNovokitezhGate_Smoke",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "RightPart"
             }
           ],
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "EffectOpenEffect_Triggered"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Smoke",
-                  "scale": 1,
-                  "canBeHandledOnRecover": true,
-                  "effectTempleteID": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 },
                 {
                   "$type": "SetEffectFollowPath",
-                  "actorIceSubHurtDelta": -1,
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_OldNovokitezhGate_L_Smoke",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "followPath": "LeftPart"
                 },
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Smoke",
-                  "scale": 1,
-                  "canBeHandledOnRecover": true,
-                  "effectTempleteID": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 },
                 {
                   "$type": "SetEffectFollowPath",
-                  "actorIceSubHurtDelta": -1,
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_OldNovokitezhGate_R_Smoke",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "followPath": "RightPart"
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "EffectOpenEffect_Triggered"
+                  "key": "EffectOpenEffect_Triggered",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "EffectOpenEffect_Triggered",
+                  "value": 0.0
                 }
               ]
             }
           ],
-          "thinkInterval": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_OldNovokitezhGate_Effect",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -1567,39 +1257,22 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "GV_FairyLight_HitByMirror",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Normal",
             "Active"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_CubeMap",
           "valueSteps": [
             -0.5,
             0.5,
-            1.5,
-            2.5,
-            3.5,
-            4.5,
-            5.5,
-            6.5
-          ],
-          "MAEJHFJIKDH": true,
+            999.0
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_CubeMap",
           "modifierNameSteps": [
             "SGV_CubeMap_0",
             "SGV_CubeMap_1",
@@ -1609,532 +1282,351 @@
             "SGV_CubeMap_5",
             "SGV_CubeMap_6"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5,
+            4.5,
+            5.5,
+            6.5
+          ]
         },
         {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "SGV_DisableInteract",
+              "target": "Self",
+              "value": 0.0
+            }
+          ],
           "succActions": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_TriggerCallCrystalPortal",
               "luaCallType": "FromGroup",
-              "funcName": "SLC_TriggerCallCrystalPortal"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_CrystalPortal",
       "modifiers": {
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasTriggeredActive"
+              "key": "_HasTriggeredActive",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onThinkInterval": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_HasTriggeredActive"
+                  "key": "_HasTriggeredActive",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
-              ]
+              "state": 201
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_HasTriggeredActive"
+              "key": "_HasTriggeredActive",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "thinkInterval": 1.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 1.5
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "SGV_CubeMap_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_2": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_02",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_3": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_03",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_4": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_04",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_5": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_05",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_CubeMap_6": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_06",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_CrystalPortal",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "WidgetMpSupportMixin",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "SGV_DisableInteract",
+              "target": "Self",
+              "value": 0.0
+            }
+          ],
+          "succActions": [
+            {
+              "$type": "ServerLuaCall",
+              "doOffStage": true,
+              "funcName": "SLC_TriggerCallCrystalPortal_Return",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_CubeMap",
+          "modifierNameSteps": [
+            "SGV_CubeMap_0",
+            "SGV_CubeMap_1",
+            "SGV_CubeMap_2",
+            "SGV_CubeMap_3",
+            "SGV_CubeMap_4",
+            "SGV_CubeMap_5",
+            "SGV_CubeMap_6"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5,
+            4.5,
+            5.5,
+            6.5
+          ]
+        }
+      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_CrystalPortal_Return",
+      "modifiers": {
+        "Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "SGV_CubeMap_0": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_02",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_03",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_4": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_04",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_5": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_05",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "SGV_CubeMap_6": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_06",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
       "onAdded": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Effect",
-          "doOffStage": false
+          "modifierName": "Effect"
         }
-      ],
-      "abilityMixins": [
-        {
-          "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
-          "succActions": [
-            {
-              "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "luaCallType": "FromGroup",
-              "funcName": "SLC_TriggerCallCrystalPortal_Return"
-            }
-          ]
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_CubeMap",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5,
-            4.5,
-            5.5,
-            6.5
-          ],
-          "MAEJHFJIKDH": true,
-          "modifierNameSteps": [
-            "SGV_CubeMap_0",
-            "SGV_CubeMap_1",
-            "SGV_CubeMap_2",
-            "SGV_CubeMap_3",
-            "SGV_CubeMap_4",
-            "SGV_CubeMap_5",
-            "SGV_CubeMap_6"
-          ],
-          "PNELLOCFHCP": true
-        }
-      ],
-      "modifiers": {
-        "Effect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_2": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_02",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_3": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_03",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_4": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_04",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_5": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_05",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "SGV_CubeMap_6": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Stages_Zd_Jg_CrystalPortal_Cube_06",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_CrystalPortal_Return",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -2142,73 +1634,58 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "GV_FairyLight_HitByMirror",
-          "valueSteps": [
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Active"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            0.5,
+            999.0
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_TestTriggerBox",
       "modifiers": {
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasTriggeredActive"
+              "key": "_HasTriggeredActive",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onThinkInterval": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_HasTriggeredActive"
+                  "key": "_HasTriggeredActive",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
-              ]
+              "state": 201
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_HasTriggeredActive"
+              "key": "_HasTriggeredActive",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "thinkInterval": 1.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 1.5
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_TestTriggerBox",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -2217,68 +1694,50 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "GV_FairyLight_HitByMirror",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Normal",
             "Active"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            999.0
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_TestTriggerBox_CanReverse",
       "modifiers": {
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_TargetLine_TestTriggerBox_CanReverse",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -2287,53 +1746,48 @@
       "abilityMixins": [
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "gvInTalk": true,
-          "globalValueKey": "_Progress",
+          "AIIHGIPLJNE": true,
           "actions": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "_Progress"
+                  "key": "_Progress",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
-              ]
+              "state": 201
             }
-          ]
+          ],
+          "globalValueKey": "_Progress"
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "GV_HasPickableItem",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            999
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "NoPickableItem",
             "HasPickableItem"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            999.0
+          ]
         },
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201,
+            301
+          ],
           "modifierNames": [
             [
               "DefaultState_0"
@@ -2344,217 +1798,152 @@
             [
               "EmptyState_301"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201,
-            301
           ]
         },
         {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
           "succActions": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "gadgetState": 201
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ChangeGadgetState",
-                  "actorIceSubHurtDelta": -1,
-                  "BOEADPKMKGC": "WhiteList",
-                  "value": 301,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "PLNNNJAHCBP": [
+                  "HNKGPPNPIBK": "WhiteList",
+                  "fromStates": [
                     201
-                  ]
+                  ],
+                  "state": 301
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 201,
+                  "target": "Self"
                 }
               ]
             }
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PrismKey",
       "modifiers": {
         "ActiveState_201": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_HasPickableItem"
+              "key": "GV_HasPickableItem",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_PrismKey_Active",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "ActiveMuteNode"
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DefaultState_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_HasPickableItem"
+              "key": "GV_HasPickableItem",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
               "setEnable": true,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "ActiveMuteNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
               "setEnable": true,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "PickMuteNode"
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EmptyState_301": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_HasPickableItem"
+              "key": "GV_HasPickableItem",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "ActiveMuteNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "PickMuteNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "sourceName": "PrismKeyPicked",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "PrismKeyPicked"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HasPickableItem": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_PrismKey_Idle",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "BGOJEEJGDLD": 1,
-              "LPMBCOFEEFM": -1,
-              "value": 1,
-              "HIJJCMPHDLA": true
+              "CKNPPDNDCNG": true,
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_PrismKey_Idle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
         },
         "NoPickableItem": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PrismKey",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   }

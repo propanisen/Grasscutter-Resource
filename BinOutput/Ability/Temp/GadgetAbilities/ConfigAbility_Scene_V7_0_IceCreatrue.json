@@ -292,279 +292,195 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_IceCreature_PointedAt",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_DestroyBySceneProp",
-          "predicates": [
-            {
-              "$type": "EPPJMLPCMHI",
-              "logic": "Equal"
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_FollowMoveHandle",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_NotifyOccupy",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_DestroyByHighTest",
-          "predicates": [
-            {
-              "$type": "EPPJMLPCMHI",
-              "logic": "Equal"
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_StarSuperconductorAchievement",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_IceCreature_Type",
         "GV_IceCreature_FollowMoveTarget_0",
         "GV_IceCreature_FollowMoveTarget_1"
       ],
+      "abilityMixins": [
+        {
+          "$type": "WaterSurfaceEffectMixin",
+          "AHDLHJCPIEH": "WaterBottom",
+          "CIADAGJNOPP": "WaterSurface",
+          "GEJNPDAAKPB": "",
+          "INGODLJOCPB": "WaterTop",
+          "MHENCEOJEEP": "",
+          "attachEffect": "Eff_SceneObj_ZdWaterObjRipple_01",
+          "scale": 1.0
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
+          "modifierNameSteps": [
+            "IceCreature_Enhance_Effect"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        }
+      ],
       "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
       "modifiers": {
         "IceCreatureCommon_Destroy": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_IceCreature_WillDestroy",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget"
               },
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "isTarget": true,
               "luaCallType": "FromGroup",
               "param1": "SGV_IceCreature_Type",
-              "sourceName": "IceCreatureRelease",
+              "param2": 0.0,
+              "param3": 0.0,
               "paramNum": 1,
-              "isTarget": true,
               "predicates": [
                 {
-                  "$type": "OMIDNPLBAHJ",
-                  "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget",
-                  "OIGFOJBODGL": true
+                  "$type": "NONLKDFCOPP",
+                  "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget",
+                  "target": "Self"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "sourceName": "IceCreatureRelease",
+              "target": "TempTarget"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_TrueIce_DontRefundMaterial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "failActions": [
                 {
-                  "$type": "CDGBMLLAPBJ",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "TryDestoryIceCreature",
+                  "FFHMALAGOJK": false,
+                  "predicates": [
+                    {
+                      "$type": "ByHostOrGuest",
+                      "isHost": true
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
-                  "$type": "CDGBMLLAPBJ",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "JKDLAENEDDB": true,
-                  "canBeHandledOnRecover": true
+                  "$type": "TryDestoryIceCreature",
+                  "predicates": [
+                    {
+                      "$type": "ByHostOrGuest",
+                      "isHost": true
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_TrueIce_DontRefundMaterial",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "IceCreatureCommon_DestroyByHighTest": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 0.20000000298023224,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "SetCollisionPointToGlobalPos",
+                  "MIKFGOLKPAH": "SceneWithWater",
                   "key": "_IceCreatureCommon_GroundPos",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "GIIKFCBIECE": 3,
-                  "IFAGEOOENNG": "SceneWithWater",
-                  "LANEADNAMOA": {
+                  "origin": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": 0.10000000149011612
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByWorld",
                       "eularAngles": {
-                        "x": 90,
-                        "y": 0.10000000149011612,
-                        "z": 0.10000000149011612
+                        "x": 90.0,
+                        "y": 0.1,
+                        "z": 0.1
                       },
-                      "useCorrectDir": true,
-                      "maxAngle": 180
+                      "useCorrectDir": true
                     },
-                    "onGroundRaycastUpDist": 2,
+                    "offset": {
+                      "y": 0.1,
+                      "z": 0.0
+                    },
                     "useRotation": true
                   },
-                  "setTarget": true,
-                  "canBeHandledOnRecover": true
+                  "raycastLength": 3.0
                 },
                 {
                   "$type": "TriggerAbility",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
                   "predicates": [
                     {
-                      "$type": "HPANBNKJCMI",
-                      "target": "Target",
-                      "value": 0.20000000298023224,
+                      "$type": "ByTargetPosToGlobalPosDistance",
                       "compareType": "Y",
+                      "logic": "GreaterOrEqual",
                       "positionKey": "_IceCreatureCommon_GroundPos",
-                      "logic": "GreaterOrEqual"
+                      "value": 0.2
                     },
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
-                          "$type": "OMIDNPLBAHJ",
-                          "target": "Target",
-                          "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget",
-                          "OIGFOJBODGL": true
+                          "$type": "NONLKDFCOPP",
+                          "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget"
                         }
                       ]
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Caster"
                 }
-              ]
+              ],
+              "thinkInterval": 0.2
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "IceCreatureCommon_DestroyBySceneProp": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "FGDBFNPOELJ",
-              "targetType": "All",
-              "DGDHNOKAOKA": [
+              "$type": "CollisionHelperMixin",
+              "AELEHBKGAGK": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "## IceCreature ##: IceCreatureCommon_DestroyBySceneProp onHitLevel",
-                  "canBeHandledOnRecover": true
+                  "content": "## IceCreature ##: IceCreatureCommon_DestroyBySceneProp onHitOtherEntity"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "EPPJMLPCMHI",
-                      "target": "Target",
-                      "logic": "Equal"
-                    }
-                  ],
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "TriggerAbility",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
-                      "canBeHandledOnRecover": true
+                      "target": "Caster"
                     }
                   ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "IGKGIJKGCDI": true,
-              "JIKGKHNOFFK": "CollisionHelper_ScenePropDetect",
-              "triggerCD": 0.5,
-              "triggerType": "TriggerAlways",
-              "PEKHKMILCOE": [
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "## IceCreature ##: IceCreatureCommon_DestroyBySceneProp onHitOtherEntity",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
+                  "target": "Target",
                   "targetPredicates": [
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByEntityTypes",
-                          "target": "Target",
-                          "value": -1,
                           "entityTypes": [
                             "Avatar",
                             "Monster",
@@ -577,8 +493,7 @@
                       ]
                     },
                     {
-                      "$type": "AMJNOLIPJKA",
-                      "target": "Target",
+                      "$type": "DJOGOEOLECI",
                       "filters": [
                         "HitBox",
                         "BulletTrigger"
@@ -586,398 +501,385 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_Not_Destory_Icecreature",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
+                      "value": 0.0
                     },
                     {
-                      "$type": "EPPJMLPCMHI",
-                      "logic": "Equal"
+                      "$type": "CJJPEGMACNL",
+                      "logic": "Equal",
+                      "target": "Self",
+                      "value": 0.0
                     }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  ]
+                }
+              ],
+              "EHIABEFEKHI": [
+                {
+                  "$type": "DebugLog",
+                  "content": "## IceCreature ##: IceCreatureCommon_DestroyBySceneProp onHitLevel"
+                },
+                {
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "TriggerAbility",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
-                      "canBeHandledOnRecover": true
+                      "target": "Caster"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Caster",
+                  "targetPredicates": [
+                    {
+                      "$type": "CJJPEGMACNL",
+                      "logic": "Equal",
+                      "value": 0.0
+                    }
+                  ]
                 }
+              ],
+              "JNCJBINKLMN": "CollisionHelper_ScenePropDetect",
+              "ccd": {},
+              "targetType": "All",
+              "triggerCD": 0.5,
+              "triggerType": "TriggerAlways"
+            }
+          ],
+          "modifierName": ""
+        },
+        "IceCreatureCommon_FollowMoveHandle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_IceCreature_FollowMoveTarget_1",
+              "modifierNameSteps": [
+                "IceCreatureCommon_FollowMoveHasTarget"
+              ],
+              "valueSteps": [
+                0.5,
+                99999.0
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreatureCommon_FollowMoveHandle": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH"
-              },
-              "LAPMNDNLBLI": [
+              "KHNBKLMBLPM": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "target": "TempTargetOriginOwner",
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "SetTargetToTargetKey",
-                      "target": "TempTarget",
-                      "isOnStageFalseSwitchValue": {
-                        "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget"
+                      "NMDLCJGAMOI": {
+                        "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget"
                       },
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "targetKey": "GV_IceCreature_FollowMoveTarget",
-                      "canBeHandledOnRecover": true
+                      "target": "TempTarget",
+                      "targetKey": "GV_IceCreature_FollowMoveTarget"
                     }
                   ],
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget"
+                  },
+                  "OEGHGMFCKLM": "TempTargetOriginOwner",
                   "successActions": [
                     {
                       "$type": "SetTargetToTargetKey",
                       "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "targetKey": "GV_IceCreature_FollowMoveTarget",
-                      "canBeHandledOnRecover": true
+                      "targetKey": "GV_IceCreature_FollowMoveTarget"
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              },
               "successActions": [
                 {
                   "$type": "SetTargetToTargetKey",
                   "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "targetKey": "GV_IceCreature_FollowMoveTarget",
-                  "canBeHandledOnRecover": true
+                  "targetKey": "GV_IceCreature_FollowMoveTarget"
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "IceCreatureCommon_FollowMoveOverride_Node01",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "SGV_LDIceCreature_Follow_ID",
-                      "value": 1
+                      "target": "Self",
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "IceCreatureCommon_FollowMoveOverride_Node02",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "SGV_LDIceCreature_Follow_ID",
-                      "value": 2
+                      "target": "Self",
+                      "value": 2.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FHADNGDMJND": [
+              "EHPLPPELMLJ": [
                 {
                   "$type": "ByTargetType",
-                  "target": "Target"
+                  "LONLBMANHNO": "",
+                  "isTarget": false
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "GV_IceCreature_FollowMoveTarget_0",
-                  "target": "Target",
                   "value": "GV_IceCreature_FollowMoveTarget_0"
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "GV_IceCreature_FollowMoveTarget_1",
-                  "target": "Target",
                   "value": "GV_IceCreature_FollowMoveTarget_1"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "DBPHPMIHBCO",
+              "LGHCGDIEKGC": {
+                "$type": "SelectTargetsByTag",
                 "tag": "IS_HookCannon"
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_IceCreature_Type",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "TriggerAbility",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                0.5,
-                99999
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "IceCreatureCommon_FollowMoveHasTarget"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_IceCreature_FollowMoveTarget_1"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "IceCreatureCommon_FollowMoveHasTarget": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 2,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "IPGCOPKAFFH": {
-                    "$type": "GENFIIMMOOJ",
-                    "sortType": "NearestXZ",
-                    "topLimit": 1,
-                    "targetKey": "SGV_IceCreature_FollowMoveTarget"
-                  },
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "## IceCreatureCommon ##: Destory by Follow target lost",
-                      "canBeHandledOnRecover": true
+                      "content": "## IceCreatureCommon ##: Destory by Follow target lost"
                     },
                     {
                       "$type": "TriggerAbility",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
-                      "canBeHandledOnRecover": true
+                      "target": "Caster"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "LGHCGDIEKGC": {
+                    "$type": "IJIALHOBAAE",
+                    "sortType": "NearestXZ",
+                    "targetKey": "SGV_IceCreature_FollowMoveTarget",
+                    "topLimit": 1
+                  },
+                  "successActions": [
+                    {
+                      "$type": "DebugLog",
+                      "content": "## IceCreatureCommon ##: Destory by LightReveal Gadget Hide"
+                    },
+                    {
+                      "$type": "TriggerAbility",
+                      "abilityName": "SceneObj_Area_Zd_IceCreatureCommon",
+                      "target": "Caster"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_AnyAuraEnabled",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "SceneObj_Area_Zd_Property_Ani_Prop_LightReveal_AuraEnable_Handler"
+                    }
+                  ]
                 }
-              ]
+              ],
+              "thinkInterval": 2.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "IceCreatureCommon_FollowMoveOverride_Node01": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "actorIceSubHurtDelta": -1,
-              "attachPoint": "FollowMoveNode_01",
-              "PLGIPDCMDLG": [
+              "GFHAHGOFHFL": [
                 "attachPoint"
-              ]
+              ],
+              "attachPoint": "FollowMoveNode_01"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "IceCreatureCommon_FollowMoveOverride_Node02": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "FollowMoveParamOverrideMixin",
-              "actorIceSubHurtDelta": -1,
-              "attachPoint": "FollowMoveNode_02",
-              "PLGIPDCMDLG": [
+              "GFHAHGOFHFL": [
                 "attachPoint"
-              ]
+              ],
+              "attachPoint": "FollowMoveNode_02"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "IceCreatureCommon_NotifyOccupy": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaTriggerEvent",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "isTarget": true,
               "luaCallType": "FromGroup",
               "param1": "SGV_IceCreature_Type",
-              "sourceName": "IceCreatureOccupy",
+              "param2": 0.0,
+              "param3": 0.0,
               "paramNum": 1,
-              "isTarget": true,
               "predicates": [
                 {
-                  "$type": "OMIDNPLBAHJ",
-                  "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget",
-                  "OIGFOJBODGL": true
+                  "$type": "NONLKDFCOPP",
+                  "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget",
+                  "target": "Self"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "sourceName": "IceCreatureOccupy",
+              "target": "TempTarget"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "IceCreatureCommon_StarSuperconductorAchievement": {
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                9999
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
               "modifierNameSteps": [
                 "IceCreatureCommon_StarSuperconductorAchievement_Fire"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+              "valueSteps": [
+                0.5,
+                9999.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "IceCreatureCommon_StarSuperconductorAchievement_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "watcherId": 81719,
               "authorityOnly": true,
-              "canBeHandledOnRecover": true
+              "watcherId": 81719
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "IceCreature_Enhance_Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_IceCreatureEnhance_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreatureCommon_Destroy",
-          "canBeHandledOnRecover": true
+          "modifierName": "IceCreatureCommon_Destroy"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "WaterSurfaceEffectMixin",
-          "DFNMEPLOMAO": "WaterBottom",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "HONFJPMIBGE": "WaterSurface",
-          "JBBMCLGBLFF": "WaterTop",
-          "attachEffect": "Eff_SceneObj_ZdWaterObjRipple_01"
+          "$type": "SetGlobalValueV2",
+          "key": "_IceCreature_PointedAt",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "IceCreature_Enhance_Effect"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+          "$type": "AttachModifier",
+          "modifierName": "IceCreatureCommon_DestroyBySceneProp",
+          "predicates": [
+            {
+              "$type": "CJJPEGMACNL",
+              "logic": "Equal",
+              "target": "Self",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreatureCommon_FollowMoveHandle"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreatureCommon_NotifyOccupy"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreatureCommon_DestroyByHighTest",
+          "predicates": [
+            {
+              "$type": "CJJPEGMACNL",
+              "logic": "Equal",
+              "target": "Self",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreatureCommon_StarSuperconductorAchievement"
         }
       ]
     }
@@ -4659,1830 +4561,1398 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "IS_WARM_POINT",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "PortableHeat_Fellow",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "PortableHeat_MeltIce_Force",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "PortableHeat_Fellow_StateManager",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_TriggerShowReminder",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_LocalGadgetCreated",
-          "target": "Owner",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_JackFrost_BlinkDis"
       ],
-      "onKill": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_LocalGadgetCreated",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_Fellow",
-      "modifiers": {
-        "PortableHeat_Fellow": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Is_Snezhnaya_HeatSource",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 0.3499999940395355,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Model",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Fellow_Guard": {
-          "thinkInterval": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "OMIDNPLBAHJ",
-                  "__unk_Q16140806": "_PortableHeat_Fellow_Owner",
-                  "OIGFOJBODGL": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_PortableHeat_Picked",
-                  "target": "Owner"
-                }
-              ],
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Fellow_StateManager": {
-          "onAdded": [
-            {
-              "$type": "SetTargetToTargetKey",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "targetKey": "_PortableHeat_Fellow_Owner",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "PortableHeat_Fellow_Guard",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "PortableHeat_Fellow_State_FollowAvatar"
-            },
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "PortableHeat_Fellow_State_BackToOwnerImmediately",
-              "gadgetState": 202
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Fellow_State_BackToOwner": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 2,
-              "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 2,
-              "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "PredicatedBySelectTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_PortableHeat_Fellow_Owner"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "target": "TempTarget",
-              "LAPMNDNLBLI": [
-                {
-                  "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetSelfAttackTarget",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_PortableHeat_Fellow_Owner"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAiCommandThreatTarget",
-                  "enable": true,
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_PortableHeat_Fellow_Owner"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "intID": "GadgetState"
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 3.5,
-                      "compareType": "XYZ",
-                      "logic": "LesserOrEqual"
-                    }
-                  ],
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "TriggerAbility",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true,
-          "properties": {
-            "Animator_OverallSpeedRatioMultiplied": 4
-          }
-        },
-        "PortableHeat_Fellow_State_BackToOwnerImmediately": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Model",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerAbility",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Fellow_State_FollowAvatar": {
-          "onAdded": [
-            {
-              "$type": "ChangeTag",
-              "isAdd": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "OJBBMKEPEJJ": true,
-              "canBeHandledOnRecover": true,
-              "tag": "IceCreature_PortableHeat_Carried"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 2,
-              "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "onReconnect": [
-            {
-              "$type": "ChangeTag",
-              "isAdd": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "OJBBMKEPEJJ": true,
-              "canBeHandledOnRecover": true,
-              "tag": "IceCreature_PortableHeat_Carried"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 2,
-              "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ChangeTag",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "OJBBMKEPEJJ": true,
-              "canBeHandledOnRecover": true,
-              "tag": "IceCreature_PortableHeat_Carried"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "PredicatedBySelectTarget",
-              "targetPredicates": [
-                {
-                  "$type": "ByAvatarIsHost",
-                  "target": "TargetCurLocalAvatar",
-                  "isHost": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "target": "AllTeams",
-              "successActions": [
-                {
-                  "$type": "SetSelfAttackTarget",
-                  "target": "TargetCurLocalAvatar",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAiCommandThreatTarget",
-                  "enable": true,
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "intID": "GadgetState"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAvatarIsHost",
-                  "target": "Target",
-                  "isHost": true
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_JackFrost_BlinkDis",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": "SGV_JackFrost_BlinkDis",
-                  "compareType": "XYZ"
-                }
-              ],
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "abilityName": "SceneObj_Property_Ani_Prop_NodkraiRobo_ForceBlinkToPlayer",
-                  "target": "Other",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Owner",
-                  "value": 20,
-                  "compareType": "XYZ"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_TriggerShowReminder",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_TriggerShowReminder",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Owner",
-                  "value": 25,
-                  "compareType": "XYZ"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_TriggerShowReminder",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ShowReminder",
-                  "id": 1004790000,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_TriggerShowReminder",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Owner",
-                  "value": 30,
-                  "compareType": "XYZ"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ChangeGadgetState",
-                  "value": 202,
-                  "BOEADPKMKGC": "WhiteList",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "PLNNNJAHCBP": [
-                    0
-                  ]
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true,
-          "properties": {
-            "Animator_OverallSpeedRatioMultiplied": 4
-          }
-        },
-        "PortableHeat_Fellow_State_Idle": {
-          "onAdded": [
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "properties": {
-            "Entity_MassRatio": 100,
-            "Entity_WeightRatio": 100
-          }
-        },
-        "PortableHeat_MeltIce_Force": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "PFHLHOOFIPC",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Is_MeltableIce",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "BLKNABAMPAH": 0.5,
-              "actorIceSubHurtDelta": -1,
-              "onFieldExit": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "MONFNNMFGNM": [
-                {
-                  "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "PBDOGFFLBDK": "Trigger"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_ForceToMelt_Ice": {
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "key": "_Meltable_HeatCount_Player",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValueV2",
-              "key": "_Meltable_HeatCount_Player",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityIsAlive",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "IS_WARM_POINT",
-                  "target": "Target",
-                  "value": 1,
-                  "forceByCaster": true
-                }
-              ],
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
           "succActions": [
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 202
             },
             {
               "$type": "RemoveUniqueModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
-              "canBeHandledOnRecover": true
+              "target": "Other"
+            }
+          ]
+        }
+      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_Fellow",
+      "modifiers": {
+        "PortableHeat_Fellow": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Is_Snezhnaya_HeatSource",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_04",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
+              "effectTempleteID": -1.0,
+              "scale": 0.35
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
+              "followPath": "Model"
+            }
+          ]
+        },
+        "PortableHeat_Fellow_Guard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "NONLKDFCOPP",
+                  "LONLBMANHNO": "_PortableHeat_Fellow_Owner",
+                  "target": "Self"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "target": "Owner",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_PortableHeat_Picked",
+                  "target": "Owner",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "actorIceSubHurtDelta": -1
+          "thinkInterval": 0.2
+        },
+        "PortableHeat_Fellow_StateManager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "modifierName": "PortableHeat_Fellow_State_FollowAvatar"
+            },
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "gadgetState": 202,
+              "modifierName": "PortableHeat_Fellow_State_BackToOwnerImmediately"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetTargetToTargetKey",
+              "target": "Owner",
+              "targetKey": "_PortableHeat_Fellow_Owner"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "PortableHeat_Fellow_Guard"
+            }
+          ]
+        },
+        "PortableHeat_Fellow_State_BackToOwner": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "GadgetState",
+              "value": 0.0
+            },
+            {
+              "$type": "SetPoseInt",
+              "doOffStage": true,
+              "intID": "StateFlag",
+              "value": 2
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "GadgetState",
+              "value": 0.0
+            },
+            {
+              "$type": "SetPoseInt",
+              "doOffStage": true,
+              "intID": "StateFlag",
+              "value": 2
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "PredicatedBySelectTarget",
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_PortableHeat_Fellow_Owner"
+              },
+              "OEGHGMFCKLM": "TempTarget",
+              "successActions": [
+                {
+                  "$type": "SetSelfAttackTarget",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_PortableHeat_Fellow_Owner"
+                  },
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "SetAiCommandThreatTarget",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_PortableHeat_Fellow_Owner"
+                  },
+                  "enable": true,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "GadgetState",
+                  "value": 0.0
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "TriggerAbility",
+                      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
+                      "target": "Target"
+                    }
+                  ],
+                  "target": "SelfAttackTarget",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "compareType": "XYZ",
+                      "logic": "LesserOrEqual",
+                      "value": 3.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "Animator_OverallSpeedRatioMultiplied": 4.0
+          },
+          "thinkInterval": 1.0
+        },
+        "PortableHeat_Fellow_State_BackToOwnerImmediately": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+              "followPath": "Model"
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
+              "doOffStage": true,
+              "target": "Owner"
+            },
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            }
+          ]
+        },
+        "PortableHeat_Fellow_State_FollowAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ChangeTag",
+              "LKDEJCOIJIA": true,
+              "isAdd": true,
+              "tag": "IceCreature_PortableHeat_Carried"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "GadgetState",
+              "value": 0.0
+            },
+            {
+              "$type": "SetPoseInt",
+              "doOffStage": true,
+              "intID": "StateFlag",
+              "value": 2
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "ChangeTag",
+              "LKDEJCOIJIA": true,
+              "isAdd": true,
+              "tag": "IceCreature_PortableHeat_Carried"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "GadgetState",
+              "value": 0.0
+            },
+            {
+              "$type": "SetPoseInt",
+              "doOffStage": true,
+              "intID": "StateFlag",
+              "value": 2
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ChangeTag",
+              "LKDEJCOIJIA": true,
+              "tag": "IceCreature_PortableHeat_Carried"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "PredicatedBySelectTarget",
+              "OEGHGMFCKLM": "AllTeams",
+              "successActions": [
+                {
+                  "$type": "SetSelfAttackTarget",
+                  "target": "TargetCurLocalAvatar"
+                },
+                {
+                  "$type": "SetAiCommandThreatTarget",
+                  "enable": true,
+                  "target": "SelfAttackTarget"
+                },
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "GadgetState",
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAvatarIsHost",
+                  "target": "TargetCurLocalAvatar"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "TriggerAbility",
+                  "abilityName": "SceneObj_Property_Ani_Prop_NodkraiRobo_ForceBlinkToPlayer"
+                }
+              ],
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
+                {
+                  "$type": "ByAvatarIsHost"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "SGV_JackFrost_BlinkDis",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "value": "SGV_JackFrost_BlinkDis"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_TriggerShowReminder",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "target": "Owner",
+                  "value": 20.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_TriggerShowReminder",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ShowReminder",
+                  "id": 1004790000
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_TriggerShowReminder",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "target": "Owner",
+                  "value": 25.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_TriggerShowReminder",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "HNKGPPNPIBK": "WhiteList",
+                  "fromStates": [
+                    0
+                  ],
+                  "state": 202
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
+                  "target": "Other"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "target": "Owner",
+                  "value": 30.0
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "Animator_OverallSpeedRatioMultiplied": 4.0
+          },
+          "thinkInterval": 1.0
+        },
+        "PortableHeat_Fellow_State_Idle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseInt",
+              "intID": "StateFlag"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "GadgetState",
+              "value": 0.0
+            }
+          ],
+          "properties": {
+            "Entity_MassRatio": 100.0,
+            "Entity_WeightRatio": 100.0
+          }
+        },
+        "PortableHeat_MeltIce_Force": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CustomSkillFieldMixin",
+              "AOENKFJJLNI": "",
+              "FGNNKIBFDEH": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice",
+                  "target": "Target"
+                }
+              ],
+              "KNGKGJFFHHE": "Trigger",
+              "NIGPLJFNKKA": 0.5,
+              "onFieldExit": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice",
+                  "target": "Target"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Is_MeltableIce",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_ForceToMelt_Ice": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "doOffStage": true,
+              "key": "_Meltable_HeatCount_Player",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "doOffStage": true,
+              "key": "_Meltable_HeatCount_Player",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice"
+                }
+              ],
+              "target": "Applier",
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityIsAlive"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "IS_WARM_POINT",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 0.1
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "IS_WARM_POINT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PortableHeat_Fellow"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PortableHeat_MeltIce_Force"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PortableHeat_Fellow_StateManager"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_TriggerShowReminder",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_LocalGadgetCreated",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Owner",
+          "value": 1.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_LocalGadgetCreated",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Owner",
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "PortableHeat_CheckEnhanced",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreature_Enhance_Listener",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "PortableHeat_ChildGuard",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "PortableHeat_Generate_Is_In_CD",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "PortableHeat_Can_Generate",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_IceCreature_Type"
       ],
-      "onKill": [
-        {
-          "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
-          "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetEffectFollowPath",
-          "actorIceSubHurtDelta": -1,
-          "followPath": "HeaterSource",
-          "doOffStage": false,
-          "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "EnableSceneTransformByName",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "transformNames": [
-            "HeaterSource"
-          ]
-        }
-      ],
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
-      "modifiers": {
-        "DeactiveModel": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "HeaterSource",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "HeaterSource"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Active": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "PortableHeat_Generate_Detect",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_PortableHeat_Picked"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "PortableHeat_Generate_Is_In_CD",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Deactive": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "PortableHeat_Generate_Is_In_CD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "PortableHeat_Can_Generate",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Listener": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "LGIPNLHMLNM",
-              "actorIceSubHurtDelta": -1,
-              "LCLFNBNKDAN": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "IceCreature_Enhance_Deactive",
-                "IceCreature_Enhance_Active"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Active": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "PortableHeat_UnPicked",
-                "PortableHeat_Picked"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_PortableHeat_Picked"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_CheckEnhanced": {
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "configID": 2035,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true
-              },
-              "baseEnergy": 200,
-              "ratio": 1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_ChildGuard": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_PortableHeat_Picked",
-                  "value": 1
-                },
-                {
-                  "$type": "LEGDBNLCFNC",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "checkEntityAlive": true,
-                  "configIdArray": [
-                    73094042
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
-                  "target": "Other",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Fellow": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Generate_CD": {
-          "thinkInterval": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "PortableHeat_Can_Generate",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Generate_Detect": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "FGDBFNPOELJ",
-              "targetType": "AllExceptSelf",
-              "actorIceSubHurtDelta": -1,
-              "JIKGKHNOFFK": "Trigger",
-              "triggerCD": 0.20000000298023224,
-              "MDGNDIKMCDP": {
-                "type": "Always"
-              },
-              "triggerType": "TriggerAlways",
-              "PEKHKMILCOE": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "Avatar"
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_PortableHeat_Picked"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "PortableHeat_Can_Generate",
-                      "value": 1
-                    }
-                  ],
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "GenerateElemBall",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "configID": 2035,
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true
-                      },
-                      "baseEnergy": 200,
-                      "ratio": 1,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "PortableHeat_Can_Generate",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "PortableHeat_Generate_Is_In_CD",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_MeltIce_Force_UnpickedHeatSource": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "PFHLHOOFIPC",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Is_MeltableIce",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "BLKNABAMPAH": 0.5,
-              "actorIceSubHurtDelta": -1,
-              "onFieldExit": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "MONFNNMFGNM": [
-                {
-                  "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "PBDOGFFLBDK": "Trigger"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Picked": {
-          "onAdded": [
-            {
-              "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": true,
-              "campTargetType": "All",
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Caster",
-                "attachPointName": "RootNode"
-              },
-              "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 73094042,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_WARM_POINT",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Picked_False": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_Light_01_Default",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableGadgetIntee",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_LocalGadgetCreated",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "PortableHeat_Generate_Is_In_CD",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Picked_OnAvatar": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_Picked_True": {
-          "onAdded": [
-            {
-              "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_LocalGadgetCreated",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "PortableHeat_Generate_Is_In_CD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "PortableHeat_Can_Generate",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PortableHeat_UnPicked": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "HeaterSource",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_01",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "HeaterSource",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_IcemakeHeater_04",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "PortableHeat_MeltIce_Force_UnpickedHeatSource",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_WARM_POINT",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "EnableSceneTransformByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "HeaterSource"
-              ]
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "IS_WARM_POINT",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource": {
-          "onAdded": [
-            {
-              "$type": "AddGlobalValueV2",
-              "key": "_Meltable_HeatCount_Player",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValueV2",
-              "key": "_Meltable_HeatCount_Player",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityIsAlive",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "IS_WARM_POINT",
-                  "target": "Target",
-                  "value": 1,
-                  "forceByCaster": true
-                }
-              ],
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_PortableHeat_Picked_OnTeam": {
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "param1": "SGV_IceCreature_Type",
-              "paramNum": 1,
-              "isTarget": true,
-              "funcName": "SLC_IceCreature_ReportInteract",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "TalkStartMixin",
-              "actionList": [
-                {
-                  "$type": "ChangeGadgetState",
-                  "value": 202,
-                  "BOEADPKMKGC": "WhiteList",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "otherTargets": {
-                    "$type": "DBPHPMIHBCO",
-                    "tag": "IceCreature_PortableHeat_Carried"
-                  },
-                  "canBeHandledOnRecover": true,
-                  "PLNNNJAHCBP": [
-                    0
-                  ]
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Team",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "PIICIIPABOF": true
-            },
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "PortableHeat_Picked_OnAvatar"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "onAbilityStart": [
-        {
-          "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_PortableHeat_Picked",
-              "target": "Target",
-              "value": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "successActions": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_PortableHeat_Picked",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "KillGadgetV2",
-              "gadgetInfo": {
-                "configID": 73094042
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
           "modifierName": "PortableHeat_Active"
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          "AIIHGIPLJNE": true,
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_PortableHeat_Picked",
           "modifierNameSteps": [
             "PortableHeat_Picked_False",
             "PortableHeat_Picked_True"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_PortableHeat_Picked",
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          "AIIHGIPLJNE": true,
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_LocalGadgetCreated",
           "modifierNameSteps": [
             "DeactiveModel"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_LocalGadgetCreated",
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
           "valueSteps": [
             0.5,
             1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "PortableHeat_Generate_Is_In_CD",
           "modifierNameSteps": [
             "PortableHeat_Generate_CD"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "PortableHeat_Generate_Is_In_CD",
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "WidgetMpSupportMixin",
           "succActions": [
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
               "otherTargets": {
-                "$type": "DBPHPMIHBCO",
+                "$type": "SelectTargetsByTag",
                 "tag": "IceCreature_PortableHeat_Carried"
               },
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                0
-              ]
+              "state": 202
             },
             {
               "$type": "RemoveUniqueModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
-              "canBeHandledOnRecover": true
+              "target": "Other"
             },
             {
               "$type": "AttachModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "key": "_PortableHeat_Picked"
+                  "key": "_PortableHeat_Picked",
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Other"
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "_PortableHeat_Picked",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        }
+      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
+      "modifiers": {
+        "DeactiveModel": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+              "followPath": "HeaterSource"
+            },
+            {
+              "$type": "EnableSceneTransformByName",
+              "transformNames": [
+                "HeaterSource"
+              ]
+            }
+          ]
+        },
+        "IceCreature_Enhance_Active": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "PortableHeat_Generate_Detect"
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "PortableHeat_Generate_Is_In_CD",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_PortableHeat_Picked",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "IceCreature_Enhance_Deactive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "PortableHeat_Generate_Is_In_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "PortableHeat_Can_Generate",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "IceCreature_Enhance_Listener": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "StarSuperconductorCheckFieldMixin",
+              "FLHNNEFAJMF": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
+              "modifierNameSteps": [
+                "IceCreature_Enhance_Deactive",
+                "IceCreature_Enhance_Active"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "actorIceSubHurtDelta": -1
+          "modifierName": ""
+        },
+        "PortableHeat_Active": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_PortableHeat_Picked",
+              "modifierNameSteps": [
+                "PortableHeat_UnPicked",
+                "PortableHeat_Picked"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "PortableHeat_CheckEnhanced": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "GenerateElemBall",
+              "baseEnergy": 200.0,
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "configID": 2035,
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
+                  "value": 1.0
+                }
+              ],
+              "ratio": 1.0
+            }
+          ]
+        },
+        "PortableHeat_ChildGuard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "TriggerAbility",
+                  "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_PortableHeat_01",
+                  "doOffStage": true
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_PortableHeat_Picked",
+                  "target": "Self",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByHasChildGadget",
+                  "AHDHNLLKMAP": true,
+                  "compareType": "NoneOrEqual",
+                  "configIdArray": [
+                    73094042
+                  ]
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "PortableHeat_Fellow": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "PortableHeat_Generate_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "PortableHeat_Can_Generate",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 10.0
+        },
+        "PortableHeat_Generate_Detect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CollisionHelperMixin",
+              "AELEHBKGAGK": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "GenerateElemBall",
+                      "baseEnergy": 200.0,
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "configID": 2035,
+                      "doOffStage": true,
+                      "ratio": 1.0
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "PortableHeat_Can_Generate",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "key": "PortableHeat_Generate_Is_In_CD",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
+                    }
+                  ],
+                  "target": "Other",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Avatar"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_PortableHeat_Picked",
+                      "target": "Self",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "PortableHeat_Can_Generate",
+                      "target": "Self",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "JNCJBINKLMN": "Trigger",
+              "MLCEALDOAEI": false,
+              "ccd": {
+                "type": "Always"
+              },
+              "targetType": "AllExceptSelf",
+              "triggerCD": 0.2,
+              "triggerType": "TriggerAlways"
+            }
+          ],
+          "modifierName": ""
+        },
+        "PortableHeat_MeltIce_Force_UnpickedHeatSource": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CustomSkillFieldMixin",
+              "AOENKFJJLNI": "",
+              "FGNNKIBFDEH": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource",
+                  "target": "Target"
+                }
+              ],
+              "KNGKGJFFHHE": "Trigger",
+              "NIGPLJFNKKA": 0.5,
+              "onFieldExit": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource",
+                  "target": "Target"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Is_MeltableIce",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "PortableHeat_Picked": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "CreateGadget",
+              "ADADIMJGCNE": true,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Caster",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
+              "campID": 1001,
+              "campTargetType": "All",
+              "gadgetID": 73094042
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_WARM_POINT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "PortableHeat_Picked_False": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_Light_01_Default",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "EnableGadgetIntee",
+              "enable": true
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_LocalGadgetCreated",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "PortableHeat_Generate_Is_In_CD",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "PortableHeat_Picked_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "PortableHeat_Picked_True": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableGadgetIntee"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_LocalGadgetCreated",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "PortableHeat_Generate_Is_In_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "PortableHeat_Can_Generate",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "PortableHeat_UnPicked": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_01",
+              "followPath": "HeaterSource"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_02",
+              "followPath": "HeaterSource"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_IcemakeHeater_04",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "PortableHeat_MeltIce_Force_UnpickedHeatSource"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_WARM_POINT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "EnableSceneTransformByName",
+              "setEnable": true,
+              "transformNames": [
+                "HeaterSource"
+              ]
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "IS_WARM_POINT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "doOffStage": true,
+              "key": "_Meltable_HeatCount_Player",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValueV2",
+              "doOffStage": true,
+              "key": "_Meltable_HeatCount_Player",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_ForceToMelt_Ice_UnpickedHeatSource"
+                }
+              ],
+              "target": "Applier",
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityIsAlive"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "IS_WARM_POINT",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 0.1
+        },
+        "UNIQUE_PortableHeat_Picked_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "TalkStartMixin",
+              "FJCCJLDDNLI": true,
+              "actionList": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "HNKGPPNPIBK": "WhiteList",
+                  "fromStates": [
+                    0
+                  ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByTag",
+                    "tag": "IceCreature_PortableHeat_Carried"
+                  },
+                  "state": 202
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
+                  "target": "Team"
+                }
+              ]
+            },
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "PortableHeat_Picked_OnAvatar"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "funcName": "SLC_IceCreature_ReportInteract",
+              "isTarget": true,
+              "param1": "SGV_IceCreature_Type",
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1,
+              "target": "Applier"
+            }
+          ],
+          "thinkInterval": 0.5
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_PortableHeat_Picked",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "KillGadgetV2",
+              "doOffStage": true,
+              "gadgetInfo": {
+                "configID": 73094042
+              }
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_PortableHeat_Picked",
+              "value": 1.0
+            }
+          ]
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PortableHeat_CheckEnhanced"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreature_Enhance_Listener"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PortableHeat_ChildGuard"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "PortableHeat_Generate_Is_In_CD",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "PortableHeat_Can_Generate",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "SetEffectFollowPath",
+          "attachPoint": "",
+          "effectPattern": "Eff_SceneObj_IcemakeHeater_03",
+          "followPath": "HeaterSource"
+        },
+        {
+          "$type": "EnableSceneTransformByName",
+          "transformNames": [
+            "HeaterSource"
+          ]
         }
       ]
     }
@@ -6500,142 +5970,79 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "HookCannon_State",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "IceCreature_Enhance_Listener",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ChangeTag",
-          "isAdd": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "tag": "IS_HookCannon"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "HookCannon_ReconnectFailsafe",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_HookCannon_DetectDistance",
         "SGV_HookCannon_DetectDistance_Ratio",
         "SGV_HookCannonCD",
         "SGV_IceCreature_Type"
       ],
-      "onKill": [
-        {
-          "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
-          "effectPattern": "Eff_SceneObj_Stages_TrueIce_IcemakeGrappleCannon_01_Vo_Destroy",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_HookCannon",
       "modifiers": {
         "HookCannon_DetectCD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "SGV_HookCannonCD",
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_HookCannon_DetectCD",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": "SGV_HookCannonCD",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_HookCannon_DetectCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HookCannon_Detecting": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FHADNGDMJND": [
+                  "EHPLPPELMLJ": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_HookCannon_DetectCD",
-                      "compareType": "NoneOrEqual"
+                      "target": "Self",
+                      "value": 0.0
                     },
                     {
-                      "$type": "ByEntityIsAlive",
-                      "target": "Target"
+                      "$type": "ByEntityIsAlive"
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_HookTarget_LinkTarget_1",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
+                      "value": 0.0
                     },
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByAny",
-                          "target": "Target",
                           "predicates": [
                             {
                               "$type": "ByTargetType",
-                              "targetType": "TempTarget",
-                              "target": "Target",
-                              "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget",
-                              "isTarget": true
+                              "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget",
+                              "targetType": "TempTarget"
                             },
                             {
                               "$type": "ByTargetType",
-                              "targetType": "TempTargetOriginOwner",
-                              "target": "Target",
-                              "__unk_Q16140806": "SGV_IceCreature_FollowMoveTarget",
-                              "isTarget": true
+                              "LONLBMANHNO": "SGV_IceCreature_FollowMoveTarget",
+                              "targetType": "TempTargetOriginOwner"
                             }
                           ]
                         }
@@ -6643,708 +6050,605 @@
                     },
                     {
                       "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": "_HookCannon_DetectDistance",
+                      "CIHKOBPDEJF": "HookPoint_1",
+                      "LMEABIEHPJG": "EndAttachPoint",
                       "compareType": "XYZ",
-                      "JBOGOHPICML": "EndAttachPoint",
                       "logic": "Lesser",
-                      "NJICAELBCCB": "HookPoint_1"
+                      "value": "_HookCannon_DetectDistance"
                     },
                     {
                       "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 1,
-                      "NJICAELBCCB": "HookPoint_1"
+                      "CIHKOBPDEJF": "HookPoint_1",
+                      "LMEABIEHPJG": "",
+                      "value": 1.0
                     },
                     {
-                      "$type": "MFOAIIOJOHH",
-                      "target": "Target",
-                      "GEKMMJJBIIJ": [
+                      "$type": "ByTargetRaycastVisiable",
+                      "ADCKKAFHHNO": [
                         "HookPoint_1",
                         "DetectPoint",
                         "HookIgnoreCollider"
                       ],
-                      "LHOGOJDAJDL": "DetectPoint",
-                      "PGPLFFJAHEA": "HookPoint_1"
+                      "FMOCIPNODEP": "HookPoint_1",
+                      "LLPJCJIAGAB": "DetectPoint"
                     }
                   ],
-                  "IPGCOPKAFFH": {
-                    "$type": "DBPHPMIHBCO",
-                    "sortType": "Nearest",
-                    "topLimit": 10,
-                    "tag": "HookCannonTarget"
-                  },
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "EnablePartControl",
-                      "actorIceSubHurtDelta": -1,
                       "partRootNames": [
                         "HorizontalRotateBone"
                       ],
-                      "doOffStage": false,
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
                           "key": "_HookCannon_DetectCD",
-                          "compareType": "NoneOrEqual"
+                          "target": "Self",
+                          "value": 0.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
-                      "$type": "AKJAEJDIKKH",
-                      "globalValueList": [
+                      "$type": "SetGlobalValueListV2",
+                      "PKNAMEHNBEK": [
                         {
-                          "key": "_HookCannon_CurTarget_0"
+                          "key": "_HookCannon_CurTarget_0",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
+                          "value": 0.0
                         },
                         {
-                          "key": "_HookCannon_CurTarget_1"
+                          "key": "_HookCannon_CurTarget_1",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
+                          "value": 0.0
                         }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      ]
                     }
                   ],
+                  "LGHCGDIEKGC": {
+                    "$type": "SelectTargetsByTag",
+                    "sortType": "Nearest",
+                    "tag": "HookCannonTarget",
+                    "topLimit": 10
+                  },
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_HookCannon_CurTarget_1",
-                      "compareType": "NoneOrEqual"
+                      "target": "Self",
+                      "value": 0.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetTargetToTargetKey",
                       "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "targetKey": "_HookCannon_CurTarget",
-                      "canBeHandledOnRecover": true
+                      "targetKey": "_HookCannon_CurTarget"
                     },
                     {
                       "$type": "SetSelfAttackTarget",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "target": "Other"
                     },
                     {
                       "$type": "EnablePartControl",
                       "enable": true,
-                      "actorIceSubHurtDelta": -1,
                       "partRootNames": [
                         "HorizontalRotateBone"
-                      ],
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "SetPartControlTarget",
-                      "targetType": "ActionSetTarget",
-                      "target": "SelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
+                      "attachPoint": "",
                       "partRootNames": [
                         "HorizontalRotateBone"
                       ],
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "target": "SelfAttackTarget"
                     },
                     {
                       "$type": "PredicatedBySelectTarget",
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "GV_HookTarget_LinkLine",
-                          "target": "Target",
-                          "value": 1
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "IPGCOPKAFFH": {
-                        "$type": "GENFIIMMOOJ",
+                      "LGHCGDIEKGC": {
+                        "$type": "IJIALHOBAAE",
                         "targetKey": "_HookCannon_CurTarget"
                       },
                       "failActions": [
                         {
                           "$type": "AttachModifier",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "modifierName": "HookCannon_LinkLine",
-                          "canBeHandledOnRecover": true
+                          "modifierName": "HookCannon_LinkLine"
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AttachModifier",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "modifierName": "HookCannon_LinkLine_02",
-                          "canBeHandledOnRecover": true
+                          "modifierName": "HookCannon_LinkLine_02"
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_HookTarget_LinkLine",
+                          "value": 1.0
+                        }
+                      ]
                     },
                     {
                       "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "HookCannon_DetectCD",
-                      "canBeHandledOnRecover": true
+                      "modifierName": "HookCannon_DetectCD"
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
-              ]
+              ],
+              "thinkInterval": 0.1
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HookCannon_LinkLine": {
-          "onAdded": [
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "ShootPoint",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01",
-              "canBeHandledOnRecover": true
-            }
-          ],
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "RoundTripEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+              "CIDBBLAAOHJ": [
+                {
+                  "$type": "SetGlobalValueListV2",
+                  "PKNAMEHNBEK": [
+                    {
+                      "key": "_HookCannon_CurTarget_0",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    },
+                    {
+                      "key": "_HookCannon_CurTarget_1",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    }
+                  ]
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "targetKey": "_HookCannon_CurTarget",
-              "MAIIPCJOALE": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "HookCannon_LinkLine"
+                }
+              ],
+              "EHGNCNMBIEN": 0.2,
+              "EONBFDMIMJH": 0.0,
+              "FMOCIPNODEP": "HookPoint_1",
+              "FOMIEOGLBIN": 0.4,
+              "HDMPOEDFILH": 0.0,
+              "MHMHJBHCLKL": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "## HookCannon_LinkLine ## : onReach",
-                  "canBeHandledOnRecover": true
+                  "content": "## HookCannon_LinkLine ## : onReach"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "GatherObject",
-                        "GatherPoint"
-                      ]
-                    }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "## HookCannon_LinkLine ## : onReach Other",
-                      "canBeHandledOnRecover": true
+                      "content": "## HookCannon_LinkLine ## : onReach Other"
                     },
                     {
                       "$type": "TriggerAbility",
-                      "CFPNOMHBGIA": true,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_Hook_TryMove",
-                      "target": "Other",
-                      "canBeHandledOnRecover": true
+                      "KLPNDIHCGKA": true,
+                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_Hook_TryMove"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "HookTarget_Triggered_ByCannon",
-                      "canBeHandledOnRecover": true
+                      "target": "Target"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "## HookCannon_LinkLine ## : onReach GatherObject",
-                      "canBeHandledOnRecover": true
+                      "content": "## HookCannon_LinkLine ## : onReach GatherObject"
                     },
                     {
-                      "$type": "NFAAEHMHAJL",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "$type": "TriggerGadgetInteractive"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "GatherObject",
+                        "GatherPoint"
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "$type": "AKJAEJDIKKH",
-                  "globalValueList": [
+                  "$type": "SetGlobalValueListV2",
+                  "PKNAMEHNBEK": [
                     {
-                      "key": "_HookCannon_CurTarget_0"
+                      "key": "_HookCannon_CurTarget_0",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     },
                     {
-                      "key": "_HookCannon_CurTarget_1"
+                      "key": "_HookCannon_CurTarget_1",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "HookCannon_LinkLine",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "HookCannon_LinkLine"
                 }
               ],
+              "OIFHMHPGEJJ": "",
               "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01",
-              "NGFHBKHBFNE": 0.4000000059604645,
-              "NNJDCCLPNMB": 0.20000000298023224,
-              "PGPLFFJAHEA": "HookPoint_1",
-              "POINLJCDIBJ": [
-                {
-                  "$type": "AKJAEJDIKKH",
-                  "globalValueList": [
-                    {
-                      "key": "_HookCannon_CurTarget_0"
-                    },
-                    {
-                      "key": "_HookCannon_CurTarget_1"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "HookCannon_LinkLine",
-                  "canBeHandledOnRecover": true
-                }
-              ]
+              "targetKey": "_HookCannon_CurTarget"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01",
+              "followPath": "ShootPoint"
+            }
+          ]
         },
         "HookCannon_LinkLine_02": {
-          "onAdded": [
-            {
-              "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "ShootPoint",
-              "doOffStage": false,
-              "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01_Silent",
-              "canBeHandledOnRecover": true
-            }
-          ],
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "RoundTripEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+              "CIDBBLAAOHJ": [
+                {
+                  "$type": "SetGlobalValueListV2",
+                  "PKNAMEHNBEK": [
+                    {
+                      "key": "_HookCannon_CurTarget_0",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    },
+                    {
+                      "key": "_HookCannon_CurTarget_1",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    }
+                  ]
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "targetKey": "_HookCannon_CurTarget",
-              "MAIIPCJOALE": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "HookCannon_LinkLine_02"
+                }
+              ],
+              "EHGNCNMBIEN": 0.2,
+              "EONBFDMIMJH": 0.0,
+              "FMOCIPNODEP": "HookPoint_1",
+              "FOMIEOGLBIN": 0.4,
+              "HDMPOEDFILH": 0.0,
+              "MHMHJBHCLKL": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "## HookCannon_LinkLine ## : onReach",
-                  "canBeHandledOnRecover": true
+                  "content": "## HookCannon_LinkLine ## : onReach"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "GatherObject",
-                        "GatherPoint"
-                      ]
-                    }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "## HookCannon_LinkLine ## : onReach Other",
-                      "canBeHandledOnRecover": true
+                      "content": "## HookCannon_LinkLine ## : onReach Other"
                     },
                     {
                       "$type": "TriggerAbility",
-                      "CFPNOMHBGIA": true,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_Hook_TryMove",
-                      "target": "Other",
-                      "canBeHandledOnRecover": true
+                      "KLPNDIHCGKA": true,
+                      "abilityName": "SceneObj_Level_Common_Property_Ani_Prop_Hook_TryMove"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "HookTarget_Triggered_ByCannon",
-                      "canBeHandledOnRecover": true
+                      "target": "Target"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "## HookCannon_LinkLine ## : onReach GatherObject",
-                      "canBeHandledOnRecover": true
+                      "content": "## HookCannon_LinkLine ## : onReach GatherObject"
                     },
                     {
-                      "$type": "NFAAEHMHAJL",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "$type": "TriggerGadgetInteractive"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "GatherObject",
+                        "GatherPoint"
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "$type": "AKJAEJDIKKH",
-                  "globalValueList": [
+                  "$type": "SetGlobalValueListV2",
+                  "PKNAMEHNBEK": [
                     {
-                      "key": "_HookCannon_CurTarget_0"
+                      "key": "_HookCannon_CurTarget_0",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     },
                     {
-                      "key": "_HookCannon_CurTarget_1"
+                      "key": "_HookCannon_CurTarget_1",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "HookCannon_LinkLine_02",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "HookCannon_LinkLine_02"
                 }
               ],
+              "OIFHMHPGEJJ": "",
               "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01_Silent",
-              "NGFHBKHBFNE": 0.4000000059604645,
-              "NNJDCCLPNMB": 0.20000000298023224,
-              "PGPLFFJAHEA": "HookPoint_1",
-              "POINLJCDIBJ": [
-                {
-                  "$type": "AKJAEJDIKKH",
-                  "globalValueList": [
-                    {
-                      "key": "_HookCannon_CurTarget_0"
-                    },
-                    {
-                      "key": "_HookCannon_CurTarget_1"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "HookCannon_LinkLine_02",
-                  "canBeHandledOnRecover": true
-                }
-              ]
+              "targetKey": "_HookCannon_CurTarget"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HookCannon_ReconnectFailsafe": {
-          "onReconnect": [
-            {
-              "$type": "AKJAEJDIKKH",
-              "globalValueList": [
-                {
-                  "key": "_HookTarget_LinkTarget_0"
-                },
-                {
-                  "key": "_HookTarget_LinkTarget_1"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_HookCannon_Detect",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HookCannon_State": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "SetGlobalValueV2",
-              "key": "_HookCannon_Detect",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "SetEffectFollowPath",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_IcemakeGrappleCannon_Line_01_Silent",
+              "followPath": "ShootPoint"
+            }
+          ]
+        },
+        "HookCannon_ReconnectFailsafe": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueListV2",
+              "PKNAMEHNBEK": [
+                {
+                  "key": "_HookTarget_LinkTarget_0",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                },
+                {
+                  "key": "_HookTarget_LinkTarget_1",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ]
             },
             {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_Stages_TrueIce_IcemakeGrappleCannon_01_Vo_Create",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "$type": "SetGlobalValueV2",
+              "key": "_HookCannon_Detect",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "HookCannon_State": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_HookCannon_Detect",
               "modifierNameSteps": [
                 "HookCannon_StopDetecting",
                 "HookCannon_Detecting"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_HookCannon_Detect"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HookCannon_StopDetecting": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ThinkIntervalMixin",
-              "thinkInterval": 0.20000000298023224,
-              "actorIceSubHurtDelta": -1,
-              "onThinkInterval": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "OMIDNPLBAHJ",
-                          "target": "Target",
-                          "__unk_Q16140806": "_HookCannon_CurTarget",
-                          "OIGFOJBODGL": true
-                        }
-                      ]
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "AKJAEJDIKKH",
-                      "globalValueList": [
-                        {
-                          "key": "_HookCannon_CurTarget_0"
-                        },
-                        {
-                          "key": "_HookCannon_CurTarget_1"
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "SetGlobalValueV2",
-                      "key": "_HookCannon_Detect",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HookTarget_Triggered_ByCannon": {
-          "onAdded": [
-            {
-              "$type": "SetTargetToTargetKey",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "targetKey": "_HookTarget_TriggerCannon",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Active": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_HookCannon_DetectDistance",
-              "value": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MultiplyGlobalValue",
-              "key": "_HookCannon_DetectDistance",
-              "value": "SGV_HookCannon_DetectDistance_Ratio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Deactive": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_HookCannon_DetectDistance",
-              "value": 15,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MultiplyGlobalValue",
-              "key": "_HookCannon_DetectDistance",
-              "value": "SGV_HookCannon_DetectDistance_Ratio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "IceCreature_Enhance_Listener": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "LGIPNLHMLNM",
-              "actorIceSubHurtDelta": -1,
-              "LCLFNBNKDAN": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HookCannon_Detect",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_Stages_TrueIce_IcemakeGrappleCannon_01_Vo_Create",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "HookCannon_StopDetecting": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ThinkIntervalMixin",
+              "onThinkInterval": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalValueListV2",
+                      "PKNAMEHNBEK": [
+                        {
+                          "key": "_HookCannon_CurTarget_0",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
+                          "value": 0.0
+                        },
+                        {
+                          "key": "_HookCannon_CurTarget_1",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
+                          "value": 0.0
+                        }
+                      ],
+                      "doOffStage": true
+                    },
+                    {
+                      "$type": "SetGlobalValueV2",
+                      "doOffStage": true,
+                      "key": "_HookCannon_Detect",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "NONLKDFCOPP",
+                          "LONLBMANHNO": "_HookCannon_CurTarget"
+                        }
+                      ]
+                    }
+                  ]
+                }
               ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "thinkInterval": 0.2
+            }
+          ],
+          "modifierName": ""
+        },
+        "HookTarget_Triggered_ByCannon": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetTargetToTargetKey",
+              "target": "Applier",
+              "targetKey": "_HookTarget_TriggerCannon"
+            }
+          ]
+        },
+        "IceCreature_Enhance_Active": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HookCannon_DetectDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 30.0
+            },
+            {
+              "$type": "MultiplyGlobalValue",
+              "key": "_HookCannon_DetectDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "SGV_HookCannon_DetectDistance_Ratio"
+            }
+          ]
+        },
+        "IceCreature_Enhance_Deactive": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HookCannon_DetectDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 15.0
+            },
+            {
+              "$type": "MultiplyGlobalValue",
+              "key": "_HookCannon_DetectDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "SGV_HookCannon_DetectDistance_Ratio"
+            }
+          ]
+        },
+        "IceCreature_Enhance_Listener": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "StarSuperconductorCheckFieldMixin",
+              "FLHNNEFAJMF": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD",
               "modifierNameSteps": [
                 "IceCreature_Enhance_Deactive",
                 "IceCreature_Enhance_Active"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "HookCannon_State"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "IceCreature_Enhance_Listener"
+        },
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "IS_HookCannon"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "HookCannon_ReconnectFailsafe"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_SceneObj_Stages_TrueIce_IcemakeGrappleCannon_01_Vo_Destroy",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        }
+      ]
     }
   },
   {

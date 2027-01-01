@@ -329,5 +329,158 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_Volkodlak_7.2Sneak_Misc",
+      "modifiers": {
+        "7.2SneakEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Natsaurus_Shamansaurus_SearchEye",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "7.2SneakEffect"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_Volkodlak_7.2Sneak_SpeedUp",
+      "modifiers": {
+        "7.2Sneak_SpeedUp": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Animator_MoveSpeedRatio": 0.5
+          }
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "7.2Sneak_SpeedUp"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_Volkodlak_7.2Sneak_PointAction_DoAnim",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "SteerAttackHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SteerAttackTraceToPosMixin",
+              "LPBKMDAAMFD": "",
+              "LPLPDGJHADJ": true,
+              "angularSpeed": 3600.0,
+              "attackTrigger": "",
+              "endNormalizedTime": 0.5,
+              "globalPosKey": "_TempTargetPos",
+              "steerStateIDs": [
+                "PointAction_Anim_0_BS"
+              ]
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "SetTargetToTargetKey",
+          "target": "Other",
+          "targetKey": "_TempTarget"
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornByTarget"
+          },
+          "key": "_TempTargetPos",
+          "setTarget": false,
+          "target": "Other"
+        },
+        {
+          "$type": "SetAnimatorInt",
+          "intID": "PointAction_AnimID",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "GV_DOANIM_TYPE",
+              "target": "Self",
+              "value": 0.0
+            }
+          ],
+          "value": 0.0
+        },
+        {
+          "$type": "SetAnimatorTrigger",
+          "triggerID": "PointAction_DoAnim"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "SteerAttackHandler"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_Volkodlak_7.2Sneak_DisableFreeAction",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DisableFreeAction",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "RigidBodyFreezeMixin"
+        }
+      ],
+      "abilityName": "MonsterAffix_Volkodlak_7.2Sneak_DisableTurn",
+      "onAdded": [
+        {
+          "$type": "SetAnimatorBool",
+          "boolID": "DisableTurn",
+          "value": true
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DisableAwareAction",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ]
+    }
   }
 ]

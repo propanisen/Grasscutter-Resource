@@ -1685,1010 +1685,738 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "SkillButtonHoldChargeMixin",
+          "beforeStateIDs": [
+            "Yunjin_ElementalArt_BS"
+          ],
+          "chargeLoopDurations": [
+            0.58,
+            0.72,
+            0.5
+          ],
+          "chargeLoopStateIDs": [
+            "Yunjin_ElementalArt_Loop_1",
+            "Yunjin_ElementalArt_Loop_2",
+            "Yunjin_ElementalArt_Loop_3"
+          ],
+          "endHoldTrigger": "EndHoldTrigger",
+          "nextLoopTriggerID": "NextLoopTrigger",
+          "skillID": 10642
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Yunjin_ElementalArt_ElementalBall_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Loop_1",
+          "stateIDs": [
+            "Yunjin_ElementalArt_Loop_1"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Loop_2",
+          "stateIDs": [
+            "Yunjin_ElementalArt_Loop_2"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Loop_3",
+          "stateIDs": [
+            "Yunjin_ElementalArt_Loop_3"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Shield",
+          "stateIDs": [
+            "Yunjin_ElementalArt_BS",
+            "Yunjin_ElementalArt_Loop_1",
+            "Yunjin_ElementalArt_Loop_2",
+            "Yunjin_ElementalArt_Loop_3",
+            "Yunjin_ElementalArt_Cast"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Charge_VFX",
+          "stateIDs": [
+            "Yunjin_ElementalArt_Loop_1",
+            "Yunjin_ElementalArt_Loop_2",
+            "Yunjin_ElementalArt_Loop_3"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Hit_Handler",
+          "stateIDs": [
+            "Yunjin_ElementalArt_BS",
+            "Yunjin_ElementalArt_Loop_1",
+            "Yunjin_ElementalArt_Loop_2",
+            "Yunjin_ElementalArt_Loop_3"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Endura",
+          "stateIDs": [
+            "Yunjin_ElementalArt_BS",
+            "Yunjin_ElementalArt_Loop_1",
+            "Yunjin_ElementalArt_Loop_2",
+            "Yunjin_ElementalArt_Loop_3",
+            "Yunjin_ElementalArt_Cast"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Yunjin_ElementalArt_Kaoqi_VFX",
+          "stateIDs": [
+            "Yunjin_ElementalArt_Loop_1"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Yunjin_ElementalArt_Remover",
+          "normalizeStart": 0.12,
+          "stateID": "Yunjin_ElementalArt_Cast"
         }
       ],
-      "abilitySpecials": {
-        "CounterStage": 0,
-        "Yunjin_ElementalArt_Shield_Base": 0,
-        "Yunjin_ElementalArt_Shield_HPRatio": 0
-      },
       "abilityName": "Avatar_Yunjin_ElementalArt_Handler",
+      "abilitySpecials": {
+        "CounterStage": 0.0,
+        "Yunjin_ElementalArt_Shield_Base": 0.0,
+        "Yunjin_ElementalArt_Shield_HPRatio": 0.0
+      },
       "modifiers": {
         "Avatar_Yunjin_ElementalArt_Remover": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Yunjin_ElementalArt_JustGuard_Timer",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Yunjin_PermanentSkill_1_JustGuard",
-                  "target": "Target"
+                  "talentParam": "Yunjin_PermanentSkill_1_JustGuard"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Yunjin_ElementalArt_JustGuard_Timer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_JustGuard_Flag",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Yunjin_ElementalArt_JustGuard_Handler",
               "predicates": [
                 {
                   "$type": "ByHitEnBreak",
-                  "target": "Target"
+                  "enBreak": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Yunjin_JustGuard_Flag",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Yunjin_JustGuard_Flag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Charge_VFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_Charge",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_ElementalBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Randomed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "chance": 1,
+              "chance": 1.0,
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "configID": 2023,
+                  "baseEnergy": 6.0,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "z": 1
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    }
                   },
-                  "baseEnergy": 6,
-                  "ratio": 1,
-                  "canBeHandledOnRecover": true
+                  "configID": 2023,
+                  "ratio": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Randomed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "chance": 0.5,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "configID": 2023,
+                  "baseEnergy": 3.0,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "z": 1
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    }
                   },
-                  "baseEnergy": 3,
-                  "ratio": 1,
-                  "canBeHandledOnRecover": true
+                  "configID": 2023,
+                  "ratio": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Randomed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "chance": 1,
+              "chance": 1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-                  "target": "Target",
-                  "value": 3,
-                  "compareType": "MoreThanAndEqual"
+                  "value": 3.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "GenerateElemBall",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "configID": 2023,
+                  "baseEnergy": 3.0,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "z": 1
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    }
                   },
-                  "baseEnergy": 3,
-                  "ratio": 1,
-                  "canBeHandledOnRecover": true
+                  "configID": 2023,
+                  "ratio": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Yunjin_ElementalArt_ElementalBall_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAttackLanded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Yunjin_ElementalArt_ElementalBall"
+                }
+              ],
+              "target": "Target",
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Elemental_Art"
                   ]
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Yunjin_ElementalArt_ElementalBall",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Endura": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Yunjin_ElementalArt_Hit_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ClearEndura",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true
+              "$type": "ClearEndura"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "CounterStage"
+              "intID": "CounterStage",
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Yunjin_ElementalArt_JustGuard_Timer",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Yunjin_PermanentSkill_1_JustGuard",
-                  "target": "Target"
+                  "talentParam": "Yunjin_PermanentSkill_1_JustGuard"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "cameraShake": {
-                "shakeDistance": 30,
+                "CPJLIDMLMCA": "",
                 "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.07999999821186066,
-                  "cycleDamping": -0.03999999910593033
+                  "baseCycle": 0.08,
+                  "cycleDamping": -0.04
                 },
-                "shakeTime": 0.11999999731779099,
-                "shakeRange": 0.30000001192092896
+                "shakeDistance": 30.0,
+                "shakeRange": 0.3,
+                "shakeTime": 0.12
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-                  "value": 3,
-                  "compareType": "MoreThanAndEqual"
+                  "target": "Self",
+                  "value": 3.0
                 },
                 {
                   "$type": "ByHitEnBreak",
-                  "target": "Target"
+                  "enBreak": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_JustGuard_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "cameraShake": {
-                "shakeDistance": 30,
+                "CPJLIDMLMCA": "",
                 "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.07999999821186066,
-                  "cycleDamping": -0.03999999910593033
+                  "baseCycle": 0.08,
+                  "cycleDamping": -0.04
                 },
-                "shakeTime": 0.1599999964237213,
-                "shakeRange": 0.3199999928474426
-              },
-              "canBeHandledOnRecover": true
+                "shakeDistance": 30.0,
+                "shakeRange": 0.32,
+                "shakeTime": 0.16
+              }
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "CounterStage",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "CounterStage"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": "CounterStage",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "CounterStage"
+              "intID": "CounterStage",
+              "value": "CounterStage"
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "attachPoint": "",
+              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_Kaoqi",
               "parameter": "Stage_3",
               "predicates": [
                 {
                   "$type": "ByHitEnBreak",
-                  "target": "Target"
+                  "enBreak": 0.0
                 }
-              ],
-              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_Kaoqi",
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_JustGuard",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByHitEnBreak",
-                  "target": "Target"
+                  "enBreak": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Yunjin_JustGuard_Flag",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_JustGuard",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Kaoqi_VFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Avatar_Yunjin_Kaoqi",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Avatar_Yunjin_Kaoqi"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Loop_1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "CounterStage"
+              "intID": "CounterStage",
+              "value": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_1",
-              "canBeHandledOnRecover": true
+              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_1"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Loop_2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Stage_2",
+              "attachPoint": "",
               "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_Kaoqi",
-              "canBeHandledOnRecover": true
+              "parameter": "Stage_2"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_2",
-              "canBeHandledOnRecover": true
+              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_2"
             },
             {
               "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "cameraShake": {
-                "shakeDistance": 30,
+                "CPJLIDMLMCA": "",
                 "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.07999999821186066,
-                  "cycleDamping": -0.03999999910593033
+                  "baseCycle": 0.08,
+                  "cycleDamping": -0.04
                 },
-                "shakeTime": 0.11999999731779099,
-                "shakeRange": 0.30000001192092896
-              },
-              "canBeHandledOnRecover": true
+                "shakeDistance": 30.0,
+                "shakeRange": 0.3,
+                "shakeTime": 0.12
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Loop_3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Yunjin_ElementalArt_Stage",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Stage_3",
+              "attachPoint": "",
               "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_Kaoqi",
-              "canBeHandledOnRecover": true
+              "parameter": "Stage_3"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "CounterStage"
+              "intID": "CounterStage",
+              "value": 3.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_3",
-              "canBeHandledOnRecover": true
+              "modifierName": "Yunjin_ElementalArt_Weapon_VFX_3"
             },
             {
               "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "cameraShake": {
-                "shakeDistance": 30,
+                "CPJLIDMLMCA": "",
                 "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.07999999821186066,
-                  "cycleDamping": -0.03999999910593033
+                  "baseCycle": 0.08,
+                  "cycleDamping": -0.04
                 },
-                "shakeTime": 0.1599999964237213,
-                "shakeRange": 0.3199999928474426
-              },
-              "canBeHandledOnRecover": true
+                "shakeDistance": 30.0,
+                "shakeRange": 0.32,
+                "shakeTime": 0.16
+              }
             },
             {
               "$type": "ActCameraRadialBlur",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraRadialBlur": {
-                "blurTime": 0.30000001192092896,
-                "fadeTime": 0.15000000596046448,
-                "power": 1
-              },
-              "canBeHandledOnRecover": true
+                "blurTime": 0.3,
+                "fadeTime": 0.15,
+                "power": 1.0
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Shield": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_Shield",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EliteShieldMixin",
-              "maxShieldByHPRatio": "Yunjin_ElementalArt_Shield_HPRatio",
-              "actorIceSubHurtDelta": -1,
-              "shieldType": "Avatar_Rock",
-              "FLBGAEIBCNA": 360,
+              "costShieldRatioName": "",
               "onShieldBroken": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "triggerID": "EndHoldTrigger",
-                  "canBeHandledOnRecover": true
+                  "triggerID": "EndHoldTrigger"
                 }
               ],
-              "targetMuteHitEffect": true,
-              "showDamageText": "INFO_ELITE_DEFENCE",
-              "shieldHP": "Yunjin_ElementalArt_Shield_Base"
+              "shieldAngle": 360.0,
+              "shieldHP": "Yunjin_ElementalArt_Shield_Base",
+              "shieldHPRatio": "Yunjin_ElementalArt_Shield_HPRatio",
+              "shieldType": "Avatar_Rock",
+              "showDamageText": "INFO_ELITE_DEFENCE"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_Shield",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onBeingHit": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHitEnBreak",
-                  "target": "Target"
-                }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Yunjin_ElementalArt_Shield_Hit_Handler",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Yunjin_ElementalArt_Shield_Hit_Handler"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByHitEnBreak",
+                  "enBreak": 0.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Shield_Hit_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Hit",
+              "attachPoint": "",
               "effectPattern": "Eff_Avatar_Girl_Pole_Yunjin_ElementalArt_Shield",
-              "canBeHandledOnRecover": true
+              "parameter": "Hit"
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Yunjin_ElementalArt_Weapon_Cast_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Yunjin_ElementalArt_Weapon_Cast_VFX",
-              "canBeHandledOnRecover": true
+              "modifierName": "Yunjin_ElementalArt_Weapon_Cast_VFX"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Weapon_Cast_VFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 8,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": 8.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Weapon_VFX_1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 3,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": 3.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Weapon_VFX_2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 6,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": 6.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Yunjin_ElementalArt_Weapon_VFX_3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 8,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": 8.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": -1,
+              "$type": "SetEmissionScaler",
+              "duration": 0.1,
               "materialType": "Weapon",
-              "duHPRation": 0.10000000149011612,
-              "canBeHandledOnRecover": true
+              "value": -1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "SkillButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "nextLoopTriggerID": "NextLoopTrigger",
-          "skillID": 10642,
-          "beforeStateIDs": [
-            "Yunjin_ElementalArt_BS"
-          ],
-          "beforeHoldDuration": -1,
-          "chargeLoopStateIDs": [
-            "Yunjin_ElementalArt_Loop_1",
-            "Yunjin_ElementalArt_Loop_2",
-            "Yunjin_ElementalArt_Loop_3"
-          ],
-          "chargeLoopDurations": [
-            0.5799999833106995,
-            0.7200000286102295,
-            0.5
-          ],
-          "endHoldTrigger": "EndHoldTrigger"
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Yunjin_ElementalArt_Stage",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_Loop_1"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Loop_1",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_Loop_2"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Loop_2",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_Loop_3"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Loop_3",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_BS",
-            "Yunjin_ElementalArt_Loop_1",
-            "Yunjin_ElementalArt_Loop_2",
-            "Yunjin_ElementalArt_Loop_3",
-            "Yunjin_ElementalArt_Cast"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Shield",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_Loop_1",
-            "Yunjin_ElementalArt_Loop_2",
-            "Yunjin_ElementalArt_Loop_3"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Charge_VFX",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_BS",
-            "Yunjin_ElementalArt_Loop_1",
-            "Yunjin_ElementalArt_Loop_2",
-            "Yunjin_ElementalArt_Loop_3"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Hit_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_BS",
-            "Yunjin_ElementalArt_Loop_1",
-            "Yunjin_ElementalArt_Loop_2",
-            "Yunjin_ElementalArt_Loop_3",
-            "Yunjin_ElementalArt_Cast"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Endura",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Yunjin_ElementalArt_Loop_1"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Yunjin_ElementalArt_Kaoqi_VFX",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Yunjin_ElementalArt_Cast",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Yunjin_ElementalArt_Remover",
-          "normalizeStart": 0.11999999731779099,
-          "normalizeEnd": 1,
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Yunjin_ElementalArt_ElementalBall_Handler"
         }
       ]
     }

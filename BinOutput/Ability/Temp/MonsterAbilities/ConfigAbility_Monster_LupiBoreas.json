@@ -1336,97 +1336,63 @@
   },
   {
     "Default": {
+      "abilityName": "LupiBoreas_BornAnchor",
+      "modifiers": {
+        "BornWeather": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ChangeEnviroWeather",
+              "areaId": 4,
+              "climateType": 3,
+              "transDuration": 2.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ChangeEnviroWeather",
+              "areaId": 4,
+              "transDuration": 2.0
+            }
+          ]
+        }
+      },
       "onAdded": [
         {
           "$type": "AddGlobalValue",
           "key": "_MONSTER_LUPIBOREAS_BORNACHOR",
+          "maxValue": 1.0,
+          "minValue": 0.0,
           "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 1
+          "value": 1.0
         },
         {
           "$type": "CreateGadget",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "born": {
             "$type": "ConfigBornByActionPoint",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
+            "actionPointType": "LupiColosseumPoint",
             "direction": {
               "$type": "ConfigDirectionByWorld",
               "eularAngles": {
-                "y": 180
-              },
-              "maxAngle": 180
+                "y": 180.0
+              }
             },
-            "onGroundRaycastUpDist": 2,
+            "onGround": true,
             "selectType": {
               "$type": "SelectActionPointByID",
               "actionPointID": 300200008
-            },
-            "actionPointType": "LupiColosseumPoint",
-            "onGround": true
+            }
           },
-          "KLGHKKGGHEA": {
-            "CBLLACNAMON": true,
-            "DBOLJFPPFGI": 0.5,
-            "JOCOGLBCMEJ": 0.5,
-            "LKEBJHCDOHB": true
-          },
-          "gadgetID": 42902007,
-          "canBeHandledOnRecover": true,
-          "lifeByOwnerV2": true
+          "gadgetID": 42902007
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BornWeather",
-          "canBeHandledOnRecover": true
+          "modifierName": "BornWeather"
         }
-      ],
-      "abilityName": "LupiBoreas_BornAnchor",
-      "modifiers": {
-        "BornWeather": {
-          "onAdded": [
-            {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 2,
-              "areaId": 4,
-              "canBeHandledOnRecover": true,
-              "POMOAMHEPAB": 3
-            }
-          ],
-          "duration": 8,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 2,
-              "areaId": 4,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -1651,274 +1617,185 @@
   },
   {
     "Default": {
+      "abilityName": "LupiBoreas_TalkControl",
+      "modifiers": {
+        "EnterTalkTimer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 6.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "TalkState_LockHP"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "TalkState_DenyLockOn"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "NeedToTalk",
+              "value": true
+            },
+            {
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 300200008,
+              "actionPointType": "LupiColosseumPoint"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "NeedToTalk"
+            },
+            {
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 300200008,
+              "actionPointType": "LupiColosseumPoint",
+              "setPoint": false
+            },
+            {
+              "$type": "HideUIBillBoard"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_UICombatBarState"
+            }
+          ]
+        },
+        "EnterTalkTimer_Razor": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 18.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "TalkState_LockHP"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "TalkState_DenyLockOn"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "NeedToTalk",
+              "value": true
+            },
+            {
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 300200008,
+              "actionPointType": "LupiColosseumPoint"
+            },
+            {
+              "$type": "ShowReminder",
+              "id": 30020111
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "NeedToTalk"
+            },
+            {
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 300200008,
+              "actionPointType": "LupiColosseumPoint",
+              "setPoint": false
+            },
+            {
+              "$type": "HideUIBillBoard"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_UICombatBarState"
+            }
+          ]
+        },
+        "StageReady_UIDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "ShowUICombatBar",
+              "fore": true,
+              "show": true
+            }
+          ]
+        },
+        "TalkState_DenyLockOn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "DenyLockOn"
+        },
+        "TalkState_LockHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "LockHP"
+        },
+        "UNIQUE_UICombatBarState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "StageReadyMixin",
+              "onStageReady": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "StageReady_UIDelay"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ShowUICombatBar",
+              "canBeHandledOnRecover": true,
+              "fore": true,
+              "show": true
+            }
+          ]
+        }
+      },
       "onAdded": [
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_MONSTERAFFIX_LUPIBOREAS_RAZOR",
-              "target": "Target",
-              "value": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "failActions": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "EnterTalkTimer",
-              "canBeHandledOnRecover": true
+              "modifierName": "EnterTalkTimer"
             }
           ],
           "successActions": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "EnterTalkTimer_Razor",
-              "canBeHandledOnRecover": true
+              "modifierName": "EnterTalkTimer_Razor"
             }
           ],
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_MONSTERAFFIX_LUPIBOREAS_RAZOR",
+              "value": 1.0
+            }
+          ]
         }
-      ],
-      "abilityName": "LupiBoreas_TalkControl",
-      "modifiers": {
-        "EnterTalkTimer": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TalkState_LockHP",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TalkState_DenyLockOn",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "NeedToTalk",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 300200008,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 6,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "NeedToTalk",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 300200008,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_UICombatBarState",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "EnterTalkTimer_Razor": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TalkState_LockHP",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TalkState_DenyLockOn",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "NeedToTalk",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 300200008,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ShowReminder",
-              "id": 30020111,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 18,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "NeedToTalk",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 300200008,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_UICombatBarState",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "StageReady_UIDelay": {
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "HEDENEJAFFI": true,
-              "show": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "TalkState_DenyLockOn": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "state": "DenyLockOn"
-        },
-        "TalkState_LockHP": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "state": "LockHP"
-        },
-        "UNIQUE_UICombatBarState": {
-          "onAdded": [
-            {
-              "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "HEDENEJAFFI": true,
-              "show": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "StageReadyMixin",
-              "actorIceSubHurtDelta": -1,
-              "onStageReady": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "StageReady_UIDelay",
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -2054,308 +1931,202 @@
   },
   {
     "Default": {
-      "onKill": [
+      "abilityMixins": [
         {
-          "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_RunBehaviorState",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "RunEffect",
+          "stateIDs": [
+            "Run"
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "UNIQUE_RunBehaviorState_Controller",
+          "poseIDs": [
+            102
+          ]
         }
       ],
       "abilityName": "LupiBoreas_EnterRun",
       "modifiers": {
         "RunBehaviorOver": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 42902001
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "RunEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Wolf_LupiBoreas_RunTrail",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableAfterImage",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Body",
                 "PushCollider_Clavicle",
                 "PushCollider_Thigh"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "EnableAfterImage",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "EnableAfterImage"
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Body",
                 "PushCollider_Clavicle",
                 "PushCollider_Thigh"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_RunBehaviorState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 1,
+              "$type": "ChangeEnviroWeather",
               "areaId": 4,
-              "canBeHandledOnRecover": true,
-              "POMOAMHEPAB": 1
+              "climateType": 1,
+              "transDuration": 1.0
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 300200008,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "actionPointType": "LupiColosseumPoint"
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "lifeByOwnerIsAlive": true,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "actionPointType": "LupiColosseumPoint",
+                "onGround": true,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 300200008
-                },
-                "actionPointType": "LupiColosseumPoint",
-                "onGround": true
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 42902001,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "lifeByOwnerIsAlive": true,
+              "sightGroupWithOwner": true
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "actionPointType": "LupiColosseumPoint",
+                "onGround": true,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 300200008
-                },
-                "actionPointType": "LupiColosseumPoint",
-                "onGround": true
+                }
               },
               "effectPattern": "Eff_Monster_Wolf_LupiBoreas_RunArea",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 1,
+              "$type": "ChangeEnviroWeather",
               "areaId": 4,
-              "canBeHandledOnRecover": true
+              "transDuration": 1.0
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "RunBehavior"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "RunBehavior"
             },
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 300200008,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "setPoint": false
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Disappear",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Wolf_LupiBoreas_RunArea",
-              "canBeHandledOnRecover": true
+              "parameter": "Disappear"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "RunBehaviorOver",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
-                "sortType": "Reversed",
-                "configID": 42902001
-              },
-              "modifierName": "RunBehaviorOver",
-              "canBeHandledOnRecover": true
+                "configID": 42902001,
+                "sortType": "Reversed"
+              }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
           "state": "DenyLockOn"
         },
         "UNIQUE_RunBehaviorState_Controller": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_RunBehaviorState",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_RunBehaviorState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_RunBehaviorState",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_RunBehaviorState"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onKill": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Run"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RunEffect",
-          "value": -1
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            102
-          ],
-          "modifierName": "UNIQUE_RunBehaviorState_Controller"
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_RunBehaviorState"
         }
       ]
     }
@@ -4364,136 +4135,83 @@
   },
   {
     "Default": {
-      "onKill": [
-        {
-          "$type": "RemoveUniqueModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_TransformState",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "LupiBoreas_Transform",
       "modifiers": {
         "TransformWindZone": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "All",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR20",
-              "attenuation": 3,
+              "attenuation": 3.0,
               "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornBySelf"
               },
-              "forceType": "WindZoneType",
-              "strength": -15,
-              "OCHPMJCHEIE": 100
+              "innerRadius": 0.0,
+              "modifierName": "",
+              "shapeName": "CircleR20",
+              "strength": -15.0,
+              "targetType": "All"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_TransformState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 2,
+              "$type": "ChangeEnviroWeather",
               "areaId": 4,
-              "canBeHandledOnRecover": true,
-              "POMOAMHEPAB": 6
+              "climateType": 6,
+              "transDuration": 2.0
             },
             {
               "$type": "SetEntityScale",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "value": 1.399999976158142,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "scale": 1.4
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 2,
+              "$type": "ChangeEnviroWeather",
               "areaId": 4,
-              "canBeHandledOnRecover": true
+              "transDuration": 2.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_Monster_Wolf_LupiBoreas_Transform",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TransformWindZone",
-          "canBeHandledOnRecover": true
+          "modifierName": "TransformWindZone"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_TransformState",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_TransformState"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onKill": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_TransformState"
+        }
+      ]
     }
   },
   {

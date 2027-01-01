@@ -1,853 +1,552 @@
 [
   {
     "Default": {
-      "isDynamicAbility": true,
-      "EPGDGGEIHCC": true,
+      "JGCCHACEKEC": true,
       "abilityName": "AvatarAbility_Myqp_TriggerBullet_SwitchSkill",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "UNIQUE_Myqp_TriggerBullet_AddSkillInfo"
-        }
-      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "SwitchSkill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
               "priority": "Playmode",
-              "skillIndex": 1,
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20695
+              "skillID": 20695,
+              "skillIndex": 1
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "modifierName": ""
         },
         "UNIQUE_Myqp_TriggerBullet_AddSkillInfo": {
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
-            {
-              "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "SwitchSkill"
-            },
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AddAvatarSkillInfo",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20695
-            }
-          ],
-          "NDJFACCPAGC": [
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "skillID": 20695
             },
             {
               "$type": "AvatarSkillStart",
-              "costStaminaRatio": 1,
-              "canBeHandledOnRecover": true,
-              "cdRatio": 0.05000000074505806,
-              "actorIceSubHurtDelta": -1,
-              "KFKFNPPMENN": 1,
-              "doOffStage": false,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 0.05,
+              "costStaminaRatio": 1.0,
               "skillID": 20695
             },
             {
               "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "SwitchSkill"
             }
           ],
-          "minus_one": -1
+          "onRemoved": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "SwitchSkill"
+            },
+            {
+              "$type": "RemoveAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20695
+            }
+          ]
         }
-      }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Myqp_TriggerBullet_AddSkillInfo"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "isDynamicAbility": true,
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByNot",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "PGFCIHEOOAB",
-                  "sceneIds": [
-                    47101,
-                    47102,
-                    47103,
-                    47401,
-                    47402,
-                    47403,
-                    47404,
-                    47405,
-                    47406
-                  ],
-                  "target": "Target"
-                }
-              ]
-            }
-          ],
-          "modifierName": "ActionPanelController"
-        }
-      ],
+      "JGCCHACEKEC": true,
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
+          "modifierName": "CheckChannelLoop",
           "stateIDs": [
             "Channel_BS",
             "Channel_Loop"
-          ],
-          "modifierName": "CheckChannelLoop"
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
+          "modifierName": "Trigger_OnExit",
           "stateIDs": [
             "Channel_BS",
             "Channel_Loop",
             "Channel_AS"
-          ],
-          "modifierName": "Trigger_OnExit"
+          ]
         },
         {
           "$type": "ButtonHoldChargeMixin",
-          "OnBeginSecondCharged": [
+          "chargeStateIDs": [
+            "Channel_Loop"
+          ],
+          "onBeginCharged": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ActionPanelController"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Common_Channel_IsTrigger",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "DebugLog",
+              "content": "Drxg_按键按下_1"
+            }
+          ],
+          "onBeginSecondCharged": [
             {
               "$type": "AttachModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Focus"
             },
             {
               "$type": "DebugLog",
-              "canBeHandledOnRecover": true,
-              "content": "Drxg_按键按下_2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
+              "content": "Drxg_按键按下_2"
             }
           ],
-          "OnBeginCharged": [
-            {
-              "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ActionPanelController"
-            },
-            {
-              "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ABILITY_Common_Channel_IsTrigger",
-              "doOffStage": true
-            },
-            {
-              "$type": "DebugLog",
-              "canBeHandledOnRecover": true,
-              "content": "Drxg_按键按下_1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "secondChargeTime": 0.11999999731779099,
-          "skillID": 20695,
           "onCancelCharged": [
             {
               "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
-              "triggerID": "EndChannelTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "doOffStage": true,
+              "triggerID": "EndChannelTrigger"
             },
             {
               "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ActionPanelController"
             }
           ],
-          "chargeStateIDs": [
-            "Channel_Loop"
-          ],
-          "JLIGNEBOAHM": [
+          "onReleaseCharged": [
             {
               "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "modifierName": "Shoot_Short",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_ABILITY_Common_Channel_IsTrigger"
+                  "compareType": "NoneOrEqual",
+                  "key": "_ActivityAbility_Endora_IsFocus",
+                  "value": 0.0
                 }
-              ],
-              "modifierName": "Shoot"
+              ]
+            },
+            {
+              "$type": "DebugLog",
+              "content": "Drxg_按键松开_1"
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Shoot",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ActivityAbility_Endora_IsFocus",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "ActionPanelController"
+            }
+          ],
+          "onReleaseSecondCharged": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Shoot",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Common_Channel_IsTrigger",
+                  "value": 0.0
+                }
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ABILITY_Common_Channel_IsTrigger",
               "doOffStage": true,
-              "value": 1
+              "key": "_ABILITY_Common_Channel_IsTrigger",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
-              "triggerID": "EndChannelTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "doOffStage": true,
+              "triggerID": "EndChannelTrigger"
             },
             {
               "$type": "DebugLog",
-              "canBeHandledOnRecover": true,
-              "content": "Drxg_按键松开_2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
+              "content": "Drxg_按键松开_2"
             }
           ],
-          "OnReleaseCharged": [
-            {
-              "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "key": "_ActivityAbility_Endora_IsFocus"
-                }
-              ],
-              "modifierName": "Shoot_Short"
-            },
-            {
-              "$type": "DebugLog",
-              "canBeHandledOnRecover": true,
-              "content": "Drxg_按键松开_1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
-            },
-            {
-              "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_ActivityAbility_Endora_IsFocus",
-                  "value": 1
-                }
-              ],
-              "modifierName": "Shoot"
-            },
-            {
-              "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ActionPanelController"
-            }
-          ]
-        }
-      ],
-      "EPGDGGEIHCC": true,
-      "onRemoved": [
-        {
-          "$type": "RemoveModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByNot",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "PGFCIHEOOAB",
-                  "sceneIds": [
-                    47101,
-                    47102,
-                    47103,
-                    47401,
-                    47402,
-                    47403,
-                    47404,
-                    47405,
-                    47406
-                  ],
-                  "target": "Target"
-                }
-              ]
-            }
-          ],
-          "modifierName": "ActionPanelController"
+          "secondChargeTime": 0.12,
+          "skillID": 20695
         }
       ],
       "abilityName": "AvatarAbility_Myqp_TriggerBullet_Serve",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAvatarOut": [
-        {
-          "$type": "ApplyModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "RemovedFocusState"
-        }
-      ],
+      "isDynamicAbility": true,
       "modifiers": {
         "ActionPanelController": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "SlotQuickUse",
-              "actorIceSubHurtDelta": -1
+              "slotType": "SlotQuickUse"
             },
             {
               "$type": "HideActionSlotMixin",
-              "slotType": "SlotCharge",
-              "actorIceSubHurtDelta": -1
+              "slotType": "SlotCharge"
             },
             {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "HideActionSlotMixin"
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "modifierName": ""
         },
         "CheckChannelLoop": {
-          "thinkInterval": 0.10000000149011612,
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "onThinkInterval": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
-              "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
-              "mpTriggerOnRemote": true,
-              "triggerID": "EndChannelTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual",
-                  "key": "_ActivityAbility_Endora_IsFocus"
-                }
-              ]
+              "$type": "AvatarEnterFocus",
+              "CGFMDBOHHGK": "",
+              "CMFJCHMBGCD": "",
+              "JIDEGNKKMLC": "",
+              "assistance": {
+                "MDBCHPHMDCK": {},
+                "other": {},
+                "ps4": {},
+                "ps5": {}
+              },
+              "cameraFollowLower": {
+                "x": 0.8,
+                "y": 0.2,
+                "z": -1.5
+              },
+              "cameraFollowUpper": {
+                "x": 0.5,
+                "y": -0.2
+              },
+              "canMove": false,
+              "disableAnim": true,
+              "dragButtonName": "Skill2",
+              "vcamFov": 30.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
+          "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "RemovedFocusState"
             }
           ],
-          "NDJFACCPAGC": [
+          "onThinkInterval": [
             {
-              "$type": "AvatarEnterFocus",
-              "GEIIPGCGHPJ": {
-                "KEGFEEAJFFN": -1,
-                "IHKBILOKGBD": -1,
-                "BPFLPMNCDJC": -1
-              },
-              "canBeHandledOnRecover": true,
-              "OPMJOMPBHPM": true,
-              "CBBDKGLKHLE": true,
-              "cameraFollowLower": {
-                "x": 0.800000011920929,
-                "y": 0.20000000298023224,
-                "z": -1.5
-              },
-              "dragButtonName": "Skill2",
-              "FKFAKILENIA": -1,
-              "vcamFov": 30,
-              "cameraFollowMaxDegree": 60,
-              "cameraFollowMinDegree": -60,
-              "GFNHGHHFIPG": -1,
-              "actorIceSubHurtDelta": -1,
-              "KMBEGJMJEDP": {
-                "ANGEDIOIEOE": -1,
-                "GGDNOMPMKKE": 1,
-                "EIKPMMLCFHC": -1,
-                "GDBEBFCAKNL": 1
-              },
-              "doOffStage": false,
-              "HOEGDDBJEJO": -1,
-              "MFCMHBLLIEE": true,
-              "ELIECGGIHFH": {
-                "canBeHandledOnRecover": true,
-                "PHKMLJFMNIH": -1,
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false
-              },
-              "FDDPEAMAADJ": -60,
-              "cameraFollowUpper": {
-                "x": 0.5,
-                "y": -0.20000000298023224
-              }
+              "$type": "SetAnimatorTrigger",
+              "doOffStage": true,
+              "mpTriggerOnRemote": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ActivityAbility_Endora_IsFocus",
+                  "value": 0.0
+                }
+              ],
+              "triggerID": "EndChannelTrigger"
             }
           ],
-          "minus_one": -1
+          "thinkInterval": 0.1
         },
         "Focus": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
-              "$type": "AvatarExitFocus",
-              "canBeHandledOnRecover": true,
-              "keepRotation": true,
-              "PHKMLJFMNIH": 4.800000190734863,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Charge_B",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Line_01_B",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Charge_R",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "AttachEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Line_01_R",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Myqp_Camp",
+                  "value": 1.0
+                }
+              ]
             },
             {
               "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
+              "doOffStage": true,
               "mpTriggerOnRemote": true,
-              "triggerID": "EndChannelTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "triggerID": "StartChannelTrigger"
+            },
+            {
+              "$type": "AvatarEnterFocus",
+              "CGFMDBOHHGK": "",
+              "CMFJCHMBGCD": "",
+              "JIDEGNKKMLC": "",
+              "OLINOJLBCNG": true,
+              "assistance": {
+                "MDBCHPHMDCK": {},
+                "other": {
+                  "useGyro": true
+                },
+                "ps4": {},
+                "ps5": {}
+              },
+              "cameraFastFocusMode": true,
+              "cameraFollowLower": {
+                "x": 0.555,
+                "y": 0.17,
+                "z": -2.5
+              },
+              "cameraFollowMaxDegree": 0.0,
+              "cameraFollowMinDegree": -30.0,
+              "cameraFollowUpper": {
+                "x": 0.755,
+                "y": 0.37,
+                "z": -1.6
+              },
+              "canMove": false,
+              "dragButtonName": "Skill2",
+              "showCrosshair": false
             },
             {
               "$type": "SetAnimatorBool",
-              "canBeHandledOnRecover": true,
               "boolID": "LockMotionFlagExitChannel",
-              "actorIceSubHurtDelta": -1,
+              "value": true
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ActivityAbility_Endora_IsFocus",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "DummyAction"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AvatarExitFocus",
+              "doOffStage": true,
+              "exitCameraRadius": 4.8,
+              "keepRotation": true
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "doOffStage": true,
+              "mpTriggerOnRemote": true,
+              "triggerID": "EndChannelTrigger"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "LockMotionFlagExitChannel",
               "doOffStage": true
             },
             {
               "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "RemovedFocusStateDelay"
             },
             {
               "$type": "ClearGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ActivityAbility_Endora_IsFocus",
-              "doOffStage": true
-            }
-          ],
-          "NDJFACCPAGC": [
-            {
-              "$type": "DIECJHJAMLF",
-              "successActions": [
-                {
-                  "$type": "AttachEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Charge_R"
-                },
-                {
-                  "$type": "AttachEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Line_01_R"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "MKAKLFHKJHI": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "GV_Myqp_Camp",
-                  "value": 1
-                }
-              ],
-              "ONAJJJKDOOF": [
-                {
-                  "$type": "AttachEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Charge_B"
-                },
-                {
-                  "$type": "AttachEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Line_01_B"
-                }
-              ]
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "canBeHandledOnRecover": true,
-              "mpTriggerOnRemote": true,
-              "triggerID": "StartChannelTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
-            },
-            {
-              "$type": "AvatarEnterFocus",
-              "GEIIPGCGHPJ": {
-                "KEGFEEAJFFN": -1,
-                "IHKBILOKGBD": -1,
-                "BPFLPMNCDJC": -1
-              },
-              "canBeHandledOnRecover": true,
-              "OPMJOMPBHPM": true,
-              "cameraFollowLower": {
-                "x": 0.5550000071525574,
-                "y": 0.17000000178813934,
-                "z": -2.5
-              },
-              "dragButtonName": "Skill2",
-              "FKFAKILENIA": -1,
-              "vcamFov": 45,
-              "cameraFollowMinDegree": -30,
-              "GFNHGHHFIPG": -1,
-              "assistance": {
-                "other": {
-                  "useGyro": true
-                }
-              },
-              "ILGJJFLHBPE": true,
-              "actorIceSubHurtDelta": -1,
-              "KMBEGJMJEDP": {
-                "ANGEDIOIEOE": -1,
-                "GGDNOMPMKKE": 1,
-                "EIKPMMLCFHC": -1,
-                "GDBEBFCAKNL": 1
-              },
-              "doOffStage": false,
-              "HOEGDDBJEJO": -1,
-              "ELIECGGIHFH": {
-                "canBeHandledOnRecover": true,
-                "PHKMLJFMNIH": -1,
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false
-              },
-              "FDDPEAMAADJ": -60,
-              "cameraFollowUpper": {
-                "x": 0.7549999952316284,
-                "y": 0.3700000047683716,
-                "z": -1.600000023841858
-              },
-              "OLINOJLBCNG": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "canBeHandledOnRecover": true,
-              "boolID": "LockMotionFlagExitChannel",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ActivityAbility_Endora_IsFocus",
-              "doOffStage": false,
-              "value": 1
-            },
-            {
-              "$type": "DummyAction",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false
+              "key": "_ActivityAbility_Endora_IsFocus"
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "RemovedFocusState": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "Focus"
             },
             {
               "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "RemovedFocusStateDelay"
             }
           ],
-          "minus_one": -1,
           "stacking": "Multiple"
         },
         "RemovedFocusStateDelay": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.6000000238418579,
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.6,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ActionPanelController"
             },
             {
               "$type": "AvatarExitFocus",
-              "canBeHandledOnRecover": true,
-              "PHKMLJFMNIH": -1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Shoot": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "costStaminaRatio": 1,
-              "canBeHandledOnRecover": true,
-              "cdRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "KFKFNPPMENN": 1,
-              "doOffStage": false,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "skillID": 20695
             },
             {
               "$type": "RemoveModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "Focus"
             },
             {
-              "$type": "DIECJHJAMLF",
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "attachPointName": "FocusAnchor",
+                    "attachPointTargetType": "Self",
+                    "offset": {
+                      "x": 0.8,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_B",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "attachPointTargetType": "Self",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "useRotation": true,
-                    "onGroundRaycastUpDist": 2,
                     "attachPointName": "FocusAnchor",
+                    "attachPointTargetType": "Self",
                     "offset": {
-                      "z": 0.800000011920929
-                    }
+                      "x": 0.8,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "useRotation": true
                   },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_R"
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_R",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "MKAKLFHKJHI": [
+              "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "key": "GV_Myqp_Camp",
-                  "value": 1
-                }
-              ],
-              "ONAJJJKDOOF": [
-                {
-                  "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "attachPointTargetType": "Self",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "useRotation": true,
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "FocusAnchor",
-                    "offset": {
-                      "z": 0.800000011920929
-                    }
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_B"
+                  "value": 1.0
                 }
               ]
             },
             {
               "$type": "TriggerBullet",
-              "canBeHandledOnRecover": true,
-              "CKMMOALFKJD": true,
-              "bulletID": 77402233,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "FocusAnchor",
                 "attachPointTargetType": "Self",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
-                  "attachPointTargetType": "Self",
-                  "maxAngle": 180,
-                  "attachPointName": "FocusAnchor",
                   "angleOffset": {
-                    "x": 2,
-                    "y": -15
-                  }
+                    "x": 0.0,
+                    "y": 2.0,
+                    "z": -15.0
+                  },
+                  "attachPointName": "FocusAnchor",
+                  "attachPointTargetType": "Self"
                 },
-                "useRotation": true,
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "FocusAnchor",
                 "offset": {
-                  "z": 0.800000011920929,
-                  "y": 0.10000000149011612
-                }
+                  "x": 0.8,
+                  "y": 0.0,
+                  "z": 0.1
+                },
+                "useRotation": true
               },
-              "HOGIKPJBLLD": true,
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
-              "doOffStage": false,
+              "bulletID": 77402233,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByAvatarWeaponType",
                       "weaponTypes": [
                         "WEAPON_BOW"
-                      ],
-                      "target": "Target"
+                      ]
                     }
                   ]
                 }
@@ -855,527 +554,317 @@
             },
             {
               "$type": "TriggerBullet",
-              "canBeHandledOnRecover": true,
-              "CKMMOALFKJD": true,
-              "bulletID": 77402233,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "FocusAnchor",
                 "attachPointTargetType": "Self",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
-                  "attachPointTargetType": "Self",
-                  "maxAngle": 180,
-                  "attachPointName": "FocusAnchor",
                   "angleOffset": {
-                    "x": 2,
-                    "y": -15
-                  }
+                    "x": 0.0,
+                    "y": 2.0,
+                    "z": -15.0
+                  },
+                  "attachPointName": "FocusAnchor",
+                  "attachPointTargetType": "Self"
                 },
-                "useRotation": true,
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "FocusAnchor",
                 "offset": {
-                  "z": 0.800000011920929,
-                  "y": 0.10000000149011612
-                }
+                  "x": 0.8,
+                  "y": 0.0,
+                  "z": 0.1
+                },
+                "useRotation": true
               },
-              "HOGIKPJBLLD": true,
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
-              "doOffStage": false,
+              "bulletID": 77402233,
               "predicates": [
                 {
                   "$type": "ByAvatarWeaponType",
                   "weaponTypes": [
                     "WEAPON_BOW"
-                  ],
-                  "target": "Target"
+                  ]
                 }
               ]
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Shoot_Short": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "costStaminaRatio": 1,
-              "canBeHandledOnRecover": true,
-              "cdRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "KFKFNPPMENN": 1,
-              "doOffStage": false,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "skillID": 20695
             },
             {
-              "$type": "DIECJHJAMLF",
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "attachPointName": "FocusAnchor",
+                    "attachPointTargetType": "Self",
+                    "offset": {
+                      "x": 0.8,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_B",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "attachPointTargetType": "Self",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "useRotation": true,
-                    "onGroundRaycastUpDist": 2,
                     "attachPointName": "FocusAnchor",
+                    "attachPointTargetType": "Self",
                     "offset": {
-                      "z": 0.800000011920929
-                    }
+                      "x": 0.8,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "useRotation": true
                   },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_R"
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_R",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "MKAKLFHKJHI": [
+              "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "key": "GV_Myqp_Camp",
-                  "value": 1
-                }
-              ],
-              "ONAJJJKDOOF": [
-                {
-                  "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "attachPointTargetType": "Self",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "useRotation": true,
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "FocusAnchor",
-                    "offset": {
-                      "z": 0.800000011920929
-                    }
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_OnShooting_B"
+                  "value": 1.0
                 }
               ]
             },
             {
               "$type": "TriggerBullet",
-              "canBeHandledOnRecover": true,
-              "CKMMOALFKJD": true,
-              "bulletID": 77402233,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "FocusAnchor",
                 "attachPointTargetType": "Self",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByAttachPoint",
-                  "attachPointTargetType": "Self",
-                  "maxAngle": 180,
-                  "attachPointName": "FocusAnchor"
+                  "angleOffset": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                  },
+                  "attachPointName": "FocusAnchor",
+                  "attachPointTargetType": "Self"
                 },
-                "useRotation": true,
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "FocusAnchor",
                 "offset": {
-                  "z": 0.800000011920929,
-                  "y": 0.07999999821186066
-                }
+                  "x": 0.8,
+                  "y": 0.0,
+                  "z": 0.08
+                },
+                "useRotation": true
               },
-              "HOGIKPJBLLD": true,
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
-              "doOffStage": false
+              "bulletID": 77402233
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Trigger_OnExit": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "MMEPDPBJHMB": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "modifierName": "Shoot_Short",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_ABILITY_Common_Channel_IsTrigger"
-                }
-              ],
-              "modifierName": "Shoot_Short"
-            },
-            {
-              "$type": "SetGlobalValue",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "_ABILITY_Common_Channel_IsTrigger",
-              "doOffStage": true,
-              "value": 1
-            }
-          ],
-          "minus_one": -1
-        }
-      }
-    }
-  },
-  {
-    "Default": {
-      "EPGDGGEIHCC": true,
-      "onAbilityStart": [
-        {
-          "$type": "DIECJHJAMLF",
-          "successActions": [
-            {
-              "$type": "DIECJHJAMLF",
-              "successActions": [
-                {
-                  "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_Hit_R"
-                },
-                {
-                  "$type": "DIECJHJAMLF",
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "canBeHandledOnRecover": true,
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "Myqp_Bullet_SetCamp_R"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "MKAKLFHKJHI": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "entityTypes": [
-                        "Avatar"
-                      ],
-                      "value": -1
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "GV_Hallworld_Avatar_InShow"
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Target",
-                          "key": "GV_Myqp_Camp",
-                          "value": 1
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "MKAKLFHKJHI": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "GV_Myqp_Camp",
-                  "forceByCaster": true,
-                  "value": 1
-                }
-              ],
-              "ONAJJJKDOOF": [
-                {
-                  "$type": "FireEffect",
-                  "canBeHandledOnRecover": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectTempleteID": -1,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_Hit_B"
-                },
-                {
-                  "$type": "DIECJHJAMLF",
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "canBeHandledOnRecover": true,
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "Myqp_Bullet_SetCamp_B"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "MKAKLFHKJHI": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "entityTypes": [
-                        "Avatar"
-                      ],
-                      "value": -1
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "GV_Hallworld_Avatar_InShow"
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Target",
-                          "key": "GV_Myqp_Camp",
-                          "value": 2
-                        }
-                      ]
-                    }
-                  ]
+                  "key": "_ABILITY_Common_Channel_IsTrigger",
+                  "value": 0.0
                 }
               ]
             },
             {
-              "$type": "KillSelf",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "configIdArray": [
-                77402233
-              ],
-              "doOffStage": false,
-              "killSelfType": "Normal"
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Common_Channel_IsTrigger",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "canBeHandledOnRecover": true,
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "MKAKLFHKJHI": [
+          ]
+        }
+      },
+      "onAvatarOut": [
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "RemovedFocusState"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "ActionPanelController",
+          "predicates": [
             {
-              "$type": "ByTargetType",
-              "target": "Target",
-              "targetType": "Owner"
+              "$type": "ByNot",
+              "predicates": [
+                {
+                  "$type": "ByCurrentSceneId",
+                  "sceneIds": [
+                    47101,
+                    47102,
+                    47103,
+                    47401,
+                    47402,
+                    47403,
+                    47404,
+                    47405,
+                    47406
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
-      "abilityName": "SceneObject_Hallworld_Myqp_Shooting_Bullet_01",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAdded": [
+      "onRemoved": [
         {
-          "$type": "CopyGlobalValue",
-          "srcTarget": "Owner",
-          "canBeHandledOnRecover": true,
-          "srcKey": "GV_Myqp_Camp",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "dstKey": "GV_Myqp_Camp"
-        },
-        {
-          "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Myqp_Bullet_FxHost"
+          "$type": "RemoveModifier",
+          "modifierName": "ActionPanelController",
+          "predicates": [
+            {
+              "$type": "ByNot",
+              "predicates": [
+                {
+                  "$type": "ByCurrentSceneId",
+                  "sceneIds": [
+                    47101,
+                    47102,
+                    47103,
+                    47401,
+                    47402,
+                    47403,
+                    47404,
+                    47405,
+                    47406
+                  ]
+                }
+              ]
+            }
+          ]
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
+      "JGCCHACEKEC": true,
+      "abilityName": "SceneObject_Hallworld_Myqp_Shooting_Bullet_01",
       "modifiers": {
         "MyqpBullet_Effect_B": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_01_B"
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_01_B",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "MyqpBullet_Effect_R": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "AttachEffect",
-              "canBeHandledOnRecover": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_01_R"
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_01_R",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Bullet_SetCamp_B": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 2
+              "key": "GV_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "key": "GVTeam_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 2
+              "key": "GVTeam_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 2.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Bullet_SetCamp_R": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 1
+              "key": "GV_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "key": "GVTeam_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 1
+              "key": "GVTeam_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "UNIQUE_Myqp_Bullet_FxHost": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "removeAppliedModifier": true,
-              "enable": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Myqp_Camp",
-              "actorIceSubHurtDelta": -1,
               "modifierNameSteps": [
                 "MyqpBullet_Effect_R",
                 "MyqpBullet_Effect_B"
@@ -1387,13 +876,148 @@
               ]
             }
           ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "modifierName": ""
         }
-      }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_Hit_B",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "Myqp_Bullet_SetCamp_B",
+                      "target": "Target"
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Avatar"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "GV_Hallworld_Avatar_InShow",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Myqp_Camp",
+                          "value": 2.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Beyd_Eff_Hallworld_Myqp_Bullet_Hit_R",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "Myqp_Bullet_SetCamp_R",
+                      "target": "Target"
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Avatar"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "GV_Hallworld_Avatar_InShow",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Myqp_Camp",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "forceByCaster": true,
+                  "key": "GV_Myqp_Camp",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                77402233
+              ]
+            }
+          ],
+          "target": "Target",
+          "targetPredicates": [
+            {
+              "$type": "ByTargetType",
+              "LONLBMANHNO": "",
+              "isTarget": false,
+              "targetType": "Owner"
+            }
+          ]
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "CopyGlobalValue",
+          "dstKey": "GV_Myqp_Camp",
+          "dstTarget": "Self",
+          "srcKey": "GV_Myqp_Camp",
+          "srcTarget": "Owner"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Myqp_Bullet_FxHost"
+        }
+      ]
     }
   },
   {
@@ -2075,96 +1699,64 @@
   },
   {
     "Default": {
-      "EPGDGGEIHCC": true,
+      "JGCCHACEKEC": true,
       "abilityName": "SceneObject_Hallworld_Myqp_Chess_WinFx",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
-      },
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "UNIQUE_Myqp_Chess_WinFx_Host"
-        }
-      ],
       "modifiers": {
         "Myqp_Chess_WinFx_Blue": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "FireEffect",
-              "canBeHandledOnRecover": true,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "useRotation": true,
-                "onGroundRaycastUpDist": 2,
                 "offset": {
-                  "x": 8
-                }
+                  "x": 0.0,
+                  "y": 8.0,
+                  "z": 0.0
+                },
+                "useRotation": true
               },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Victory_Blue_01"
+              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Victory_Blue_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Chess_WinFx_Red": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "FireEffect",
-              "canBeHandledOnRecover": true,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "useRotation": true,
-                "onGroundRaycastUpDist": 2,
                 "offset": {
-                  "x": 8
-                }
+                  "x": 0.0,
+                  "y": 8.0,
+                  "z": 0.0
+                },
+                "useRotation": true
               },
-              "effectTempleteID": -1,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Victory_Red_01"
+              "effectPattern": "Beyd_Eff_Hallworld_Myqp_Victory_Red_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "UNIQUE_Myqp_Chess_WinFx_Host": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "removeAppliedModifier": true,
-              "enable": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_Myqp_Chess_WinResult",
-              "actorIceSubHurtDelta": -1,
               "modifierNameSteps": [
                 "Myqp_Chess_WinFx_Red",
                 "Myqp_Chess_WinFx_Blue"
@@ -2176,422 +1768,374 @@
               ]
             }
           ],
-          "isLimitedProperties": true,
-          "isUnique": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
+          "modifierName": ""
         }
-      }
-    }
-  },
-  {
-    "Default": {
-      "abilityMixins": [
-        {
-          "$type": "WidgetMpSupportMixin",
-          "succActions": [
-            {
-              "$type": "ApplyModifier",
-              "canBeHandledOnRecover": true,
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Myqp_Gaoshipai_OpenUI"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "predicates": [
-            {
-              "$type": "ByTargetGadgetState"
-            },
-            {
-              "$type": "ByNot",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "PGFCIHEOOAB",
-                  "sceneIds": [
-                    2621
-                  ],
-                  "target": "Target"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "EPGDGGEIHCC": true,
-      "abilityName": "SceneObject_Hallworld_Myqp_Gaoshipai",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
       },
       "onAdded": [
         {
           "$type": "AttachModifier",
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
-          "predicates": [
-            {
-              "$type": "ByNot",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "PGFCIHEOOAB",
-                  "sceneIds": [
-                    2621
-                  ],
-                  "target": "Target"
-                }
-              ]
-            }
-          ],
-          "modifierName": "Myqp_Gaoshipai_Billboard"
-        },
-        {
-          "$type": "DIECJHJAMLF",
-          "successActions": [
-            {
-              "$type": "EnableGadgetIntee",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "MKAKLFHKJHI": [
-            {
-              "$type": "PGFCIHEOOAB",
-              "sceneIds": [
-                2621
-              ],
-              "target": "Target"
-            }
-          ]
+          "modifierName": "UNIQUE_Myqp_Chess_WinFx_Host"
         }
-      ],
-      "modifiers": {
-        "Myqp_Gaoshipai_Billboard": {
-          "modifierMixins": [
-            {
-              "$type": "BillboardV2Mixin",
-              "LPGEPABJEHG": true,
-              "actorIceSubHurtDelta": -1,
-              "FMEEEHPMHDB": {
-                "DGBLGBHELLG": {
-                  "GPJBCHKCIJO": true,
-                  "LJEDMJFCHMK": 1,
-                  "KOKGCKKGGDN": {
-                    "OGBIDMEDGGD": 4
-                  }
-                },
-                "JEJAGCKKJAA": {
-                  "GPJBCHKCIJO": true,
-                  "iconPath": "ART/UI/Atlas/InteeIcon/UI_NPCTopIcon_Activity_AlchemySim_Order",
-                  "CPLHKIEMGAD": 40
-                },
-                "INJHBCKFHJP": {
-                  "JPPCKDAIFOH": true,
-                  "FCNBOCKFDBG": true,
-                  "attachPointName": "RootNode",
-                  "showDistance": 20,
-                  "worldOffset": {
-                    "y": 1
-                  }
-                },
-                "LGBAPCGFFAK": {
-                  "GPJBCHKCIJO": true,
-                  "ECBEEKENBCN": 20
-                },
-                "IBKFOAEFCHJ": {
-                  "value": 1
-                },
-                "IPFABCFDBGG": {
-                  "CHBMKLMPFNC": {
-                    "GPJBCHKCIJO": true,
-                    "OGBIDMEDGGD": 4,
-                    "showDistance": 20
-                  }
-                },
-                "KNNCEDMKCOK": {
-                  "prefabName": "FirmamentCarBoard",
-                  "value": 1
-                }
-              }
-            }
-          ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1
-        },
-        "Myqp_Gaoshipai_OpenUI": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
-            {
-              "$type": "PushInterActionByConfigPath",
-              "canBeHandledOnRecover": true,
-              "cfgPath": "UI/open_Hallworld_Myqp",
-              "muteRemoteAction": true,
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
-            }
-          ],
-          "minus_one": -1
-        }
-      }
+      ]
     }
   },
   {
     "Default": {
+      "JGCCHACEKEC": true,
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
+          "predicates": [
+            {
+              "$type": "ByTargetGadgetState",
+              "target": "Self"
+            },
+            {
+              "$type": "NHNEAKCPHAA",
+              "PEKJDHGJAFM": [
+                "BeyondHallPlay"
+              ]
+            }
+          ],
           "succActions": [
             {
-              "$type": "DIECJHJAMLF",
-              "successActions": [
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Myqp_Gaoshipai_OpenUI",
+              "target": "Other"
+            }
+          ]
+        }
+      ],
+      "abilityName": "SceneObject_Hallworld_Myqp_Gaoshipai",
+      "modifiers": {
+        "Myqp_Gaoshipai_Billboard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "BillboardV2Mixin",
+              "BNDHMLNIBED": true,
+              "PJLCIEODCAL": {
+                "ANCCCDKAAPM": {
+                  "MIOOIIPCOFG": 40.0,
+                  "iconPath": "ART/UI/Atlas/InteeIcon/UI_NPCTopIcon_Activity_AlchemySim_Order",
+                  "prefabName": ""
+                },
+                "CDAPOPIENKN": {
+                  "GOILNPFPMPG": true,
+                  "attachPointName": "RootNode",
+                  "worldOffset": {
+                    "y": 2.5
+                  }
+                }
+              }
+            }
+          ],
+          "modifierName": ""
+        },
+        "Myqp_Gaoshipai_InteeGuard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
                 {
-                  "$type": "ApplyModifier",
+                  "$type": "EnableGadgetIntee",
                   "canBeHandledOnRecover": true,
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "Myqp_Gaoshipai_SetCamp_R"
+                  "doOffStage": true
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "MKAKLFHKJHI": [
+              "targetPredicates": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Caster",
-                  "key": "SGV_Myqp_Gaoshipai_Camp",
-                  "value": 1
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "GVTeam_Myqp_Camp",
-                      "value": 1
-                    }
+                  "$type": "NHNEAKCPHAA",
+                  "PEKJDHGJAFM": [
+                    "BeyondHallPlay"
                   ]
                 }
               ]
             },
             {
-              "$type": "DIECJHJAMLF",
+              "$type": "Predicated",
+              "doOffStage": true,
               "successActions": [
                 {
-                  "$type": "ApplyModifier",
+                  "$type": "EnableGadgetIntee",
                   "canBeHandledOnRecover": true,
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "Myqp_Gaoshipai_SetCamp_B"
+                  "doOffStage": true
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "MKAKLFHKJHI": [
+              "targetPredicates": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Caster",
-                  "key": "SGV_Myqp_Gaoshipai_Camp",
-                  "value": 2
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "GVTeam_Myqp_Camp",
-                      "value": 2
-                    }
+                  "$type": "ByCurrentSceneId",
+                  "sceneIds": [
+                    2621
                   ]
                 }
               ]
             }
           ],
-          "actorIceSubHurtDelta": -1,
-          "predicates": [
+          "thinkInterval": 0.5
+        },
+        "Myqp_Gaoshipai_OpenUI": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
-              "$type": "ByNot",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "PGFCIHEOOAB",
-                  "sceneIds": [
-                    2621
-                  ],
-                  "target": "Target"
-                }
-              ]
+              "$type": "PushInterActionByConfigPath",
+              "cfgPath": "UI/open_Hallworld_Myqp",
+              "doOffStage": true,
+              "muteRemoteAction": true,
+              "target": "Caster"
             }
           ]
         }
-      ],
-      "EPGDGGEIHCC": true,
-      "abilityName": "SceneObject_Hallworld_Myqp_Gaoshipai_SetCamp",
-      "LKLPDIMKLKI": {
-        "isLimitedProperties": true,
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1
       },
       "onAdded": [
         {
-          "$type": "DIECJHJAMLF",
-          "successActions": [
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "Myqp_Gaoshipai_InteeGuard"
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "Myqp_Gaoshipai_Billboard",
+          "predicates": [
+            {
+              "$type": "NHNEAKCPHAA",
+              "PEKJDHGJAFM": [
+                "BeyondHallPlay"
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "failActions": [
             {
               "$type": "EnableGadgetIntee",
               "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true
+              "doOffStage": true
             }
           ],
-          "canBeHandledOnRecover": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "MKAKLFHKJHI": [
+          "targetPredicates": [
             {
-              "$type": "PGFCIHEOOAB",
-              "sceneIds": [
-                2621
+              "$type": "NHNEAKCPHAA",
+              "PEKJDHGJAFM": [
+                "BeyondHallPlay"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "JGCCHACEKEC": true,
+      "abilityMixins": [
+        {
+          "$type": "WidgetMpSupportMixin",
+          "predicates": [
+            {
+              "$type": "NHNEAKCPHAA",
+              "PEKJDHGJAFM": [
+                "BeyondHallPlay"
+              ]
+            }
+          ],
+          "succActions": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Myqp_Gaoshipai_SetCamp_R",
+                  "target": "Target"
+                }
               ],
-              "target": "Target"
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_Myqp_Gaoshipai_Camp",
+                  "target": "Caster",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GVTeam_Myqp_Camp",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Myqp_Gaoshipai_SetCamp_B",
+                  "target": "Target"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_Myqp_Gaoshipai_Camp",
+                  "target": "Caster",
+                  "value": 2.0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GVTeam_Myqp_Camp",
+                      "value": 2.0
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ],
+      "abilityName": "SceneObject_Hallworld_Myqp_Gaoshipai_SetCamp",
       "modifiers": {
         "Myqp_Gaoshipai_SetCamp_B": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.15,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "CEMHBBDAIOO": true,
-              "actorIceSubHurtDelta": -1,
+              "AMKEMFIPBDC": true,
               "modifierName": "Myqp_Gaoshipai_WriteAvatarCamp_B"
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.15000000596046448,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GVTeam_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 2
+              "key": "GVTeam_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Gaoshipai_SetCamp_R": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.15,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "CEMHBBDAIOO": true,
-              "actorIceSubHurtDelta": -1,
+              "AMKEMFIPBDC": true,
               "modifierName": "Myqp_Gaoshipai_WriteAvatarCamp_R"
             }
           ],
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.15000000596046448,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GVTeam_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 1
+              "key": "GVTeam_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Gaoshipai_WriteAvatarCamp_B": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 2
+              "key": "GV_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "ShowReminder",
-              "canBeHandledOnRecover": true,
-              "muteRemoteAction": true,
+              "doOffStage": true,
               "id": 242101005,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true
+              "muteRemoteAction": true
             }
-          ],
-          "minus_one": -1
+          ]
         },
         "Myqp_Gaoshipai_WriteAvatarCamp_R": {
-          "isLimitedProperties": true,
-          "elementDurability": 100,
-          "duration": 0.10000000149011612,
-          "IAKPBCLBNKF": -1,
-          "NDJFACCPAGC": [
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "canBeHandledOnRecover": true,
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_Myqp_Camp",
+              "MHNBGFNJNGI": true,
               "doOffStage": true,
-              "KCHHGJGIIIF": true,
-              "value": 1
+              "key": "GV_Myqp_Camp",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ShowReminder",
-              "canBeHandledOnRecover": true,
-              "muteRemoteAction": true,
+              "doOffStage": true,
               "id": 242101005,
-              "actorIceSubHurtDelta": -1,
+              "muteRemoteAction": true
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "Predicated",
+          "doOffStage": true,
+          "failActions": [
+            {
+              "$type": "EnableGadgetIntee",
+              "canBeHandledOnRecover": true,
               "doOffStage": true
             }
           ],
-          "minus_one": -1
+          "targetPredicates": [
+            {
+              "$type": "NHNEAKCPHAA",
+              "PEKJDHGJAFM": [
+                "BeyondHallPlay"
+              ]
+            }
+          ]
         }
-      }
+      ]
     }
   }
 ]

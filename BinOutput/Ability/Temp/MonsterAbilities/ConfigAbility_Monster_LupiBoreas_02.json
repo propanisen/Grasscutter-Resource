@@ -3626,193 +3626,134 @@
   },
   {
     "Default": {
-      "onKill": [
+      "abilityMixins": [
         {
-          "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "RunEffect",
+          "stateIDs": [
+            "Run"
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "UNIQUE_BigSurround_Controller",
+          "poseIDs": [
+            201
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
           "modifierName": "UNIQUE_LupiBoreas_BigSurround_State",
-          "canBeHandledOnRecover": true
+          "stateIDs": [
+            "BigSurround"
+          ]
         }
       ],
       "abilityName": "LupiBoreas_BigSurround",
       "modifiers": {
         "RunEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Wolf_LupiBoreas_BigSurround_EchoTail",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "EnableAfterImage",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Body",
                 "PushCollider_Clavicle",
                 "PushCollider_Thigh"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "EnableAfterImage",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "EnableAfterImage"
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Body",
                 "PushCollider_Clavicle",
                 "PushCollider_Thigh"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_BigSurround_Controller": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "$type": "SetSurroundAnchor",
+              "actionPointType": "LupiColosseumPoint"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_LupiBoreas_BigSurround_State",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_LupiBoreas_BigSurround_State"
             },
             {
-              "$type": "OFJJHKLIIBM",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "$type": "SetSurroundAnchor",
               "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "setPoint": false
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_LupiBoreas_BigSurround_State": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_MONSTER_LUPIBOREAS_ENVIRONMENT_STATE_",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
-              "$type": "OFJJHKLIIBM",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "$type": "SetSurroundAnchor",
+              "actionPointType": "LupiColosseumPoint"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "RunBehavior",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "RunBehavior"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
           "state": "DenyLockOn"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onKill": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Run"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "RunEffect",
-          "value": -1
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            201
-          ],
-          "modifierName": "UNIQUE_BigSurround_Controller"
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "BigSurround"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_LupiBoreas_BigSurround_State",
-          "value": -1
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_LupiBoreas_BigSurround_State"
         }
       ]
     }

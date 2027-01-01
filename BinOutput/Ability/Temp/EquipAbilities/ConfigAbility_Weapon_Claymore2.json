@@ -1234,5 +1234,571 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "Weapon_Claymore_Anchor",
+      "abilitySpecials": {
+        "CommandDuration": 0.0,
+        "CommandEnhancedAttackRatio": 0.0,
+        "CommandEnhancedStarSConductFactor": 0.0,
+        "StarSConductEffectFactor": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_Weapon_Claymore_Anchor_CommandBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemReactStarSConductElectricDelta": "StarSConductEffectFactor",
+            "Actor_ElemReactStarSConductIceDelta": "StarSConductEffectFactor"
+          }
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_CommandBuff_OnSelf": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "CommandDuration",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "reactionTypes": [
+                "StarSuperconductor"
+              ]
+            },
+            {
+              "$type": "AttachModifierToPredicateMixin",
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_EnhancedAttackBuff",
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+              "target": "Team"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+              "target": "Team"
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+              "target": "Team"
+            }
+          ],
+          "onHittingOther": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "RemoveUniqueModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "RemoveUniqueModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark"
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "RemoveUniqueModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "RemoveUniqueModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByHitElement",
+                  "element": "Electric"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "StarSuperconductorIceDamage",
+                    "StarSuperconductorElectricDamage"
+                  ]
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_CommandCompletedMark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler",
+              "target": "Team"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+              "target": "Team"
+            },
+            {
+              "$type": "AttachModifierToParent",
+              "FGMIPKILBEF": true,
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler",
+              "target": "Team"
+            }
+          ]
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_EnhancedAttackBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "CommandEnhancedAttackRatio"
+          },
+          "state": "AttackUp"
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_EnhancedCommandBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemReactStarSConductElectricDelta": [
+              "StarSConductEffectFactor",
+              "CommandEnhancedStarSConductFactor",
+              "ADD"
+            ],
+            "Actor_ElemReactStarSConductIceDelta": [
+              "StarSConductEffectFactor",
+              "CommandEnhancedStarSConductFactor",
+              "ADD"
+            ]
+          }
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_FrontBaseHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "AMKEMFIPBDC": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandBuff"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_FrontEnhancedHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "AMKEMFIPBDC": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_Anchor_EnhancedCommandBuff"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Weapon_Claymore_Anchor_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onHittingOther": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Claymore_Anchor_CommandBuff_OnSelf"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByHitElement",
+                  "element": "Electric"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Claymore_Anchor_Handler"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Weapon_Claymore_NatlanEventVennessa",
+      "abilitySpecials": {
+        "AOERate": 0.0,
+        "AttackRatio": 0.0,
+        "CDTime": 0.0,
+        "OffStageTime": 0.0,
+        "OnStageTime": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AttackRatio"
+          },
+          "state": "AttackUp"
+        },
+        "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Driver": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_StageCheck"
+            }
+          ],
+          "onAvatarIn": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.5,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "doOffStage": true,
+                  "effectPattern": "Eff_Weapon_Blast_R30",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damagePercentage": "AOERate",
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 100.0,
+                        "enBreak": 100.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "WeaponSkill",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "hitPattern": {
+                        "FOGPDBKAEMP": "",
+                        "hitHaltTimeScale": 0.01,
+                        "hitImpulseType": "LV2",
+                        "onHitEffectName": "default"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackCircle",
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "useRotation": true
+                      },
+                      "radius": 3.0,
+                      "triggerType": "TriggerNoRepeat"
+                    }
+                  },
+                  "doOffStage": true,
+                  "targetType": "Enemy"
+                },
+                {
+                  "$type": "EquipAffixStart",
+                  "cd": "CDTime",
+                  "doOffStage": true,
+                  "equipAffixDataID": 112438
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Buff",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByIsCombat",
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByEquipAffixReady",
+                  "equipAffixDataID": 112438,
+                  "target": "Self"
+                }
+              ]
+            },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OffStage"
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OnStage"
+            }
+          ],
+          "onAvatarOut": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OnStage"
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OffStage"
+            }
+          ]
+        },
+        "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OffStage": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Buff"
+            }
+          ],
+          "thinkInterval": "OffStageTime"
+        },
+        "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OnStage": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Buff"
+            }
+          ],
+          "thinkInterval": "OnStageTime"
+        },
+        "UNIQUE_Weapon_Claymore_NatlanEventVennessa_StageCheck": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OffStage"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OnStage"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByIsLocalAvatar"
+                }
+              ]
+            }
+          ],
+          "onThinkIntervalIsFixedUpdate": true,
+          "thinkInterval": 0.1
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Driver"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "RemoveModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OnStage"
+        },
+        {
+          "$type": "RemoveModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_OffStage"
+        },
+        {
+          "$type": "RemoveModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Claymore_NatlanEventVennessa_Buff"
+        }
+      ]
+    }
   }
 ]

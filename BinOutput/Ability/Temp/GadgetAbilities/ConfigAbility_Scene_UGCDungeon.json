@@ -4179,1032 +4179,800 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Cube_CanAttack",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "UnitDurationMixin",
+          "modifierName": [
+            "GS_None",
+            "GS_Fire"
+          ],
+          "steps": [
+            3.0,
+            3.0
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Triggered",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "UGC_Triggered",
+          "modifierNameSteps": [
+            "UGC_CubeNormal",
+            "UGC_CubeAttack"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "SceneObj_UGC_Cube_Fire_Run",
       "modifiers": {
         "GS_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_UGCCube_in"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 3,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 11,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 3.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "AGGBJNLCCMJ": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag",
+              "rayTag": 1
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GS_None": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 0.699999988079071,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 12,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 0.7
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag"
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UGC_CubeAttack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV1",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "muteHitText": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
                     "elementType": "Fire",
-                    "elementDurability": 25,
-                    "enBreak": 100,
-                    "elementRank": 1,
-                    "attackType": "Default"
+                    "enBreak": 100.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV1",
+                    "muteHitText": true,
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
-                  "size": {
-                    "x": 1,
-                    "z": 5,
-                    "y": 5
-                  },
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "offset": {
-                      "z": -2.5
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
+                    "attachPointName": "AttackPoint",
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "AttackPoint"
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": -2.5,
+                      "y": 0.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "massiveAttackRatio": 1
+                  "size": {
+                    "x": 5.0,
+                    "y": 1.0,
+                    "z": 5.0
+                  },
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "UGC_Cube_CanAttack",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UGC_CubeNormal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "PDABMBLOCGB",
-          "actorIceSubHurtDelta": -1,
-          "steps": [
-            3,
-            3
-          ],
-          "modifierName": [
-            "GS_None",
-            "GS_Fire"
           ]
         },
+        "UGC_CubeNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "modifierNameSteps": [
-            "UGC_CubeNormal",
-            "UGC_CubeAttack"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "UGC_Triggered",
-          "PNELLOCFHCP": true
+          "$type": "SetGlobalValue",
+          "key": "UGC_Cube_CanAttack",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "UGC_Triggered",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Cube_CanAttack",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "UnitDurationMixin",
+          "modifierName": [
+            "GS_None",
+            "GS_Water"
+          ],
+          "steps": [
+            3.0,
+            3.0
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Triggered",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "UGC_Triggered",
+          "modifierNameSteps": [
+            "UGC_CubeNormal",
+            "UGC_CubeAttack"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "SceneObj_UGC_Cube_Water_Run",
       "modifiers": {
         "GS_None": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 0.800000011920929,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 12,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 0.8
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag"
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GS_Water": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_UGCCube_in"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 4,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 11,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 4.0
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "AGGBJNLCCMJ": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag",
+              "rayTag": 2
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UGC_CubeAttack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV1",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "muteHitText": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
                     "elementType": "Water",
-                    "elementDurability": 25,
-                    "enBreak": 100,
-                    "elementRank": 1,
-                    "attackType": "Default"
+                    "enBreak": 100.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV1",
+                    "muteHitText": true,
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
-                  "size": {
-                    "x": 1,
-                    "z": 5,
-                    "y": 5
-                  },
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "offset": {
-                      "z": -2.5
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
+                    "attachPointName": "AttackPoint",
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "AttackPoint"
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": -2.5,
+                      "y": 0.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "massiveAttackRatio": 1
+                  "size": {
+                    "x": 5.0,
+                    "y": 1.0,
+                    "z": 5.0
+                  },
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "UGC_Cube_CanAttack",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UGC_CubeNormal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "PDABMBLOCGB",
-          "actorIceSubHurtDelta": -1,
-          "steps": [
-            3,
-            3
-          ],
-          "modifierName": [
-            "GS_None",
-            "GS_Water"
           ]
         },
+        "UGC_CubeNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "modifierNameSteps": [
-            "UGC_CubeNormal",
-            "UGC_CubeAttack"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "UGC_Triggered",
-          "PNELLOCFHCP": true
+          "$type": "SetGlobalValue",
+          "key": "UGC_Cube_CanAttack",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "UGC_Triggered",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Cube_CanAttack",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "UnitDurationMixin",
+          "modifierName": [
+            "GS_None",
+            "GS_Ice"
+          ],
+          "steps": [
+            3.0,
+            3.0
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Triggered",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "UGC_Triggered",
+          "modifierNameSteps": [
+            "UGC_CubeNormal",
+            "UGC_CubeAttack"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "SceneObj_UGC_Cube_Ice_Run",
       "modifiers": {
         "GS_Ice": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_UGCCube_in"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 3,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 11,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 3.0
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "AGGBJNLCCMJ": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag",
+              "rayTag": 3
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GS_None": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 0.699999988079071,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 12,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 0.7
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag"
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UGC_CubeAttack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV1",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "muteHitText": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
                     "elementType": "Ice",
-                    "elementDurability": 25,
-                    "enBreak": 100,
-                    "elementRank": 1,
-                    "attackType": "Default"
+                    "enBreak": 100.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV1",
+                    "muteHitText": true,
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
-                  "size": {
-                    "x": 1,
-                    "z": 5,
-                    "y": 5
-                  },
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "offset": {
-                      "z": -2.5
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
+                    "attachPointName": "AttackPoint",
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "AttackPoint"
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": -2.5,
+                      "y": 0.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "massiveAttackRatio": 1
+                  "size": {
+                    "x": 5.0,
+                    "y": 1.0,
+                    "z": 5.0
+                  },
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "UGC_Cube_CanAttack",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UGC_CubeNormal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "PDABMBLOCGB",
-          "actorIceSubHurtDelta": -1,
-          "steps": [
-            3,
-            3
-          ],
-          "modifierName": [
-            "GS_None",
-            "GS_Ice"
           ]
         },
+        "UGC_CubeNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "modifierNameSteps": [
-            "UGC_CubeNormal",
-            "UGC_CubeAttack"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "UGC_Triggered",
-          "PNELLOCFHCP": true
+          "$type": "SetGlobalValue",
+          "key": "UGC_Cube_CanAttack",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "UGC_Triggered",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Cube_CanAttack",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "UnitDurationMixin",
+          "modifierName": [
+            "GS_None",
+            "GS_Elec"
+          ],
+          "steps": [
+            3.0,
+            3.0
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "UGC_Triggered",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "UGC_Triggered",
+          "modifierNameSteps": [
+            "UGC_CubeNormal",
+            "UGC_CubeAttack"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "SceneObj_UGC_Cube_Elec_Run",
       "modifiers": {
         "GS_Elec": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "value": 4,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 4.0
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_UGCCube_in"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 4,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 11,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 4.0
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "AGGBJNLCCMJ": 4,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag",
+              "rayTag": 4
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GS_None": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_UGC_GearState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetMaterialParamFloatByTransform",
-              "patternName": "_EmissionStrength",
-              "value": 1.5,
-              "lerpTime": 1,
-              "matName": "EmissionStrength",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "lerpCurveIndex": 12,
+              "lerpTime": 1.0,
+              "matName": "EmissionStrength",
+              "patternName": "_EmissionStrength",
               "useCurve": true,
-              "canBeHandledOnRecover": true
+              "value": 1.5
             },
             {
-              "$type": "JOAEHHDAKBP",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeUGCRayTag"
             },
             {
               "$type": "SetGlobalValue",
               "key": "UGC_Cube_CanAttack",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UGC_CubeAttack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV1",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "muteHitText": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
                     "elementType": "Electric",
-                    "elementDurability": 25,
-                    "enBreak": 100,
-                    "elementRank": 1,
-                    "attackType": "Default"
+                    "enBreak": 100.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV1",
+                    "muteHitText": true,
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
-                  "size": {
-                    "x": 1,
-                    "z": 5,
-                    "y": 5
-                  },
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "offset": {
-                      "z": -2.5
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
+                    "attachPointName": "AttackPoint",
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "AttackPoint"
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": -2.5,
+                      "y": 0.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "massiveAttackRatio": 1
+                  "size": {
+                    "x": 5.0,
+                    "y": 1.0,
+                    "z": 5.0
+                  },
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "UGC_Cube_CanAttack",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UGC_CubeNormal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "PDABMBLOCGB",
-          "actorIceSubHurtDelta": -1,
-          "steps": [
-            3,
-            3
-          ],
-          "modifierName": [
-            "GS_None",
-            "GS_Elec"
           ]
         },
+        "UGC_CubeNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "modifierNameSteps": [
-            "UGC_CubeNormal",
-            "UGC_CubeAttack"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "UGC_Triggered",
-          "PNELLOCFHCP": true
+          "$type": "SetGlobalValue",
+          "key": "UGC_Cube_CanAttack",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "UGC_Triggered",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

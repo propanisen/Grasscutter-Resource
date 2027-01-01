@@ -48,5 +48,7 @@ groups = {
     { id = 133726032, pos = { x = 10531.143, y = 323.876, z = 5557.181 }, dynamic_load = true },
     { id = 133726056, pos = { x = 10393.390, y = 790.600, z = 5513.138 }, dynamic_load = true },
     { id = 133726049, pos = { x = 8762.702, y = 189.646, z = 7161.544 }, dynamic_load = true },
-    { id = 133726040, pos = { x = 10322.395, y = 769.990, z = 5491.146 }, dynamic_load = true }
+    { id = 133726040, pos = { x = 10322.395, y = 769.990, z = 5491.146 }, dynamic_load = true },
+	{ id = 997710127, pos = { x = 10502.700, y = 563.200, z = 5444.100 }, dynamic_load = true },
+	{ id = 997716001, pos = { x = 10287.000, y = 657.000, z = 5434.000 }, dynamic_load = true }
 }

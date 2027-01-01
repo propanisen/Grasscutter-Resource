@@ -2412,34 +2412,35 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Open_PushColliderOn",
+          "stateIDs": [
+            "Faint_BS"
+          ]
         }
       ],
       "abilityName": "Monster_Regisvine_Electric_Faint_Cathode",
       "modifiers": {
         "Open_PushColliderOn": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_FaintPushColliderOn",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_FaintPushColliderOn"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_FaintState_Cathode": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "forceSyncToRemote": true,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerMonsterLog",
@@ -2447,182 +2448,131 @@
                 2,
                 1,
                 0
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_ThunderBlizzardEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_ThunderBlizzardEffect"
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_LarseAttack_ColliderOff",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_LarseAttack_ColliderOff"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "Shader_Skill_Faint_Cathode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "value": true
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_FlowerPushColliderOff",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_FlowerPushColliderOff"
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_REGISVINE_BORNTIMESCOUNT",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 10,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 10.0
             },
             {
               "$type": "ReTriggerAISkillInitialCD",
               "skillIDs": [
                 501,
                 502
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
-              "$type": "PAMKNLNLJOB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "bulletAimPoint": "Core",
-              "canBeHandledOnRecover": true
+              "$type": "AttachBulletAimPoint",
+              "bulletAimPoint": "Core"
             }
           ],
           "onKill": [
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Faint01",
                 "PushCollider_Faint01_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "PMLIDDMKBGL": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "DoWatcherSystemAction",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "watcherId": 12015212,
+          "inThreatListOnly": true,
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "key": "_REGISVINE_ELECTRIC_IS_ACTIVITY_",
-              "value": 1
+              "target": "Self",
+              "value": 1.0
             }
           ],
-          "MKJCLAFINBM": true,
-          "canBeHandledOnRecover": true
+          "watcherId": 12015212
         },
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_FaintState_Cathode",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_FaintState_Cathode"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Faint_BS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Open_PushColliderOn",
-          "value": -1
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_MONSTER_REGISVINE_ISFAINT_FRUIT",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Monster_Regisvine_Electric_Faint_Anode",
       "modifiers": {
         "UNIQUE_FaintState_Anode": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "forceSyncToRemote": true,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerMonsterLog",
@@ -2630,156 +2580,113 @@
                 2,
                 0,
                 0
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_ThunderBlizzardEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_ThunderBlizzardEffect"
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_LarseAttack_ColliderOff",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_LarseAttack_ColliderOff"
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_FlowerPushColliderOff",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_FlowerPushColliderOff"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "Shader_Skill_Faint_Anode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "value": true
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Regisvine_FlowerPushColliderOff",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Regisvine_FlowerPushColliderOff"
             },
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_REGISVINE_BORNTIMESCOUNT",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 10,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 10.0
             },
             {
               "$type": "AddGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
-              "useLimitRange": true,
-              "value": 10,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
+              "maxValue": 1.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 10.0
             },
             {
               "$type": "ReTriggerAISkillInitialCD",
               "skillIDs": [
                 501,
                 502
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
-              "$type": "PAMKNLNLJOB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "bulletAimPoint": "Core",
-              "canBeHandledOnRecover": true
+              "$type": "AttachBulletAimPoint",
+              "bulletAimPoint": "Core"
             }
           ],
           "onKill": [
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Faint01",
                 "PushCollider_Faint01_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "AddGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
-              "useLimitRange": true,
-              "value": -10,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
+              "maxValue": 1.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -10.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
-              "useLimitRange": true,
-              "value": -10,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
+              "maxValue": 1.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -10.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "PMLIDDMKBGL": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_FaintState_Anode",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_FaintState_Anode"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_MONSTER_REGISVINE_ISFAINT_CORE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
     }
   },
   {

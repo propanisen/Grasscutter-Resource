@@ -1,96 +1,11 @@
 [
   {
     "Default": {
-      "abilityName": "SetHairEmissionScaler",
-      "modifiers": {
-        "HairEmissionScaler": {
-          "onAdded": [
-            {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 10,
-              "materialType": "Hair",
-              "duHPRation": 1.5,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "HairEmissionScaler",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 1,
-              "materialType": "Hair",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "PRIVATE_LHair"
-              },
-              "effectPattern": "Eff_Venti_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "PRIVATE_RHair"
-              },
-              "effectPattern": "Eff_Venti_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HairEmissionScaler",
           "stateIDs": [
             "Hurricane_BS",
             "Hurricane",
@@ -102,12 +17,61 @@
             "WindBlade",
             "WindBlade_Land",
             "WindBlade_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "HairEmissionScaler",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "SetHairEmissionScaler",
+      "modifiers": {
+        "HairEmissionScaler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetEmissionScaler",
+              "duration": 1.5,
+              "materialType": "Hair",
+              "value": 10.0
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "HairEmissionScaler"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetEmissionScaler",
+              "doOffStage": true,
+              "materialType": "Hair",
+              "value": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "PRIVATE_LHair"
+              },
+              "effectPattern": "Eff_Venti_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "PRIVATE_RHair"
+              },
+              "effectPattern": "Eff_Venti_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      }
     }
   },
   {

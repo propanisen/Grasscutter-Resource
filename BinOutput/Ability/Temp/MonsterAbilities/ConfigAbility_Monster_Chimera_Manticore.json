@@ -6356,691 +6356,551 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FlyAtk_Air_TPS_Steer_Handler",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_CHIMERA_MANTICORE_TPS_",
-              "value": 1
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FlyAtk_Air_ReconnectProtect",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_CHIMERA_MANTICORE_TPS_",
-              "compareType": "NoneOrEqual"
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CHIMERA_MANTICORE_FLYING_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityName": "Monster_Chimera_Manticore_FlyAtk",
-      "modifiers": {
-        "FlyAtk_Air_AirMove": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "HDJBCDKPNPJ",
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_Bullet_Trigger": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "x": 2,
-                  "z": -3
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "$type": "ConfigDirectionByAttackTarget",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "RootNode"
-              },
-              "trackTarget": "SelfAttackActiveTarget",
-              "bulletID": 42631058,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_Clockwise": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.05000000074505806,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAnimatorBool",
-                  "target": "Target",
-                  "parameter": "SurroundClockwise",
-                  "logic": "Equal"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SetAnimatorFloat",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "floatID": "SurroundClockwiseFlag",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetAnimatorFloat",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "floatID": "SurroundClockwiseFlag",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_Collider_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider_Flying"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider_Air"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnableColliderByName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "MoveCollider_Flying"
-                  ]
-                },
-                {
-                  "$type": "EnableColliderByName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "MoveCollider"
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider_Flying"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider_Air"
-                  ],
-                  "predicates": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByAnimatorFloat",
-                          "target": "Target",
-                          "value": 1,
-                          "parameter": "PoseID",
-                          "logic": "Equal"
-                        },
-                        {
-                          "$type": "ByAnimatorFloat",
-                          "target": "Target",
-                          "value": 901,
-                          "parameter": "PoseID",
-                          "logic": "Equal"
-                        },
-                        {
-                          "$type": "ByAnimatorFloat",
-                          "target": "Target",
-                          "value": 902,
-                          "parameter": "PoseID",
-                          "logic": "Equal"
-                        },
-                        {
-                          "$type": "ByAnimatorFloat",
-                          "target": "Target",
-                          "value": 903,
-                          "parameter": "PoseID",
-                          "logic": "Equal"
-                        }
-                      ]
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnableColliderByName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "MoveCollider_Flying"
-                  ]
-                },
-                {
-                  "$type": "EnableColliderByName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "transformNames": [
-                    "MoveCollider"
-                  ]
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_ExitPoseHandler": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_AIRSTAGE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Target",
-                  "value": 201,
-                  "parameter": "PoseID",
-                  "logic": "Equal"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_AIRSTAGE_",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Target",
-                  "value": 203,
-                  "parameter": "PoseID",
-                  "logic": "Equal"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_Fly_Complete": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_Pose": {
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "Flying",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "target": "AllTeams",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "FlyAtk_CameraAdjust",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CHIMERA_MANTICORE_TPS_",
-                  "target": "Caster",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_FLYING_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onReconnect": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "Flying",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_FLYING_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "TriggerBullet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "bulletID": 42556003,
-                  "canBeHandledOnRecover": true,
-                  "lifeByOwnerV2": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "KillGadgetV2",
-                  "gadgetInfo": {
-                    "configID": 42556003
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": true,
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "Flying",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_CHIMERA_MANTICORE_FLYING_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_ReconnectProtect": {
-          "onReconnect": [
-            {
-              "$type": "ReTriggerAISkillInitialCD",
-              "skillIDs": [
-                1101
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_"
-                }
-              ],
-              "OEINGNOOBNK": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_SetSurroundAnchor": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "OFJJHKLIIBM",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "actionPointType": "LupiColosseumPoint",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "OFJJHKLIIBM",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "actionPointType": "LupiColosseumPoint",
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_TPS_Steer_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "FlyAtk_Air_TPS_Steer_Normal",
-                "FlyAtk_Air_TPS_Steer_ToStage2"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
-              "PNELLOCFHCP": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_TPS_Steer_Normal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SteerAttackMixin",
-              "AAPNADMFCNO": true,
-              "actorIceSubHurtDelta": -1,
-              "EMBOAOPDDKP": 180,
-              "value": -1,
-              "angularSpeed": 90,
-              "steerStateIDs": [
-                "FlyAtk_Air_Tactic"
-              ],
-              "IBMKLKNGDEA": true,
-              "endNormalizedTime": 0.09000000357627869
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_Air_TPS_Steer_ToStage2": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SteerAttackTraceToPosMixin",
-              "AAPNADMFCNO": true,
-              "actorIceSubHurtDelta": -1,
-              "EJNPCEBIFCJ": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_DOORPOS_",
-              "EMBOAOPDDKP": 180,
-              "value": -1,
-              "angularSpeed": 90,
-              "steerStateIDs": [
-                "FlyAtk_Air_Tactic"
-              ],
-              "IBMKLKNGDEA": true,
-              "endNormalizedTime": 0.09000000357627869
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FlyAtk_CameraAdjust": {
-          "duration": 1.100000023841858,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "HKNMIFLOKGI": {
-                "$type": "MKPBOJOKEPD",
-                "CEIAHLAIAIL": "Absolute",
-                "lerpDuration": 1,
-                "priority": "Gadget",
-                "JJPPJLNBBBB": true,
-                "KBBJCGGGOJJ": "EaseOutCubic"
-              },
-              "ODEKOPPBIDO": [
-                "BossAdjust"
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "SteerAttackTraceToPosMixin",
-          "AAPNADMFCNO": true,
-          "actorIceSubHurtDelta": -1,
-          "EJNPCEBIFCJ": "_CHIMERA_MANTICORE_POS_CENTER_",
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 360,
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 360.0,
+          "attackTrigger": "",
+          "globalPosKey": "_CHIMERA_MANTICORE_POS_CENTER_",
+          "startNormalizedTime": 0.79,
           "steerStateIDs": [
             "FlyAtk_Air_Tactic"
-          ],
-          "startNormalizedTime": 0.7900000214576721,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 1
+          ]
         },
         {
           "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
+          "modifierName": "FlyAtk_Air_SetSurroundAnchor",
           "poseIDs": [
             201,
             202,
             203,
             204,
             221
-          ],
-          "modifierName": "FlyAtk_Air_SetSurroundAnchor"
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_Bullet_Trigger",
-          "normalizeStart": 0.44999998807907104,
-          "normalizeEnd": 0.8199999928474426,
-          "value": -1
+          "normalizeEnd": 0.82,
+          "normalizeStart": 0.45,
+          "stateID": "FlyAtk_Air_Tactic"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_Pose",
-          "normalizeEnd": 0.9300000071525574,
-          "value": -1
+          "normalizeEnd": 0.93,
+          "stateID": "FlyAtk_Air_Tactic"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_Clockwise",
-          "normalizeEnd": 0.7300000190734863,
-          "value": -1
+          "normalizeEnd": 0.73,
+          "stateID": "FlyAtk_Air_Tactic"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_AirMove",
-          "normalizeEnd": 0.20000000298023224,
-          "value": -1
+          "normalizeEnd": 0.2,
+          "stateID": "FlyAtk_Air_Tactic"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_Collider_Handler",
-          "normalizeEnd": 0.9300000071525574,
-          "value": -1
+          "normalizeEnd": 0.93,
+          "stateID": "FlyAtk_Air_Tactic"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "FlyAtk_Air_Tactic",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "FlyAtk_Air_Fly_Complete",
-          "normalizeStart": 0.8500000238418579,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.85,
+          "stateID": "FlyAtk_Air_Tactic"
+        }
+      ],
+      "abilityName": "Monster_Chimera_Manticore_FlyAtk",
+      "modifiers": {
+        "FlyAtk_Air_AirMove": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "MonsterAirMoveFollowAnimatorMixin"
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_Air_Bullet_Trigger": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "TriggerBullet",
+              "ADADIMJGCNE": true,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Self",
+                "direction": {
+                  "$type": "ConfigDirectionByAttackTarget",
+                  "startPoint": "",
+                  "useCorrectDir": true
+                },
+                "offset": {
+                  "x": -3.0,
+                  "y": 2.0,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
+              "bulletID": 42631058,
+              "trackTarget": "SelfAttackActiveTarget"
+            }
+          ],
+          "thinkInterval": 0.3
+        },
+        "FlyAtk_Air_Clockwise": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetAnimatorFloat",
+                  "floatID": "SurroundClockwiseFlag",
+                  "value": 1.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetAnimatorFloat",
+                  "floatID": "SurroundClockwiseFlag",
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAnimatorBool",
+                  "logic": "Equal",
+                  "parameter": "SurroundClockwise"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.05
+        },
+        "FlyAtk_Air_Collider_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Flying"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Air"
+                  ]
+                },
+                {
+                  "$type": "EnableColliderByName",
+                  "setEnable": true,
+                  "transformNames": [
+                    "MoveCollider_Flying"
+                  ]
+                },
+                {
+                  "$type": "EnableColliderByName",
+                  "transformNames": [
+                    "MoveCollider"
+                  ]
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Flying"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "predicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByAnimatorFloat",
+                          "logic": "Equal",
+                          "parameter": "PoseID",
+                          "value": 1.0
+                        },
+                        {
+                          "$type": "ByAnimatorFloat",
+                          "logic": "Equal",
+                          "parameter": "PoseID",
+                          "value": 901.0
+                        },
+                        {
+                          "$type": "ByAnimatorFloat",
+                          "logic": "Equal",
+                          "parameter": "PoseID",
+                          "value": 902.0
+                        },
+                        {
+                          "$type": "ByAnimatorFloat",
+                          "logic": "Equal",
+                          "parameter": "PoseID",
+                          "value": 903.0
+                        }
+                      ]
+                    }
+                  ],
+                  "pushColliderNames": [
+                    "PushCollider_Air"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnableColliderByName",
+                  "transformNames": [
+                    "MoveCollider_Flying"
+                  ]
+                },
+                {
+                  "$type": "EnableColliderByName",
+                  "setEnable": true,
+                  "transformNames": [
+                    "MoveCollider"
+                  ]
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_Air_ExitPoseHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_AIRSTAGE_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnimatorFloat",
+                  "logic": "Equal",
+                  "parameter": "PoseID",
+                  "value": 201.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_AIRSTAGE_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnimatorFloat",
+                  "logic": "Equal",
+                  "parameter": "PoseID",
+                  "value": 203.0
+                }
+              ],
+              "value": 2.0
+            }
+          ]
+        },
+        "FlyAtk_Air_Fly_Complete": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "FlyAtk_Air_Pose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "TriggerBullet",
+                  "ADADIMJGCNE": true,
+                  "bulletID": 42556003,
+                  "trackTarget": "Self"
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "KillGadgetV2",
+                  "gadgetInfo": {
+                    "configID": 42556003
+                  }
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Flying",
+              "value": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "FlyAtk_CameraAdjust",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_CHIMERA_MANTICORE_TPS_",
+                  "target": "Caster",
+                  "value": 0.0
+                }
+              ],
+              "target": "AllTeams"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_FLYING_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Flying",
+              "value": true
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_FLYING_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Flying"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CHIMERA_MANTICORE_FLYING_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "FlyAtk_Air_ReconnectProtect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "ReTriggerAISkillInitialCD",
+              "forceReinit": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "skillIDs": [
+                1101
+              ]
+            }
+          ]
+        },
+        "FlyAtk_Air_SetSurroundAnchor": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "SetSurroundAnchor",
+                  "actionPointType": "LupiColosseumPoint"
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "SetSurroundAnchor",
+                  "actionPointType": "LupiColosseumPoint",
+                  "setPoint": false
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_Air_TPS_Steer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
+              "modifierNameSteps": [
+                "FlyAtk_Air_TPS_Steer_Normal",
+                "FlyAtk_Air_TPS_Steer_ToStage2"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_Air_TPS_Steer_Normal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SteerAttackMixin",
+              "LPBKMDAAMFD": "",
+              "LPLPDGJHADJ": true,
+              "angularSpeed": 90.0,
+              "attackTrigger": "",
+              "endNormalizedTime": 0.09,
+              "steerStateIDs": [
+                "FlyAtk_Air_Tactic"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_Air_TPS_Steer_ToStage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SteerAttackTraceToPosMixin",
+              "LPBKMDAAMFD": "",
+              "LPLPDGJHADJ": true,
+              "angularSpeed": 90.0,
+              "attackTrigger": "",
+              "endNormalizedTime": 0.09,
+              "globalPosKey": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_DOORPOS_",
+              "steerStateIDs": [
+                "FlyAtk_Air_Tactic"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "FlyAtk_CameraAdjust": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.1,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "FBHFMMJBBKJ",
+                "HKNKCIDIJPD": "EaseOutCubic",
+                "JOEDKJDNIHL": "Absolute",
+                "lerpDuration": 1.0,
+                "priority": "Gadget"
+              },
+              "KECJENOBCIK": [
+                "BossAdjust"
+              ]
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FlyAtk_Air_TPS_Steer_Handler",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_CHIMERA_MANTICORE_TPS_",
+              "target": "Self",
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FlyAtk_Air_ReconnectProtect",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_CHIMERA_MANTICORE_TPS_",
+              "target": "Self",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_CHIMERA_MANTICORE_FLYING_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_CHIMERA_MANTICORE_FLY_COMPLETE_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
@@ -9168,463 +9028,341 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_CHIMERA_MANTICORE_TPS_",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "WQ_Stage1",
+          "poseIDs": [
+            9001,
+            9002
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_CHIMERA_MANTICORE_WQ70_",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalPos",
-          "key": "_CHIMERA_MANTICORE_WQ_STAGE1_CENTER_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornByActionPoint",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
-            "selectType": {
-              "$type": "SelectActionPointByID",
-              "actionPointID": 372600001
-            },
-            "actionPointType": "LupiColosseumPoint"
-          },
-          "setTarget": true,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalPos",
-          "key": "_CHIMERA_MANTICORE_WQ_STAGE2_CENTER_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornByActionPoint",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
-            "selectType": {
-              "$type": "SelectActionPointByID",
-              "actionPointID": 372600002
-            },
-            "actionPointType": "LupiColosseumPoint"
-          },
-          "setTarget": true,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WQ_Common",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "WQ_Stage2",
+          "poseIDs": [
+            9011,
+            9012,
+            9101
+          ]
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "Monster_Chimera_Manticore_WQ70",
+      "isDynamicAbility": true,
       "modifiers": {
         "Bullet_ForceKill": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 42631054,
                 42631058,
                 42631059,
                 42631060
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "WQ_Common": {
-          "onAdded": [
-            {
-              "$type": "UseSkillEliteSet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "skillEliteSetID": 2,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "pushColliderNames": [
-                "PushCollider"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "pushColliderNames": [
-                "PushCollider_Air"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ChangeBillboardMixin",
-              "actorIceSubHurtDelta": -1,
               "billboard": {
-                "$type": "CKJFCMMLABF",
+                "$type": "ConfigCombatBillboard",
+                "BJIBOHHEJNC": 0.0,
+                "CHIEIMPIMIL": true,
+                "OKLGHOMCGBC": "UI_TopBarV2_EliteIcon",
+                "attachPoint": "BillboardAttach",
+                "forceShowDistance": 40.0,
                 "offset": {
                   "y": -1.5
                 },
-                "forceShowDistance": 15,
-                "BBGLDDOKONB": "UI_TopBarV2_EliteIcon",
-                "showDistance": 40,
-                "size": "Grand",
-                "attachPoint": "BillboardAttach",
                 "offsetType": "Character",
-                "KDKNCJNKPAI": true,
                 "radiusOffset": 0.25,
-                "MKKOGIEANLD": 40,
-                "PMNMLIPNKIG": 35
+                "showDistance": 40.0,
+                "size": "Grand"
               }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WQ_Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WQ_Stage1": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 372600001,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "LupiColosseumPoint",
-              "canBeHandledOnRecover": true
+              "$type": "UseSkillEliteSet",
+              "canBeHandledOnRecover": true,
+              "skillEliteSetID": 2
             },
             {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "WQ_Stage1_Limbo",
-              "canBeHandledOnRecover": true
+              "$type": "EnablePushColliderName",
+              "canBeHandledOnRecover": true,
+              "pushColliderNames": [
+                "PushCollider"
+              ]
             },
             {
-              "$type": "SetSkillAnchor",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "AMOMFFPOKPI",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "NONIAFMFFBP": {
-                  "x": 10461.75,
-                  "y": 617,
-                  "z": 5515
-                }
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalPos",
-              "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_DOORPOS_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "AMOMFFPOKPI",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "NONIAFMFFBP": {
-                  "x": 10458.2197265625,
-                  "y": 618,
-                  "z": 5497.48876953125
-                }
-              },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "$type": "EnablePushColliderName",
+              "canBeHandledOnRecover": true,
+              "pushColliderNames": [
+                "PushCollider_Air"
+              ],
+              "setEnable": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "WQ_Empty": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "WQ_Stage1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToHPPercentMixinV2",
-              "valueSteps": [
-                0.5
-              ],
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
+              "LLPHMKFLDPE": true,
               "modifierNameSteps": [
                 "WQ_Empty",
                 "WQ_ToStage2"
               ],
-              "MAAICOLCCAI": true,
-              "OBIAJLABGII": true
+              "valueSteps": [
+                0.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WQ_Stage1_Limbo": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_HpThresholdRatio": 0.49000000953674316
-          },
-          "state": "Limbo"
-        },
-        "WQ_Stage2": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
-              "actionPointID": 372600002,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 372600001,
               "actionPointType": "LupiColosseumPoint",
               "canBeHandledOnRecover": true
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "WQ_Stage2_Limbo",
-              "canBeHandledOnRecover": true
+              "modifierName": "WQ_Stage1_Limbo"
+            },
+            {
+              "$type": "SetSkillAnchor",
+              "born": {
+                "$type": "ConfigBornByWorld",
+                "worldPos": {
+                  "x": 10461.75,
+                  "y": 617.0,
+                  "z": 5515.0
+                }
+              }
             },
             {
               "$type": "SetGlobalValue",
               "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
-              "$type": "SetGlobalValue",
-              "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornByWorld",
+                "worldPos": {
+                  "x": 10458.22,
+                  "y": 618.0,
+                  "z": 5497.489
+                }
+              },
+              "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_DOORPOS_"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "WQ_Stage1_Limbo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_HpThresholdRatio": 0.49
+          },
+          "state": "Limbo"
+        },
+        "WQ_Stage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToHPPercentMixinV2",
-              "valueSteps": [
-                0.029999999329447746
-              ],
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
+              "LLPHMKFLDPE": true,
               "modifierNameSteps": [
                 "WQ_Empty",
                 "WQ_ToEnd"
               ],
-              "MAAICOLCCAI": true,
-              "OBIAJLABGII": true
+              "valueSteps": [
+                0.03
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WQ_Stage2_Limbo": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_HpThresholdRatio": 0.019999999552965164
-          },
-          "state": "Limbo"
-        },
-        "WQ_ToEnd": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42631054
-              },
-              "modifierName": "Bullet_ForceKill",
+              "$type": "SetSurroundAnchor",
+              "actionPointID": 372600002,
+              "actionPointType": "LupiColosseumPoint",
               "canBeHandledOnRecover": true
             },
             {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42631058
-              },
-              "modifierName": "Bullet_ForceKill",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42631059
-              },
-              "modifierName": "Bullet_ForceKill",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42631060
-              },
-              "modifierName": "Bullet_ForceKill",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "WQDie",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WQ_ToStage2": {
-          "onAdded": [
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "FromGroup",
-              "sourceName": "BSHDragon1",
-              "canBeHandledOnRecover": true
+              "$type": "AttachModifier",
+              "modifierName": "WQ_Stage2_Limbo"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
-              "$type": "BHMOOKBHMKM",
+              "$type": "SetGlobalValue",
+              "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "WQ_Stage2_Limbo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_HpThresholdRatio": 0.02
+          },
+          "state": "Limbo"
+        },
+        "WQ_ToEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Bullet_ForceKill",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42631054
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Bullet_ForceKill",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42631058
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Bullet_ForceKill",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42631059
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Bullet_ForceKill",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42631060
+              }
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "WQDie"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "WQ_ToStage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "BSHDragon1"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "TriggerAISkillCD",
               "skillIDs": [
                 1202
               ],
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 3.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            9001,
-            9002
-          ],
-          "modifierName": "WQ_Stage1"
+          "$type": "SetGlobalValue",
+          "key": "_CHIMERA_MANTICORE_TPS_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            9011,
-            9012,
-            9101
-          ],
-          "modifierName": "WQ_Stage2"
+          "$type": "SetGlobalValue",
+          "key": "_CHIMERA_MANTICORE_WQ70_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornByActionPoint",
+            "actionPointType": "LupiColosseumPoint",
+            "selectType": {
+              "$type": "SelectActionPointByID",
+              "actionPointID": 372600001
+            }
+          },
+          "key": "_CHIMERA_MANTICORE_WQ_STAGE1_CENTER_"
+        },
+        {
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornByActionPoint",
+            "actionPointType": "LupiColosseumPoint",
+            "selectType": {
+              "$type": "SelectActionPointByID",
+              "actionPointID": 372600002
+            }
+          },
+          "key": "_CHIMERA_MANTICORE_WQ_STAGE2_CENTER_"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WQ_Common"
         }
       ]
     }
@@ -11188,149 +10926,115 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_CHIMERA_MANTICORE_TPS_",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TPS_Common",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Monster_Chimera_Manticore_TPSMercenaries",
+      "isDynamicAbility": true,
       "modifiers": {
         "TPS_Common": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ChangeBillboardMixin",
+              "billboard": {
+                "$type": "ConfigCombatBillboard",
+                "BJIBOHHEJNC": 0.0,
+                "CHIEIMPIMIL": true,
+                "OKLGHOMCGBC": "UI_TopBarV2_EliteIcon",
+                "attachPoint": "BillboardAttach",
+                "forceShowDistance": 40.0,
+                "offset": {
+                  "y": -1.5
+                },
+                "offsetType": "Character",
+                "radiusOffset": 0.25,
+                "showDistance": 40.0,
+                "size": "Grand"
+              }
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 1,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "actionPointType": "LupiColosseumPoint",
               "canBeHandledOnRecover": true
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_TPSMercenaries_Debuff_Boss_Manticore",
-                  "target": "Team",
-                  "value": 2,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "failActions": [
                 {
                   "$type": "UseSkillEliteSet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "skillEliteSetID": 3,
-                  "canBeHandledOnRecover": true
+                  "skillEliteSetID": 3
                 }
               ],
               "successActions": [
                 {
                   "$type": "UseSkillEliteSet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "skillEliteSetID": 4,
-                  "canBeHandledOnRecover": true
+                  "skillEliteSetID": 4
                 },
                 {
                   "$type": "SetAISkillGCD",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "enable": true,
-                  "value": 1,
-                  "canBeHandledOnRecover": true
+                  "canBeHandledOnRecover": true,
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SGV_TPSMercenaries_Debuff_Boss_Manticore",
+                  "target": "Team",
+                  "value": 2.0
+                }
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "pushColliderNames": [
                 "PushCollider"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "pushColliderNames": [
                 "PushCollider_Air"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ChangeBillboardMixin",
-              "actorIceSubHurtDelta": -1,
-              "billboard": {
-                "$type": "CKJFCMMLABF",
-                "offset": {
-                  "y": -1.5
-                },
-                "forceShowDistance": 15,
-                "BBGLDDOKONB": "UI_TopBarV2_EliteIcon",
-                "showDistance": 40,
-                "size": "Grand",
-                "attachPoint": "BillboardAttach",
-                "offsetType": "Character",
-                "KDKNCJNKPAI": true,
-                "radiusOffset": 0.25,
-                "MKKOGIEANLD": 40,
-                "PMNMLIPNKIG": 35
-              }
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_CHIMERA_MANTICORE_TPS_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_CHIMERA_MANTICORE_WQ_TOSTAGE2_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_CHIMERA_MANTICORE_WQ_TOEND_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "TPS_Common"
+        }
+      ]
     }
   }
 ]

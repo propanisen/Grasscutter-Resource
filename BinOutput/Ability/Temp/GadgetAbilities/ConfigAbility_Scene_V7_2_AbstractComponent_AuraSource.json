@@ -128,74 +128,161 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_AuraColliderRadiusScaleRatio"
-      ],
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "isAdd": true,
-          "doOffStage": false,
-          "tag": "_IsAuraSource_StableFaerieFire"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "TickThread_StableFaerieFireAura",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetPartScaleByTransform",
-          "actorIceSubHurtDelta": -1,
-          "NFHGCPEPCOK": "AuraCollider",
-          "BMIODAODPLA": {
-            "y": "SGV_AuraColliderRadiusScaleRatio",
-            "x": "SGV_AuraColliderRadiusScaleRatio",
-            "z": "SGV_AuraColliderRadiusScaleRatio"
-          },
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "compareType": "MoreThan",
-              "key": "SGV_AuraColliderRadiusScaleRatio"
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "doOffStage": false
-        }
       ],
       "abilityMixins": [
         {
-          "$type": "AJBLFBJKGGC",
-          "actorIceSubHurtDelta": -1,
-          "sceneID": 9.5
+          "$type": "TransparentSourceMixin",
+          "radius": 9.5
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueKey": "SGV_AuraColliderRadiusScaleRatio",
           "actions": [
             {
               "$type": "SetPartScaleByTransform",
-              "actorIceSubHurtDelta": -1,
-              "NFHGCPEPCOK": "AuraCollider",
-              "BMIODAODPLA": {
-                "y": "SGV_AuraColliderRadiusScaleRatio",
+              "FFDDOHJLOOO": {
                 "x": "SGV_AuraColliderRadiusScaleRatio",
+                "y": "SGV_AuraColliderRadiusScaleRatio",
                 "z": "SGV_AuraColliderRadiusScaleRatio"
               },
+              "JPMFPNEDGLO": "AuraCollider",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "compareType": "MoreThan",
-                  "key": "SGV_AuraColliderRadiusScaleRatio"
+                  "key": "SGV_AuraColliderRadiusScaleRatio",
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
+            }
+          ],
+          "globalValueKey": "SGV_AuraColliderRadiusScaleRatio"
+        }
+      ],
+      "abilityName": "AbstractComponent_StableFaerieFire_Aura",
+      "modifiers": {
+        "TickThread_StableFaerieFireAura": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetPartScaleByTransform",
+              "FFDDOHJLOOO": {
+                "x": "SGV_AuraColliderRadiusScaleRatio",
+                "y": "SGV_AuraColliderRadiusScaleRatio",
+                "z": "SGV_AuraColliderRadiusScaleRatio"
+              },
+              "JPMFPNEDGLO": "AuraCollider",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "SGV_AuraColliderRadiusScaleRatio",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_StableFaerieFire_Aura",
+              "otherTargets": {
+                "$type": "SelectTargetsByLCTriggerAll"
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_CanBeAura_StableFaerieFire",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_DisableAura",
+                  "target": "Self",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_ForceDisableState",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.19
+        },
+        "UNIQUE_StableFaerieFire_Aura": {
+          "GIJKMFOJHFA": 0.0,
+          "LHLDHHKPKJJ": true,
+          "duration": 0.6,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HasStableFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_HasStableFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "stacking": "RefreshUniqueDurability",
+          "thinkInterval": 0.1
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "_IsAuraSource_StableFaerieFire"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TickThread_StableFaerieFireAura"
+        },
+        {
+          "$type": "SetPartScaleByTransform",
+          "FFDDOHJLOOO": {
+            "x": "SGV_AuraColliderRadiusScaleRatio",
+            "y": "SGV_AuraColliderRadiusScaleRatio",
+            "z": "SGV_AuraColliderRadiusScaleRatio"
+          },
+          "JPMFPNEDGLO": "AuraCollider",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_AuraColliderRadiusScaleRatio",
+              "target": "Self",
+              "value": 0.0
             }
           ]
         }
@@ -203,112 +290,17 @@
       "onFieldEnter": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Other",
+          "modifierName": "UNIQUE_StableFaerieFire_Aura",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
-              "target": "Target",
-              "value": 1,
-              "key": "_CanBeAura_StableFaerieFire"
+              "key": "_CanBeAura_StableFaerieFire",
+              "value": 1.0
             }
           ],
-          "canBeHandledOnRecover": true,
-          "modifierName": "UNIQUE_StableFaerieFire_Aura",
-          "doOffStage": false
+          "target": "Other"
         }
-      ],
-      "modifiers": {
-        "TickThread_StableFaerieFireAura": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "otherTargets": {
-                "$type": "SelectTargetsByLCTriggerAll"
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "_CanBeAura_StableFaerieFire"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "compareType": "NoneOrEqual",
-                  "key": "SGV_DisableAura"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "compareType": "NoneOrEqual",
-                  "key": "GV_ForceDisableState"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_StableFaerieFire_Aura",
-              "doOffStage": false
-            }
-          ],
-          "thinkInterval": 0.25,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_StableFaerieFire_Aura": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_HasStableFaerieFire"
-            }
-          ],
-          "stacking": "RefreshUniqueDurability",
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasStableFaerieFire"
-            }
-          ],
-          "thinkInterval": 0.10000000149011612,
-          "duration": 0.6000000238418579,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "abilityName": "AbstractComponent_StableFaerieFire_Aura",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -497,81 +489,57 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLampCarrying_PaimonVehicle_KillSelf",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLampCarrying_PaimonVehicle_KillSelf",
       "modifiers": {
         "SceneObj_Area_Zd_Property_Ani_Prop_FairyLampCarrying_PaimonVehicle_KillSelf": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "StageReadyMixin",
-              "actorIceSubHurtDelta": -1,
               "onStageReady": [
                 {
                   "$type": "KillSelf",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Caster",
-                  "killSelfType": "Normal",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "target": "Caster"
                 },
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "IPGCOPKAFFH": {
-                    "$type": "LIDABPKFBNF",
-                    "target": "Vehicle"
-                  },
-                  "canBeHandledOnRecover": true,
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
-                      "$type": "PBIOEEHFHFD",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Vehicle",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false
+                      "$type": "Predicated",
+                      "target": "Vehicle"
                     }
                   ],
+                  "LGHCGDIEKGC": {
+                    "$type": "FNCDMNFBGFE",
+                    "target": "Vehicle"
+                  },
                   "doOffStage": true,
+                  "failActions": [
+                    {
+                      "$type": "Predicated",
+                      "target": "Vehicle"
+                    }
+                  ],
                   "targetPredicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "Paimon_Common_Vehicle_Occupied"
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "PBIOEEHFHFD",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Vehicle",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false
                     }
                   ]
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLampCarrying_PaimonVehicle_KillSelf",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLampCarrying_PaimonVehicle_KillSelf"
+        }
+      ]
     }
   }
 ]

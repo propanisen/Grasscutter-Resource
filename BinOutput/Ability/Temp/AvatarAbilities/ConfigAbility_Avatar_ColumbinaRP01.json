@@ -1,403 +1,382 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Columbina_SwitchSkill_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "ButtonHoldChargeMixin",
+          "chargeStateIDs": [
+            "Columbina_Pitch_BS",
+            "Columbina_Pitch_Loop"
+          ],
+          "chargeTime": 0.2,
+          "onBeginCharged": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Columbina_ClickOrHold",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            }
+          ],
+          "onBeginUncharged": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "DoSkill"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "SkillID",
+              "value": 10.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Columbina_ClickOrHold",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onCancelCharged": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "EndHoldTrigger"
+            }
+          ],
+          "onReleaseCharged": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "EndHoldTrigger"
+            }
+          ],
+          "onReleaseUncharged": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "EndHoldTrigger"
+            }
+          ],
+          "secondChargeTime": 999999.0,
+          "skillID": 20378
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Delay_Trigger",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Columbina_RingFx",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.4,
+              "stateID": "Columbina_Pitch_BS"
+            },
+            {
+              "normalizeEnd": 1.1,
+              "normalizeStart": -0.1,
+              "stateID": "Columbina_Pitch_Loop"
+            }
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Columbina_DisableSkill",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Focus_Camera",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 1.1,
+              "normalizeStart": -0.1,
+              "stateID": "Columbina_Pitch_Loop"
+            },
+            {
+              "normalizeEnd": 0.2,
+              "stateID": "Columbina_Pitch"
+            }
+          ],
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ABILITY_Columbina_ClickOrHold",
+              "value": 2.0
+            }
+          ]
         },
         {
-          "$type": "SetAnimatorInt",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true,
-          "intID": "EffFoot"
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Columbina_LineFx",
+          "stateIDs": [
+            "Columbina_Pitch_Loop"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Columbina_TriggerBullet",
+          "normalizeStart": 0.045,
+          "stateID": "Columbina_Pitch"
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "GV_Ghost_State",
+          "modifierNameSteps": [
+            "Normal_State",
+            "Ghost_State"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_Columbina_Quest",
+      "isDynamicAbility": true,
       "modifiers": {
         "Columbina_DisableSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "DKIBMECFCEG",
-              "actorIceSubHurtDelta": -1
+              "$type": "AvatarForbidClimbMixin"
             },
             {
-              "$type": "ForbidAvatarFlyMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "ForbidAvatarFlyMixin"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Columbina_LineFx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Activity_Columbina_Throw_Line",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Columbina_RingFx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Quest_MoonNightRing_Columbina",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Columbina_SwitchSkill_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20378,
-              "canBeHandledOnRecover": true
+              "$type": "AddAvatarSkillInfo",
+              "skillID": 20378
             },
             {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerHideWeapon"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "SwitchSkill",
-              "canBeHandledOnRecover": true
+              "modifierName": "SwitchSkill"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Columbina_TriggerBullet": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Columbina_ClickOrHold",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalPos",
-                  "key": "_ABILITY_Pitch_Pot_Throw_Pos",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "attachPointName": "LHand"
+                    "attachPointName": "LHand",
+                    "useRotation": true
                   },
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "key": "_ABILITY_Pitch_Pot_Throw_Pos",
+                  "setTarget": false
                 },
                 {
                   "$type": "SetGlobalDir",
-                  "key": "_ABILITY_Pitch_Pot_Throw_Dir",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "born": {
-                    "$type": "CEJIEPKNPBN",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
+                    "$type": "ConfigBornByCamera",
                     "direction": {
-                      "$type": "CHHJODLLMHA",
-                      "useCorrectDir": true,
-                      "maxAngle": 180,
+                      "$type": "ConfigDirectionByCamera",
                       "angleOffset": {
-                        "x": 5,
-                        "y": -15
-                      }
-                    },
-                    "onGroundRaycastUpDist": 2
+                        "x": 0.0,
+                        "y": 5.0,
+                        "z": -15.0
+                      },
+                      "useCorrectDir": true
+                    }
                   },
-                  "target": "Target",
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "key": "_ABILITY_Pitch_Pot_Throw_Dir",
+                  "setTarget": false
                 },
                 {
                   "$type": "TriggerBullet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
                     "directionKey": "_ABILITY_Pitch_Pot_Throw_Dir",
-                    "onGroundRaycastUpDist": 2,
                     "positionKey": "_ABILITY_Pitch_Pot_Throw_Pos"
                   },
-                  "trackTarget": "SelfAttackTarget",
-                  "bulletID": 73098026,
-                  "value": true,
-                  "canBeHandledOnRecover": true,
-                  "lifeByOwnerV2": true
+                  "bulletID": 73098026
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
                     "positionKey": "_ABILITY_Pitch_Pot_Throw_Pos"
                   },
                   "effectPattern": "Eff_Quest_MoonNightRing_01_Disappear",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "TriggerBullet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": 1.2000000476837158,
-                      "z": 0.20000000298023224
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByEntity",
-                      "maxAngle": 180,
                       "angleOffset": {
-                        "y": -8
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -8.0
                       }
                     },
-                    "onGroundRaycastUpDist": 2,
+                    "offset": {
+                      "x": 0.2,
+                      "y": 1.2,
+                      "z": 0.0
+                    },
                     "useRotation": true
                   },
-                  "trackTarget": "SelfAttackTarget",
-                  "bulletID": 73098026,
-                  "value": true,
-                  "canBeHandledOnRecover": true,
-                  "lifeByOwnerV2": true
+                  "bulletID": 73098026
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "x": 1.2999999523162842,
-                      "z": 0.10000000149011612,
-                      "y": 0.20000000298023224
+                      "x": 0.1,
+                      "y": 1.3,
+                      "z": 0.2
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_Quest_MoonNightRing_01_Disappear",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Columbina_ClickOrHold",
+                  "value": 1.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Delay_Trigger": {
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "SwitchSkill",
-              "canBeHandledOnRecover": true
+              "modifierName": "SwitchSkill"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Focus_Camera": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarEnterFocus",
-              "vcamFov": 45,
-              "cameraFollowUpper": {
-                "x": 1.2000000476837158,
-                "y": -0.20000000298023224
-              },
-              "dragButtonName": "Skill1",
-              "cameraFollowMinDegree": -35,
+              "CGFMDBOHHGK": "",
+              "CMFJCHMBGCD": "",
+              "JIDEGNKKMLC": "",
               "assistance": {
+                "MDBCHPHMDCK": {},
                 "other": {
                   "useGyro": true
-                }
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "ELIECGGIHFH": {
-                "actorIceSubHurtDelta": -1,
-                "doOffStage": false,
-                "PHKMLJFMNIH": -1,
-                "canBeHandledOnRecover": true
-              },
-              "FDDPEAMAADJ": -60,
-              "FKFAKILENIA": -1,
-              "GEIIPGCGHPJ": {
-                "BPFLPMNCDJC": -1,
-                "IHKBILOKGBD": -1,
-                "KEGFEEAJFFN": -1
-              },
-              "GFNHGHHFIPG": -1,
-              "HOEGDDBJEJO": -1,
-              "cameraFollowLower": {
-                "x": 1.2000000476837158,
-                "y": 0.3499999940395355,
-                "z": -2.5
-              },
-              "KMBEGJMJEDP": {
-                "GDBEBFCAKNL": 1,
-                "GGDNOMPMKKE": 1,
-                "JOOKDFOEKIA": -1,
-                "OAMODBPBKLD": -1
+                },
+                "ps4": {},
+                "ps5": {}
               },
               "cameraFastFocusMode": true,
-              "OPMJOMPBHPM": true,
-              "canBeHandledOnRecover": true
+              "cameraFollowLower": {
+                "x": 1.2,
+                "y": 0.35,
+                "z": -2.5
+              },
+              "cameraFollowMaxDegree": 0.0,
+              "cameraFollowMinDegree": -35.0,
+              "cameraFollowUpper": {
+                "x": 1.2,
+                "y": -0.2
+              },
+              "canMove": false,
+              "dragButtonName": "Skill1",
+              "showCrosshair": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "AvatarExitFocus",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "keepRotation": true,
-              "PHKMLJFMNIH": -1,
-              "canBeHandledOnRecover": true
+              "keepRotation": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Ghost_State": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderLerpMixin",
-              "actorIceSubHurtDelta": -1,
               "type": "Avatar_Columbina_Ghost"
             },
             {
-              "$type": "AMOEKBKDLDC",
-              "actorIceSubHurtDelta": -1,
-              "FLMBPGAIABC": [
+              "$type": "MultiplyMaterialsWithSequentialSubMeshMixin",
+              "GFKAHJFDIPF": "Eff_ColumbinaRP01_TransDepthWrite",
+              "ILCIPJJKPHB": [
+                "Bang",
+                "Body",
+                "Brow",
+                "Face",
+                "Face_Eye",
+                "Headwear",
+                "Pupil"
+              ]
+            },
+            {
+              "$type": "ChangeRendererMotionVectorMixin",
+              "ILCIPJJKPHB": [
+                "Ribbon",
+                "Veil",
                 "Bang",
                 "Body",
                 "Brow",
@@ -406,121 +385,61 @@
                 "Headwear",
                 "Pupil"
               ],
-              "MAJJNFLFJFE": "Eff_ColumbinaRP01_TransDepthWrite"
+              "OCMHKJMKHAA": "TransparentObject"
             },
             {
-              "$type": "ILLANGBKEEG",
-              "DGDBIEIJINA": "TransparentObject",
-              "actorIceSubHurtDelta": -1,
-              "FLMBPGAIABC": [
-                "Ribbon",
-                "Veil",
-                "Bang",
-                "Body",
-                "Brow",
-                "Face",
-                "Face_Eye",
-                "Headwear",
-                "Pupil"
-              ]
-            },
-            {
-              "$type": "GGCCNDGFLJN",
-              "actorIceSubHurtDelta": -1
+              "$type": "EmoSyncKeepDefaultMixin"
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Ghost_State_Fx",
-              "canBeHandledOnRecover": true
+              "modifierName": "Ghost_State_Fx"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "PRIVATE_IsGhost",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Ghost_State_Fx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Catalyst_Columbina_Ghost_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Catalyst_Columbina_Ghost_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "PRIVATE_IsGhost",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal_State": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "PRIVATE_IsGhost",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "ILLANGBKEEG",
-              "DGDBIEIJINA": "Object",
-              "actorIceSubHurtDelta": -1,
-              "FLMBPGAIABC": [
+              "$type": "ChangeRendererMotionVectorMixin",
+              "ILCIPJJKPHB": [
                 "Ribbon",
                 "Veil",
                 "Bang",
@@ -530,183 +449,50 @@
                 "Face_Eye",
                 "Headwear",
                 "Pupil"
-              ]
+              ],
+              "OCMHKJMKHAA": "Object"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "PRIVATE_IsGhost",
+              "doOffStage": true
+            }
+          ]
         },
         "SwitchSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20378,
-              "priority": "Playmode"
+              "priority": "Playmode",
+              "skillID": 20378
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "ButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "OnBeginUncharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "DoSkill",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "value": 10,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "SkillID"
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Columbina_ClickOrHold",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "skillID": 20378,
-          "OnReleaseCharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "EndHoldTrigger",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "secondChargeTime": 999999,
-          "onCancelCharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "EndHoldTrigger",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "OnBeginCharged": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Columbina_ClickOrHold",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "chargeTime": 0.20000000298023224,
-          "OnReleaseUncharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "EndHoldTrigger",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "chargeStateIDs": [
-            "Columbina_Pitch_BS",
-            "Columbina_Pitch_Loop"
-          ]
+          "$type": "AttachModifier",
+          "modifierName": "Columbina_SwitchSkill_Handler"
         },
         {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Columbina_Pitch_BS",
-              "normalizeStart": 0.4000000059604645,
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Columbina_Pitch_Loop",
-              "normalizeStart": -0.10000000149011612,
-              "normalizeEnd": 1.100000023841858
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Columbina_RingFx",
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Delay_Trigger"
         },
         {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Columbina_Pitch_Loop",
-              "normalizeStart": -0.10000000149011612,
-              "normalizeEnd": 1.100000023841858
-            },
-            {
-              "stateID": "Columbina_Pitch",
-              "normalizeEnd": 0.20000000298023224
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Focus_Camera",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_ABILITY_Columbina_ClickOrHold",
-              "target": "Target",
-              "value": 2
-            }
-          ],
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Columbina_DisableSkill"
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Columbina_Pitch_Loop"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Columbina_LineFx",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Columbina_Pitch",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Columbina_TriggerBullet",
-          "normalizeStart": 0.04500000178813934,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Normal_State",
-            "Ghost_State"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "GV_Ghost_State"
+          "$type": "SetAnimatorInt",
+          "doOffStage": true,
+          "intID": "EffFoot",
+          "value": 1.0
         }
       ]
     }

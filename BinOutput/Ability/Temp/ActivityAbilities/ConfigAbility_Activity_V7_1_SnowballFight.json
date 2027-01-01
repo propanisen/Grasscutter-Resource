@@ -1884,87 +1884,7 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_Activate",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_BuilderCount",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_ApplyBuffToPlayer",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_PlayerApproach",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ChangeTag",
-          "isAdd": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "tag": "SnowBallSculpture"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ShowHideEffect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckActivate",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "LoopEffect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckBuildSculpture",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TargetTypeController",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckPlayerApproach",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_Activate",
         "GV_TargetAngle",
         "GV_BuilderCount",
@@ -1974,1377 +1894,1018 @@
         "GV_Score",
         "GV_EnemyTypeId"
       ],
-      "onKill": [
+      "abilityMixins": [
         {
-          "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1.5,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornByAttachPoint",
-            "offset": {
-              "x": -0.5
-            },
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
-            "useRotation": true,
-            "attachPointName": "RootNode"
-          },
-          "effectPattern": "Eff_SceneObj_SnowPitchPotNormalpot_01_Smoke",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "TrySetSnowBallTarget",
+          "stateIDs": [
+            "Idle"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ShootSnowBall",
+          "normalizeEnd": 0.55,
+          "normalizeStart": 0.45,
+          "stateID": "Attack"
         }
       ],
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_Sculpture_01",
       "modifiers": {
         "Animation_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             }
           ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
-              "value": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 201.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ApplyBuffToPlayer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_ApplyBuffToPlayer",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_ApplyBuffToPlayer",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BuffEffectOnSculpture": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 2.3499999046325684,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_Xueqiubujidian_Buff",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 2.35
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "VFXPivot_Building",
-              "doOffStage": false,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_Xueqiubujidian_Buff",
-              "canBeHandledOnRecover": true
+              "followPath": "VFXPivot_Building"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ChargingEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_GeneralSkill_LowImpulse_Ice_Alert",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Hand_R",
-              "doOffStage": false,
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_GeneralSkill_LowImpulse_Ice_Alert",
-              "canBeHandledOnRecover": true
+              "followPath": "Hand_R"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CheckActivate": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_Activate",
               "modifierNameSteps": [
                 "State_Uncomplete",
                 "State_BuildComplete"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Activate",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "CheckBuildSculpture": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Activate",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
-                  "$type": "HHNMPIONIMG",
+                  "$type": "SetTargetNumToGlobalValue",
+                  "dstTarget": "Self",
                   "key": "GV_BuilderCount",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "srcOtherTargets": {
                     "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR3",
                     "campTargetType": "All",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    }
+                    "shapeName": "CircleR3",
+                    "sizeRatio": 1.0
                   },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "JGELKCDJAMN": [
+                  "srcPredicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Avatar"
                       ]
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "SGV_IsPlayerDead",
                       "target": "TargetTeam",
-                      "compareType": "NoneOrEqual"
+                      "value": 0.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "GV_PlayerCurrentHealth",
                       "target": "TargetTeam",
-                      "compareType": "MoreThan"
+                      "value": 0.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "GV_BuilderCount",
-                      "target": "Target",
-                      "compareType": "MoreThan"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "AddGlobalValueV2",
                       "key": "_Count",
+                      "maxValue": 8.0,
+                      "minValue": 0.0,
                       "useLimitRange": true,
                       "value": [
                         "GV_BuilderCount",
-                        10,
+                        10.0,
                         "DIV"
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 8
+                      ]
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "GV_BuilderCount",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "CheckBuilderCount": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "key": "GV_BuilderCount",
-                  "target": "Target",
-                  "compareType": "MoreThan"
+                  "key": "_Activate",
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              ]
+            }
+          ],
+          "thinkInterval": 0.1
+        },
+        "CheckBuilderCount": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
               "failActions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BuffEffectOnSculpture",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "BuffEffectOnSculpture"
                 }
               ],
               "successActions": [
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BuffEffectOnSculpture",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "BuffEffectOnSculpture"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "GV_BuilderCount",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "CheckPlayerApproach": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_PlayerApproach",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "All",
+                "shapeName": "CircleR5",
+                "sizeRatio": 1.0
+              },
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_PlayerApproach",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_IsPlayerDead",
                   "target": "TargetTeam",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "GV_PlayerCurrentHealth",
                   "target": "TargetTeam",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR5",
-                "campTargetType": "All",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_PlayerApproach",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         },
         "DelayDeleteUnBuildSculpture": {
-          "duration": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "KillSelf",
+                  "configIdArray": [
+                    73184002
+                  ]
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Activate",
-                  "target": "Target"
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "configIdArray": [
-                    73184002
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoopEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_Xueqiubujidian_Ring",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NotifyUI_Sculpture": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "NotifyUI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "message": "SmallSculpture",
-              "uiContextName": "SnowBallFightInLevelDialogContext",
-              "canBeHandledOnRecover": true
+              "stringParam": "",
+              "uiContextName": "SnowBallFightInLevelDialogContext"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootSnowBall": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ChargingEffect"
             },
             {
               "$type": "KillGadgetV2",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 42605047
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "POS_Current_AttackTarget"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 42605047,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "gadgetID": 42605047
             },
             {
               "$type": "SetSelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42605047
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TriggerBullet",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Hand_R",
+                "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
+                  "namedTransform": "",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "Hand_R"
+                "useRotation": true
               },
-              "trackTarget": "SelfAttackTarget",
               "bulletID": 73184005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "target": "SelfAttackTarget"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootSnowBall_Delay02",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootSnowBall_Delay02"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootSnowBall_Delay03",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootSnowBall_Delay03"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootSnowBall_Delay02": {
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "KillGadgetV2",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 42605047
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "POS_Current_AttackTarget"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 42605047,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "gadgetID": 42605047
             },
             {
               "$type": "SetSelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42605047
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TriggerBullet",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Hand_R",
+                "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
+                  "namedTransform": "",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "Hand_R"
+                "useRotation": true
               },
-              "trackTarget": "SelfAttackTarget",
               "bulletID": 73184005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "target": "SelfAttackTarget"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootSnowBall_Delay03": {
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "KillGadgetV2",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 42605047
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "POS_Current_AttackTarget"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 42605047,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "gadgetID": 42605047
             },
             {
               "$type": "SetSelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42605047
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TriggerBullet",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Hand_R",
+                "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
+                  "namedTransform": "",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "Hand_R"
+                "useRotation": true
               },
-              "trackTarget": "SelfAttackTarget",
               "bulletID": 73184005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "target": "SelfAttackTarget"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootSnowBall_Delay04": {
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "POS_Current_AttackTarget"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 42605047,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "gadgetID": 42605047
             },
             {
               "$type": "SetSelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42605047
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TriggerBullet",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Hand_R",
+                "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
+                  "namedTransform": "",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "Hand_R"
+                "useRotation": true
               },
-              "trackTarget": "SelfAttackTarget",
               "bulletID": 73184005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "target": "SelfAttackTarget"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootSnowBall_Delay05": {
-          "duration": 0.4000000059604645,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.4,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TriggerBullet",
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Hand_R",
+                "attachPointTargetType": "Self",
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "useCorrectDir": true,
-                  "maxAngle": 180
+                  "namedTransform": "",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "Hand_R"
+                "useRotation": true
               },
-              "trackTarget": "SelfAttackTarget",
               "bulletID": 73184005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "target": "SelfAttackTarget"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShowHideEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1.5,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
                 "offset": {
-                  "x": -0.5
+                  "x": 0.0,
+                  "y": -0.5,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "RootNode"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowPitchPotNormalpot_01_Smoke",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.5
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1.5,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
                 "offset": {
-                  "x": -0.5
+                  "x": 0.0,
+                  "y": -0.5,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "RootNode"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowPitchPotNormalpot_01_Smoke",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.5
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SnowBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ChargingEffect"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TrySetSnowBallTarget",
-              "canBeHandledOnRecover": true
+              "modifierName": "TrySetSnowBallTarget"
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Animation_Attack",
-              "canBeHandledOnRecover": true
+              "modifierName": "Animation_Attack"
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_Sculpture_01",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_Sculpture_01"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_BuildComplete": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "value": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "LoopEffect",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ApplyBuffToPlayer",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 3,
-          "duration": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MapGVToRotationMixin",
-              "CBNJHEHCMFE": 1,
-              "COBOJPEJEPD": 0.4000000059604645,
-              "COFOKMEMHGA": "GV_TargetYaw",
-              "actorIceSubHurtDelta": -1,
-              "KLPEDIKDFNM": true,
-              "LMLEMIKKLBN": true,
+              "BODDAAEMKOP": 1,
+              "DLHDCDMDBEF": true,
+              "FMDMFMNMJAH": true,
+              "KMOMDPBMDJF": false,
+              "OEBFEAOHNCC": 0.4,
+              "OKEAFAIIGCG": "RootNode",
+              "gvKey": "GV_TargetYaw",
               "normalizedRange": [
-                -99999,
-                99999
+                -99999.0,
+                99999.0
               ],
-              "NPJHOIEEMJJ": "RootNode"
+              "sgvIDKey": ""
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "GadgetState",
+              "value": 201.0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "LoopEffect"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "ApplyBuffToPlayer"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Activate",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 0.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShowHideEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShowHideEffect"
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 73184002
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "SnowBall",
-              "canBeHandledOnRecover": true
+              "modifierName": "SnowBall"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 3.0
         },
         "State_Uncomplete": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CheckBuilderCount",
-              "canBeHandledOnRecover": true
+              "modifierName": "CheckBuilderCount"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TargetTypeController": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasTag",
-                  "target": "Target",
-                  "tag": "SnowEnemy"
-                },
-                {
-                  "$type": "ByAttackTags",
-                  "target": "Target",
-                  "attackTags": [
-                    "SculptureBullet"
-                  ]
-                }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "_DamageMultiplier",
                   "dstKey": "_DamageMultiplier",
-                  "canBeHandledOnRecover": true
+                  "dstTarget": "Self",
+                  "srcKey": "_DamageMultiplier",
+                  "srcTarget": "Target",
+                  "target": "Target"
                 },
                 {
                   "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "GV_Score",
                   "dstKey": "GV_Score",
-                  "canBeHandledOnRecover": true
+                  "dstTarget": "Self",
+                  "srcKey": "GV_Score",
+                  "srcTarget": "Target",
+                  "target": "Target"
                 },
                 {
                   "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "GV_EnemyTypeId",
                   "dstKey": "GV_EnemyTypeId",
-                  "canBeHandledOnRecover": true
+                  "dstTarget": "Self",
+                  "srcKey": "GV_EnemyTypeId",
+                  "srcTarget": "Target",
+                  "target": "Target"
                 },
                 {
-                  "$type": "NDNAIDMFNHF",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "EJBLKHBDGOF": "GV_Score",
+                  "$type": "ShowScoreText",
+                  "KMPJPLBLKBG": "GV_Score",
+                  "OAGHNMNGMNK": 0,
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "attachPointName": "OffsetAim"
+                    "attachPointName": "OffsetAim",
+                    "useRotation": true
                   },
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "_BREAKOUT_HP",
-                      "target": "Target",
-                      "value": 3,
-                      "compareType": "LessAndEqual"
+                      "value": 3.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "TriggerNormalDamage",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByHasTag",
+                  "tag": "SnowEnemy"
+                },
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "SculptureBullet"
+                  ]
+                }
+              ]
             }
           ]
         },
         "TriggerNormalDamage": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 8,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": 0.6000000238418579
+                  "x": 0.0,
+                  "y": 0.6,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowBallZhiBanGuai_01_Affraid",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 8.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Hit",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "Hit"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_BREAKOUT_HP",
-                  "target": "Target",
-                  "value": 3,
-                  "compareType": "LessAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": false,
+                  "funcName": "SLC_SculptureKilled",
                   "luaCallType": "CurGalleryControlGroup",
                   "param1": "GV_EnemyTypeId",
-                  "paramNum": 1,
-                  "funcName": "SLC_SculptureKilled",
-                  "canBeHandledOnRecover": true
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "paramNum": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_BREAKOUT_HP",
+                  "value": 3.0
+                }
+              ]
             },
             {
               "$type": "AddGlobalValue",
               "key": "_BREAKOUT_HP",
-              "value": -3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -3.0
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "TrySetSnowBallTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_Die",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_BREAKOUT_HP",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "DBPHPMIHBCO",
+                "$type": "SelectTargetsByTag",
                 "sortType": "Nearest",
-                "topLimit": 1,
-                "tag": "SnowEnemy"
+                "tag": "SnowEnemy",
+                "topLimit": 1
               },
               "successActions": [
                 {
                   "$type": "SetSelfAttackTarget",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "target": "Other"
                 },
                 {
                   "$type": "SetGlobalPos",
-                  "key": "POS_Current_AttackTarget",
-                  "target": "SelfAttackActiveTarget",
-                  "DDDMPEJMJOC": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "AGMDJPOEKDD": true,
                   "born": {
                     "$type": "ConfigBornByTarget",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "setTarget": true,
-                  "canBeHandledOnRecover": true
+                  "key": "POS_Current_AttackTarget",
+                  "target": "SelfAttackActiveTarget"
                 },
                 {
-                  "$type": "KNCELEFBHFM",
-                  "AGJCMDLJMFK": true,
-                  "CDFMGLMOEGE": {
-                    "$type": "AMOMFFPOKPI",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
+                  "$type": "SetTargetAngleToGlobalValue",
+                  "BBPPMDPMNCF": "Self",
+                  "DEBCDIOJABP": true,
+                  "MIBMLEAGOND": {
+                    "$type": "ConfigBornBySelf",
+                    "direction": {
+                      "$type": "ICECMPNJJOJ",
+                      "positionKey": "POS_Current_AttackTarget",
+                      "useCorrectDir": true
                     },
-                    "value": 10,
-                    "DJPHNHKHNBI": {
-                      "z": 1
-                    },
+                    "useRotation": true
+                  },
+                  "from": {
+                    "$type": "ConfigBornByWorld",
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "useCorrectDir": true,
-                      "maxAngle": 180
+                      "useCorrectDir": true
                     },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true
+                    "useRotation": true,
+                    "worldFwd": {
+                      "z": 1.0
+                    }
                   },
-                  "DMMFDOAHGHM": {
-                    "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "$type": "AHMJKPBKKHA",
-                      "useCorrectDir": true,
-                      "maxAngle": 180,
-                      "positionKey": "POS_Current_AttackTarget"
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "showID": 1,
-                  "globalValueKey": "GV_TargetAngle",
-                  "canBeHandledOnRecover": true
+                  "globalValueKey": "GV_TargetAngle"
                 },
                 {
                   "$type": "SetGlobalValueV2",
                   "key": "GV_TargetYaw",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "value": [
                     "GV_TargetAngle",
-                    360,
+                    360.0,
                     "DIV"
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Die",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_BREAKOUT_HP",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "Idle"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TrySetSnowBallTarget",
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_Activate",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Attack",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ShootSnowBall",
-          "normalizeStart": 0.44999998807907104,
-          "normalizeEnd": 0.550000011920929,
-          "value": -1
+          "$type": "SetGlobalValueV2",
+          "key": "GV_BuilderCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ApplyBuffToPlayer",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_PlayerApproach",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "SnowBallSculpture"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ShowHideEffect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckActivate"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "LoopEffect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckBuildSculpture"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TargetTypeController"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckPlayerApproach"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "born": {
+            "$type": "ConfigBornByAttachPoint",
+            "attachPointName": "RootNode",
+            "offset": {
+              "x": 0.0,
+              "y": -0.5,
+              "z": 0.0
+            },
+            "useRotation": true
+          },
+          "effectPattern": "Eff_SceneObj_SnowPitchPotNormalpot_01_Smoke",
+          "effectTempleteID": -1.0,
+          "scale": 1.5
         }
       ]
     }
@@ -4132,75 +3693,7 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "isAdd": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "tag": "FeverSculpture"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_Activate",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_DoneFinishedAttack",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "EnableSceneTransformByName",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "transformNames": [
-            "Cloud"
-          ]
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Handler_FeverSculpture",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckHide",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "SetUpFacing",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CheckShowCloud",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TargetTypeController",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_FeverBoomSlot",
         "GV_SnowBallFight_PlayerBuilding",
         "SGV_Hide",
@@ -4213,748 +3706,607 @@
         "GV_Score",
         "GV_EnemyTypeId"
       ],
-      "abilitySpecials": {
-        "_ActivateRotateDuration": 2,
-        "_DeactivateRotateDuration": 2
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_FeverSculpture_01",
+      "abilitySpecials": {
+        "_ActivateRotateDuration": 2.0,
+        "_DeactivateRotateDuration": 2.0
+      },
       "modifiers": {
         "AOEMeter": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackTags",
-                  "target": "Target",
-                  "attackTags": [
-                    "v7_1_snowball_hurt"
-                  ]
-                }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "UNIQUE_FeverSculpture_HitHeatCD"
+                    },
+                    {
+                      "$type": "ServerLuaTriggerEvent",
+                      "luaCallType": "FromGroup",
+                      "param1": 0.0,
+                      "param2": 0.0,
+                      "param3": 0.0,
+                      "sourceName": "FeverSculptureOnBeingHit"
+                    }
+                  ],
                   "targetPredicates": [
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByHasModifier",
-                          "target": "Target",
                           "modifierName": "UNIQUE_FeverSculpture_HitHeatCD"
                         }
                       ]
                     }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_FeverSculpture_HitHeatCD",
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "ServerLuaTriggerEvent",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "luaCallType": "FromGroup",
-                      "sourceName": "FeverSculptureOnBeingHit",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "v7_1_snowball_hurt"
+                  ]
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AOEState_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_BigAttack_Warning",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_BigAttack_Warning"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 3,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowballFight_Sculpture_Active",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 3.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Animation_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 201.0
             }
           ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AuraEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "attachPointName": "RootNode",
                 "attachPointTargetType": "Self",
-                "attachPointName": "RootNode"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Charge",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BigAttack_Loop": {
-          "thinkInterval": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Target",
-                  "gadgetState": 201
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_BigAttack_Warning",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_BigAttack_Warning"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 201
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 7.0
         },
         "BuildEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1.2000000476837158,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_AirRaidBomb_PreWarmRing_15M_Yellow",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.2
             }
           ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 3,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_SnowballFight_Sculpture_Active",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 3.0
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_FeverSculpture_Built",
               "luaCallType": "CurGalleryControlGroup",
               "param1": "GV_BuilderCount",
-              "paramNum": 1,
-              "funcName": "SLC_FeverSculpture_Built",
-              "canBeHandledOnRecover": true
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ScalineChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ScalineChargingEffect"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "ChargingEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "attachPointName": "Bone_Flower02_R",
                 "attachPointTargetType": "Self",
-                "attachPointName": "Bone_Flower02_R"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Charge",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Bone_Flower02_R",
-              "doOffStage": false,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Charge",
-              "canBeHandledOnRecover": true
+              "followPath": "Bone_Flower02_R"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CheckBuildSculpture": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "HHNMPIONIMG",
+              "$type": "SetTargetNumToGlobalValue",
+              "dstTarget": "Self",
               "key": "GV_BuilderCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "srcOtherTargets": {
                 "$type": "SelectTargetsByShape",
+                "campTargetType": "All",
                 "offset": {
-                  "x": 3.5
+                  "x": 0.0,
+                  "y": 3.5,
+                  "z": 0.0
                 },
                 "shapeName": "CircleR9H9",
-                "campTargetType": "All",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "sizeRatio": 1.0
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "JGELKCDJAMN": [
+              "srcPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_IsPlayerDead",
                   "target": "TargetTeam",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "GV_PlayerCurrentHealth",
                   "target": "TargetTeam",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_BuilderCount",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BuildEffect",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "BuildEffect"
                 }
               ],
               "successActions": [
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BuildEffect",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "BuildEffect"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "GV_BuilderCount",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         },
         "CheckHide": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_Hide",
               "modifierNameSteps": [
                 "Show",
                 "Hide"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Hide",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "CheckShowCloud": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_Activate",
               "modifierNameSteps": [
                 "ShowCloud"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_Activate",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DelayNotifyServer": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
               "funcName": "SLC_FeverFinishAttackDone",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Handler_FeverSculpture": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "State_PreBuild"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "State_Building",
-              "gadgetState": 201
+              "gadgetState": 201,
+              "modifierName": "State_Building"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "State_Finished",
-              "gadgetState": 301
+              "gadgetState": 301,
+              "modifierName": "State_Finished"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Hide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AOEMeter",
-              "canBeHandledOnRecover": true
+              "modifierName": "AOEMeter"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoopEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_Xueqiubujidian_Ring_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "RotateToEnemy": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "DNKIJIKOEIF",
+              "$type": "PartMoveMixin",
+              "CCCNLABMNOB": "RootNode",
+              "DMJCOCICGCP": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "KKDONEGDDNN": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "KMCEOMEMHJP": true,
               "duration": "_ActivateRotateDuration",
-              "actorIceSubHurtDelta": -1,
-              "LEEAMBMKLGJ": "RootNode",
-              "useCurve": true,
-              "PMBHOJMHDKI": true
+              "useCurve": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "RotateToPlayer": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "DNKIJIKOEIF",
-              "BBHFNGKGJIG": {
-                "x": 180
+              "$type": "PartMoveMixin",
+              "CCCNLABMNOB": "RootNode",
+              "DMJCOCICGCP": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
               },
+              "KKDONEGDDNN": {
+                "x": 0.0,
+                "y": 180.0,
+                "z": 0.0
+              },
+              "KMCEOMEMHJP": true,
               "duration": "_DeactivateRotateDuration",
-              "actorIceSubHurtDelta": -1,
-              "LEEAMBMKLGJ": "RootNode",
-              "useCurve": true,
-              "PMBHOJMHDKI": true
+              "useCurve": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ScalineChargingEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": "SGV_SnowBallFight_CurrentFeverNormalized",
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "attachPointName": "Bone_Flower02_R",
                 "attachPointTargetType": "Self",
-                "attachPointName": "Bone_Flower02_R"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Charge",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": "SGV_SnowBallFight_CurrentFeverNormalized"
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Bone_Flower02_R",
-              "doOffStage": false,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Charge",
-              "canBeHandledOnRecover": true
+              "followPath": "Bone_Flower02_R"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SetUpFacing": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "DNKIJIKOEIF",
-              "BBHFNGKGJIG": {
-                "x": 180
+              "$type": "PartMoveMixin",
+              "CCCNLABMNOB": "RootNode",
+              "DMJCOCICGCP": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
               },
-              "duration": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "LEEAMBMKLGJ": "RootNode",
-              "useCurve": true,
-              "PMBHOJMHDKI": true
+              "KKDONEGDDNN": {
+                "x": 0.0,
+                "y": 180.0,
+                "z": 0.0
+              },
+              "KMCEOMEMHJP": true,
+              "duration": 0.1,
+              "useCurve": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ShootEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "attachPointName": "Bone_Flower02_R",
                 "attachPointTargetType": "Self",
-                "attachPointName": "Bone_Flower02_R"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Shot",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
-              "followPath": "Bone_Flower02_R",
-              "doOffStage": false,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Shot",
-              "canBeHandledOnRecover": true
+              "followPath": "Bone_Flower02_R"
             }
-          ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Show": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AOEMeter",
-              "canBeHandledOnRecover": true
+              "modifierName": "AOEMeter"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShowCloud": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Cloud"
               ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Cloud"
               ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShowHideEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 2.5,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
                 "offset": {
-                  "x": -0.30000001192092896
+                  "x": 0.0,
+                  "y": -0.3,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "RootNode"
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowPitchPotNormalpot_01_Smoke",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 2.5
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_Building": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SetEntityScaleMixin",
+              "CBIHMFMLEGP": 0.7,
+              "ILBLEPJCKJA": 0.0,
+              "namedTransform": "RootNode",
+              "scale": 1.0
+            },
+            {
+              "$type": "PartMoveMixin",
+              "CCCNLABMNOB": "RootNode",
+              "DMJCOCICGCP": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "KKDONEGDDNN": {
+                "x": 0.0,
+                "y": 180.0,
+                "z": 0.0
+              },
+              "duration": 0.0,
+              "useCurve": true
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "State_Build"
               ]
@@ -4962,9 +4314,6 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Dizuo"
               ]
@@ -4972,195 +4321,139 @@
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider"
               ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AOEMeter",
-              "canBeHandledOnRecover": true
+              "modifierName": "AOEMeter"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ScalineChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ScalineChargingEffect"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CheckBuildSculpture",
-              "canBeHandledOnRecover": true
+              "modifierName": "CheckBuildSculpture"
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_Activate",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShowHideEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShowHideEffect"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "LoopEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "LoopEffect"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SetEntityScaleMixin",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "namedTransform": "RootNode",
-              "LCDHELKGFJC": 0.699999988079071
-            },
-            {
-              "$type": "DNKIJIKOEIF",
-              "BBHFNGKGJIG": {
-                "x": 180
-              },
-              "actorIceSubHurtDelta": -1,
-              "LEEAMBMKLGJ": "RootNode",
-              "useCurve": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_Finished": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "BigAttack_Loop"
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "UNIQUE_BigAttack_Warning"
+                },
+                {
+                  "$type": "SetAnimatorInt",
+                  "intID": "GadgetState",
+                  "value": 0.0
+                },
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "AOEMeter"
+                },
+                {
+                  "$type": "ServerLuaTriggerEvent",
+                  "luaCallType": "CurGalleryControlGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "sourceName": "FeverSculptureFinishedAttack"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_FinishBigAttack"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "RotateToEnemy"
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "GV_DoneFinishedAttack",
-                  "target": "Target"
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BigAttack_Loop",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_BigAttack_Warning",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "intID": "GadgetState"
-                },
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "AOEMeter",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ServerLuaTriggerEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "luaCallType": "CurGalleryControlGroup",
-                  "sourceName": "FeverSculptureFinishedAttack",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_FinishBigAttack",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "RotateToEnemy",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShowHideEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShowHideEffect"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_PreBuild": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "PartMoveMixin",
+              "CCCNLABMNOB": "RootNode",
+              "DMJCOCICGCP": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "KKDONEGDDNN": {
+                "x": 0.0,
+                "y": 180.0,
+                "z": 0.0
+              },
+              "duration": "_DeactivateRotateDuration",
+              "useCurve": true
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "State_Build"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Dizuo"
               ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Collider"
               ]
@@ -5168,1191 +4461,776 @@
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_Activate",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_DoneFinishedAttack",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "luaCallType": "CurGalleryControlGroup",
-              "sourceName": "FeverSculptureIdle",
-              "canBeHandledOnRecover": true
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "FeverSculptureIdle"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DNKIJIKOEIF",
-              "BBHFNGKGJIG": {
-                "x": 180
-              },
-              "duration": "_DeactivateRotateDuration",
-              "actorIceSubHurtDelta": -1,
-              "LEEAMBMKLGJ": "RootNode",
-              "useCurve": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TargetTypeController": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "onHittingOther -> FeverSculpture",
-              "canBeHandledOnRecover": true
+              "content": "onHittingOther -> FeverSculpture"
             },
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "CopyGlobalValue",
+                  "dstKey": "_DamageMultiplier",
+                  "dstTarget": "Self",
+                  "srcKey": "_DamageMultiplier",
+                  "srcTarget": "Target",
+                  "target": "Target"
+                },
+                {
+                  "$type": "CopyGlobalValue",
+                  "dstKey": "GV_Score",
+                  "dstTarget": "Self",
+                  "srcKey": "GV_Score",
+                  "srcTarget": "Target",
+                  "target": "Target"
+                },
+                {
+                  "$type": "CopyGlobalValue",
+                  "dstKey": "GV_EnemyTypeId",
+                  "dstTarget": "Self",
+                  "srcKey": "GV_EnemyTypeId",
+                  "srcTarget": "Target",
+                  "target": "Target"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "TriggerFullDamage",
+                  "target": "Target"
+                }
+              ],
+              "target": "Target",
               "targetPredicates": [
                 {
                   "$type": "ByHasTag",
-                  "target": "Target",
                   "tag": "SnowEnemy"
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "FeverAOEAttack",
                     "FeverAOEFinishAttack"
                   ]
                 }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "_DamageMultiplier",
-                  "dstKey": "_DamageMultiplier",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "GV_Score",
-                  "dstKey": "GV_Score",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "CopyGlobalValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "srcTarget": "Target",
-                  "srcKey": "GV_EnemyTypeId",
-                  "dstKey": "GV_EnemyTypeId",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "TriggerFullDamage",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ]
         },
         "TriggerFullDamage": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "TriggerFullDamage -> FeverSculpture",
-              "canBeHandledOnRecover": true
+              "content": "TriggerFullDamage -> FeverSculpture"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 8,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": 0.6000000238418579
+                  "x": 0.0,
+                  "y": 0.6,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SnowBallZhiBanGuai_01_Affraid",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 8.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Hit",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "Hit"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_BREAKOUT_HP",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": false,
+                  "funcName": "SLC_FeverEnemyKilled",
                   "luaCallType": "CurGalleryControlGroup",
                   "param1": "GV_EnemyTypeId",
-                  "paramNum": 1,
-                  "funcName": "SLC_FeverEnemyKilled",
-                  "canBeHandledOnRecover": true
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "paramNum": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_BREAKOUT_HP",
+                  "value": 0.0
+                }
+              ]
             },
             {
               "$type": "AddGlobalValue",
               "key": "_BREAKOUT_HP",
-              "value": -100,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -100.0
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "UNIQUE_BigAttack_Warning": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
               "funcName": "SLC_HideAOEMeterAndWeakPoints",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ChargingEffect"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             },
             {
               "$type": "SetRandomOverrideMapValue",
-              "valueRangeMax": 3,
               "overrideMapKey": "GV_FeverBoomSlot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "roundType": "Floor",
-              "canBeHandledOnRecover": true
+              "valueRangeMax": 3.0
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "AttachEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Target"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": "GV_FeverBoomSlot"
-              },
-              "LAPMNDNLBLI": [
+              "KHNBKLMBLPM": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": "GV_FeverBoomSlot"
+              }
             }
           ],
-          "stacking": "Unique",
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Target",
-                  "gadgetState": 201
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Animation_Attack",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Animation_Attack"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "ShootEffect",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "ShootEffect"
                 },
                 {
                   "$type": "DoDiffActionToTargets",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "EFHKOMIDIAC": [
+                  "FCFGBFGKAPO": [
                     {
                       "$type": "FireEffect",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "scale": 1,
-                      "doOffStage": false,
+                      "OGLGNHNJHHO": "",
                       "born": {
                         "$type": "ConfigBornByTarget",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
                       "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                      "effectTempleteID": -1,
-                      "canBeHandledOnRecover": true
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0,
+                      "target": "Target"
                     },
                     {
                       "$type": "TriggerAttackEvent",
-                      "targetType": "Enemy",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
                       "attackEvent": {
                         "attackInfo": {
-                          "attackTag": "FeverAOEAttack",
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "hitPattern": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "canBeModifiedBy": "OriginOwner",
-                          "cameraShake": {
-                            "shakeDistance": 20,
-                            "extension": {
-                              "rangeAttenuation": 0.5,
-                              "baseOnCamera": true,
-                              "baseCycle": 0.11999999731779099,
-                              "cycleDamping": 0.11999999731779099
-                            }
-                          },
-                          "attenuationGroup": "default",
-                          "KMBFALFAJCI": true,
                           "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "damageExtra": 0.0,
+                            "damagePercentage": 0.0,
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 25.0,
                             "elementType": "Ice",
-                            "elementDurability": 25,
-                            "enBreak": 10,
-                            "elementRank": 1,
-                            "attackType": "Default"
-                          }
+                            "enBreak": 10.0,
+                            "strikeType": "Default"
+                          },
+                          "attackTag": "FeverAOEAttack",
+                          "attenuationGroup": "default",
+                          "attenuationTag": "",
+                          "canBeModifiedBy": "OriginOwner",
+                          "canHitHead": true
                         },
                         "attackPattern": {
                           "$type": "ConfigAttackSphere",
-                          "checkHitLayerType": "Both",
                           "born": {
                             "$type": "ConfigBornByTarget",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
                             "useRotation": true
                           },
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "radius": 25,
-                          "massiveAttackRatio": 1
+                          "checkHitLayerType": "Both",
+                          "radius": 25.0,
+                          "triggerType": "TriggerNoRepeat"
                         }
                       },
-                      "canBeHandledOnRecover": true
+                      "doOffStage": true,
+                      "target": "Target",
+                      "targetType": "Enemy"
                     }
                   ],
-                  "IPGCOPKAFFH": {
-                    "$type": "FODOKCBNJJH",
-                    "FJBNBOOHNBG": "GV_FeverBoomSlot"
-                  },
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "FireEffect",
-                      "actorIceSubHurtDelta": -1,
-                      "scale": 1,
-                      "doOffStage": false,
+                      "OGLGNHNJHHO": "",
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
                       "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                      "effectTempleteID": -1,
-                      "canBeHandledOnRecover": true
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
                     },
                     {
                       "$type": "TriggerAttackEvent",
-                      "targetType": "Enemy",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
                       "attackEvent": {
                         "attackInfo": {
-                          "attackTag": "FeverAOEAttack",
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "hitPattern": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "canBeModifiedBy": "OriginOwner",
-                          "cameraShake": {
-                            "shakeDistance": 20,
-                            "extension": {
-                              "rangeAttenuation": 0.5,
-                              "baseOnCamera": true,
-                              "baseCycle": 0.11999999731779099,
-                              "cycleDamping": 0.11999999731779099
-                            }
-                          },
-                          "attenuationGroup": "default",
-                          "KMBFALFAJCI": true,
                           "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "damageExtra": 0.0,
+                            "damagePercentage": 0.0,
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 25.0,
                             "elementType": "Ice",
-                            "elementDurability": 25,
-                            "enBreak": 10,
-                            "elementRank": 1,
-                            "attackType": "Default"
-                          }
+                            "enBreak": 10.0,
+                            "strikeType": "Default"
+                          },
+                          "attackTag": "FeverAOEAttack",
+                          "attenuationGroup": "default",
+                          "attenuationTag": "",
+                          "canBeModifiedBy": "OriginOwner",
+                          "canHitHead": true
                         },
                         "attackPattern": {
                           "$type": "ConfigAttackSphere",
-                          "checkHitLayerType": "Both",
                           "born": {
                             "$type": "ConfigBornBySelf",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
                             "useRotation": true
                           },
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "radius": 25,
-                          "massiveAttackRatio": 1
+                          "checkHitLayerType": "Both",
+                          "radius": 25.0,
+                          "triggerType": "TriggerNoRepeat"
                         }
                       },
-                      "canBeHandledOnRecover": true
+                      "doOffStage": true,
+                      "targetType": "Enemy"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "LGHCGDIEKGC": {
+                    "$type": "MFHEBHIIHDH",
+                    "CBPMEOPFKEB": "GV_FeverBoomSlot"
+                  }
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 201
+                }
+              ]
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "CurGalleryControlGroup",
               "funcName": "SLC_ShowAOEMeterAndWeakPoints",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_FeverSculpture_HitHeatCD": {
-          "stacking": "Unique",
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_FinishBigAttack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ChargingEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ChargingEffect"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AuraEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "AuraEffect"
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "GadgetState"
+              "intID": "GadgetState",
+              "value": 202.0
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "AttachEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Target"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH"
-              },
-              "LAPMNDNLBLI": [
+              "KHNBKLMBLPM": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              }
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "AttachEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Target"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 1
-              },
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 1.0
+              }
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "AttachEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_RuinsExplosives_01_Range",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Target"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 2
-              },
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 2.0
+              }
             }
           ],
-          "stacking": "Unique",
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "UNIQUE_FinishBigAttack 完成态，启动大范围攻�?",
-              "canBeHandledOnRecover": true
+              "content": "UNIQUE_FinishBigAttack 完成态，启动大范围攻�?"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Animation_Attack",
-              "canBeHandledOnRecover": true
+              "modifierName": "Animation_Attack"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootEffect"
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "FireEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 3,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 3.0,
+                  "target": "Target"
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "targetType": "Enemy",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "attackEvent": {
                     "attackInfo": {
-                      "attackTag": "FeverAOEFinishAttack",
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "hitPattern": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "shakeDistance": 20,
-                        "extension": {
-                          "rangeAttenuation": 0.5,
-                          "baseOnCamera": true,
-                          "baseCycle": 0.11999999731779099,
-                          "cycleDamping": 0.11999999731779099
-                        }
-                      },
-                      "attenuationGroup": "default",
-                      "KMBFALFAJCI": true,
                       "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damageExtra": 0.0,
+                        "damagePercentage": 0.0,
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 25.0,
                         "elementType": "Ice",
-                        "elementDurability": 25,
-                        "enBreak": 10,
-                        "elementRank": 1,
-                        "attackType": "Default"
-                      }
+                        "enBreak": 10.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "FeverAOEFinishAttack",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "canHitHead": true
                     },
                     "attackPattern": {
                       "$type": "ConfigAttackSphere",
-                      "checkHitLayerType": "Both",
                       "born": {
                         "$type": "ConfigBornByTarget",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        }
-                      },
-                      "triggerType": "TriggerNoRepeat",
-                      "radius": 100,
-                      "massiveAttackRatio": 1
+                      "checkHitLayerType": "Both",
+                      "radius": 100.0,
+                      "triggerType": "TriggerNoRepeat"
                     }
                   },
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "targetType": "Enemy"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH"
-              },
-              "LAPMNDNLBLI": [
+              "KHNBKLMBLPM": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 3,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0
                     },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 3.0
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "targetType": "Enemy",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "attackEvent": {
                     "attackInfo": {
-                      "attackTag": "FeverAOEFinishAttack",
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "hitPattern": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "shakeDistance": 20,
-                        "extension": {
-                          "rangeAttenuation": 0.5,
-                          "baseOnCamera": true,
-                          "baseCycle": 0.11999999731779099,
-                          "cycleDamping": 0.11999999731779099
-                        }
-                      },
-                      "attenuationGroup": "default",
-                      "KMBFALFAJCI": true,
                       "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damageExtra": 0.0,
+                        "damagePercentage": 0.0,
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 25.0,
                         "elementType": "Ice",
-                        "elementDurability": 25,
-                        "enBreak": 10,
-                        "elementRank": 1,
-                        "attackType": "Default"
-                      }
+                        "enBreak": 10.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "FeverAOEFinishAttack",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "canHitHead": true
                     },
                     "attackPattern": {
                       "$type": "ConfigAttackSphere",
-                      "checkHitLayerType": "Both",
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        }
-                      },
-                      "triggerType": "TriggerNoRepeat",
-                      "radius": 100,
-                      "massiveAttackRatio": 1
+                      "checkHitLayerType": "Both",
+                      "radius": 100.0,
+                      "triggerType": "TriggerNoRepeat"
                     }
                   },
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "targetType": "Enemy"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              }
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "FireEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 3,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 3.0,
+                  "target": "Target"
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "targetType": "Enemy",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "attackEvent": {
                     "attackInfo": {
-                      "attackTag": "FeverAOEFinishAttack",
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "hitPattern": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "shakeDistance": 20,
-                        "extension": {
-                          "rangeAttenuation": 0.5,
-                          "baseOnCamera": true,
-                          "baseCycle": 0.11999999731779099,
-                          "cycleDamping": 0.11999999731779099
-                        }
-                      },
-                      "attenuationGroup": "default",
-                      "KMBFALFAJCI": true,
                       "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damageExtra": 0.0,
+                        "damagePercentage": 0.0,
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 25.0,
                         "elementType": "Ice",
-                        "elementDurability": 25,
-                        "enBreak": 10,
-                        "elementRank": 1,
-                        "attackType": "Default"
-                      }
+                        "enBreak": 10.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "FeverAOEFinishAttack",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "canHitHead": true
                     },
                     "attackPattern": {
                       "$type": "ConfigAttackSphere",
-                      "checkHitLayerType": "Both",
                       "born": {
                         "$type": "ConfigBornByTarget",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        }
-                      },
-                      "triggerType": "TriggerNoRepeat",
-                      "radius": 100,
-                      "massiveAttackRatio": 1
+                      "checkHitLayerType": "Both",
+                      "radius": 100.0,
+                      "triggerType": "TriggerNoRepeat"
                     }
                   },
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "targetType": "Enemy"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 1
-              },
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 1.0
+              }
             },
             {
               "$type": "DoDiffActionToTargets",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EFHKOMIDIAC": [
+              "FCFGBFGKAPO": [
                 {
                   "$type": "FireEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 3,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByTarget",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
                   "effectPattern": "Eff_SceneObj_SnowballFight_FeverSculpture_Boom",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 3.0,
+                  "target": "Target"
                 },
                 {
                   "$type": "TriggerAttackEvent",
-                  "targetType": "Enemy",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "attackEvent": {
                     "attackInfo": {
-                      "attackTag": "FeverAOEFinishAttack",
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "hitPattern": {
-                        "BPIJOAMNKIH": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "canBeModifiedBy": "OriginOwner",
-                      "cameraShake": {
-                        "shakeDistance": 20,
-                        "extension": {
-                          "rangeAttenuation": 0.5,
-                          "baseOnCamera": true,
-                          "baseCycle": 0.11999999731779099,
-                          "cycleDamping": 0.11999999731779099
-                        }
-                      },
-                      "attenuationGroup": "default",
-                      "KMBFALFAJCI": true,
                       "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damageExtra": 0.0,
+                        "damagePercentage": 0.0,
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 25.0,
                         "elementType": "Ice",
-                        "elementDurability": 25,
-                        "enBreak": 10,
-                        "elementRank": 1,
-                        "attackType": "Default"
-                      }
+                        "enBreak": 10.0,
+                        "strikeType": "Default"
+                      },
+                      "attackTag": "FeverAOEFinishAttack",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "canBeModifiedBy": "OriginOwner",
+                      "canHitHead": true
                     },
                     "attackPattern": {
                       "$type": "ConfigAttackSphere",
-                      "checkHitLayerType": "Both",
                       "born": {
                         "$type": "ConfigBornByTarget",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
                         "useRotation": true
                       },
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "GGOHGMFHHEC": true,
-                          "value": 1
-                        }
-                      },
-                      "triggerType": "TriggerNoRepeat",
-                      "radius": 100,
-                      "massiveAttackRatio": 1
+                      "checkHitLayerType": "Both",
+                      "radius": 100.0,
+                      "triggerType": "TriggerNoRepeat"
                     }
                   },
-                  "canBeHandledOnRecover": true
+                  "doOffStage": true,
+                  "targetType": "Enemy"
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 2
-              },
-              "canBeHandledOnRecover": true
+              "LGHCGDIEKGC": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 2.0
+              }
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_DoneFinishedAttack",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DelayNotifyServer",
-              "canBeHandledOnRecover": true
+              "modifierName": "DelayNotifyServer"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "FeverSculpture"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Activate",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DoneFinishedAttack",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "EnableSceneTransformByName",
+          "transformNames": [
+            "Cloud"
+          ]
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Handler_FeverSculpture"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckHide"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SetUpFacing"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckShowCloud"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TargetTypeController"
+        }
+      ]
     }
   },
   {

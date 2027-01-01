@@ -3791,5 +3791,311 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "GV_Soldier_ForceBreak",
+          "modifierNameSteps": [
+            "empty",
+            "Snegurochka_IceShield_Weak"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_Snegurochka_Male_MiningArea_IceShieldBar",
+      "modifiers": {
+        "Snegurochka_IceShield": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 3000.0,
+          "elementType": "Frozen",
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Frozen",
+              "onShieldBroken": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "intID": "HitFlag",
+                  "value": 3.0
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "BeHit"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Snegurochka_IceShield_Weak_Delay"
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddElementDurability",
+                  "elementType": "Frozen",
+                  "maxValue": 3000.0,
+                  "minValue": 0.0,
+                  "modifierName": "Snegurochka_IceShield",
+                  "useLimitRange": true,
+                  "value": -50.0
+                },
+                {
+                  "$type": "AddGlobalValueV2",
+                  "key": "Snegurochka_IceShieldBar_HitCount",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "TPS_NormalAttack"
+                      ]
+                    },
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "Shotgun"
+                      ]
+                    },
+                    {
+                      "$type": "ByHitElementDurability",
+                      "compareType": "MoreThanAndEqual",
+                      "element": "Fire"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Snegurochka_IceShield_Weak": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderLerpMixin",
+              "BEGBMEMOCPM": true,
+              "type": "SnegurochkaCrystallized_Male"
+            },
+            {
+              "$type": "RigidBodyFreezeMixin"
+            },
+            {
+              "$type": "VelocityForceMixin",
+              "excludeForces": [
+                "WindZoneType"
+              ]
+            },
+            {
+              "$type": "RejectAttackMixinV2",
+              "attackTags": [
+                "Qin_VortexSmash",
+                "Sucrose_WindBlackHole",
+                "Faruzan_WindBlackHole"
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_LockHP"
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "Snegurochka_MiningArea_IceShield_Weak"
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider_IceShield"
+              ],
+              "setEnable": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider_IceShield"
+              ]
+            }
+          ],
+          "properties": {
+            "Animator_OverallSpeedRatioMultiplied": 0.0
+          },
+          "state": "ElementDeadTime"
+        },
+        "Snegurochka_IceShield_Weak_Delay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.8,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Soldier_ForceBreak",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "Snegurochka_Initial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 14002
+            }
+          ]
+        },
+        "State_LockHP": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "LockHP"
+        },
+        "empty": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Snegurochka_Initial"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Snegurochka_IceShield"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "JumpAttack_ExtraExplosion",
+          "normalizeEnd": 0.6,
+          "normalizeStart": 0.504,
+          "stateID": "JumpAttack"
+        }
+      ],
+      "abilityName": "Monster_Snegurochka_Male_MiningArea_JumpAttack_OnAlert_ExtraExplosion",
+      "modifiers": {
+        "JumpAttack_ExtraExplosion": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "alongGround": true,
+                "offset": {
+                  "x": 2.5,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Tps_Mercenaries_Ice_BigBoom",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.3,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 10.0,
+                    "elementType": "Ice",
+                    "enBreak": 100.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeRange": 0.06,
+                    "shakeTime": 0.09
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.01,
+                    "hitImpulseType": "LV5",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "alongGround": true,
+                    "offset": {
+                      "x": 2.5,
+                      "y": -1.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "height": 1.5,
+                  "radius": 15.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

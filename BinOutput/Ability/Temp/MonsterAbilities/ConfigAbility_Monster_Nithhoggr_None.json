@@ -1874,104 +1874,72 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Nithhoggr_None_Alert",
+          "stateIDs": [
+            "AlertBS",
+            "Alert"
+          ]
+        }
+      ],
       "abilityName": "Monster_Nithhoggr_None_Alert",
       "modifiers": {
         "Monster_Nithhoggr_None_Alert": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Monster_Nithhoggr_None_BornEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Monster_Nithhoggr_None_BornEffect"
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Nithhoggr_Born_CameraShakeDust",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "target": "AllTeams",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Monster_Nithhoggr_Reset_Energy",
-              "canBeHandledOnRecover": true
+              "target": "AllTeams"
             },
             {
               "$type": "SetAISkillCDAvailableNow",
               "skillIDs": [
                 131
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Nithhoggr_Reset_Energy": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "HPBCDNJBCLJ",
-              "target": "CurLocalAvatar",
-              "CEKPNDHKKKB": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "LLLJGOLCPEN": "LightStoneEnergy",
+              "$type": "SetRegionalPlayVarValue",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "SGV_Light_Stone_Energy",
-                  "value": 2,
-                  "compareType": "MoreThan"
+                  "target": "Self",
+                  "value": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar",
+              "varType": "LightStoneEnergy",
+              "varValue": 2.0
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "AlertBS",
-            "Alert"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Nithhoggr_None_Alert",
-          "value": -1
-        }
-      ]
+      }
     }
   },
   {

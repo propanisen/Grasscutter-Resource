@@ -1,210 +1,195 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_IN_FREE",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 150.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.38,
+          "steerStateIDs": [
+            "Turn"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 150.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.38,
+          "startNormalizedTime": 0.1,
+          "steerStateIDs": [
+            "Aware_TurnLeft"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 150.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.38,
+          "startNormalizedTime": 0.1,
+          "steerStateIDs": [
+            "Aware_TurnRight"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 200.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.21,
+          "startNormalizedTime": 0.13,
+          "steerStateIDs": [
+            "MeleeAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 150.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.09,
+          "steerStateIDs": [
+            "PowerMeleeAttack"
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2
+          ],
+          "modifierName": "Monster_Chimera_BeetleLion_AlertResetPersonality"
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            1
+          ],
+          "modifierName": "Monster_Chimera_BeetleLion_AwareStopFreeSkill"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_BeetleLion_PersonalityGoAlert",
+          "stateIDs": [
+            "Personality1",
+            "Personality2"
+          ]
         }
       ],
       "abilityName": "Monster_Chimera_BeetleLion_Turn",
       "modifiers": {
         "Monster_Chimera_BeetleLion_AlertResetPersonality": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Lie",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Lie"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stretch",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stretch"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Chimera_BeetleLion_AwareCheckDuration": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "SetAnimatorBool",
-                  "value": true,
                   "boolID": "InAware",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "SetAnimatorBool",
-                  "boolID": "InAware",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "boolID": "InAware"
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Monster_Chimera_BeetleLion_AwareStopFreeSkill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "StopFreeSkill",
-              "canBeHandledOnRecover": true
+              "triggerID": "StopFreeSkill"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_IN_FREE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_IN_FREE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Chimera_BeetleLion_AwareCheckDuration",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Chimera_BeetleLion_AwareCheckDuration"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
+        },
+        "Monster_Chimera_BeetleLion_PersonalityGoAlert": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InPer",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InPer"
+            }
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "attackDistance": 2,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 150,
-          "steerStateIDs": [
-            "Turn"
-          ],
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.3799999952316284
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "attackDistance": 2,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 150,
-          "steerStateIDs": [
-            "Aware_TurnLeft"
-          ],
-          "startNormalizedTime": 0.10000000149011612,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.3799999952316284
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "attackDistance": 2,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 150,
-          "steerStateIDs": [
-            "Aware_TurnRight"
-          ],
-          "startNormalizedTime": 0.10000000149011612,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.3799999952316284
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "attackDistance": 2,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 200,
-          "steerStateIDs": [
-            "MeleeAttack"
-          ],
-          "startNormalizedTime": 0.12999999523162842,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.20999999344348907
-        },
-        {
-          "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "attackDistance": 2,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 150,
-          "steerStateIDs": [
-            "PowerMeleeAttack"
-          ],
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.09000000357627869
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Chimera_BeetleLion_AlertResetPersonality",
-          "alertness": [
-            2
-          ]
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Chimera_BeetleLion_AwareStopFreeSkill",
-          "alertness": [
-            1
-          ]
+          "$type": "SetGlobalValue",
+          "key": "_IN_FREE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ]
     }
@@ -5719,6 +5704,844 @@
           "normalizeStart": 0.07000000029802322,
           "normalizeEnd": 0.20000000298023224,
           "value": -1
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Eff_LifeControl",
+          "stateIDs": [
+            "EnergyAtk_BS",
+            "EnergyAtk_Loop",
+            "EnergyAtk_AS",
+            "BeHit"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_AS_Eff",
+          "normalizeEnd": 0.6,
+          "normalizeStart": 0.459,
+          "stateID": "EnergyAtk_AS"
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ENERGY_ATTACK_STATE",
+          "modifierNameSteps": [
+            "Monster_Chimera_CrocodileBoar_CrystalOn",
+            "Monster_Chimera_CrocodileBoar_CrystalOff"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5,
+            2.5
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_CheckInterrupt",
+          "normalizeEnd": 0.45,
+          "normalizeStart": 0.38,
+          "stateID": "EnergyAtk_AS"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_StruggleRemoveBullet",
+          "stateIDs": [
+            "Struggle"
+          ]
+        }
+      ],
+      "abilityName": "Monster_Chimera_CrocodileBoar_ReleaseEnergyCharge",
+      "modifiers": {
+        "Monster_Chimera_CrocodileBoar_CrystalOff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "CryBreak",
+              "value": true
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_CAN_USE_ENERGY",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_CrystalOn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_AS_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_ENERGY_ATTACK_STATE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "x": 0.0,
+                      "y": -0.2,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_Fire",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_BS",
+                  "parameter": "Fail"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_BULLET_STOP_MOVE",
+                  "value": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_BS_EffTrigger": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "ChargeOver"
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_BreakDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.18,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ENERGY_ATTACK_STATE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "mpTriggerOnRemote": true,
+              "triggerID": "BeStoped"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_STOP_CHECK",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.6,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_Break",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_BS",
+              "parameter": "Fail"
+            },
+            {
+              "$type": "GenerateElemBall",
+              "baseEnergy": 6.0,
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 2.0,
+                  "y": 0.6,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
+              "configID": 2018,
+              "ratio": 1.0
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_CheckInterrupt": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_STOP_CHECK",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_BreakDelay"
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "attachPointName": "RootNode",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "effectPattern": "Eff_Monster_Common_AffectedByStarReaction_Flash",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_BULLET_STOP_MOVE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_IS_IN_STARMODE",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_STOP_CHECK",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.2
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Eff_LifeControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "KillGadgetV2",
+              "gadgetInfo": {
+                "configID": 42631009
+              }
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Time"
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Stoped": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "KillGadgetV2",
+              "gadgetInfo": {
+                "configID": 42631009
+              }
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "BeStoped"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Time"
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_StruggleRemoveBullet": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "KillGadgetV2",
+              "gadgetInfo": {
+                "configID": 42631009
+              }
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Time": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 6.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachToAbilityStateMixin",
+              "abilityStates": [
+                "ElementFreeze",
+                "ElementPetrifaction"
+              ],
+              "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Stoped"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_BS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_BS_EffTrigger"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Time"
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ENERGY_ATTACK_STATE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "TriggerBullet",
+          "ADADIMJGCNE": true,
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "offset": {
+              "x": 2.0,
+              "y": 0.6,
+              "z": 0.0
+            },
+            "useRotation": true
+          },
+          "bulletID": 42631009
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Chimera_CrocodileBoar_ReleaseEnergy_Time"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_CAN_USE_ENERGY",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "KillGadgetV2",
+          "gadgetInfo": {
+            "configID": 42631009
+          }
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_ENERGY_ATTACK_STATE",
+          "globalValueTarget": "Owner",
+          "modifierNameSteps": [
+            "Monster_Chimera_CrocodileBoar_EnergyGo",
+            "Monster_Chimera_CrocodileBoar_EnergyFail"
+          ],
+          "targetRegisterType": "RegisterAlways",
+          "valueSteps": [
+            0.5,
+            1.5,
+            2.5
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_BULLET_STOP_MOVE",
+          "globalValueTarget": "Owner",
+          "modifierNameSteps": [
+            "Monster_Chimera_CrocodileBoar_BulletStop"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_CrocodileBoar_EnergyAttackExplode",
+      "modifiers": {
+        "Monster_Chimera_CrocodileBoar_BulletStop": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "BulletMoveParamOverrideMixin",
+              "COELHECCBIC": 0.0,
+              "GFHAHGOFHFL": [
+                "speed",
+                "acceleration",
+                "accelerationTime",
+                "maxSpeed"
+              ],
+              "NGLOLKBLPAN": 0.0,
+              "maxSpeed": 0.0,
+              "speed": 0.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ENERGY_BULLET_NODAMAGE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_Charge_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_Core",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_EnergyFail": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ENERGY_BULLET_NODAMAGE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "EnableBulletCollisionPluginTrigger"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_Core",
+              "parameter": "Fail"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_CoreEnergyEscape",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_TrillEff"
+            }
+          ]
+        },
+        "Monster_Chimera_CrocodileBoar_EnergyGo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Monster_Chimera_CrocodileBoar_TrillEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_CoreBullet_Trail",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Chimera_CrocodileBoar_EnergyAtk_CoreExplode",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Chimera_CrocodileBoar_Charge_Eff"
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Range",
+                    "damagePercentage": 1.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Water",
+                    "enBreak": 105.0,
+                    "strikeType": "Blunt"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "canBeModifiedBy": "OriginOwner",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "default",
+                    "retreatType": "ByHitDirection"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "radius": 1.2,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "doAfterDie": false,
+              "targetType": "Enemy"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_ENERGY_BULLET_NODAMAGE",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "KillSelf",
+          "duration": 1.0,
+          "target": "Caster"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Chimera_CrocodileBoar_Charge_Eff"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Chimera_CrocodileBoar_TrillEff"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Monster_Chimera_CrocodileBoar_Charge_Eff"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Monster_Chimera_CrocodileBoar_TrillEff"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 500.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.43,
+          "startNormalizedTime": 0.06,
+          "steerStateIDs": [
+            "Turn"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 200.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.43,
+          "startNormalizedTime": 0.06,
+          "steerStateIDs": [
+            "Aware_TurnLeft"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 200.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.43,
+          "startNormalizedTime": 0.06,
+          "steerStateIDs": [
+            "Aware_TurnRight"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 500.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.08,
+          "startNormalizedTime": 0.04,
+          "steerStateIDs": [
+            "MeleeAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 300.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.73,
+          "startNormalizedTime": 0.58,
+          "steerStateIDs": [
+            "MeleeAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 100.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.248,
+          "startNormalizedTime": 0.06,
+          "steerStateIDs": [
+            "RushAtk"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 100.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.45,
+          "startNormalizedTime": 0.34,
+          "steerStateIDs": [
+            "RushAtk"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 600.0,
+          "attackDistance": 2.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.73,
+          "startNormalizedTime": 0.498,
+          "steerStateIDs": [
+            "EnergyAtk_BS"
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2
+          ],
+          "modifierName": "Monster_Chimera_AlertResetPersonality"
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            1
+          ],
+          "modifierName": "Monster_Chimera_AwareStopFreeSkill"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Chimera_StruggleChangeBillboard",
+          "stateIDs": [
+            "Struggle"
+          ]
+        }
+      ],
+      "abilityName": "Monster_Chimera_CrocodileBoar_Turn",
+      "modifiers": {
+        "Monster_Chimera_AlertResetPersonality": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Lie"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "Stretch"
+            }
+          ]
+        },
+        "Monster_Chimera_AwareStopFreeSkill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "StopFreeSkill"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_IN_FREE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAware",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_IN_FREE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAware"
+            }
+          ]
+        },
+        "Monster_Chimera_StruggleChangeBillboard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "OverrideBillboardAttachPointMixin",
+              "attachPointName": "Billboard2"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_IN_FREE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ]
     }

@@ -1,0 +1,571 @@
+[
+  {
+    "Default": {
+      "abilityName": "Bullet_Anastasya_ShootArrow_Enchanted_Metatron",
+      "onAbilityStart": [
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "KOEEOIDIENB"
+              },
+              "effectPattern": "Eff_Avatar_Lady_Bow_Anastasya_Arrow_IceCharge_Hit",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "attackInfo": {
+                "attackProperty": {
+                  "CEAMICLIFNE": 1.0,
+                  "DBLPBKKFJCD": 1e-08,
+                  "DIEKDGNBHLH": 0.0,
+                  "attackType": "Range",
+                  "damageExtra": 113099.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 50.0,
+                  "elementType": "Ice",
+                  "enBreak": 150.0,
+                  "strikeType": "Default",
+                  "trueDamage": true
+                },
+                "attackTag": "ExtraAttack",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "canBeModifiedBy": "OriginOwner",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.01,
+                  "hitImpulseType": "LV2",
+                  "onHitEffectName": "none"
+                }
+              },
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "offset": {
+                  "x": 0.0,
+                  "y": 1.0,
+                  "z": 0.0
+                }
+              },
+              "target": "Target"
+            }
+          ],
+          "target": "Target",
+          "targetPredicates": [
+            {
+              "$type": "ByNot",
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Level"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Avatar_Anastasya_Initialize",
+      "modifiers": {
+        "UNIQUE_Avatar_Anastasya_Initialize_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "TalkStartMixin",
+              "FJCCJLDDNLI": true,
+              "actionList": [
+                {
+                  "$type": "TriggerAbility",
+                  "KLPNDIHCGKA": true,
+                  "abilityName": "Avatar_Anastasya_Descender_Exit",
+                  "doOffStage": true
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Avatar_Anastasya_Descender_Exit",
+              "doOffStage": true
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Avatar_Anastasya_Initialize",
+              "doOffStage": true
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_SealSession_Anchor"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_ClickTimerFreeze"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_BreakSkill_Grace"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_StarReact_DamageUp",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_StarReact_DamageUp"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_FrozenRemove_Delay",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Descender_FrozenRemove_Delay"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_NormalAttack_05_AddValue_Delay"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Frozen_SwitchProtect",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Frozen_SwitchProtect"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_Sealed_ClearDelay",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Mercy_Sealed_ClearDelay"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Sealed_ClearDelay",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Sealed_ClearDelay"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Frozen_Handler",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_Frozen_Handler"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_IsSealed_Holder",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_IsSealed_Holder"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_SealedBuff_Holder",
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "GCMDMGINJEM": true,
+              "modifierName": "UNIQUE_Avatar_Anastasya_SealedBuff_Holder"
+            }
+          ],
+          "target": "AllPlayerAvatars"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Initialize_Handler"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Avatar_Anastasya_Descender_Exit",
+      "onAbilityStart": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_ElementalArt_Hold_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_ElementalArt_Hold_Timer"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_TimeGrow"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_ElementalArt_Hold_BurstSkill"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_ElementalArt_Hold_NormalAttack"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Frozen_SkillHandler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Frozen_SwitchSkill"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_ForbidExitSkill"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_Frozen_SwitchProtect"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_BreakSkill_Icon_04"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_BreakSkill_Icon_05"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_BreakSkill_Icon_06"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Descender_BreakSkill_Icon_03"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Weather_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Weather_BigWorld_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Constellation_2_DescenderHandler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Constellation_6_Descender_Ready"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_VirtualSealed_Handler"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_VirtualSealed_Window"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_VirtualSealed_Bonus"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_Descender_BreakSkill_Highlight"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_Descender_BreakSkill_Icon_04"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_Descender_BreakSkill_Icon_05"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_Descender_BreakSkill_Icon_06"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_C6_Descender_BreakSkill_Icon_03"
+        },
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Avatar_Anastasya_Constellation_6_Descender_StarReactionDamageUp"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_TimeUp",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetAnimatorFloat",
+          "canBeHandledOnRecover": true,
+          "doOffStage": true,
+          "floatID": "InSubWeapon",
+          "value": 0.0
+        },
+        {
+          "$type": "SetAnimatorInt",
+          "doOffStage": true,
+          "intID": "PRIVATE_SkinFlag_Descender",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_Mode",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_Value",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_Ready",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_BreakSkill_1",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_BreakSkill_2",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_BreakSkill_3",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_PendingBreakSlot",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_TeamTarget_Index",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_Descender_FrozenCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C2_DescenderDamageRatio",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_Descender_FreeCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_Descender_DamageRatio",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_BreakingCount_Index",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetAnimatorInt",
+          "canBeHandledOnRecover": true,
+          "doOffStage": true,
+          "intID": "BreakingCount",
+          "value": 0.0
+        },
+        {
+          "$type": "SetAnimatorFloat",
+          "canBeHandledOnRecover": true,
+          "doOffStage": true,
+          "floatID": "BreakingCountGuard",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_VirtualSealed_Active",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_VirtualSealed_OtherCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_VirtualSealed_OtherIceCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Anastasya_C6_VirtualSealed_OtherNonIceCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
+    }
+  }
+]

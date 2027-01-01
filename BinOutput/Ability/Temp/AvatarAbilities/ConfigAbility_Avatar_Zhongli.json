@@ -260,75 +260,11 @@
   },
   {
     "Default": {
-      "abilityName": "Avatar_Zhongli_SetHairEmissionScaler",
-      "modifiers": {
-        "UNIQUE_HairEmissionScaler": {
-          "onAdded": [
-            {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 20,
-              "materialType": "Hair",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_HairEmissionScaler",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "value": 1,
-              "materialType": "Hair",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "PRIVATE_Hair"
-              },
-              "effectPattern": "Eff_Avatar_Male_Pole_Zhongli_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_HairEmissionScaler",
           "stateIDs": [
             "PrimoPillar",
             "PrimoPillar_AS",
@@ -336,12 +272,50 @@
             "RockShield_AS",
             "GeoOrder",
             "GeoOrder_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_HairEmissionScaler",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "Avatar_Zhongli_SetHairEmissionScaler",
+      "modifiers": {
+        "UNIQUE_HairEmissionScaler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetEmissionScaler",
+              "materialType": "Hair",
+              "value": 20.0
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_HairEmissionScaler"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetEmissionScaler",
+              "doOffStage": true,
+              "materialType": "Hair",
+              "value": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "PRIVATE_Hair"
+              },
+              "effectPattern": "Eff_Avatar_Male_Pole_Zhongli_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      }
     }
   },
   {

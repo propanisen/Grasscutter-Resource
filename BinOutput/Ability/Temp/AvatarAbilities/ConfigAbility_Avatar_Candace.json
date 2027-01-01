@@ -1421,514 +1421,389 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Candace_ElementalArt_ElemBall_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalArt_Charge_WeaponEmission",
+          "stateIDs": [
+            "Candace_ElementalArt_Charge_2",
+            "Candace_ElementalArt_Charge_3"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalArt_H_WeaponEmission",
+          "normalizeEnd": 0.56,
+          "stateID": "Candace_ElementalArt_H"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalArt_H_Shield_Die_FX",
+          "normalizeEnd": 0.57,
+          "stateID": "Candace_ElementalArt_H_AS"
         }
       ],
-      "abilitySpecials": {
-        "Elemental_Art_H": 0,
-        "MaxHPUp_Ratio": 0,
-        "MaxHPUp_Time": 0
-      },
       "abilityName": "Avatar_Candace_ElementalArt_H",
+      "abilitySpecials": {
+        "Elemental_Art_H": 0.0,
+        "MaxHPUp_Ratio": 0.0,
+        "MaxHPUp_Time": 0.0
+      },
       "modifiers": {
         "Avatar_Candace_ElementalArt_ElemBall_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAttackLanded": [
             {
               "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "failActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "ElementalArt_H_DropElemBall"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "ElementalArt_L_DropElemBall"
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAttackType",
+                      "attackType": "Default"
+                    }
+                  ]
+                }
+              ],
+              "target": "Target",
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Elemental_Art"
                   ]
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "PPKMHGEGLHG",
-                      "target": "Target",
-                      "attackType": "Default"
-                    }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "failActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "ElementalArt_H_DropElemBall",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "ElementalArt_L_DropElemBall",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ElementalArt_Charge_WeaponEmission": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": 30,
-                  "materialType": "Weapon",
-                  "duHPRation": 0.30000001192092896,
-                  "KMFAEKPLIKE": 2,
-                  "OIHFDDFNGFJ": {
-                    "r": 0.20800000429153442,
-                    "b": 1,
-                    "a": 1,
-                    "g": 0.6389999985694885
+                  "$type": "SetEmissionScaler",
+                  "duration": 0.3,
+                  "emissionColor": {
+                    "a": 1.0,
+                    "b": 1.0,
+                    "g": 0.639,
+                    "r": 0.208
                   },
-                  "canBeHandledOnRecover": true
+                  "emissionPower": 2.0,
+                  "materialType": "Weapon",
+                  "value": 30.0
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
+                  "$type": "SetEmissionScaler",
+                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "enable": true,
-                  "value": -1,
+                  "emissionPower": 0.6,
                   "materialType": "Weapon",
-                  "KMFAEKPLIKE": 0.6000000238418579,
-                  "canBeHandledOnRecover": true
+                  "value": -1.0
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ElementalArt_H_DropElemBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "configID": 2018,
+              "baseEnergy": 9.0,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
                   "maxRandomRange": 1.5,
                   "minRandomRange": 0.5
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "baseEnergy": 9,
-              "ratio": 1,
-              "canBeHandledOnRecover": true
+              "configID": 2018,
+              "doOffStage": true,
+              "ratio": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_Candace_Constellation_2_MaxHPUp",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Talent_Candace_Constellation_2",
-                  "target": "Target"
+                  "talentParam": "Talent_Candace_Constellation_2"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "ElementalArt_H_Shield_Die_FX": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "attachPointName": "WeaponL"
               },
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalArt_Shield_Die",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ElementalArt_H_WeaponEmission": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": 30,
-                  "materialType": "Weapon",
-                  "KMFAEKPLIKE": 2,
-                  "OIHFDDFNGFJ": {
-                    "r": 0.20800000429153442,
-                    "b": 1,
-                    "a": 1,
-                    "g": 0.6389999985694885
+                  "$type": "SetEmissionScaler",
+                  "emissionColor": {
+                    "a": 1.0,
+                    "b": 1.0,
+                    "g": 0.639,
+                    "r": 0.208
                   },
-                  "canBeHandledOnRecover": true
+                  "emissionPower": 2.0,
+                  "materialType": "Weapon",
+                  "value": 30.0
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
+                  "$type": "SetEmissionScaler",
+                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "enable": true,
-                  "value": -1,
+                  "duration": 0.5,
+                  "emissionPower": 0.6,
                   "materialType": "Weapon",
-                  "duHPRation": 0.5,
-                  "KMFAEKPLIKE": 0.6000000238418579,
-                  "canBeHandledOnRecover": true
+                  "value": -1.0
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ElementalArt_L_DropElemBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
                   "maxRandomRange": 1.5,
                   "minRandomRange": 0.5
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
-              "canBeHandledOnRecover": true
+              "configID": 2018,
+              "doOffStage": true,
+              "ratio": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_Candace_Constellation_2_MaxHPUp",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Talent_Candace_Constellation_2",
-                  "target": "Target"
+                  "talentParam": "Talent_Candace_Constellation_2"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Candace_Constellation_2_MaxHPUp": {
-          "stacking": "RefreshUniqueDurability",
+          "GIJKMFOJHFA": 0.0,
           "duration": "MaxHPUp_Time",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
+          "elementDurability": 100.0,
           "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
           "properties": {
             "Actor_MaxHPRatio": "MaxHPUp_Ratio"
-          }
+          },
+          "stacking": "RefreshUniqueDurability"
         }
       },
       "onAbilityStart": [
         {
           "$type": "AvatarSkillStart",
+          "NKOFINBNOOK": 1.0,
           "cdRatio": 1.5,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 10722,
+          "costStaminaRatio": 1.0,
           "predicates": [
             {
               "$type": "ByNot",
-              "target": "Target",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Talent_Candace_Constellation_4",
-                  "target": "Target"
+                  "talentParam": "Talent_Candace_Constellation_4"
                 }
               ]
             }
           ],
-          "canBeHandledOnRecover": true
+          "skillID": 10722
         },
         {
           "$type": "AvatarSkillStart",
-          "cdRatio": 1,
-          "costStaminaRatio": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 10722,
+          "NKOFINBNOOK": 1.0,
+          "cdRatio": 1.0,
+          "costStaminaRatio": 1.0,
           "predicates": [
             {
               "$type": "ByUnlockTalentParam",
-              "talentParam": "Talent_Candace_Constellation_4",
-              "target": "Target"
+              "talentParam": "Talent_Candace_Constellation_4"
             }
           ],
-          "canBeHandledOnRecover": true
+          "skillID": 10722
         },
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalArt_Attack02",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "ActCameraRadialBlur",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "cameraRadialBlur": {
             "blurTime": 0.25,
             "fadeTime": 0.25,
-            "power": 0.8999999761581421
-          },
-          "canBeHandledOnRecover": true
+            "power": 0.9
+          }
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "attackEvent": {
             "attackInfo": {
-              "attackTag": "Elemental_Art",
-              "forceCameraShake": true,
-              "HBOOKFMCODC": {
-                "BPIJOAMNKIH": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
-                },
-                "onHitEffectName": "default"
-              },
-              "hitPattern": {
-                "hitImpulseType": "LV6",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "BPIJOAMNKIH": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
-                },
-                "onHitEffectName": "default",
-                "hitHaltTime": 0.05000000074505806,
-                "canBeDefenceHalt": true
-              },
-              "INKGMIHAPMA": {
-                "NDIBGPPKGJP": "Shake"
-              },
-              "cameraShake": {
-                "shakeType": "CustomVector",
-                "shakeDistance": 30,
-                "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.11999999731779099,
-                  "cycleDamping": 0.11999999731779099
-                },
-                "shakeTime": 0.36000001430511475,
-                "shakeRange": 0.23999999463558197,
-                "shakeDir": {
-                  "y": -1
-                }
-              },
-              "attenuationGroup": "default",
               "attackProperty": {
-                "elementType": "Water",
-                "elementDurability": 25,
-                "enBreak": 300,
-                "elementRank": 1,
+                "DIEKDGNBHLH": 0.0,
                 "attackType": "Melee",
-                "strikeType": "Blunt",
                 "damageExtra": [
                   "Elemental_Art_H",
                   "FIGHT_PROP_MAX_HP",
                   "MUL"
-                ]
+                ],
+                "damagePercentageRatio": 0.0,
+                "elementDurability": 25.0,
+                "elementType": "Water",
+                "enBreak": 300.0,
+                "strikeType": "Blunt"
+              },
+              "attackTag": "Elemental_Art",
+              "attenuationGroup": "default",
+              "attenuationTag": "",
+              "cameraShake": {
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "y": -1.0
+                },
+                "shakeDistance": 30.0,
+                "shakeRange": 0.24,
+                "shakeTime": 0.36,
+                "shakeType": "CustomVector"
+              },
+              "forceCameraShake": true,
+              "hitPattern": {
+                "FOGPDBKAEMP": "",
+                "canBeDefenceHalt": true,
+                "hitHaltTime": 0.05,
+                "hitHaltTimeScale": 0.01,
+                "hitImpulseType": "LV6",
+                "onHitEffectName": "default"
               }
             },
             "attackPattern": {
               "$type": "ConfigAttackCircle",
-              "detectDirection": "Clockwise",
-              "fanAngle": 360,
-              "height": 3,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "x": -0.10000000149011612,
-                  "z": 0.30000001192092896
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "MPNIJNGFBIH": {
-                "INOCAOHPEBB": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
+                  "x": 0.3,
+                  "y": -0.1,
+                  "z": 0.0
                 }
               },
-              "triggerType": "TriggerNoRepeat",
-              "radius": 4,
-              "massiveAttackRatio": 1
+              "detectDirection": "Clockwise",
+              "height": 3.0,
+              "radius": 4.0,
+              "triggerType": "TriggerNoRepeat"
             }
           },
-          "canBeHandledOnRecover": true
+          "targetType": "Enemy"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalArt_Charge_2",
-            "Candace_ElementalArt_Charge_3"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalArt_Charge_WeaponEmission",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Candace_ElementalArt_H",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalArt_H_WeaponEmission",
-          "normalizeEnd": 0.5600000023841858,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Candace_ElementalArt_H_AS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalArt_H_Shield_Die_FX",
-          "normalizeEnd": 0.5699999928474426,
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Candace_ElementalArt_ElemBall_Handler"
         }
       ]
     }
@@ -2125,187 +2000,171 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "AvatarIn_Count": 0,
-        "Buff_LifeTime": 0,
-        "Buff_NormalAttack_BaseDMGRatio": 0,
-        "Buff_NormalAttack_MaxHP2DMGRatio": 0,
-        "Elemental_Burst": 0,
-        "Elemental_Burst_AvatarIn": 0,
-        "ExtraAvatarInAttack_CD": 0,
-        "ExtraAvatarInAttack_DMG": 0
-      },
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Candace_ElementalBurst_State",
+          "stateIDs": [
+            "Candace_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Candace_ElementalBurst_HideFX_Mark",
+          "stateIDs": [
+            "Candace_ElementalBurst",
+            "Candace_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Candace_ElementalBurst_NeckFX",
+          "stateIDs": [
+            "Candace_ElementalBurst",
+            "Candace_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Candace_ElementalBurst_Camera",
+          "stateIDs": [
+            "Candace_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Candace_ElementalBurst_Start",
+          "stateIDs": [
+            "Candace_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalBurst_WeaponEmission",
+          "stateID": "Candace_ElementalBurst"
+        }
+      ],
       "abilityName": "Avatar_Candace_ElementalBurst",
+      "abilitySpecials": {
+        "AvatarIn_Count": 0.0,
+        "Buff_LifeTime": 0.0,
+        "Buff_NormalAttack_BaseDMGRatio": 0.0,
+        "Buff_NormalAttack_MaxHP2DMGRatio": 0.0,
+        "Elemental_Burst": 0.0,
+        "Elemental_Burst_AvatarIn": 0.0,
+        "ExtraAvatarInAttack_CD": 0.0,
+        "ExtraAvatarInAttack_DMG": 0.0
+      },
       "modifiers": {
         "Candace_ElementalBurst_Camera": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "blend": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
+                "forceRadius": 6.0,
+                "forceRadiusDuration": 0.0,
+                "shouldKeepForceRadius": true
               },
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AvatarCameraParam",
+              "cameraParam": {
+                "forceRadius": 6.0,
+                "forceRadiusDuration": 0.0,
+                "shouldKeepForceRadius": true
+              },
+              "doOffStage": true
+            },
+            {
+              "$type": "AvatarExitCameraShot"
             }
           ]
         },
         "Candace_ElementalBurst_HideFX_Mark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Candace_ElementalBurst_HideFX_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Candace_ElementalBurst_HideFX_Mark",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Candace_ElementalBurst_HideFX_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Candace_ElementalBurst_NeckFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_BrightNeck",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_BrightNeck_Die",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Candace_ElementalBurst_Start": {
-          "onAdded": [
-            {
-              "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 10725,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "Enemy",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR3",
-              "attenuation": 2,
+              "attenuation": 2.0,
               "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornByTarget"
               },
-              "forceType": "WindZoneType",
+              "innerRadius": 0.0,
+              "modifierName": "",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster",
                     "Grass"
@@ -2313,502 +2172,492 @@
                 },
                 {
                   "$type": "ByTargetWeight",
-                  "target": "Target",
                   "logic": "LesserOrEqual",
-                  "weight": 250
+                  "weight": 250.0
                 }
               ],
-              "strength": -3,
-              "OCHPMJCHEIE": 100
+              "shapeName": "CircleR3",
+              "strength": -3.0,
+              "targetType": "Enemy"
             },
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
+              "duration": 0.5,
               "transDuration": 0.25,
               "type": "Skill",
-              "duHPRation": 0.5,
               "weatherPattern": "Weather_Candace_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AvatarSkillStart",
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
+              "skillID": 10725
+            }
+          ]
         },
         "Candace_ElementalBurst_State": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "enable": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "state": "Invincible"
         },
         "Candace_ElementalBurst_WaterField_AvatarIn_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalBurst_Range_AvatarIn",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "Elemental_Burst",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV2",
-                    "hitHaltTimeScale": 0.009999999776482582,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "canBeDefenceHalt": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.11999999731779099,
-                    "shakeRange": 0.11999999731779099,
-                    "shakeDir": {
-                      "x": -1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Water",
-                    "elementDurability": 25,
-                    "enBreak": 300,
-                    "elementRank": 1,
-                    "attackType": "Default",
+                    "DIEKDGNBHLH": 0.0,
                     "damageExtra": [
                       "Elemental_Burst_AvatarIn",
                       "FIGHT_PROP_MAX_HP",
                       "MUL"
-                    ]
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Water",
+                    "enBreak": 300.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "x": -1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.12,
+                    "shakeTime": 0.12,
+                    "shakeType": "CustomVector"
+                  },
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "canBeDefenceHalt": true,
+                    "hitHaltTimeScale": 0.01,
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointTargetType": "Self",
-                    "attachPointName": "RootNode"
+                    "attachPointName": "RootNode",
+                    "attachPointTargetType": "Self"
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
                   "radius": 3.5,
-                  "massiveAttackRatio": 1
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetType": "Enemy"
             }
           ],
-          "stacking": "Multiple",
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Candace_ElementalBurst_WaterField_AvatarIn_Attack_Constellation_6": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalBurst_Range_AvatarIn",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "Elemental_Burst",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV2",
-                    "hitHaltTimeScale": 0.009999999776482582,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "canBeDefenceHalt": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.11999999731779099,
-                    "shakeRange": 0.11999999731779099,
-                    "shakeDir": {
-                      "x": -1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Water",
-                    "elementDurability": 25,
-                    "enBreak": 300,
-                    "elementRank": 1,
-                    "attackType": "Default",
+                    "DIEKDGNBHLH": 0.0,
                     "damageExtra": [
                       "ExtraAvatarInAttack_DMG",
                       "FIGHT_PROP_MAX_HP",
                       "MUL"
-                    ]
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Water",
+                    "enBreak": 300.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "x": -1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.12,
+                    "shakeTime": 0.12,
+                    "shakeType": "CustomVector"
+                  },
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "canBeDefenceHalt": true,
+                    "hitHaltTimeScale": 0.01,
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackSphere",
                   "born": {
                     "$type": "ConfigBornByAttachPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointTargetType": "Self",
-                    "attachPointName": "RootNode"
+                    "attachPointName": "RootNode",
+                    "attachPointTargetType": "Self"
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
                   "radius": 3.5,
-                  "massiveAttackRatio": 1
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetType": "Enemy"
             }
           ],
-          "stacking": "Multiple",
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "ElementalBurst_WeaponEmission": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": 15,
-                  "materialType": "Weapon",
-                  "duHPRation": 0.10000000149011612,
-                  "OIHFDDFNGFJ": {
-                    "r": 0.20800000429153442,
-                    "b": 1,
-                    "a": 1,
-                    "g": 0.6389999985694885
+                  "$type": "SetEmissionScaler",
+                  "duration": 0.1,
+                  "emissionColor": {
+                    "a": 1.0,
+                    "b": 1.0,
+                    "g": 0.639,
+                    "r": 0.208
                   },
-                  "canBeHandledOnRecover": true
+                  "materialType": "Weapon",
+                  "value": 15.0
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
+                  "$type": "SetEmissionScaler",
+                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "enable": true,
-                  "value": -1,
+                  "duration": 0.5,
                   "materialType": "Weapon",
-                  "duHPRation": 0.5,
-                  "canBeHandledOnRecover": true
+                  "value": -1.0
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Candace_ElementalBurst_WaterField_Constellation_6": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "ExtraAvatarInAttack_CD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "Candace_ElementalBurst_WaterField_AvatarIn_Attack_Constellation_6",
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
           ],
-          "stacking": "Unique",
-          "duration": "ExtraAvatarInAttack_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Candace_ElementalBurst_WaterField_GrandHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Buff_LifeTime",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_LocalHandler"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": "Buff_LifeTime",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_LocalHandler"
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Candace_ElementalBurst_WaterField_LocalHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "NormalAttack_01",
+                "NormalAttack_02",
+                "NormalAttack_03",
+                "NormalAttack_04",
+                "NormalAttack_05",
+                "NormalAttack_06"
+              ],
+              "damagePercentageRatio": "Buff_NormalAttack_BaseDMGRatio",
+              "predicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Fire"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Water"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Ice"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Electric"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Wind"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Rock"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Grass"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "NormalAttack_01",
+                "NormalAttack_02",
+                "NormalAttack_03",
+                "NormalAttack_04",
+                "NormalAttack_05",
+                "NormalAttack_06"
+              ],
+              "damagePercentageRatio": [
+                "Buff_NormalAttack_MaxHP2DMGRatio",
+                "FIGHT_PROP_MAX_HP",
+                "MUL",
+                1000.0,
+                "DIV"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Talent_Candace_PermanentSkill_2"
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Fire"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Water"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Ice"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Electric"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Wind"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Rock"
+                    },
+                    {
+                      "$type": "ByHitElement",
+                      "element": "Grass"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalBurst_Buff",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee"
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByAvatarWeaponType",
-                  "target": "Target",
                   "weaponTypes": [
                     "WEAPON_SWORD_ONE_HAND",
                     "WEAPON_CLAYMORE",
                     "WEAPON_POLE"
                   ]
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Candace_ElementalBurst_WaterField_AvatarIn_Attack",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
                   "target": "Caster",
                   "value": [
                     "AvatarIn_Count",
-                    1,
+                    1.0,
                     "SUB"
-                  ],
-                  "compareType": "LessAndEqual"
+                  ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_Candace_ElementalBurst_HideFX_Mark",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AddGlobalValue",
               "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
-              "useLimitRange": true,
-              "target": "Caster",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": "AvatarIn_Count",
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_ABILITY_Candace_ElementalBurst_AvatarIn_Count",
                   "target": "Caster",
                   "value": [
                     "AvatarIn_Count",
-                    1,
+                    1.0,
                     "SUB"
-                  ],
-                  "compareType": "LessAndEqual"
+                  ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_Candace_ElementalBurst_HideFX_Mark",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "maxValue": "AvatarIn_Count"
+              "target": "Caster",
+              "useLimitRange": true,
+              "value": 1.0
             }
           ],
           "onAttackLanded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Constellation_6",
+                  "target": "Caster"
+                }
+              ],
+              "target": "Other",
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByHitDamage",
-                  "target": "Target"
+                  "damage": 0.0
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "NormalAttack_01",
                     "NormalAttack_02",
@@ -2820,435 +2669,161 @@
                 },
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Fire"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Water"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Ice"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Electric"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Wind"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Rock"
                     },
                     {
                       "$type": "ByHitElement",
-                      "target": "Target",
                       "element": "Grass"
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetType",
+                  "LONLBMANHNO": "",
+                  "isTarget": false,
                   "target": "Caster"
                 },
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Talent_Candace_Constellation_6",
-                  "target": "Target"
+                  "talentParam": "Talent_Candace_Constellation_6"
                 }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Constellation_6",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "damagePercentageRatio": "Buff_NormalAttack_BaseDMGRatio",
-              "predicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Fire"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Water"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Ice"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Electric"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Wind"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Rock"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Grass"
-                    }
-                  ]
-                }
-              ],
-              "attackTags": [
-                "NormalAttack_01",
-                "NormalAttack_02",
-                "NormalAttack_03",
-                "NormalAttack_04",
-                "NormalAttack_05",
-                "NormalAttack_06"
-              ]
-            },
-            {
-              "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "damagePercentageRatio": [
-                "Buff_NormalAttack_MaxHP2DMGRatio",
-                "FIGHT_PROP_MAX_HP",
-                "MUL",
-                1000,
-                "DIV"
-              ],
-              "predicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Talent_Candace_PermanentSkill_2",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Fire"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Water"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Ice"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Electric"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Wind"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Rock"
-                    },
-                    {
-                      "$type": "ByHitElement",
-                      "target": "Target",
-                      "element": "Grass"
-                    }
-                  ]
-                }
-              ],
-              "attackTags": [
-                "NormalAttack_01",
-                "NormalAttack_02",
-                "NormalAttack_03",
-                "NormalAttack_04",
-                "NormalAttack_05",
-                "NormalAttack_06"
               ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Candace_ElementalBurst_WaterField_Melee": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee_WaterWeapon",
               "otherTargets": {
                 "$type": "SelectTargetsByEquipParts",
-                "partNames": [
+                "equipPartNames": [
                   "equip01",
                   "sheathPoint"
                 ]
-              },
-              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee_WaterWeapon",
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee_WaterWeapon",
               "otherTargets": {
                 "$type": "SelectTargetsByEquipParts",
-                "partNames": [
+                "equipPartNames": [
                   "equip01",
                   "sheathPoint"
                 ]
-              },
-              "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_Melee_WaterWeapon",
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_Candace_ElementalBurst_WaterField_Melee_WaterWeapon": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 25.0,
           "elementType": "Water",
-          "stacking": "RefreshUniqueDurability",
-          "duration": 1,
-          "elementDurability": 25,
-          "overrideWeaponElement": true,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "overrideWeaponElement": true,
+          "stacking": "RefreshUniqueDurability"
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_Avatar_Lady_Pole_Candace_ElementalBurst",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "TriggerAttackEvent",
-          "targetType": "Enemy",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "attackEvent": {
             "attackInfo": {
-              "attackTag": "Elemental_Burst",
-              "HBOOKFMCODC": {
-                "BPIJOAMNKIH": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
-                },
-                "onHitEffectName": "default"
-              },
-              "hitPattern": {
-                "hitImpulseType": "LV2",
-                "hitHaltTimeScale": 0.009999999776482582,
-                "BPIJOAMNKIH": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
-                },
-                "onHitEffectName": "default",
-                "canBeDefenceHalt": true
-              },
-              "INKGMIHAPMA": {
-                "NDIBGPPKGJP": "Shake"
-              },
-              "cameraShake": {
-                "shakeType": "CustomVector",
-                "shakeDistance": 30,
-                "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.11999999731779099,
-                  "cycleDamping": 0.11999999731779099
-                },
-                "shakeTime": 0.11999999731779099,
-                "shakeRange": 0.11999999731779099,
-                "shakeDir": {
-                  "x": -1
-                }
-              },
-              "attenuationGroup": "default",
               "attackProperty": {
-                "elementType": "Water",
-                "elementDurability": 25,
-                "enBreak": 300,
-                "elementRank": 1,
-                "attackType": "Default",
+                "DIEKDGNBHLH": 0.0,
                 "damageExtra": [
                   "Elemental_Burst",
                   "FIGHT_PROP_MAX_HP",
                   "MUL"
-                ]
+                ],
+                "damagePercentageRatio": 0.0,
+                "elementDurability": 25.0,
+                "elementType": "Water",
+                "enBreak": 300.0,
+                "strikeType": "Default"
+              },
+              "attackTag": "Elemental_Burst",
+              "attenuationGroup": "default",
+              "attenuationTag": "",
+              "cameraShake": {
+                "CPJLIDMLMCA": "",
+                "shakeDir": {
+                  "x": -1.0
+                },
+                "shakeDistance": 30.0,
+                "shakeRange": 0.12,
+                "shakeTime": 0.12,
+                "shakeType": "CustomVector"
+              },
+              "hitPattern": {
+                "FOGPDBKAEMP": "",
+                "canBeDefenceHalt": true,
+                "hitHaltTimeScale": 0.01,
+                "hitImpulseType": "LV2",
+                "onHitEffectName": "default"
               }
             },
             "attackPattern": {
               "$type": "ConfigAttackSphere",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointTargetType": "Self",
-                "attachPointName": "RootNode"
+                "attachPointName": "RootNode",
+                "attachPointTargetType": "Self"
               },
-              "MPNIJNGFBIH": {
-                "INOCAOHPEBB": {
-                  "GGOHGMFHHEC": true,
-                  "value": 1
-                }
-              },
-              "triggerType": "TriggerNoRepeat",
               "radius": 3.5,
-              "massiveAttackRatio": 1
+              "triggerType": "TriggerNoRepeat"
             }
           },
-          "canBeHandledOnRecover": true
+          "targetType": "Enemy"
         },
         {
           "$type": "RemoveUniqueModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_GrandHandler",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_GrandHandler"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_GrandHandler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Candace_ElementalBurst_State",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalBurst",
-            "Candace_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Candace_ElementalBurst_HideFX_Mark",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalBurst",
-            "Candace_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Candace_ElementalBurst_NeckFX",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Candace_ElementalBurst_Camera",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Candace_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Candace_ElementalBurst_Start",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Candace_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalBurst_WeaponEmission",
-          "normalizeEnd": 1,
-          "value": -1
+          "modifierName": "UNIQUE_Candace_ElementalBurst_WaterField_GrandHandler"
         }
       ]
     }

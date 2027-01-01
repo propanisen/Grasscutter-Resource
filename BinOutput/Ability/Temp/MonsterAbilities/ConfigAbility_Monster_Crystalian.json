@@ -708,51 +708,42 @@
       "abilityMixins": [
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "normalizeEnd": 1,
-          "value": -1,
-          "stateID": "NormalAtk",
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_NormalAtk_Detect",
-          "normalizeStart": 0.5450000166893005
+          "normalizeStart": 0.545,
+          "stateID": "NormalAtk"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "normalizeEnd": 0.30000001192092896,
-          "value": -1,
-          "stateID": "NormalAtk",
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_NormalAtk_Rush",
-          "normalizeStart": 0.25
+          "normalizeEnd": 0.3,
+          "normalizeStart": 0.25,
+          "stateID": "NormalAtk"
         }
       ],
+      "abilityName": "Monster_Crystalian_NormalAtk",
       "modifiers": {
         "Crystalian_NormalAtk_Detect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "BySelfForwardAndTargetPosition",
-                  "target": "Target",
-                  "HDMNFMNEBDO": true,
-                  "PDIFFCBMGMO": 60,
-                  "PHIEPIGPOGA": true
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": true,
-                  "boolID": "NormalAtkCombo"
+                  "boolID": "NormalAtkCombo",
+                  "value": true
+                }
+              ],
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
+                {
+                  "$type": "BySelfForwardAndTargetPosition",
+                  "namedTransform": "",
+                  "value": 60.0
                 }
               ]
             }
@@ -760,81 +751,57 @@
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "boolID": "NormalAtkCombo"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_NormalAtk_Rush": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 7
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "TryFindBlinkPointByBorn",
-                  "actorIceSubHurtDelta": -1,
-                  "limitY": 2.5,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "z": 5
-                    },
+                    "FEHKLGKPJDH": 35.0,
                     "alongGround": true,
-                    "value": 35,
-                    "onGroundRaycastUpDist": 2,
+                    "offset": {
+                      "x": 5.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
                     "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
+                    "useRotation": true
+                  },
+                  "hitSceneTest": false,
+                  "limitY": 2.5
                 },
                 {
                   "$type": "FixedMonsterRushMove",
-                  "actorIceSubHurtDelta": -1,
-                  "GKOFKDIFIMA": -1,
-                  "canBeHandledOnRecover": true,
+                  "PLDMNLOJHDL": 0.5,
                   "animatorStateIDs": [
                     "NormalAtk"
                   ],
+                  "overrideMoveCollider": "",
+                  "timeRange": 0.166,
                   "toPos": {
-                    "$type": "CAGGGLCIFFN",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
+                    "$type": "ConfigBornByTeleportToPoint",
                     "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "timeRange": 0.16599999368190765,
-                  "PGLJIHAEIAD": 0.5,
-                  "doOffStage": false
+                    "useRotation": true
+                  }
+                }
+              ],
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 7.0
                 }
               ]
             }
@@ -842,25 +809,13 @@
           "onRemoved": [
             {
               "$type": "RemoveVelocityForce",
-              "actorIceSubHurtDelta": -1,
               "forces": [
                 "RushMoveType",
                 "FixedRushMoveType"
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "Monster_Crystalian_NormalAtk",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -869,331 +824,254 @@
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "value": -1,
+          "LPBKMDAAMFD": "",
+          "modifierName": "Crystalian_NormalBullet_Reset",
           "stateIDs": [
             "NormalBullet_BS",
             "NormalBullet_Loop",
             "NormalBullet_AS"
-          ],
-          "modifierName": "Crystalian_NormalBullet_Reset"
+          ]
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "value": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_NormalBullet_Handler",
           "normalizedStateIDList": [
             {
-              "normalizeEnd": 1,
-              "stateID": "NormalBullet_BS",
-              "normalizeStart": 0.7350000143051147
+              "normalizeStart": 0.735,
+              "stateID": "NormalBullet_BS"
             },
             {
-              "normalizeEnd": 1,
               "stateID": "NormalBullet_Loop"
             }
           ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "value": -1,
+          "LPBKMDAAMFD": "",
+          "modifierName": "Crystalian_NormalBullet_Detect",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "compareType": "NoneOrEqual",
-              "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_"
+              "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_",
+              "target": "Self",
+              "value": 0.0
             }
           ],
           "stateIDs": [
             "NormalBullet_Loop"
-          ],
-          "modifierName": "Crystalian_NormalBullet_Detect"
+          ]
         },
         {
           "$type": "AttachToAbilityStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Crystalian_NormalBullet_SpecialState_Handler",
           "abilityStates": [
             "ElementFreeze",
             "ElementPetrifaction"
-          ]
+          ],
+          "modifierName": "Crystalian_NormalBullet_SpecialState_Handler"
         }
       ],
+      "abilityName": "Monster_Crystalian_NormalBullet",
       "modifiers": {
         "Crystalian_NormalBullet_Bullet": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Crystalian_Ice_NormalBullet_Fire",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "Eff_NormalBullet",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
               "bulletID": 42009001,
               "predicates": [
                 {
                   "$type": "ByAnd",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "compareType": "NoneOrEqual",
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_SZT_TAG_"
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_SZT_TAG_",
+                      "target": "Self",
+                      "value": 0.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
                       "compareType": "NoneOrEqual",
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_"
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_",
+                      "target": "Self",
+                      "value": 0.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "KGHIIEPKAAM": true,
-              "doOffStage": false,
-              "MLDOBLJCKCK": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "Eff_NormalBullet",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              ]
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "trackTarget": "SelfAttackTarget",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "Eff_NormalBullet",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
               "bulletID": 42009010,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_SZT_TAG_"
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_SZT_TAG_",
+                      "target": "Self",
+                      "value": 1.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_"
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_CrystalPalace_TAG_",
+                      "target": "Self",
+                      "value": 1.0
                     }
                   ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "KGHIIEPKAAM": true,
-              "doOffStage": false,
-              "MLDOBLJCKCK": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "Eff_NormalBullet",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "KillMultiBullet",
-              "actorIceSubHurtDelta": -1,
-              "gadgetInfo": {
-                "configID": 42009001
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "AJPJJDEGDKB": 2
-            },
-            {
-              "$type": "KillMultiBullet",
-              "actorIceSubHurtDelta": -1,
-              "gadgetInfo": {
-                "configID": 42009010
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "AJPJJDEGDKB": 5
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Crystalian_NormalBullet_Detect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "logic": "Lesser",
-                  "value": 6
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": true,
-                  "boolID": "NormalBulletEnd"
                 }
               ]
             }
           ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "onRemoved": [
+            {
+              "$type": "KillMultiBullet",
+              "forceKillTime": 2.0,
+              "gadgetInfo": {
+                "configID": 42009001
+              }
+            },
+            {
+              "$type": "KillMultiBullet",
+              "forceKillTime": 5.0,
+              "gadgetInfo": {
+                "configID": 42009010
+              }
+            }
+          ]
+        },
+        "Crystalian_NormalBullet_Detect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "NormalBulletEnd",
+                  "value": true
+                }
+              ],
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "Lesser",
+                  "value": 6.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.1
         },
         "Crystalian_NormalBullet_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_NormalBullet_Bullet",
-              "doOffStage": false
+              "modifierName": "Crystalian_NormalBullet_Bullet"
             }
           ],
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_NormalBullet_Bullet",
-              "doOffStage": false
+              "modifierName": "Crystalian_NormalBullet_Bullet"
             },
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "boolID": "NormalBulletEnd"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_NormalBullet_Reset": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "boolID": "NormalBulletEnd"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_NormalBullet_SpecialState_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_NormalBullet_Bullet",
-              "doOffStage": false
+              "modifierName": "Crystalian_NormalBullet_Bullet"
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "Crystalian_NormalBullet_Bullet",
               "predicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "Crystalian_NormalBullet_Handler"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_NormalBullet_Bullet",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "Monster_Crystalian_NormalBullet",
       "onKill": [
         {
           "$type": "KillMultiBullet",
-          "actorIceSubHurtDelta": -1,
+          "forceKillTime": 2.0,
           "gadgetInfo": {
             "configID": 42009001
-          },
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "AJPJJDEGDKB": 2
+          }
         },
         {
           "$type": "KillMultiBullet",
-          "actorIceSubHurtDelta": -1,
+          "forceKillTime": 5.0,
           "gadgetInfo": {
             "configID": 42009010
-          },
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "AJPJJDEGDKB": 5
+          }
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -1306,530 +1184,397 @@
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "value": -1,
+          "LPBKMDAAMFD": "",
+          "modifierName": "Crystalian_RushAtk_ActionHandler",
           "stateIDs": [
             "RushAtk_Loop1",
             "RushAtk_Loop2"
-          ],
-          "modifierName": "Crystalian_RushAtk_ActionHandler"
+          ]
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "value": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_RushAtk_EffectHandler",
           "normalizedStateIDList": [
             {
-              "normalizeEnd": 1,
-              "stateID": "RushAtk_BS1",
-              "normalizeStart": 0.9800000190734863
+              "normalizeStart": 0.98,
+              "stateID": "RushAtk_BS1"
             },
             {
-              "normalizeEnd": 1,
-              "stateID": "RushAtk_BS2",
-              "normalizeStart": 0.9800000190734863
+              "normalizeStart": 0.98,
+              "stateID": "RushAtk_BS2"
             },
             {
-              "normalizeEnd": 1,
               "stateID": "RushAtk_Loop1"
             },
             {
-              "normalizeEnd": 1,
               "stateID": "RushAtk_Loop2"
             },
             {
-              "normalizeEnd": 0.08900000154972076,
+              "normalizeEnd": 0.089,
               "stateID": "RushAtk_AS1"
             },
             {
-              "normalizeEnd": 0.08900000154972076,
+              "normalizeEnd": 0.089,
               "stateID": "RushAtk_AS2"
             }
           ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "normalizeEnd": 1,
-          "value": -1,
-          "stateID": "RushAtk_AS1",
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_RushAtk_Detect1",
-          "normalizeStart": 0.5299999713897705
+          "normalizeStart": 0.53,
+          "stateID": "RushAtk_AS1"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "actorIceSubHurtDelta": -1,
-          "normalizeEnd": 1,
-          "value": -1,
-          "stateID": "RushAtk_AS2",
+          "LPBKMDAAMFD": "",
           "modifierName": "Crystalian_RushAtk_Detect2",
-          "normalizeStart": 0.6499999761581421
+          "normalizeStart": 0.65,
+          "stateID": "RushAtk_AS2"
         },
         {
           "$type": "AttachToAbilityStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Crystalian_RushAtk_SpecialState_Handler",
           "abilityStates": [
             "ElementFreeze",
             "ElementPetrifaction"
-          ]
+          ],
+          "modifierName": "Crystalian_RushAtk_SpecialState_Handler"
         }
       ],
+      "abilityName": "Monster_Crystalian_RushAtk",
       "modifiers": {
         "Crystalian_RushAtk_Action": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Shield"
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "bulletID": 42009002,
-              "FKNPJMHEBPG": true,
-              "canBeHandledOnRecover": true,
-              "KGHIIEPKAAM": true,
-              "doOffStage": false,
-              "MLDOBLJCKCK": true,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "bulletID": 42009002,
+              "lifeByOwnerV2": true,
+              "trackTarget": "Self"
             }
           ],
           "onRemoved": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "compareType": "NoneOrEqual",
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_Shield_"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "compareType": "NoneOrEqual",
-                      "key": "_ABILITY_Crystalian_CalamityCrystal_Shield_Trigger_"
-                    }
-                  ]
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Shield"
+                  ],
+                  "setEnable": true
                 }
               ],
               "successActions": [
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
                   "pushColliderNames": [
                     "PushCollider"
                   ],
-                  "setEnable": true,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "setEnable": true
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "pushColliderNames": [
-                    "PushCollider_Shield"
-                  ],
-                  "setEnable": true,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_Shield_",
+                      "target": "Self",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_Crystalian_CalamityCrystal_Shield_Trigger_",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ]
             },
             {
               "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42009002
-              },
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
               "configIdArray": [
                 42009002
               ],
-              "doOffStage": false
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42009002
+              }
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_ActionHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 10
+                  "$type": "TryFindBlinkPointByBorn",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "FEHKLGKPJDH": 35.0,
+                    "alongGround": true,
+                    "offset": {
+                      "x": 17.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "hitSceneTest": false,
+                  "limitY": 2.5
                 }
               ],
               "successActions": [
                 {
                   "$type": "TryFindBlinkPointByBorn",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "limitY": 2.5,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByTargetLinearPoint",
-                    "FGENBFBPMPJ": 50,
-                    "BADHEOCLPAH": true,
-                    "linearOffset": 7,
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
+                    "FEHKLGKPJDH": 35.0,
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
                     "alongGround": true,
-                    "value": 35,
-                    "onGroundRaycastUpDist": 2,
-                    "OJCNJLECDHI": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 7.0,
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
                     "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
+                    "useRotation": true
+                  },
+                  "hitSceneTest": false,
+                  "limitY": 2.5,
+                  "target": "Target"
                 }
               ],
-              "failActions": [
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
                 {
-                  "$type": "TryFindBlinkPointByBorn",
-                  "actorIceSubHurtDelta": -1,
-                  "limitY": 2.5,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "z": 17
-                    },
-                    "alongGround": true,
-                    "value": 35,
-                    "onGroundRaycastUpDist": 2,
-                    "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "value": 10.0
                 }
               ]
             },
             {
               "$type": "FixedMonsterRushMove",
-              "actorIceSubHurtDelta": -1,
-              "GKOFKDIFIMA": -1,
-              "canBeHandledOnRecover": true,
+              "PLDMNLOJHDL": 0.5,
               "animatorStateIDs": [
                 "RushAtk_Loop1",
                 "RushAtk_Loop2"
               ],
+              "overrideMoveCollider": "",
+              "timeRange": 0.166,
               "toPos": {
-                "$type": "CAGGGLCIFFN",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
+                "$type": "ConfigBornByTeleportToPoint",
                 "onGround": true,
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "timeRange": 0.16599999368190765,
-              "PGLJIHAEIAD": 0.5,
-              "doOffStage": false
+                "useRotation": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Action",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Action"
             }
           ],
           "onRemoved": [
             {
               "$type": "RemoveVelocityForce",
-              "actorIceSubHurtDelta": -1,
               "forces": [
                 "RushMoveType",
                 "FixedRushMoveType"
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Action",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Action"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_Detect1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "logic": "LesserOrEqual",
-                  "value": 5
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RushAtkNear"
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": true,
-                  "boolID": "RushAtkNear"
+                  "boolID": "RushAtkNear",
+                  "value": true
                 }
               ],
-              "failActions": [
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
                 {
-                  "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "boolID": "RushAtkNear"
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 5.0
                 }
               ]
             },
             {
               "$type": "Randomed",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "intID": "RushAtkComboType",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1
-                }
-              ],
               "chance": 0.5,
               "failActions": [
                 {
                   "$type": "SetAnimatorInt",
                   "intID": "RushAtkComboType",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 2
+                  "value": 2.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "intID": "RushAtkComboType",
+                  "value": 1.0
                 }
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_Detect2": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "SelfAttackTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "logic": "LesserOrEqual",
-                  "value": 5
+                  "$type": "SetAnimatorBool",
+                  "boolID": "RushAtkNear"
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": true,
-                  "boolID": "RushAtkNear"
+                  "boolID": "RushAtkNear",
+                  "value": true
                 }
               ],
-              "failActions": [
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
                 {
-                  "$type": "SetAnimatorBool",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "boolID": "RushAtkNear"
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 5.0
                 }
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_Effect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Crystalian_Ice_RushAtk_Loop",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_EffectHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Effect",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Effect"
             }
           ],
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Effect",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Effect"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Crystalian_RushAtk_SpecialState_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Action",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Action"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Effect",
-              "doOffStage": false
+              "modifierName": "Crystalian_RushAtk_Effect"
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "Crystalian_RushAtk_Action",
               "predicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "Crystalian_RushAtk_ActionHandler"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Action",
-              "doOffStage": false
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "Crystalian_RushAtk_Effect",
               "predicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "Crystalian_RushAtk_EffectHandler"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "Crystalian_RushAtk_Effect",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "Monster_Crystalian_RushAtk",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },

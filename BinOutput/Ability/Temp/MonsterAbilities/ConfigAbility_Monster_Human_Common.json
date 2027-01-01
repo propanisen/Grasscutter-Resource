@@ -1038,190 +1038,185 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            1,
+            2
+          ],
+          "modifierName": "Weapon_Sheath_Alertness2_Handler"
+        }
+      ],
       "abilityName": "Monster_Human_Equip_Force_SheathWeapon_Alertness",
+      "isDynamicAbility": true,
       "modifiers": {
         "Weapon_Sheath_Alertness2_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Weapon_Sheath_Alertness2_Tick",
-              "canBeHandledOnRecover": true
+              "modifierName": "Weapon_Sheath_Alertness2_Tick"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Weapon_Sheath_Alertness2_Tick": {
-          "thinkInterval": 1,
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
               "key": "_WEAPON_SHEATHED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "GV_Entity_In_TheGrey",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "PermanentLoseWeapon",
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Weapon_Sheath_Alertness2_Handler",
-          "alertness": [
-            1,
-            2
-          ]
-        }
-      ]
+      }
     }
   },
   {
     "Default": {
-      "abilityName": "Monster_Human_Equip_VisibleControl",
-      "modifiers": {
-        "WeaponDisappear": {
-          "onAdded": [
-            {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WeaponHide": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onReconnect": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "onChangeAuthority": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ]
-        },
-        "WeaponShow": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "FOJPBCNDLNE": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WeaponDisappear",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
+          "globalValueKey": "_WEAPON_HIDE",
           "globalValueTarget": "Owner",
           "modifierNameSteps": [
             "WeaponShow",
             "WeaponHide"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_WEAPON_HIDE",
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_Human_Equip_VisibleControl",
+      "modifiers": {
+        "WeaponDisappear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            }
+          ]
+        },
+        "WeaponHide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "canBeHandledOnRecover": true
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "TriggerSetVisible"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "TriggerSetVisible"
+            }
+          ]
+        },
+        "WeaponShow": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "visible": true
+            }
+          ]
+        }
+      },
+      "onDetach": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WeaponDisappear"
         }
       ]
     }
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "_WEAPON_HIDE",
+          "globalValueTarget": "Owner",
+          "modifierNameSteps": [
+            "WeaponShow",
+            "WeaponHide"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "DoActionOnEquipOwnerAndEquipsReadyMixin",
+          "actionQueue": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "MonsterAffix_MonsterTag_ForOneShot_WeaponConfig",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Monster_OneShot_Tag_",
+                  "target": "Owner",
+                  "value": 1.0
+                }
+              ],
+              "target": "Caster"
+            }
+          ]
+        }
+      ],
       "abilityName": "Monster_Human_Equip_VisibleControl_Oprichnik",
       "modifiers": {
         "MonsterAffix_MonsterTag_ForOneShot_WeaponConfig": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "GGHPEPCGIFN",
-              "actorIceSubHurtDelta": -1,
-              "FAKHGGJIKCD": {
+              "$type": "EntityOverrideLodMixin",
+              "PGPFNDGNJNN": {
                 "Android_High": "MonsterEquip_Special_200_01",
                 "Android_Low": "MonsterEquip_Special_200_01",
                 "Android_Middle": "MonsterEquip_Special_200_01",
@@ -1250,17 +1245,15 @@
               }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "WeaponDisappear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 50004139,
                 50004140,
@@ -1277,125 +1270,54 @@
                 50004162,
                 50004163,
                 50004164,
-                50004165
+                50004165,
+                50004197
               ],
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             },
             {
               "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
+              "hide": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "WeaponHide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
               "canBeHandledOnRecover": true
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "TriggerSetVisible"
             }
           ],
           "onReconnect": [
             {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "onChangeAuthority": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerSetVisible"
             }
           ]
         },
         "WeaponShow": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "FOJPBCNDLNE": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WeaponDisappear",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "globalValueTarget": "Owner",
-          "modifierNameSteps": [
-            "WeaponShow",
-            "WeaponHide"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_WEAPON_HIDE",
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "DoActionOnEquipOwnerAndEquipsReadyMixin",
-          "actorIceSubHurtDelta": -1,
-          "actionQueue": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "MonsterAffix_MonsterTag_ForOneShot_WeaponConfig",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Monster_OneShot_Tag_",
-                  "target": "Owner",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
+              "visible": true
             }
           ]
+        }
+      },
+      "onDetach": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WeaponDisappear"
         }
       ]
     }
@@ -2597,6 +2519,60 @@
           "modifierName": "WeaponInHandFix"
         }
       ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            1,
+            2
+          ],
+          "modifierName": "Weapon_Sheath_Alertness2_Handler_V73"
+        }
+      ],
+      "abilityName": "Monster_Human_Equip_Force_SheathWeapon_AlertnessV73",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Weapon_Sheath_Alertness2_Handler_V73": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Weapon_Sheath_Alertness2_Tick_V73"
+            }
+          ]
+        },
+        "Weapon_Sheath_Alertness2_Tick_V73": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "PermanentLoseWeapon",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      }
     }
   }
 ]

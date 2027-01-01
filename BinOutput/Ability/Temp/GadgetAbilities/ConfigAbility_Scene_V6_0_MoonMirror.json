@@ -7906,174 +7906,137 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "CopyGlobalValue",
-          "dstTarget": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "srcTarget": "Caster",
-          "srcKey": "SGV_NK_SingleMagSet_Pole_1",
-          "dstKey": "GV_NK_SingleMag_Pole_1",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "MoonMirrorTree_Hide"
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_Is_MoonMirrorTree",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onKill": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "MoonMirrorTree_Hide",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "MoonMirrorTree_Show"
         }
       ],
       "abilityName": "SceneObj_Property_Ani_Prop_WorshipersMoonMirror_05",
       "modifiers": {
         "MoonMirrorTree_Hide": {
-          "onAdded": [
-            {
-              "$type": "EnableColliderByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "RootNode"
-              ]
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
+              "GBNJGIDPFPK": 3,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "MoonMirrorTree_Show": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableColliderByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
               "canBeHandledOnRecover": true,
               "transformNames": [
                 "RootNode"
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "MoonMirrorTree_Show": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5,
-                2.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "GV_NK_SingleMag_Pole_1",
               "modifierNameSteps": [
                 "MoonMirrorTree_Show_White",
                 "MoonMirrorTree_Show_Red",
                 "MoonMirrorTree_Show_Blue"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_NK_SingleMag_Pole_1"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5,
+                2.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableColliderByName",
+              "canBeHandledOnRecover": true,
+              "setEnable": true,
+              "transformNames": [
+                "RootNode"
+              ]
+            }
+          ]
         },
         "MoonMirrorTree_Show_Blue": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "MoonMirrorTree_Show_Red": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
+              "GBNJGIDPFPK": 2,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "MoonMirrorTree_Show_White": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1
+              "IDOEIIEGEIP": ""
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
       "onAbilityStart": [
         {
           "$type": "ChangeGadgetState",
-          "value": 201,
-          "BOEADPKMKGC": "WhiteList",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "PLNNNJAHCBP": [
+          "HNKGPPNPIBK": "WhiteList",
+          "fromStates": [
             0
-          ]
+          ],
+          "state": 201
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "MoonMirrorTree_Hide"
+          "$type": "CopyGlobalValue",
+          "dstKey": "GV_NK_SingleMag_Pole_1",
+          "srcKey": "SGV_NK_SingleMagSet_Pole_1"
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "MoonMirrorTree_Show",
-          "gadgetState": 201
+          "$type": "SetGlobalValueV2",
+          "key": "_Is_MoonMirrorTree",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "MoonMirrorTree_Hide"
         }
       ]
     }
@@ -8084,21 +8047,12 @@
       "onAbilityStart": [
         {
           "$type": "ChangeGadgetState",
-          "BOEADPKMKGC": "WhiteList",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "PLNNNJAHCBP": [
+          "HNKGPPNPIBK": "WhiteList",
+          "fromStates": [
             201
           ]
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {

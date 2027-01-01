@@ -4802,1250 +4802,54 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_ABILITY_Lohen_ElementalArt_MaxAnswerLevel"
       ],
-      "abilitySpecials": {
-        "Constellation_2_CD": 0,
-        "Constellation_4_ReviveEnergy": 0,
-        "Constellation_6_BonusCriticalHurt": 0,
-        "Constellation_6_CD": 0,
-        "Constellation_6_TempBonusCriticalHurt": 0,
-        "ElementalArt_ExtraE_MaxCount": 3,
-        "ElementalArt_MaxAnswerLevelRatio": 1,
-        "Hexenzirkel_DamageUpRatio": 0,
-        "Hexenzirkel_Duration": 0,
-        "Hexenzirkel_RaidAnswerThreshold": 0
-      },
-      "abilityName": "Avatar_Lohen_ElementalBurst",
-      "modifiers": {
-        "HideWeapon": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "TriggerHideWeapon",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "enable": true,
-                  "PIHLOKJAPKO": [
-                    "equip01",
-                    "equip02",
-                    "equip03",
-                    "sheathPoint"
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "TriggerHideWeapon",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "visible": true,
-                  "enable": true,
-                  "PIHLOKJAPKO": [
-                    "equip01",
-                    "equip02",
-                    "equip03",
-                    "sheathPoint"
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_Constellation_6_CD": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_Constellation_6_CD",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "duration": "Constellation_6_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_Constellation_6_CD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_Constellation_6_Handler": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
-                },
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_6",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "failActions": [
-                {
-                  "$type": "SetOverrideMapValue",
-                  "overrideMapKey": "Constellation_6_TempBonusCriticalHurt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Constellation_6_BonusCriticalHurt",
-                  "overrideMapKey": "Constellation_6_TempBonusCriticalHurt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_Constellation_6_TempBonusCriticalHurt",
-              "value": "Constellation_6_TempBonusCriticalHurt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_3rdCameraFX": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_3rdCamera",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Knife_Skillobj",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraControl_Enter": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_SneakLE_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "failActions": [
-                {
-                  "$type": "AvatarSkillStart",
-                  "cdRatio": 1,
-                  "costStaminaRatio": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "skillID": 11295,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "AvatarSkillStart",
-                  "cdRatio": 1,
-                  "costStaminaRatio": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "skillID": 20666,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "GV_SneakLE_Energy",
-                  "target": "Team",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Lohen_ElementalBurst_CameraFX",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_Pre",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Lohen_ElementalBurst_3rdCameraFX",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 360,
-                    "height": 2,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 0.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2,
-                      "useRotation": true
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Lohen_ElementalBurst_3rdCameraFX",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "AvatarExitCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AvatarEnterCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraMoveCfgPath": "Camera_Lohen_ElementalBurst",
-                  "enable": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Lohen_ElementalBurst_CameraFX",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Lohen_ElementalBurst_CameraFX_Pre",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraControl_Exit": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Lohen_ElementalBurst_CameraFX",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Lohen_ElementalBurst_3rdCameraFX",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "muteRemoteAction": true,
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_BackGround",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_Avatar_Pre": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_FootPattern",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Knife_Skillobj",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_Team",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_Eye": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_EyeL",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Vibe",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_PostEffect": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "TriggerPostProcessEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "postEffectAssetName": "PostEffect_Avatar_Lohen_ElementalBurst_ScreenEffect",
-              "PKDEDKLIHKD": true
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Lohen_ElementalBurst_Weather",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Lohen_ElementalBurst_Weather",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_PostEffect_AS": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "TriggerPostProcessEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "duHPRation": 0.5,
-              "postEffectAssetName": "PostEffect_Avatar_Lohen_ElementalBurst_ScreenEffect_01",
-              "PKDEDKLIHKD": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_Pre": {
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "Lohen_ElementalBurst",
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "Lohen_ElementalBurst_AS",
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_Avatar_Pre",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "Lohen_ElementalBurst",
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_PostEffect",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "Lohen_ElementalBurst_AS",
-                  "normalizeEnd": 0.33000001311302185
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_PostEffect_AS",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "Lohen_ElementalBurst",
-                  "normalizeStart": 0.9800000190734863,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "Lohen_ElementalBurst_AS",
-                  "normalizeEnd": 0.029999999329447746
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Lohen_ElementalBurst_IgnoreMotionBlur",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "Lohen_ElementalBurst",
-                  "normalizeStart": 0.49300000071525574,
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Lohen_ElementalBurst_CameraFX_Eye",
-              "value": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_CameraFX_Team": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
-                {
-                  "$type": "DungeonFogEffects",
-                  "enable": true,
-                  "muteRemoteAction": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraFogEffectName": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Camera",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "DungeonFogEffects",
-                  "muteRemoteAction": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "enable": true,
-                  "cameraFogEffectName": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Camera",
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_EmotionControl": {
-          "onAdded": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_Gadget": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
-              "value": [
-                100,
-                "ElementalArt_MaxAnswerLevelRatio",
-                "MUL"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_4",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "srcKey": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
-              "dstKey": "_ABILITY_Lohen_ElementalArt_AnswerLevel_Temp",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Hexenzirkel",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_HexenzirkelLevel",
-                  "target": "Team",
-                  "value": 2,
-                  "compareType": "MoreThanAndEqual"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel_Temp",
-                  "target": "Target",
-                  "value": [
-                    "_ABILITY_Lohen_ElementalArt_MaxAnswerLevel",
-                    "Hexenzirkel_RaidAnswerThreshold",
-                    "MUL"
-                  ],
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Lohen_Hexenzirkel_Buff",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Lohen_Hexenzirkel_Buff",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_6",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Lohen_Constellation_6_CD",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "failActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_4",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_Constellation_4_Handler"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "ReviveElemEnergy",
-                  "target": "Caster",
-                  "value": "Constellation_4_ReviveEnergy",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Lohen_Constellation_4_Handler",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "HigherScore",
-                "topLimit": 1,
-                "shapeName": "CircleLockEnemyR8H6HC",
-                "campTargetType": "Enemy",
-                "entityTypePriority": [
-                  "Monster"
-                ],
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "toPos": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "GLPJJCIDOFA": -1,
-              "predicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
-                  "entityTypes": [
-                    "Monster"
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "campTargetType": "Enemy",
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "offset": {
-                  "z": 5
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true
-              },
-              "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 41129011,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_Handler": {
-          "onAdded": [
-            {
-              "$type": "AddElementDurability",
-              "useLimitRange": true,
-              "value": 1.649999976158142,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler",
-              "predicates": [
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 20
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "triggerID": "DressForceOff",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_6",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Lohen_Constellation_6_CD",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Lohen_ExtraE_Count",
-                  "target": "Caster",
-                  "value": [
-                    "ElementalArt_ExtraE_MaxCount",
-                    1,
-                    "SUB"
-                  ],
-                  "compareType": "LessAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Lohen_ElementalArt_ShowLevel",
-                  "value": 100,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Lohen_Constellation_6_Mark",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "Lohen_Constellation_6_CD",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Lohen_Constellation_2",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Lohen_Constellation_2_CD",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_HeadControl": {
-          "onAdded": [
-            {
-              "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_IgnoreMotionBlur": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DisableMotionBlurMixin",
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Lohen_ElementalBurst_State": {
-          "onAdded": [
-            {
-              "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Lohen_ElementalBurst_State_SneakLE",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_SneakLE_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "state": "Invincible"
-        },
-        "Lohen_ElementalBurst_State_SneakLE": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "state": "DenyLockOn"
-        },
-        "Lohen_ElementalBurst_Weather": {
-          "stacking": "Unique",
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.20000000298023224,
-              "type": "Skill",
-              "weatherPattern": "Weather_Lohen_ElementalBurst"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Lohen_Constellation_2_CD": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_Constellation_2_Count",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "duration": "Constellation_2_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Lohen_Constellation_2_Count",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Lohen_Hexenzirkel_Buff": {
-          "stacking": "RefreshUniqueDurability",
-          "duration": "Hexenzirkel_Duration",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "damagePercentageRatio": "Hexenzirkel_DamageUpRatio",
-              "attackTags": [
-                "NormalAttack_01",
-                "NormalAttack_02",
-                "NormalAttack_03",
-                "NormalAttack_04",
-                "NormalAttack_05",
-                "ExtraAttack"
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Lohen_ElementalBurst_CameraControl_Enter",
           "stateIDs": [
             "Lohen_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Lohen_ElementalBurst_CameraControl_Enter",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Lohen_ElementalBurst",
-            "Lohen_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Lohen_ElementalBurst_CameraControl_Exit",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
           "stateIDs": [
             "Lohen_ElementalBurst",
             "Lohen_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
           "modifierName": "Lohen_ElementalBurst_HeadControl",
-          "value": -1
+          "stateIDs": [
+            "Lohen_ElementalBurst",
+            "Lohen_ElementalBurst_AS"
+          ]
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Lohen_ElementalBurst_State",
           "normalizedStateIDList": [
             {
-              "stateID": "Lohen_ElementalBurst",
-              "normalizeEnd": 1
+              "stateID": "Lohen_ElementalBurst"
             },
             {
-              "stateID": "Lohen_ElementalBurst_AS",
-              "normalizeEnd": 0.20000000298023224
+              "normalizeEnd": 0.2,
+              "stateID": "Lohen_ElementalBurst_AS"
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Lohen_ElementalBurst_State",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Lohen_ElementalBurst_EmotionControl",
           "stateIDs": [
             "Attack01",
             "Attack02",
@@ -6063,50 +4867,42 @@
             "Lohen_ElementalArt_Raid_NoTarget_AS",
             "Lohen_ElementalBurst",
             "Lohen_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Lohen_ElementalBurst_EmotionControl",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Lohen_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Lohen_ElementalBurst_Handler",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Lohen_ElementalBurst"
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Lohen_ElementalBurst_Gadget",
           "normalizedStateIDList": [
             {
-              "stateID": "Lohen_ElementalBurst",
-              "normalizeStart": 0.8774999976158142,
-              "normalizeEnd": 1
+              "normalizeStart": 0.8775,
+              "stateID": "Lohen_ElementalBurst"
             },
             {
-              "stateID": "Lohen_ElementalBurst_AS",
-              "normalizeEnd": 1
+              "stateID": "Lohen_ElementalBurst_AS"
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Lohen_ElementalBurst_Gadget",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Lohen_Constellation_6_Handler",
           "normalizedStateIDList": [
             {
-              "stateID": "Lohen_ElementalBurst",
-              "normalizeEnd": 1
+              "stateID": "Lohen_ElementalBurst"
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Lohen_Constellation_6_Handler",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HideWeapon",
           "stateIDs": [
             "Lohen_ElementalArt",
             "Lohen_ElementalArt_AS",
@@ -6116,12 +4912,921 @@
             "Lohen_ElementalArt_Raid_NoTarget_AS",
             "Lohen_ElementalBurst",
             "Lohen_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "HideWeapon",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "Avatar_Lohen_ElementalBurst",
+      "abilitySpecials": {
+        "Constellation_2_CD": 0.0,
+        "Constellation_4_ReviveEnergy": 0.0,
+        "Constellation_6_BonusCriticalHurt": 0.0,
+        "Constellation_6_CD": 0.0,
+        "Constellation_6_TempBonusCriticalHurt": 0.0,
+        "ElementalArt_ExtraE_MaxCount": 3.0,
+        "ElementalArt_MaxAnswerLevelRatio": 1.0,
+        "Hexenzirkel_DamageUpRatio": 0.0,
+        "Hexenzirkel_Duration": 0.0,
+        "Hexenzirkel_RaidAnswerThreshold": 0.0
+      },
+      "modifiers": {
+        "HideWeapon": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "TriggerHideWeapon",
+                  "canBeHandledOnRecover": true,
+                  "partNames": [
+                    "equip01",
+                    "equip02",
+                    "equip03",
+                    "sheathPoint"
+                  ]
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "TriggerHideWeapon",
+                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
+                  "partNames": [
+                    "equip01",
+                    "equip02",
+                    "equip03",
+                    "sheathPoint"
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "Lohen_Constellation_6_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Constellation_6_CD",
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_Constellation_6_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_Constellation_6_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Lohen_Constellation_6_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "doOffStage": true,
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Constellation_6_TempBonusCriticalHurt",
+                  "value": 0.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "doOffStage": true,
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Constellation_6_TempBonusCriticalHurt",
+                  "value": "Constellation_6_BonusCriticalHurt"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                },
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_6"
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_Constellation_6_TempBonusCriticalHurt",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "Constellation_6_TempBonusCriticalHurt"
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Lohen_ElementalBurst_3rdCameraFX": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_3rdCamera",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Knife_Skillobj",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraControl_Enter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "AvatarSkillStart",
+                  "NKOFINBNOOK": 1.0,
+                  "cdRatio": 1.0,
+                  "costStaminaRatio": 1.0,
+                  "doOffStage": true,
+                  "skillID": 11295
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AvatarSkillStart",
+                  "NKOFINBNOOK": 1.0,
+                  "cdRatio": 1.0,
+                  "costStaminaRatio": 1.0,
+                  "doOffStage": true,
+                  "skillID": 20666
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "GV_SneakLE_Energy",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_SneakLE_Mark",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Lohen_ElementalBurst_CameraFX"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_Pre"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Lohen_ElementalBurst_3rdCameraFX"
+            },
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Lohen_ElementalBurst_3rdCameraFX"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "AvatarExitCameraShot"
+                },
+                {
+                  "$type": "AvatarEnterCameraShot",
+                  "cameraMoveCfgPath": "Camera_Lohen_ElementalBurst"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Lohen_ElementalBurst_CameraFX"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Lohen_ElementalBurst_CameraFX_Pre"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.5,
+                        "z": 0.0
+                      },
+                      "useRotation": true
+                    },
+                    "height": 2.0,
+                    "radius": 1.0,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraControl_Exit": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Lohen_ElementalBurst_CameraFX"
+            },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Lohen_ElementalBurst_3rdCameraFX"
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_BackGround",
+              "effectTempleteID": -1.0,
+              "muteRemoteAction": true,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraFX_Avatar_Pre": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_FootPattern",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Knife_Skillobj",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_Team",
+              "target": "Team"
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraFX_Eye": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_EyeL",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Vibe",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraFX_PostEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "TriggerPostProcessEffectMixin",
+              "duration": 0.0,
+              "forceFadeOut": true,
+              "postEffectAssetName": "PostEffect_Avatar_Lohen_ElementalBurst_ScreenEffect"
+            }
+          ],
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Lohen_ElementalBurst_Weather"
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Lohen_ElementalBurst_Weather"
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_CameraFX_PostEffect_AS": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "TriggerPostProcessEffectMixin",
+              "duration": 0.5,
+              "forceFadeOut": true,
+              "postEffectAssetName": "PostEffect_Avatar_Lohen_ElementalBurst_ScreenEffect_01"
+            }
+          ],
+          "modifierName": ""
+        },
+        "Lohen_ElementalBurst_CameraFX_Pre": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_Avatar_Pre",
+              "normalizedStateIDList": [
+                {
+                  "stateID": "Lohen_ElementalBurst"
+                },
+                {
+                  "stateID": "Lohen_ElementalBurst_AS"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_PostEffect",
+              "normalizedStateIDList": [
+                {
+                  "stateID": "Lohen_ElementalBurst"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_PostEffect_AS",
+              "normalizedStateIDList": [
+                {
+                  "normalizeEnd": 0.33,
+                  "stateID": "Lohen_ElementalBurst_AS"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Lohen_ElementalBurst_IgnoreMotionBlur",
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.98,
+                  "stateID": "Lohen_ElementalBurst"
+                },
+                {
+                  "normalizeEnd": 0.03,
+                  "stateID": "Lohen_ElementalBurst_AS"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Lohen_ElementalBurst_CameraFX_Eye",
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.493,
+                  "stateID": "Lohen_ElementalBurst"
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "Lohen_ElementalBurst_CameraFX_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "DungeonFogEffects",
+                  "cameraFogEffectName": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Camera",
+                  "enable": true,
+                  "muteRemoteAction": true,
+                  "playerFogEffectName": ""
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "DungeonFogEffects",
+                  "cameraFogEffectName": "Eff_Avatar_Boy_Pole_Lohen_ElementalBurst_Camera",
+                  "canBeHandledOnRecover": true,
+                  "muteRemoteAction": true,
+                  "playerFogEffectName": ""
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "Lohen_ElementalBurst_EmotionControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ControlEmotion",
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ControlEmotion",
+              "doOffStage": true
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_Gadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_4"
+                },
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                }
+              ],
+              "value": [
+                100.0,
+                "ElementalArt_MaxAnswerLevelRatio",
+                "MUL"
+              ]
+            },
+            {
+              "$type": "CopyGlobalValue",
+              "doOffStage": true,
+              "dstKey": "_ABILITY_Lohen_ElementalArt_AnswerLevel_Temp",
+              "dstTarget": "Self",
+              "srcKey": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
+              "srcTarget": "Self"
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Lohen_Hexenzirkel_Buff"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Lohen_Hexenzirkel_Buff"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Hexenzirkel"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SGV_HexenzirkelLevel",
+                  "target": "Team",
+                  "value": 2.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel_Temp",
+                  "value": [
+                    "_ABILITY_Lohen_ElementalArt_MaxAnswerLevel",
+                    "Hexenzirkel_RaidAnswerThreshold",
+                    "MUL"
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "failActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "doOffStage": true,
+                  "key": "_ABILITY_Lohen_ElementalArt_AnswerLevel",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_6"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Lohen_Constellation_6_CD",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ReviveElemEnergy",
+                  "doOffStage": true,
+                  "target": "Caster",
+                  "value": "Constellation_4_ReviveEnergy"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Lohen_Constellation_4_Handler"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_4"
+                },
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_Constellation_4_Handler"
+                }
+              ]
+            },
+            {
+              "$type": "TurnDirectionToPos",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleLockEnemyR8H6HC",
+                "sizeRatio": 1.0,
+                "sortType": "HigherScore",
+                "topLimit": 1
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ],
+              "toPos": {
+                "$type": "ConfigBornByTarget"
+              }
+            },
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 5.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "useRotation": true
+              },
+              "campID": 1001,
+              "campTargetType": "Enemy",
+              "doOffStage": true,
+              "gadgetID": 41129011
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddElementDurability",
+              "doOffStage": true,
+              "maxValue": 20.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler",
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                }
+              ],
+              "useLimitRange": true,
+              "value": 1.65
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "doOffStage": true,
+              "triggerID": "DressForceOff"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                }
+              ],
+              "triggerID": "DressOn"
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "doOffStage": true,
+                  "key": "_ABILITY_Lohen_ElementalArt_ShowLevel",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 100.0
+                },
+                {
+                  "$type": "SetGlobalValue",
+                  "doOffStage": true,
+                  "key": "_ABILITY_Lohen_Constellation_6_Mark",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Lohen_Constellation_6_CD"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_6"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Lohen_Constellation_6_CD",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Lohen_ElementalArt_GrandHandler"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_ABILITY_Lohen_ExtraE_Count",
+                  "target": "Caster",
+                  "value": [
+                    "ElementalArt_ExtraE_MaxCount",
+                    1.0,
+                    "SUB"
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Lohen_Constellation_2_CD"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Lohen_Constellation_2"
+                }
+              ]
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_HeadControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableHeadControl",
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "EnableHeadControl",
+              "doOffStage": true,
+              "enable": true
+            }
+          ]
+        },
+        "Lohen_ElementalBurst_IgnoreMotionBlur": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DisableMotionBlurMixin"
+            }
+          ],
+          "modifierName": ""
+        },
+        "Lohen_ElementalBurst_State": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 11002
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "Lohen_ElementalBurst_State_SneakLE",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_SneakLE_Mark",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "state": "Invincible"
+        },
+        "Lohen_ElementalBurst_State_SneakLE": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "stacking": "Unique",
+          "state": "DenyLockOn"
+        },
+        "Lohen_ElementalBurst_Weather": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "TriggerWeatherMixin",
+              "transDuration": 0.2,
+              "type": "Skill",
+              "weatherPattern": "Weather_Lohen_ElementalBurst"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Lohen_Constellation_2_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Constellation_2_CD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_Constellation_2_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Lohen_Constellation_2_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Lohen_Hexenzirkel_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Hexenzirkel_Duration",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "NormalAttack_01",
+                "NormalAttack_02",
+                "NormalAttack_03",
+                "NormalAttack_04",
+                "NormalAttack_05",
+                "ExtraAttack"
+              ],
+              "damagePercentageRatio": "Hexenzirkel_DamageUpRatio"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "RefreshUniqueDurability"
+        }
+      }
     }
   },
   {

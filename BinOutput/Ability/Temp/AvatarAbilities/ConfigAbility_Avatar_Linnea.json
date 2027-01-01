@@ -4159,91 +4159,86 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 11306,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Linnea_ElementalArt_SwitchSkill",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.5,
+              "stateID": "Linnea_ElementalArt"
+            },
+            {
+              "stateID": "Linnea_ElementalArt_Cola_01"
+            },
+            {
+              "stateID": "Linnea_ElementalArt_Cola_02"
+            },
+            {
+              "stateID": "Linnea_ElementalArt_Cola_03"
+            },
+            {
+              "stateID": "Linnea_ElementalArt_Cola_Burst"
+            }
+          ],
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ABILITY_Linnea_ShouldSwitchSkill",
+              "value": 1.0
+            }
+          ]
         },
         {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Linnea_GenerateElemBall_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Linnea_ShouldSwitchSkill",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Linnea_ElementalArt_KillPartner",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.1,
+              "stateID": "Linnea_ElementalArt"
+            }
+          ]
         }
       ],
       "abilityName": "Avatar_Linnea_ElementalArt",
       "modifiers": {
         "Linnea_ElementalArt_KillPartner": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillGadget",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 41130020
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "campTargetType": "Enemy",
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "value": true,
+              "campTargetType": "Enemy",
+              "doOffStage": true,
               "gadgetID": 41130020,
-              "canBeHandledOnRecover": true,
               "lifeByOwnerV2": true
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Linnea_ElementalArt_SwitchSkill": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "AvatarSpecial",
               "skillID": 11306,
-              "skillIndex": 1,
-              "priority": "AvatarSpecial"
+              "skillIndex": 1
             },
             {
-              "$type": "KIIILLLBLPL",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SwitchSkillIconMixin",
               "skillID": 11301,
               "skillIcon": "Skill_S_Linnea_02"
             },
@@ -4251,158 +4246,99 @@
               "$type": "CanChangeAvatarAfterSkillMixin",
               "skillIDs": [
                 11306
-              ],
-              "actorIceSubHurtDelta": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Linnea_GenerateElemBall_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Linnea_GenerateElemBall"
+                }
+              ],
+              "target": "Other",
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Linnea_ElementalArt"
                   ]
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
-                  "$type": "PPKMHGEGLHG",
-                  "target": "Target",
+                  "$type": "ByAttackType",
                   "attackType": "Range"
                 }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Linnea_GenerateElemBall",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ]
         },
         "UNIQUE_Linnea_GenerateElemBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 9.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "configID": 2023,
+              "baseEnergy": 9.0,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 0.30000001192092896,
-                  "minRandomRange": 0.10000000149011612
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                  "maxRandomRange": 0.3,
+                  "minRandomRange": 0.1
                 },
                 "directionKey": "_ABILITY_Linnea_GenerateElemBall_Dir",
-                "onGroundRaycastUpDist": 2,
                 "positionKey": "_ABILITY_Linnea_GenerateElemBall_Pos"
               },
-              "baseEnergy": 9,
-              "ratio": 1,
-              "canBeHandledOnRecover": true
+              "configID": 2023,
+              "doOffStage": true,
+              "ratio": 1.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 9,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Linnea_ElementalArt",
-              "normalizeEnd": 0.5
-            },
-            {
-              "stateID": "Linnea_ElementalArt_Cola_01",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Linnea_ElementalArt_Cola_02",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Linnea_ElementalArt_Cola_03",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Linnea_ElementalArt_Cola_Burst",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Linnea_ElementalArt_SwitchSkill",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_ABILITY_Linnea_ShouldSwitchSkill",
-              "target": "Target",
-              "value": 1
-            }
-          ],
-          "value": -1
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "skillID": 11306
         },
         {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Linnea_ElementalArt",
-              "normalizeEnd": 0.10000000149011612
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Linnea_ElementalArt_KillPartner",
-          "value": -1
+          "$type": "ApplyModifier",
+          "modifierName": "Linnea_GenerateElemBall_Handler"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Linnea_ShouldSwitchSkill",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ]
     }
@@ -12598,1351 +12534,1005 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Linnea_Partner_AttackSkill_02_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Linnea_Partner_AttackSkill_02_TotemChecker",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_Linnea_Partner_MiningSkill",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_Linnea_Partner_CanMine",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
+          "$type": "DoActionBySkillEventMixin",
+          "MKEIAFCFLMM": "Linnea_Mining",
+          "onEvent": [
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Linnea_Partner_CanMine",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetTargetToTargetKey",
+                  "target": "Other",
+                  "targetKey": "_ABILITY_Linnea_MiningTarget"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Linnea_Mining_Handler"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Linnea_IsMiningMark",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetType",
+                  "LONLBMANHNO": "",
+                  "target": "TargetOriginOwner",
+                  "targetType": "OriginOwner"
+                }
+              ]
+            }
+          ]
         }
       ],
-      "abilitySpecials": {
-        "AttackSkill_02_Damage": 0,
-        "Linnea_Avatar_DEFENSE": 0
-      },
       "abilityName": "Linnea_Partner_AttackSkill_02",
+      "abilitySpecials": {
+        "AttackSkill_02_Damage": 0.0,
+        "Linnea_Avatar_DEFENSE": 0.0
+      },
       "modifiers": {
         "Linnea_Mining_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_MiningSkill",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_MiningSkill",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_MiningSkill",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_MiningSkill",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_BS_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Partner_Attack02_BS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Blink": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "abilitySpecials": {
-                "BlinkMaxDis": 5,
-                "BlinkMinDis": 3
-              },
-              "CFPNOMHBGIA": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
+              "KLPNDIHCGKA": true,
               "abilityName": "Linnea_Partner_DoBlink",
-              "target": "Other",
+              "abilitySpecials": {
+                "BlinkMaxDis": 5.0,
+                "BlinkMinDis": 3.0
+              },
+              "doOffStage": true,
               "predicates": [
                 {
-                  "$type": "NBIAMAMFECO",
-                  "target": "SelfAttackTarget",
-                  "value": 8,
-                  "EMCJHNDPIGA": {
+                  "$type": "IOOMMCDALBB",
+                  "LCBNIKAAHDP": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "logic": "GreaterOrEqual"
+                  "logic": "GreaterOrEqual",
+                  "target": "SelfAttackTarget",
+                  "value": 8.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Damage": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_GenerateElemBall_Pos",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_GenerateElemBall_Pos",
+              "target": "OriginOwner"
             },
             {
               "$type": "SetGlobalDir",
-              "key": "_ABILITY_Linnea_GenerateElemBall_Dir",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_GenerateElemBall_Dir",
+              "target": "OriginOwner"
             },
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "Linnea_Partner_Resonance",
               "doOffStage": true,
-              "LABOIMCPHOD": "Linnea_Partner_Resonance",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "SGV_MoonPhaseLevel",
                   "target": "Team",
-                  "value": 2,
-                  "compareType": "MoreThanAndEqual"
+                  "value": 2.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "_ABILITY_Avatar_Linnea_UnlockC2",
                   "target": "OriginOwner",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual"
+                  "value": 1.0
                 }
               ],
-              "radius": 5,
-              "canBeHandledOnRecover": true
+              "radius": 5.0
             },
             {
               "$type": "GetFightProperty",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "fightProp": "FIGHT_PROP_CUR_DEFENSE",
-              "target": "OriginOwner",
-              "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE",
-              "canBeHandledOnRecover": true
+              "fightPropSourceTarget": "OriginOwner",
+              "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "Linnea_Avatar_DEFENSE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "Linnea_Avatar_DEFENSE"
             },
             {
               "$type": "TriggerNewElementReactionAttackEvent",
-              "targetType": "Enemy",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "MoonCrystallizeWaterDamage",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV3",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "Eff_Avatar_Girl_Bow_Linnea_Partner_Hit",
-                    "DAJGDFLDDCD": {
-                      "PPFKOHGHHNN": {
-                        "text": "Play_Sfx_SkillObj_Linnea_Partner_AttackSkill_02_Hit"
-                      }
-                    }
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "KECBKEBBCNH": [
+                  "JELLLGLCFJF": [
                     "Linnea_ElementalArt"
                   ],
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "DDLMMGGFOAO": true,
-                      "EFNJCCKELFB": true,
-                      "FBGLLKPBKON": true,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.07000000029802322
-                    },
-                    "shakeTime": 0.20000000298023224,
-                    "shakeRange": 0.20000000298023224,
-                    "shakeDir": {
-                      "y": 1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Rock",
-                    "EHFJLNDOGIE": {
-                      "BINKDJPGHNK": true,
-                      "elementBladeData": true,
-                      "ODOCDKOAICG": [
+                    "DIEKDGNBHLH": 0.0,
+                    "MIELAPGOMPE": {
+                      "GJENDGBKKON": true,
+                      "JMHEIPMAIEF": [
                         "AttackSkill_02_Damage",
                         "Linnea_Avatar_DEFENSE",
                         "MUL"
-                      ]
+                      ],
+                      "MKCIABCNNGP": true
                     },
-                    "enBreak": 70,
-                    "elementRank": 1,
                     "attackType": "Range",
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "elementType": "Rock",
+                    "enBreak": 70.0,
                     "strikeType": "Blunt"
+                  },
+                  "attackTag": "MoonCrystallizeWaterDamage",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "extension": {
+                      "GKCCPMPOHIP": true,
+                      "IEELCFILAJH": true,
+                      "JIELHNIBCJC": true,
+                      "baseCycle": 0.07,
+                      "cycleDamping": 0.0
+                    },
+                    "shakeDir": {
+                      "y": 1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.2,
+                    "shakeTime": 0.2,
+                    "shakeType": "CustomVector"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "KGPIONMDBFO": {
+                      "eventName": {
+                        "text": "Play_Sfx_SkillObj_Linnea_Partner_AttackSkill_02_Hit"
+                      }
+                    },
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "Eff_Avatar_Girl_Bow_Linnea_Partner_Hit"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 4,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": -1,
-                      "z": 3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 2.5,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
+                    "FEHKLGKPJDH": 2.5,
                     "alongGround": true,
-                    "onGround": true
+                    "offset": {
+                      "x": 3.0,
+                      "y": -1.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 6,
-                  "massiveAttackRatio": 1
+                  "height": 4.0,
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner",
+              "targetType": "Enemy"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Damage_Mine": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_GenerateElemBall_Pos",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_GenerateElemBall_Pos",
+              "target": "OriginOwner"
             },
             {
               "$type": "SetGlobalDir",
-              "key": "_ABILITY_Linnea_GenerateElemBall_Dir",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_GenerateElemBall_Dir",
+              "target": "OriginOwner"
             },
             {
               "$type": "GetFightProperty",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "fightProp": "FIGHT_PROP_CUR_DEFENSE",
-              "target": "OriginOwner",
-              "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE",
-              "canBeHandledOnRecover": true
+              "fightPropSourceTarget": "OriginOwner",
+              "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "Linnea_Avatar_DEFENSE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Linnea_Avatar_DEFENSE",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "Linnea_Avatar_DEFENSE"
             },
             {
               "$type": "TriggerNewElementReactionAttackEvent",
-              "targetType": "Enemy",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "MoonCrystallizeWaterDamage",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV3",
-                    "hitHaltTimeScale": 0.05000000074505806,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "Eff_Avatar_Girl_Bow_Linnea_Partner_Hit",
-                    "DAJGDFLDDCD": {
-                      "PPFKOHGHHNN": {
-                        "text": "Play_Sfx_SkillObj_Linnea_Partner_AttackSkill_02_Hit"
-                      }
-                    }
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "canBeModifiedBy": "OriginOwner",
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "DDLMMGGFOAO": true,
-                      "EFNJCCKELFB": true,
-                      "FBGLLKPBKON": true,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.07000000029802322
-                    },
-                    "shakeTime": 0.20000000298023224,
-                    "shakeRange": 0.20000000298023224,
-                    "shakeDir": {
-                      "y": 1
-                    }
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Rock",
-                    "EHFJLNDOGIE": {
-                      "BINKDJPGHNK": true,
-                      "elementBladeData": true,
-                      "ODOCDKOAICG": [
+                    "DIEKDGNBHLH": 0.0,
+                    "MIELAPGOMPE": {
+                      "GJENDGBKKON": true,
+                      "JMHEIPMAIEF": [
                         "AttackSkill_02_Damage",
                         "Linnea_Avatar_DEFENSE",
                         "MUL"
-                      ]
+                      ],
+                      "MKCIABCNNGP": true
                     },
-                    "enBreak": 50,
-                    "elementRank": 1,
                     "attackType": "Range",
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "elementType": "Rock",
+                    "enBreak": 50.0,
                     "strikeType": "Blunt"
+                  },
+                  "attackTag": "MoonCrystallizeWaterDamage",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "extension": {
+                      "GKCCPMPOHIP": true,
+                      "IEELCFILAJH": true,
+                      "JIELHNIBCJC": true,
+                      "baseCycle": 0.07,
+                      "cycleDamping": 0.0
+                    },
+                    "shakeDir": {
+                      "y": 1.0
+                    },
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.2,
+                    "shakeTime": 0.2,
+                    "shakeType": "CustomVector"
+                  },
+                  "canBeModifiedBy": "OriginOwner",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "KGPIONMDBFO": {
+                      "eventName": {
+                        "text": "Play_Sfx_SkillObj_Linnea_Partner_AttackSkill_02_Hit"
+                      }
+                    },
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "Eff_Avatar_Girl_Bow_Linnea_Partner_Hit"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 5,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": -2,
-                      "z": 3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 2.5,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
+                    "FEHKLGKPJDH": 2.5,
                     "alongGround": true,
-                    "onGround": true
+                    "offset": {
+                      "x": 3.0,
+                      "y": -2.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 6,
-                  "massiveAttackRatio": 1
+                  "height": 5.0,
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner",
+              "targetType": "Enemy"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Linnea_Partner_AttackSkill_02_RockSacrifice",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "topLimit": 20,
-                "shapeName": "CircleR8H8",
-                "campTargetType": "All",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
+                "GPDLPPEPLEA": {
                   "$type": "ConfigBornBySelf",
-                  "offset": {
-                    "x": 0.5,
-                    "z": 3
-                  },
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 5,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2,
-                  "useRotation": true,
+                  "FEHKLGKPJDH": 5.0,
                   "alongGround": true,
-                  "onGround": true
+                  "offset": {
+                    "x": 3.0,
+                    "y": 0.5,
+                    "z": 0.0
+                  },
+                  "onGround": true,
+                  "useRotation": true
                 },
-                "OHPBIMKFIDK": true
+                "MJOBOHNIAPD": true,
+                "campTargetType": "All",
+                "shapeName": "CircleR8H8",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 20
               },
-              "modifierName": "Linnea_Partner_AttackSkill_02_RockSacrifice",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "GatherObject"
                   ]
                 },
                 {
-                  "$type": "JHNPDNOCHHI",
-                  "target": "Target",
-                  "LJAKDKBMPOG": true
+                  "$type": "EKOBIHPGFLF",
+                  "MAHHNCCJODF": true
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Linnea_Mining_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "Linnea_Mining_Handler"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "offset": {
-                  "x": 0.10000000149011612,
-                  "z": 3
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 2.5,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "FEHKLGKPJDH": 2.5,
                 "alongGround": true,
-                "onGround": true
+                "offset": {
+                  "x": 3.0,
+                  "y": 0.1,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
               },
               "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Partner_Attack02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_ForbidOtherSkill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_Linnea_Partner_SkillReady",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_Linnea_Partner_SkillReady",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SpacialSteerAttackMixin",
-              "AAPNADMFCNO": true,
-              "CAIABIOOIDD": -10,
-              "actorIceSubHurtDelta": -1,
-              "EMBOAOPDDKP": 180,
-              "GKIDEIHLIIG": 10,
-              "angularSpeed": 540,
-              "IBMKLKNGDEA": true,
-              "endNormalizedTime": 1,
-              "MMOIKBAADLE": [
+              "DKFBGHKFGGL": -10.0,
+              "EEJBDNAAFEB": 10.0,
+              "LPLPDGJHADJ": true,
+              "PLCLHEPOPFD": [
                 "AttackSkill_02_BS",
                 "AttackSkill_02_AS"
+              ],
+              "angularSpeed": 540.0,
+              "attackTrigger": ""
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Linnea_Partner_AttackSkill_02_Eff",
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.95,
+                  "stateID": "AttackSkill_02_BS"
+                },
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_AS"
+                },
+                {
+                  "normalizeStart": 0.95,
+                  "stateID": "AttackSkill_02_Mining_AS"
+                },
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_Mining_AS"
+                }
               ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_BS",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_AS",
-                  "normalizeEnd": 0.30000001192092896
-                },
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Linnea_Partner_AttackSkill_02_Eff",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_BS",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_Damage",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.95,
+                  "stateID": "AttackSkill_02_BS"
+                },
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_AS"
+                }
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_Damage_Mine",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
               "normalizedStateIDList": [
                 {
-                  "stateID": "AttackSkill_02_BS",
-                  "normalizeEnd": 1
+                  "normalizeStart": 0.95,
+                  "stateID": "AttackSkill_02_Mining_BS"
                 },
                 {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeEnd": 1
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_Mining_AS"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Linnea_Partner_AttackSkill_02_BS_Eff",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Linnea_Partner_AttackSkill_02_BS_Eff",
               "normalizedStateIDList": [
                 {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeEnd": 1
+                  "stateID": "AttackSkill_02_BS"
+                },
+                {
+                  "stateID": "AttackSkill_02_Mining_BS"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Linnea_Partner_AttackSkill_02_Mining_Blink",
+              "normalizedStateIDList": [
+                {
+                  "stateID": "AttackSkill_02_Mining_BS"
                 }
               ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Linnea_Partner_AttackSkill_02_Mining_Blink",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "GV_Linnea_Partner_OnlyMine",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeStart": 0.10000000149011612,
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_Mining_Turn",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.1,
+                  "stateID": "AttackSkill_02_Mining_BS"
+                }
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_MiningEnd",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_Mining_AS"
+                }
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_BS",
-                  "normalizeStart": 0.800000011920929,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "UNIQUE_Linnea_Partner_AttackSkill_02_Rush",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.8,
+                  "stateID": "AttackSkill_02_BS"
+                },
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_AS"
+                }
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeStart": 0.800000011920929,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 0.30000001192092896
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "UNIQUE_Linnea_Partner_AttackSkill_02_Mining_Rush",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "normalizeStart": 0.8,
+                  "stateID": "AttackSkill_02_Mining_BS"
+                },
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "AttackSkill_02_Mining_AS"
+                }
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_MineMark",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
               "normalizedStateIDList": [
                 {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeStart": 0.38999998569488525,
-                  "normalizeEnd": 0.800000011920929
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Linnea_Partner_AttackSkill_02_PickUpMine",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "AttackSkill_02_Mining_BS",
-                  "normalizeEnd": 1
+                  "stateID": "AttackSkill_02_Mining_BS"
                 },
                 {
-                  "stateID": "AttackSkill_02_Mining_AS",
-                  "normalizeEnd": 1
+                  "stateID": "AttackSkill_02_Mining_AS"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Linnea_Partner_AttackSkill_02_PickUpMine",
+              "normalizedStateIDList": [
+                {
+                  "normalizeEnd": 0.8,
+                  "normalizeStart": 0.39,
+                  "stateID": "AttackSkill_02_Mining_AS"
+                }
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
               "modifierName": "Linnea_Partner_AttackSkill_02_ForbidOtherSkill",
-              "value": -1
+              "normalizedStateIDList": [
+                {
+                  "stateID": "AttackSkill_02_Mining_BS"
+                },
+                {
+                  "stateID": "AttackSkill_02_Mining_AS"
+                }
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Linnea_Partner_AttackSkill_02_MineMark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_CanMine",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_CanMine",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_SkillReady",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_SkillReady",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_CanMine",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_CanMine",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "GV_Linnea_Partner_SkillReady",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_Linnea_Partner_SkillReady",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_MiningEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "Linnea_Mining_End",
               "doOffStage": true,
-              "LABOIMCPHOD": "Linnea_Mining_End",
-              "radius": 10,
-              "canBeHandledOnRecover": true
+              "radius": 10.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Mining_Blink": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_MiningTarget_Pos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Linnea_MiningTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Linnea_MiningTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_MiningTarget_Pos",
+              "setTarget": false,
+              "target": "TempTarget"
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_Partner_BlinkPointPos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Linnea_MiningTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Linnea_MiningTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTargetLinearPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "BADHEOCLPAH": true,
+                "IBEKGADHOJN": "",
+                "LFINNIMIBKI": "",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 2.549999952316284,
-                  "EINONMPHKKN": 5,
+                  "JKLMIIAJEHP": 5,
+                  "maxRandomRange": 2.55,
                   "minRandomRange": 2.5
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "linearMax": 50.0,
+                "linearMin": 0.0,
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "FGENBFBPMPJ": 50,
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "OJCNJLECDHI": true
+                "useRotation": true
               },
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_Partner_BlinkPointPos",
+              "setTarget": false,
+              "target": "TempTarget"
             },
             {
               "$type": "SetGlobalDir",
-              "key": "_ABILITY_Linnea_Partner_BlinkPointDirection",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
-                  "$type": "DGHHMPBBIPF",
-                  "DDNHGCMGHFK": "_ABILITY_Linnea_Partner_BlinkPointPos",
-                  "useCorrectDir": true,
-                  "maxAngle": 180,
-                  "HFKNPMKDLDG": "_ABILITY_Linnea_MiningTarget_Pos"
+                  "$type": "OBHAOABGCGK",
+                  "BCONNENKFEM": "_ABILITY_Linnea_Partner_BlinkPointPos",
+                  "GIFNAECFKJN": "_ABILITY_Linnea_MiningTarget_Pos",
+                  "useCorrectDir": true
                 },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
-              "target": "Target",
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_Partner_BlinkPointDirection"
             },
             {
               "$type": "SetCollisionPointToGlobalPos",
+              "AFJCMIFBHNN": [
+                "Character"
+              ],
               "key": "_ABILITY_Linnea_Partner_BlinkPointPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GIIKFCBIECE": 3,
-              "IFAGEOOENNG": "Scene",
-              "LANEADNAMOA": {
+              "origin": {
                 "$type": "ConfigBornByGlobalValue",
-                "offset": {
-                  "x": 1
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
                 "directionKey": "_ABILITY_Linnea_Partner_BlinkPointPos",
-                "onGroundRaycastUpDist": 2,
+                "offset": {
+                  "x": 0.0,
+                  "y": 1.0,
+                  "z": 0.0
+                },
                 "positionKey": "_ABILITY_Linnea_MiningTarget_Pos",
                 "useRotation": true
               },
-              "setTarget": true,
-              "ODMMGMFIDBE": [
-                "Character"
-              ],
-              "canBeHandledOnRecover": true
+              "raycastLength": 3.0
             },
             {
               "$type": "TryFindBlinkPointByBorn",
-              "limitY": 2.5,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_ABILITY_Linnea_Partner_BlinkPointPos",
                 "alongGround": true,
-                "onGround": true
+                "directionKey": "",
+                "onGround": true,
+                "positionKey": "_ABILITY_Linnea_Partner_BlinkPointPos"
               },
-              "canBeHandledOnRecover": true
+              "hitSceneTest": false,
+              "limitY": 2.5
             },
             {
-              "$type": "DoBlink",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "DoBlink"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_Mining_Turn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_TempTargetPos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Linnea_MiningTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Linnea_MiningTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Linnea_TempTargetPos",
+              "setTarget": false,
+              "target": "TempTarget"
             },
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_ABILITY_Linnea_TempTargetPos"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_PickUpMine": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Partner_PickUpMine",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.05000000074505806,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "All",
-              "DCODDCJGLJA": true,
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR12",
-              "GPKOHJELDMI": true,
-              "attenuation": 2,
+              "KNNLJMMMODF": true,
+              "MPEAKIDAHOM": true,
+              "attenuation": 2.0,
               "born": {
                 "$type": "ConfigBornBySelf",
+                "alongGround": true,
                 "offset": {
-                  "x": 1
+                  "x": 0.0,
+                  "y": 1.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "alongGround": true
+                "useRotation": true
               },
-              "forceType": "WindZoneType",
+              "innerRadius": 2.0,
+              "modifierName": "",
               "predicates": [
                 {
-                  "$type": "JHNPDNOCHHI",
-                  "target": "Target"
+                  "$type": "EKOBIHPGFLF"
                 }
               ],
-              "strength": 30,
-              "innerRadius": 2,
-              "OCHPMJCHEIE": 100,
-              "OEOPALKJLEK": true
+              "reverse": true,
+              "shapeName": "CircleR12",
+              "strength": 30.0,
+              "targetType": "All"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Partner_PickUpMine",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "JHNPDNOCHHI",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "BDDPLEFIEMP",
-                "sortType": "Nearest",
-                "topLimit": 10,
-                "shapeName": "CircleR10",
-                "campTargetType": "All",
-                "sizeRatio": 1,
+                "$type": "KNMJKLKDBAN",
                 "campBasedOn": "OriginOwner",
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "campTargetType": "All",
+                "shapeName": "CircleR10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
               },
               "successActions": [
                 {
-                  "$type": "NFAAEHMHAJL",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "MFCDDBEIBFN": true,
-                  "PAHMAICMMCA": true,
-                  "canBeHandledOnRecover": true
+                  "$type": "TriggerGadgetInteractive",
+                  "JCADMOCLJLN": true,
+                  "JEIELIIAJKA": true,
+                  "target": "Other"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "EKOBIHPGFLF"
+                }
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "JHNPDNOCHHI",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "BDDPLEFIEMP",
-                "sortType": "Nearest",
-                "topLimit": 1,
-                "shapeName": "CircleR10",
-                "campTargetType": "All",
-                "sizeRatio": 1,
+                "$type": "KNMJKLKDBAN",
                 "campBasedOn": "OriginOwner",
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "campTargetType": "All",
+                "shapeName": "CircleR10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 1
               },
               "successActions": [
                 {
-                  "$type": "NFAAEHMHAJL",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "MFCDDBEIBFN": true,
-                  "canBeHandledOnRecover": true
+                  "$type": "TriggerGadgetInteractive",
+                  "JEIELIIAJKA": true,
+                  "target": "Other"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "EKOBIHPGFLF"
+                }
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "JHNPDNOCHHI",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "BDDPLEFIEMP",
-                "sortType": "Nearest",
-                "topLimit": 10,
-                "shapeName": "CircleR2",
-                "campTargetType": "All",
-                "sizeRatio": 1,
+                "$type": "KNMJKLKDBAN",
                 "campBasedOn": "OriginOwner",
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "campTargetType": "All",
+                "shapeName": "CircleR2",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
               },
               "successActions": [
                 {
-                  "$type": "NFAAEHMHAJL",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "MFCDDBEIBFN": true,
-                  "PAHMAICMMCA": true,
-                  "canBeHandledOnRecover": true
+                  "$type": "TriggerGadgetInteractive",
+                  "JCADMOCLJLN": true,
+                  "JEIELIIAJKA": true,
+                  "target": "Other"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "EKOBIHPGFLF"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.05
         },
         "Linnea_Partner_AttackSkill_02_RockSacrifice": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "Target",
-                  "element": "Rock"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "AddElementDurability",
-                  "sortModifier": "All",
                   "elementType": "Rock",
-                  "value": -100,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 3.4028235e+38,
+                  "modifierName": "",
+                  "sortModifier": "All",
+                  "value": -100.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Rock"
+                }
+              ]
             }
-          ],
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Linnea_Partner_AttackSkill_02_TotemChecker": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerThinkInterval"
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FHADNGDMJND": [
+              "EHPLPPELMLJ": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -13950,41 +13540,15 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_IS_MOONCRYSTALLIZE_WATER_TOTEM",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "IPGCOPKAFFH": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "topLimit": 1,
-                "shapeName": "CircleR16H16",
-                "campTargetType": "All",
-                "entityTypePriority": [
-                  "Gadget"
-                ],
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "LAPMNDNLBLI": [
+              "KHNBKLMBLPM": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FHADNGDMJND": [
+                  "EHPLPPELMLJ": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Gadget"
                       ]
@@ -13992,418 +13556,290 @@
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_IS_MOONCRYSTALLIZE_WATER_TOTEM",
-                      "target": "Target",
-                      "value": 1
+                      "value": 1.0
                     }
                   ],
-                  "IPGCOPKAFFH": {
+                  "KHNBKLMBLPM": [
+                    {
+                      "$type": "SetGlobalValue",
+                      "doOffStage": true,
+                      "key": "GV_Linnea_Partner_HasTotem",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    }
+                  ],
+                  "LGHCGDIEKGC": {
                     "$type": "SelectTargetsByShape",
-                    "sortType": "Nearest",
-                    "topLimit": 1,
-                    "centerBasedOn": "Team",
-                    "shapeName": "CircleR16H16",
                     "campTargetType": "All",
+                    "centerBasedOn": "Team",
                     "entityTypePriority": [
                       "Gadget"
                     ],
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    }
+                    "shapeName": "CircleR16H16",
+                    "sizeRatio": 1.0,
+                    "sortType": "Nearest",
+                    "topLimit": 1
                   },
-                  "LAPMNDNLBLI": [
+                  "successActions": [
                     {
                       "$type": "SetGlobalValue",
-                      "key": "GV_Linnea_Partner_HasTotem",
-                      "actorIceSubHurtDelta": -1,
                       "doOffStage": true,
-                      "canBeHandledOnRecover": true
+                      "key": "GV_Linnea_Partner_HasTotem",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "All",
+                "entityTypePriority": [
+                  "Gadget"
+                ],
+                "shapeName": "CircleR16H16",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 1
+              },
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "doOffStage": true,
+                  "key": "GV_Linnea_Partner_HasTotem",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.5
+        },
+        "Linnea_Partner_Blink_BornFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Born",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Linnea_Partner_Blink_DieFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Die",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "UNIQUE_Linnea_Partner_AttackSkill_02_Mining_Rush": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetSelfAttackTarget",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Linnea_MiningTarget"
+              },
+              "target": "TempTarget"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Linnea_MiningTarget"
+              },
+              "born": {
+                "$type": "ConfigBornByTargetLinearPoint",
+                "IBEKGADHOJN": "",
+                "LFINNIMIBKI": "",
+                "linearMax": 4.0,
+                "linearMin": 0.0,
+                "linearOffset": -4.0,
+                "useRotation": true
+              },
+              "key": "_ABILITY_Linnea_Partner_AttackSkill_02_Mining_RushPos",
+              "setTarget": false,
+              "target": "TempTarget"
+            },
+            {
+              "$type": "GadgetRushMove",
+              "HBAHLKBINHG": true,
+              "maxRange": 5.0,
+              "timeRange": 0.1,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_Mining_RushPos"
+              }
+            }
+          ]
+        },
+        "UNIQUE_Linnea_Partner_AttackSkill_02_Rush": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalPos",
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "FEHKLGKPJDH": 3.3,
+                        "attachPointName": "RootNode",
+                        "direction": {
+                          "$type": "ConfigDirectionByEntity"
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
+                      "setTarget": false,
+                      "target": "SelfAttackTarget"
                     }
                   ],
                   "successActions": [
                     {
-                      "$type": "SetGlobalValue",
-                      "key": "GV_Linnea_Partner_HasTotem",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
+                      "$type": "SetGlobalPos",
+                      "born": {
+                        "$type": "ConfigBornByAttachPoint",
+                        "FEHKLGKPJDH": 3.3,
+                        "attachPointName": "Fx_ChestNode",
+                        "direction": {
+                          "$type": "ConfigDirectionByEntity"
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
+                      "setTarget": false,
+                      "target": "SelfAttackTarget"
                     }
                   ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "GV_Linnea_Partner_HasTotem",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Linnea_Partner_Blink_BornFX": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Born",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Linnea_Partner_Blink_DieFX": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Bow_Linnea_ElementalArt_Die",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Linnea_Partner_AttackSkill_02_Mining_Rush": {
-          "onAdded": [
-            {
-              "$type": "SetSelfAttackTarget",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Linnea_MiningTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalPos",
-              "key": "_ABILITY_Linnea_Partner_AttackSkill_02_Mining_RushPos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Linnea_MiningTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByTargetLinearPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "BADHEOCLPAH": true,
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "FGENBFBPMPJ": 4,
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "linearOffset": -4,
-                "OJCNJLECDHI": true
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "GadgetRushMove",
-              "BPNCGGAAEJH": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_Mining_RushPos"
-              },
-              "LBKNDHDOIIG": true,
-              "maxRange": 5,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Linnea_Partner_AttackSkill_02_Rush": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ILMHBGFOAJN",
-                  "target": "Target",
-                  "configIdArray": [
-                    41130020
-                  ]
-                }
-              ],
-              "target": "SelfAttackTarget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "Predicated",
+                  "target": "SelfAttackTarget",
                   "targetPredicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Monster"
                       ]
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_ANIMAL_ENTITY_TYPE",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
+                      "value": 0.0
                     }
-                  ],
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalPos",
-                      "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
-                      "target": "SelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 3.299999952316284,
-                        "direction": {
-                          "$type": "ConfigDirectionByEntity",
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "attachPointName": "RootNode",
-                        "onGround": true
-                      },
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalPos",
-                      "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
-                      "target": "SelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "born": {
-                        "$type": "ConfigBornByAttachPoint",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 3.299999952316284,
-                        "direction": {
-                          "$type": "ConfigDirectionByEntity",
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "attachPointName": "Fx_ChestNode",
-                        "onGround": true
-                      },
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalPos",
-                  "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByTarget",
                     "offset": {
-                      "z": 3
+                      "x": 3.0,
+                      "y": 0.0,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos",
+                  "setTarget": false
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "SelfAttackTarget",
+              "targetPredicates": [
+                {
+                  "$type": "OLEJKJFOBPF",
+                  "configIdArray": [
+                    41130020
+                  ]
+                }
+              ]
             },
             {
               "$type": "GadgetRushMove",
-              "BPNCGGAAEJH": 0.20000000298023224,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "offset": {
-                  "z": -2
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "$type": "AHMJKPBKKHA",
-                  "maxAngle": 180,
-                  "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos"
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos"
-              },
-              "LBKNDHDOIIG": true,
-              "maxRange": 4,
+              "HBAHLKBINHG": true,
+              "maxRange": 4.0,
               "predicates": [
                 {
-                  "$type": "NBIAMAMFECO",
-                  "value": 4,
-                  "EMCJHNDPIGA": {
+                  "$type": "IOOMMCDALBB",
+                  "LCBNIKAAHDP": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
                     "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos"
                   },
-                  "logic": "GreaterOrEqual"
+                  "logic": "GreaterOrEqual",
+                  "target": "Self",
+                  "value": 4.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "DoActionBySkillEventMixin",
-          "actorIceSubHurtDelta": -1,
-          "LABOIMCPHOD": "Linnea_Mining",
-          "onEvent": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Linnea_IsMiningMark",
-                  "target": "Target",
-                  "value": 1
+              "timeRange": 0.2,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "direction": {
+                  "$type": "ICECMPNJJOJ",
+                  "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos"
                 },
-                {
-                  "$type": "ByTargetType",
-                  "targetType": "OriginOwner",
-                  "target": "TargetOriginOwner",
-                  "isTarget": true
-                }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_Linnea_Partner_CanMine",
-                  "value": 1
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetTargetToTargetKey",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "targetKey": "_ABILITY_Linnea_MiningTarget",
-                  "canBeHandledOnRecover": true
+                "directionKey": "",
+                "offset": {
+                  "x": -2.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Linnea_Mining_Handler",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+                "positionKey": "_ABILITY_Linnea_Partner_AttackSkill_02_RushPos"
+              }
             }
           ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Linnea_Partner_AttackSkill_02_Handler"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Linnea_Partner_AttackSkill_02_TotemChecker"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "GV_Linnea_Partner_MiningSkill",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "GV_Linnea_Partner_CanMine",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         }
       ]
     }

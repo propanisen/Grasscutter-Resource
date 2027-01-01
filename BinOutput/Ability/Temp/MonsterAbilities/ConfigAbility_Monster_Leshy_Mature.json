@@ -4338,375 +4338,348 @@
   },
   {
     "Default": {
-      "onKill": [
+      "abilityMixins": [
         {
-          "$type": "SendEffectTrigger",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "parameter": "End",
-          "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_LESHY_NEVER_COMBAT_INDEX",
+          "modifierNameSteps": [
+            "Normal_Template",
+            "NeverCombat_Template"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Hide_UI",
+          "stateIDs": [
+            "StandbyFree",
+            "SpecialIdel_TreeStance",
+            "Born",
+            "Standby_OnGround01",
+            "Standby_OnGround02"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "StandbyFree_PushCollider",
+          "stateIDs": [
+            "StandbyFree"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "TreeStance_PushCollider",
+          "stateIDs": [
+            "SpecialIdel_TreeStance"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "OnGround01_PushCollider",
+          "stateIDs": [
+            "Standby_OnGround01"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "OnGround02_PushCollider",
+          "stateIDs": [
+            "Standby_OnGround02"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "AnimalResting_TreeStance_Eff_Controller",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "SGV_LESHY_ANIMAL_INTERACTION_INDEX",
+              "value": 0.0
+            },
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "LESHY_ANIMAL_INTERACTION_INDEX",
+              "value": 0.0
+            }
+          ],
+          "stateIDs": [
+            "SpecialIdel_TreeStance"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "AnimalResting_StandbyFree_Eff_Controller",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "SGV_LESHY_ANIMAL_INTERACTION_INDEX",
+              "value": 0.0
+            },
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "LESHY_ANIMAL_INTERACTION_INDEX",
+              "value": 0.0
+            }
+          ],
+          "stateIDs": [
+            "StandbyFree"
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2,
+            3
+          ],
+          "modifierName": "OnAlert_Logic"
         }
       ],
       "abilityName": "Monster_Leshy_Mature_Alert_Logic",
       "modifiers": {
         "AnimalResting_Delay_Arm": {
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Eff_Arm",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Eff_Arm"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_Delay_Foot": {
-          "duration": 0.8999999761581421,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.9,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Eff_Foot",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Eff_Foot"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_Delay_Shoulder": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Eff_Shoulder",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Eff_Shoulder"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_Eff_Arm": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "Fx_Bird_Arm",
                 "offset": {
-                  "y": -0.009999999776482582
+                  "z": -0.01
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Fx_Bird_Arm"
+                "useRotation": true
               },
+              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_Eff_Foot": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "offset": {
-                  "z": 1,
-                  "y": 0.30000001192092896
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "alongGround": true,
                 "direction": {
                   "$type": "ConfigDirectionByDefault",
-                  "maxAngle": 180,
                   "angleOffsetCorrect": {
-                    "x": 80
+                    "y": 80.0
                   }
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "alongGround": true,
-                "onGround": true
+                "offset": {
+                  "x": 1.0,
+                  "z": 0.3
+                },
+                "onGround": true,
+                "useRotation": true
               },
+              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_Eff_Shoulder": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "Fx_Bird_Shoulder",
                 "direction": {
                   "$type": "ConfigDirectionByDefault",
-                  "maxAngle": 180,
                   "angleOffsetCorrect": {
-                    "x": -40
+                    "y": -40.0
                   }
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Fx_Bird_Shoulder"
+                "useRotation": true
               },
+              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_StandbyFree_Eff_Controller": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Shoulder",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Shoulder"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Arm",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Arm"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Foot",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Foot"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Shoulder",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Shoulder"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Arm",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Arm"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "AnimalResting_Delay_Foot",
-              "canBeHandledOnRecover": true
+              "modifierName": "AnimalResting_Delay_Foot"
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "attachPoint": "",
+              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
               "parameter": "End",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-                  "target": "Target",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
-              ],
-              "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "AnimalResting_TreeStance_Eff_Controller": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Hide_UI": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "hide": true,
-                  "canBeHandledOnRecover": true
+                  "hide": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "HideUIBillBoard"
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "NeverCombat_Template": {
-          "onAdded": [
-            {
-              "$type": "ResetAIThreatBroadcastRange",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAIHitFeeling",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_DenyLockOn",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_Invincible",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_MuteTaunt",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_IsGhostToEnemy",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "RigidBodyFreezeMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": true
+              "$type": "RigidBodyFreezeMixin"
             },
             {
               "$type": "VelocityForceMixin",
-              "actorIceSubHurtDelta": -1,
               "excludeForces": [
                 "WindZoneType"
               ]
@@ -4716,444 +4689,353 @@
               "onAdded": [
                 {
                   "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "hide": true,
-                  "canBeHandledOnRecover": true
+                  "hide": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "HideUIBillBoard"
                 }
               ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ResetAIThreatBroadcastRange",
+              "canBeHandledOnRecover": true,
+              "range": 0.0
+            },
+            {
+              "$type": "SetAIHitFeeling"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_DenyLockOn"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_Invincible"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_MuteTaunt"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_IsGhostToEnemy"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAIHitFeeling",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal_Template": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "OnAlert_Logic": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_LESHY_NEVER_COMBAT_INDEX",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OnGround01_PushCollider": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_OnGround01"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Ground01"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_OnGround01"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Ground01"
+                  ]
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "OnGround02_PushCollider": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_OnGround02"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Ground01"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_OnGround02"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Ground01"
+                  ]
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "StandbyFree_PushCollider": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_StandbyFree"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_StandbyFree"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "State_DenyLockOn": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "DenyLockOn"
         },
         "State_Invincible": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "Invincible"
         },
         "State_IsGhostToEnemy": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "IsGhostToEnemy"
         },
         "State_MuteTaunt": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "MuteTaunt"
         },
         "TreeStance_PushCollider": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_TreeStance"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Personality"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_TreeStance"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Upper"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider_Occluder_Personality"
+                  ]
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onKill": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Normal_Template",
-            "NeverCombat_Template"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_LESHY_NEVER_COMBAT_INDEX",
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "StandbyFree",
-            "SpecialIdel_TreeStance",
-            "Born",
-            "Standby_OnGround01",
-            "Standby_OnGround02"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Hide_UI",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "StandbyFree"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "StandbyFree_PushCollider",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "SpecialIdel_TreeStance"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TreeStance_PushCollider",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Standby_OnGround01"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "OnGround01_PushCollider",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Standby_OnGround02"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "OnGround02_PushCollider",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "SpecialIdel_TreeStance"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "AnimalResting_TreeStance_Eff_Controller",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_LESHY_ANIMAL_INTERACTION_INDEX",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            },
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            }
-          ],
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "StandbyFree"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "AnimalResting_StandbyFree_Eff_Controller",
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_LESHY_ANIMAL_INTERACTION_INDEX",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            },
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "LESHY_ANIMAL_INTERACTION_INDEX",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            }
-          ],
-          "value": -1
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "OnAlert_Logic",
-          "alertness": [
-            2,
-            3
-          ]
+          "$type": "SendEffectTrigger",
+          "attachPoint": "",
+          "effectPattern": "Eff_Monster_Leshy_Mature_Animal_Resting_02",
+          "parameter": "End"
         }
       ]
     }

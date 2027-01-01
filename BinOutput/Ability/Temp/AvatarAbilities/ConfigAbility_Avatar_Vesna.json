@@ -3432,461 +3432,318 @@
   },
   {
     "Default": {
-      "abilityName": "Avatar_Vesna_ElementalArt_A",
-      "modifiers": {
-        "Vesna_ElementalArt_A_AttackEfff": {
-          "onAdded": [
+      "abilityMixins": [
+        {
+          "$type": "ButtonHoldChargeMixin",
+          "chargeTime": 0.12,
+          "onBeginUncharged": [
             {
-              "$type": "ResetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "DoSkill",
-              "predicates": [
-                {
-                  "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 1001,
-                  "parameter": "SkillID",
-                  "logic": "Equal"
-                }
-              ],
-              "canBeHandledOnRecover": true
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "DoSkill"
             },
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "intID": "SkillID",
+              "value": 1001.0
+            }
+          ],
+          "secondChargeTime": 0.5,
+          "skillID": 11433
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_A_Bullet",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.2,
+              "stateID": "Vesna_ElementalArt_A"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_A_SelectTarget",
+          "normalizedStateIDList": [
+            {
+              "stateID": "Vesna_ElementalArt_A"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_A_AttackEfff",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.2,
+              "stateID": "Vesna_ElementalArt_A"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_A_PassThrough",
+          "normalizedStateIDList": [
+            {
+              "normalizeStart": 0.2,
+              "stateID": "Vesna_ElementalArt_A"
+            }
+          ]
+        }
+      ],
+      "abilityName": "Avatar_Vesna_ElementalArt_A",
+      "modifiers": {
+        "Vesna_ElementalArt_A_AttackEfff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ResetAnimatorTrigger",
               "predicates": [
                 {
                   "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 1001,
+                  "logic": "Equal",
                   "parameter": "SkillID",
-                  "logic": "Equal"
+                  "value": 1001
                 }
               ],
-              "canBeHandledOnRecover": true
+              "triggerID": "DoSkill"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "",
+              "predicates": [
+                {
+                  "$type": "ByAnimatorInt",
+                  "logic": "Equal",
+                  "parameter": "SkillID",
+                  "value": 1001
+                }
+              ],
+              "value": 0.0
             },
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "Vesna_LevelUpElementalArt",
               "doOffStage": true,
-              "LABOIMCPHOD": "Vesna_LevelUpElementalArt",
-              "radius": 1,
-              "canBeHandledOnRecover": true
+              "radius": 1.0
             },
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "Vesna_CostMagicValue",
               "doOffStage": true,
-              "LABOIMCPHOD": "Vesna_CostMagicValue",
-              "radius": 1,
-              "canBeHandledOnRecover": true
+              "radius": 1.0
             },
             {
               "$type": "TriggerAbility",
-              "CFPNOMHBGIA": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
+              "KLPNDIHCGKA": true,
               "abilityName": "Avatar_Vesna_PermanentSkill_1",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
               "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "effectPattern": "Eff_Avatar_Girl_Sword_Vesna_ElementalArt_A_AvatarBlade",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_ElementalArt_A_Bullet": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillGadget",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 41143020
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "trackTarget": "SelfAttackTarget",
-              "bulletID": 41143020,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "bulletID": 41143020
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "KillGadget",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 41143020
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_ElementalArt_A_PassThrough": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EntityInVisibleMixin",
+              "JOBAONGHBJP": true,
+              "LPGPGFJFFAC": false,
+              "MEKILONEGAD": false,
+              "OGNLPCCKMIN": false,
+              "reason": "SelfAbility"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetPassThrough",
-              "actorIceSubHurtDelta": -1,
+              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "enable": true,
-              "passThrough": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "passThrough": true
             },
             {
               "$type": "EnableHDMesh",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "hdMeshKey": "Default"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerSetPassThrough",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "doOffStage": true
             },
             {
               "$type": "EnableHDMesh",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "hdMeshKey": "Default"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_ElementalArt_A_SelectTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetSelfAttackTarget",
-              "turnToTargetImmediately": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "sortType": "HigherScoreByParam",
-                "topLimit": 1,
-                "centerBasedOn": "Team",
-                "shapeName": "CircleR8H5",
                 "campTargetType": "Enemy",
+                "centerBasedOn": "Team",
                 "entityTypePriority": [
                   "Monster"
                 ],
-                "sizeRatio": 1,
                 "scoreParams": {
-                  "$type": "NNDCOKMMEOI",
-                  "overrideC": 0.30000001192092896,
-                  "DPPBIJHGNJB": true,
-                  "FDHAIDNNIGF": -1
+                  "$type": "HBCDHILLNDI",
+                  "NJANOLABMIP": true,
+                  "overrideC": 0.3
                 },
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR8H5",
+                "sizeRatio": 1.0,
+                "sortType": "HigherScoreByParam",
+                "topLimit": 1
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByAny",
-                      "target": "Target",
                       "predicates": [
                         {
-                          "$type": "JEHLGILNNCJ",
-                          "target": "Target"
+                          "$type": "BOLLGABFDOM"
                         },
                         {
-                          "$type": "ByTargetIsGhostToEnemy",
-                          "target": "Target"
+                          "$type": "ByTargetIsGhostToEnemy"
                         }
                       ]
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "turnToTargetImmediately": true
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasAttackTarget",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalPos",
-                  "key": "_ABILITY_Vesna_A_RushPos_01",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "z": 2.5
+                      "x": 2.5,
+                      "y": 0.0,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "setTarget": true,
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Vesna_A_RushPos_01"
                 },
                 {
                   "$type": "SetGlobalDir",
-                  "key": "_ABILITY_Vesna_A_TargetDirection",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "OJCNJLECDHI": true
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "linearMax": 50.0,
+                    "linearMin": 0.0
                   },
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Vesna_A_TargetDirection",
+                  "setTarget": false,
+                  "target": "SelfAttackTarget"
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalPos",
-                  "key": "_ABILITY_Vesna_A_RushPos_01",
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "OJCNJLECDHI": true
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 0.0
                   },
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Vesna_A_RushPos_01",
+                  "setTarget": false,
+                  "target": "SelfAttackTarget"
                 },
                 {
                   "$type": "SetGlobalDir",
-                  "key": "_ABILITY_Vesna_A_TargetDirection",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "OJCNJLECDHI": true
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "linearMax": 50.0,
+                    "linearMin": 0.0
                   },
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Vesna_A_TargetDirection",
+                  "setTarget": false,
+                  "target": "SelfAttackTarget"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByHasAttackTarget"
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "ButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "OnBeginUncharged": [
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "DoSkill",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "value": 1001,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "SkillID"
-            }
-          ],
-          "skillID": 11433,
-          "secondChargeTime": 0.5,
-          "chargeTime": 0.11999999731779099
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeStart": 0.20000000298023224,
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_A_Bullet",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_A_SelectTarget",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeStart": 0.20000000298023224,
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_A_AttackEfff",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeStart": 0.20000000298023224,
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_A_PassThrough",
-          "value": -1
-        }
-      ]
+      }
     }
   },
   {
@@ -13061,708 +12918,587 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_Hide_C",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.8,
+              "normalizeStart": 0.4,
+              "stateID": "Vesna_ElementalArt_C"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_SpecialTrans_Hide_Handler",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.99,
+              "stateID": "Vesna_ElementalArt_D"
+            },
+            {
+              "normalizeEnd": 0.99,
+              "stateID": "ExtraAttack"
+            },
+            {
+              "normalizeEnd": 0.99,
+              "stateID": "Attack05"
+            },
+            {
+              "normalizeEnd": 0.99,
+              "stateID": "Attack06"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_NormalAttack_AttackMode_Switcher",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack01"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack02"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack03"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack04"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack05"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Attack06"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "ExtraAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_AttackMode_Switcher",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Vesna_ElementalArt_C"
+            },
+            {
+              "normalizeEnd": 0.04,
+              "stateID": "Vesna_ElementalArt_D"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_Winglayer_Handler",
+          "normalizedStateIDList": [
+            {
+              "stateID": "Vesna_SpecialMove_SwitchIn"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_SprintIn"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_JumpIn"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_JumpIn_Move"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_Sprint"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_Jump"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_Jump_Forward"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_Idle"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_Move"
+            },
+            {
+              "stateID": "Vesna_SpecialMove_AS"
+            },
+            {
+              "stateID": "Struggle_SpecialMove"
+            },
+            {
+              "stateID": "Hit_Throw_SpecialMove"
+            },
+            {
+              "stateID": "Hit_ThrowAir_SpecialMove"
+            },
+            {
+              "stateID": "Hit_Throw_SpecialMove_AS"
+            },
+            {
+              "normalizeEnd": 0.48,
+              "stateID": "Attack01"
+            },
+            {
+              "normalizeEnd": 0.47,
+              "stateID": "Attack02"
+            },
+            {
+              "normalizeEnd": 0.55,
+              "stateID": "Attack04"
+            },
+            {
+              "normalizeEnd": 0.46,
+              "stateID": "Attack05"
+            },
+            {
+              "normalizeEnd": 0.44,
+              "stateID": "Attack06"
+            },
+            {
+              "stateID": "ExtraAttack"
+            },
+            {
+              "normalizeEnd": 0.2,
+              "stateID": "ExtraAttack_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalArt"
+            },
+            {
+              "normalizeEnd": 0.48,
+              "stateID": "Vesna_ElementalArt_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalArt_A"
+            },
+            {
+              "normalizeEnd": 0.25,
+              "stateID": "Vesna_ElementalArt_A_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalArt_B"
+            },
+            {
+              "normalizeEnd": 0.39,
+              "stateID": "Vesna_ElementalArt_B_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalArt_C"
+            },
+            {
+              "normalizeEnd": 0.15,
+              "stateID": "Vesna_ElementalArt_C_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalArt_D"
+            },
+            {
+              "normalizeEnd": 0.21,
+              "stateID": "Vesna_ElementalArt_D_AS"
+            },
+            {
+              "stateID": "Vesna_ElementalBurst"
+            },
+            {
+              "normalizeEnd": 0.48,
+              "stateID": "Vesna_ElementalBurst_AS"
+            },
+            {
+              "normalizeEnd": 0.35,
+              "stateID": "Vesna_SpecialMove_AS_OnGround"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Vesna_ElementalArt_FallDamageProtect",
+          "normalizedStateIDList": [
+            {
+              "stateID": "Vesna_ElementalArt_A"
+            },
+            {
+              "normalizeEnd": 0.5,
+              "stateID": "Vesna_ElementalArt_B"
+            },
+            {
+              "normalizeEnd": 0.3,
+              "stateID": "Vesna_ElementalArt_C"
+            },
+            {
+              "stateID": "Vesna_ElementalArt_D"
+            }
+          ]
+        },
+        {
+          "$type": "SyncGVToAudioMixin",
+          "ALBHMOOPLFB": {
+            "text": "Param_Char_Vesna_ElementalArt_GV"
+          },
+          "PMBEPNIPIDJ": "__DefaultSync__",
+          "globalValueKey": "_ABILITY_Vesna_ElementalArt_Buff"
         }
       ],
       "abilityName": "Avatar_Vesna_OtherLogic",
       "modifiers": {
         "Vesna_ElementalArt_AttackMode_Switcher": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_IS_IN_STARMODE_SWIRL",
-                  "value": 2
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-                  "value": 2,
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_IS_IN_STARMODE_SWIRL",
+                  "target": "Self",
+                  "value": 2.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_ElementalArt_D_AttackMode_Switcher": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_ElementalArt_FallDamageProtect": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "properties": {
-            "Actor_FallingDamageRatio": -1
+            "Actor_FallingDamageRatio": -1.0
           }
         },
         "Vesna_ElementalArt_Hide_C": {
-          "onAdded": [
-            {
-              "$type": "EnableHDMesh",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityInVisibleMixin",
-              "actorIceSubHurtDelta": -1,
-              "FOFBDHDNCGN": true,
+              "JOBAONGHBJP": true,
+              "LPGPGFJFFAC": false,
+              "MEKILONEGAD": false,
+              "OGNLPCCKMIN": false,
               "reason": "SelfAbility"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableHDMesh",
+              "hdMeshKey": "Default"
             }
           ],
           "onRemoved": [
             {
               "$type": "EnableHDMesh",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "hdMeshKey": "Default"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_NormalAttack_AttackMode_Switcher": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_Vesna_ElementalArt_Buff",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Vesna_ElementalArt_Buff",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_SpecialTrans_Hide_End": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Vesna_SpecialTrans_HideMark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
                 "configID": 41143030
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_SpecialTrans_Hide_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Vesna_SpecialTrans_Hide_End",
               "normalizedStateIDList": [
                 {
-                  "stateID": "Vesna_ElementalArt_D",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
+                  "normalizeStart": 0.95,
+                  "stateID": "Vesna_ElementalArt_D"
                 },
                 {
-                  "stateID": "ExtraAttack",
-                  "normalizeStart": 0.949999988079071,
-                  "normalizeEnd": 1
+                  "normalizeStart": 0.95,
+                  "stateID": "ExtraAttack"
                 },
                 {
-                  "stateID": "Attack05",
-                  "normalizeStart": 0.0949999988079071,
-                  "normalizeEnd": 0.15000000596046448
+                  "normalizeEnd": 0.15,
+                  "normalizeStart": 0.095,
+                  "stateID": "Attack05"
                 },
                 {
-                  "stateID": "Attack06",
-                  "normalizeStart": 0.06499999761581421,
-                  "normalizeEnd": 0.10000000149011612
+                  "normalizeEnd": 0.1,
+                  "normalizeStart": 0.065,
+                  "stateID": "Attack06"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Vesna_SpecialTrans_Hide_End",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Vesna_SpecialTrans_Hide_Start",
               "normalizedStateIDList": [
                 {
-                  "stateID": "Vesna_ElementalArt_D",
-                  "normalizeStart": 0.30000001192092896,
-                  "normalizeEnd": 0.9700000286102295
+                  "normalizeEnd": 0.97,
+                  "normalizeStart": 0.3,
+                  "stateID": "Vesna_ElementalArt_D"
                 },
                 {
-                  "stateID": "ExtraAttack",
-                  "normalizeStart": 0.30000001192092896,
-                  "normalizeEnd": 0.9700000286102295
+                  "normalizeEnd": 0.97,
+                  "normalizeStart": 0.3,
+                  "stateID": "ExtraAttack"
                 },
                 {
-                  "stateID": "Attack05",
-                  "normalizeStart": 0.04500000178813934,
-                  "normalizeEnd": 0.10000000149011612
+                  "normalizeEnd": 0.1,
+                  "normalizeStart": 0.045,
+                  "stateID": "Attack05"
                 },
                 {
-                  "stateID": "Attack06",
-                  "normalizeEnd": 0.07000000029802322
+                  "normalizeEnd": 0.07,
+                  "stateID": "Attack06"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Vesna_SpecialTrans_Hide_Start",
-              "value": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Vesna_SpecialTrans_Hide_Real": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EntityInVisibleMixin",
+              "JOBAONGHBJP": true,
+              "LPGPGFJFFAC": false,
+              "MEKILONEGAD": false,
+              "OGNLPCCKMIN": false,
+              "reason": "SelfAbility"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "Vesna_Hide",
               "doOffStage": true,
-              "LABOIMCPHOD": "Vesna_Hide",
-              "radius": 5,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "radius": 5.0
             },
             {
               "$type": "EnableHDMesh",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "hdMeshKey": "Default"
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            },
-            {
               "$type": "EnableHDMesh",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "enable": true,
+              "hdMeshKey": "Default"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_SpecialTrans_Hide_Start": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Vesna_SpecialTrans_HideMark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "All",
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "campTargetType": "All",
               "gadgetID": 41143030,
-              "target": "PropOwner",
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "propOwnerIs": "PropOwner"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "Vesna_SpecialTrans_Hide_Real",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Vesna_SpecialTrans_HideMark",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "FODKMMKKJFM",
-                      "target": "Target",
-                      "IFKACJEBAKF": [
+                      "$type": "OIHDPEEJLDB",
+                      "AGCAHOECIHM": [
                         "Vesna_ElementalBurst"
                       ],
-                      "KKGICJMCBGN": true
+                      "IBEFFFOLEEA": ""
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Vesna_SpecialTrans_HideMark",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Vesna_SpecialTrans_HideMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Vesna_Winglayer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "WingLight"
+              "intID": "WingLight",
+              "value": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Sword_Vesna_SpecialMove_Wing_04_L",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Girl_Sword_Vesna_SpecialMove_Wing_04_R",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "WingLight"
+              "intID": "WingLight",
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_C",
-              "normalizeStart": 0.4000000059604645,
-              "normalizeEnd": 0.800000011920929
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_Hide_C",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_D",
-              "normalizeEnd": 0.9900000095367432
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeEnd": 0.9900000095367432
-            },
-            {
-              "stateID": "Attack05",
-              "normalizeEnd": 0.9900000095367432
-            },
-            {
-              "stateID": "Attack06",
-              "normalizeEnd": 0.9900000095367432
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_SpecialTrans_Hide_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Attack01",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Attack02",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Attack03",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Attack04",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Attack05",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Attack06",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeEnd": 0.03999999910593033
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_NormalAttack_AttackMode_Switcher",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_C",
-              "normalizeEnd": 0.03999999910593033
-            },
-            {
-              "stateID": "Vesna_ElementalArt_D",
-              "normalizeEnd": 0.03999999910593033
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_AttackMode_Switcher",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_SpecialMove_SwitchIn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_SprintIn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_JumpIn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_JumpIn_Move",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_Sprint",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_Jump",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_Jump_Forward",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_Idle",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_Move",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_SpecialMove_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Struggle_SpecialMove",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Hit_Throw_SpecialMove",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Hit_ThrowAir_SpecialMove",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Hit_Throw_SpecialMove_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Attack01",
-              "normalizeEnd": 0.47999998927116394
-            },
-            {
-              "stateID": "Attack02",
-              "normalizeEnd": 0.4699999988079071
-            },
-            {
-              "stateID": "Attack04",
-              "normalizeEnd": 0.550000011920929
-            },
-            {
-              "stateID": "Attack05",
-              "normalizeEnd": 0.46000000834465027
-            },
-            {
-              "stateID": "Attack06",
-              "normalizeEnd": 0.4399999976158142
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack_AS",
-              "normalizeEnd": 0.20000000298023224
-            },
-            {
-              "stateID": "Vesna_ElementalArt",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_AS",
-              "normalizeEnd": 0.47999998927116394
-            },
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_A_AS",
-              "normalizeEnd": 0.25
-            },
-            {
-              "stateID": "Vesna_ElementalArt_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_B_AS",
-              "normalizeEnd": 0.38999998569488525
-            },
-            {
-              "stateID": "Vesna_ElementalArt_C",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_C_AS",
-              "normalizeEnd": 0.15000000596046448
-            },
-            {
-              "stateID": "Vesna_ElementalArt_D",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_D_AS",
-              "normalizeEnd": 0.20999999344348907
-            },
-            {
-              "stateID": "Vesna_ElementalBurst",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalBurst_AS",
-              "normalizeEnd": 0.47999998927116394
-            },
-            {
-              "stateID": "StandbyShow_01",
-              "normalizeEnd": 0.7599999904632568
-            },
-            {
-              "stateID": "Vesna_SpecialMove_AS_OnGround",
-              "normalizeEnd": 0.3499999940395355
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_Winglayer_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Vesna_ElementalArt_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vesna_ElementalArt_B",
-              "normalizeEnd": 0.5
-            },
-            {
-              "stateID": "Vesna_ElementalArt_C",
-              "normalizeEnd": 0.30000001192092896
-            },
-            {
-              "stateID": "Vesna_ElementalArt_D",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Vesna_ElementalArt_FallDamageProtect",
-          "value": -1
-        },
-        {
-          "$type": "SyncGVToAudioMixin",
-          "actorIceSubHurtDelta": -1,
-          "rtpcKey": {
-            "text": "Param_Char_Vesna_ElementalArt_GV"
-          },
-          "NFEGEDCCBKO": "__DefaultSync__",
-          "NHLOIMMMKGN": true,
-          "globalValueKey": "_ABILITY_Vesna_ElementalArt_Buff"
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Avatar_Vesna_Attack_Mode",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
@@ -13829,6 +13565,18 @@
               "canBeHandledOnRecover": true
             }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Avatar_Vesna_EndSpecialMove_A",
+      "onAbilityStart": [
+        {
+          "$type": "TriggerAbility",
+          "abilityName": "Avatar_Vesna_EndSpecialMove",
+          "doOffStage": true
         }
       ]
     }

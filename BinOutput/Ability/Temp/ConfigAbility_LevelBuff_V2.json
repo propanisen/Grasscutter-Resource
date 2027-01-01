@@ -34411,5 +34411,1147 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_TowerBuff_StarSuperconductorReaction_TriggerImpact_7_2",
+      "abilitySpecials": {
+        "DamageRatio": 30.0,
+        "DamageSystemValue": 0.0,
+        "MaxCount": 3.0,
+        "TriggerCD": 4.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "AddCount": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "Count_7_2A",
+              "maxValue": "MaxCount",
+              "minValue": 0.0,
+              "target": "Team",
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetSystemValueToOverrideMap",
+              "KKFCNNHEPEL": -1.0,
+              "doOffStage": true,
+              "key": "DamageSystemValue",
+              "type": "ElementLevelCo"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "doOffStage": true,
+              "effectPattern": "Eff_Stages_GainWave_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Melee",
+                    "damageExtra": [
+                      "DamageRatio",
+                      "DamageSystemValue",
+                      "MUL"
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "enBreak": 25.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "trueDamage": true
+                  },
+                  "attackTag": "Level_CJB",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.02,
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "doOffStage": true,
+              "target": "CurLocalAvatar",
+              "targetType": "Enemy"
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "AddCount",
+                  "target": "Team"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_Attack",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_StarSuperconductorReaction_TriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "Count_7_2A",
+                      "target": "Team",
+                      "value": "MaxCount"
+                    }
+                  ],
+                  "target": "Other"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_StarSuperconductorReaction_TriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "Count_7_2A",
+                      "target": "Team",
+                      "value": "MaxCount"
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "Superconductor",
+                "StarSuperconductor"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "TriggerCD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "Count_7_2A",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_StarSuperconductorReaction_TriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": -1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_StarSuperconductorReaction_TriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "Count_7_2A",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_TowerBuff_StarSuperconductorReaction_TriggerImpact_CD",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_TowerBuff_StarSuperconductorReaction_7_2_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_TowerBuff_StarDamage_TriggerImpact_7_2",
+      "abilitySpecials": {
+        "DamageRatio": 45.0,
+        "DamageSystemValue": 0.0,
+        "MaxCount": 6.0,
+        "TriggerCD": 6.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "AddCount": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "Count_7_2B",
+              "maxValue": "MaxCount",
+              "minValue": 0.0,
+              "target": "Team",
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "LevelBuff_TowerBuff_StarDamage_7_2_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetSystemValueToOverrideMap",
+              "KKFCNNHEPEL": -1.0,
+              "doOffStage": true,
+              "key": "DamageSystemValue",
+              "type": "ElementLevelCo"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "doOffStage": true,
+              "effectPattern": "Eff_Stages_GainWave_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Melee",
+                    "damageExtra": [
+                      "DamageRatio",
+                      "DamageSystemValue",
+                      "MUL"
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "enBreak": 25.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "trueDamage": true
+                  },
+                  "attackTag": "Level_CJB",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.02,
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "doOffStage": true,
+              "target": "CurLocalAvatar",
+              "targetType": "Enemy"
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "LevelBuff_TowerBuff_StarDamage_7_2_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAttackLanded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "AddCount",
+                  "target": "Team"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "LevelBuff_TowerBuff_StarDamage_7_2_Attack",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_StarDamage_TriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "Count_7_2B",
+                      "target": "Team",
+                      "value": "MaxCount"
+                    }
+                  ],
+                  "target": "Other"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_StarDamage_7_2_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_StarDamage_TriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "Count_7_2B",
+                      "target": "Team",
+                      "value": "MaxCount"
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "StarSuperconductorElectricDamage",
+                    "StarSuperconductorIceDamage",
+                    "StarSwirlIceDamage",
+                    "StarSwirlWindDamage"
+                  ]
+                },
+                {
+                  "$type": "ByHitDamage",
+                  "damage": 0.0
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "LevelBuff_TowerBuff_StarDamage_7_2_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "LevelBuff_TowerBuff_StarDamage_7_2_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_LevelBuff_TowerBuff_StarDamage_7_2_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "TriggerCD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "Count_7_2B",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_StarDamage_TriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": -1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_StarDamage_TriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "Count_7_2B",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_TowerBuff_StarDamage_TriggerImpact_CD",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_TowerBuff_StarDamage_7_2_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_TowerBuff_ElemMasteryDelta_7_2",
+      "abilitySpecials": {
+        "ElemMasteryDelta": 200.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LevelBuff_TowerBuff_ElemMasteryDelta_7_2_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemMasteryDelta": "ElemMasteryDelta"
+          }
+        },
+        "LevelBuff_TowerBuff_ElemMasteryDelta_7_2_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "LevelBuff_TowerBuff_ElemMasteryDelta_7_2_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_TowerBuff_ElemMasteryDelta_7_2_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_LoopDungeon_StarRection_7_3",
+      "abilitySpecials": {
+        "AttackAddRatio": 0.0,
+        "BuffTime": 0.0,
+        "DamageAddDelta": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LevelBuff_LoopDungeon_StarRection_7_3_CheckReaction": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_LoopDungeon_StarRection_7_3_DamageAdd_OnAvatar",
+                  "target": "AllPlayerAvatars"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "StarSwirlIce",
+                "StarSuperconductor"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "LevelBuff_LoopDungeon_StarRection_7_3_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "LevelBuff_LoopDungeon_StarRection_7_3_CheckReaction"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_LevelBuff_LoopDungeon_StarRection_7_3_DamageAdd_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AttackAddRatio",
+            "Actor_ElemReactStarSConductElectricDelta": "DamageAddDelta",
+            "Actor_ElemReactStarSConductIceDelta": "DamageAddDelta",
+            "Actor_ElemReactStarSwirlIceDelta": "DamageAddDelta",
+            "Actor_ElemReactStarSwirlWindDelta": "DamageAddDelta"
+          },
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_LoopDungeon_StarRection_7_3_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_7_3",
+      "abilitySpecials": {
+        "BuffTime": 4.0,
+        "DamageAddRatio": 0.75
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Fire",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "SwirlFire"
+              ]
+            },
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Water",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "SwirlWater"
+              ]
+            },
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Ice",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "SwirlIce"
+              ]
+            },
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Electric",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 50.0,
+              "reactionTypes": [
+                "SwirlElectric"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": -1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Electric": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElecAddHurtDelta": "DamageAddRatio",
+            "Actor_WindAddHurtDelta": "DamageAddRatio"
+          },
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp",
+          "timeScale": "Level"
+        },
+        "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_FireAddHurtDelta": "DamageAddRatio",
+            "Actor_WindAddHurtDelta": "DamageAddRatio"
+          },
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp",
+          "timeScale": "Level"
+        },
+        "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Ice": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_IceAddHurtDelta": "DamageAddRatio",
+            "Actor_WindAddHurtDelta": "DamageAddRatio"
+          },
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp",
+          "timeScale": "Level"
+        },
+        "UNIQUE_LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_Water": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BuffTime",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_WaterAddHurtDelta": "DamageAddRatio",
+            "Actor_WindAddHurtDelta": "DamageAddRatio"
+          },
+          "stacking": "RefreshUniqueDurability",
+          "state": "AttackUp",
+          "timeScale": "Level"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_TowerBuff_SwirlTriggerElemAddHurt_CD",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_TowerBuff_SwirlTriggerElemAddHurt_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_7_3",
+      "abilitySpecials": {
+        "DamageRatio": 25.0,
+        "DamageSystemValue": 0.0,
+        "TriggerCD": 3.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetSystemValueToOverrideMap",
+              "KKFCNNHEPEL": -1.0,
+              "doOffStage": true,
+              "key": "DamageSystemValue",
+              "type": "ElementLevelCo"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "doOffStage": true,
+              "effectPattern": "Eff_Stages_GainWave_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Melee",
+                    "damageExtra": [
+                      "DamageRatio",
+                      "DamageSystemValue",
+                      "MUL"
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
+                    "enBreak": 25.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "trueDamage": true
+                  },
+                  "attackTag": "Level_CJB",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.02,
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackSphere",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "doOffStage": true,
+              "target": "CurLocalAvatar",
+              "targetType": "Enemy"
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAttackLanded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_Attack",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_ShieldAttackTriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Other"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_LevelBuff_TowerBuff_ShieldAttackTriggerImpact_CD",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_TowerBuff_ShieldAttackTriggerImpact_CD",
+                      "target": "Team",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team"
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByHitDamage",
+                  "damage": 0.0
+                },
+                {
+                  "$type": "ByHasShield",
+                  "target": "Self",
+                  "type": "All"
+                }
+              ]
+            }
+          ]
+        },
+        "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_LevelBuff_TowerBuff_ShieldAttackTriggerImpact_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "TriggerCD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_ShieldAttackTriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": -1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_TowerBuff_ShieldAttackTriggerImpact_CD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_TowerBuff_ShieldAttackTriggerImpact_CD",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "LevelBuff_TowerBuff_ShieldAttackTriggerImpact_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
   }
 ]

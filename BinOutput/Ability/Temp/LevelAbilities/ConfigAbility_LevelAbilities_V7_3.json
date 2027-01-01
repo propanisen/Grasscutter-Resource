@@ -1,0 +1,47 @@
+[
+  {
+    "Default": {
+      "abilityName": "LevelAbility_Tartaglia_Harbinger_V7_3_Taunt",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Tartaglia_Harbinger_V7_3_TriggerTaunt": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "TriggerTaunt",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "shapeName": "CircleR20H20",
+                "sizeRatio": 1.0
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.25
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Tartaglia_Harbinger_V7_3_TriggerTaunt"
+        }
+      ]
+    }
+  }
+]

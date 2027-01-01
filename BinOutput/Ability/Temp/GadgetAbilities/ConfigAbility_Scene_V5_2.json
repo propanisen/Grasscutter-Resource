@@ -6554,190 +6554,146 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Eff_Init",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "Fire_Off"
         },
         {
-          "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGadgetState"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "failActions": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "State",
-              "value": 201,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "successActions": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "State",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "Fire_On"
         }
       ],
       "abilityName": "SceneObj_Area_Nt_Property_Ani_Prop_PostwarFire_Ability",
       "modifiers": {
         "Eff_Init": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "EffectNode"
+                "attachPointName": "EffectNode",
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Fire_Off": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "State",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
-              "canBeHandledOnRecover": true
+              "parameter": "State",
+              "type": "Int"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
               "predicates": [
                 {
                   "$type": "ByHitElement",
-                  "target": "Target",
                   "element": "Fire"
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasElement",
-                      "target": "Target",
                       "element": "Water"
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                0
-              ]
+              "state": 201
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Fire_On": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "State",
-              "value": 201,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
-              "canBeHandledOnRecover": true
-            }
-          ],
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 25.0,
           "elementType": "Fire",
-          "elementDurability": 25,
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "TileComplexMixin",
-              "attackID": "TileAttack_FireSource",
-              "actorIceSubHurtDelta": -1,
               "attachPointName": "EffectNode",
+              "attackID": "TileAttack_FireSource",
               "shape": {
-                "$type": "INEOJHKKCKA",
-                "sceneID": 0.20000000298023224
+                "$type": "SphereTileShapeInfo",
+                "radius": 0.2
               }
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
+              "parameter": "State",
+              "type": "Int",
+              "value": 201
             }
           ],
           "onRemoved": [
             {
               "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Fire_Off"
+          "$type": "ApplyModifier",
+          "modifierName": "Eff_Init"
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Fire_On",
-          "gadgetState": 201
+          "$type": "Predicated",
+          "failActions": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
+              "parameter": "State",
+              "type": "Int",
+              "value": 201
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_Quest_YSLFire_01",
+              "parameter": "State",
+              "type": "Int"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGadgetState",
+              "target": "Self"
+            }
+          ]
         }
       ]
     }

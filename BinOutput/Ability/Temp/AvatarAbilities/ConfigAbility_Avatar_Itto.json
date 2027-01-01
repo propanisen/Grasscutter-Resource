@@ -5078,357 +5078,288 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "Buff_Duration": 0,
-        "Debuff_SubHurtRatio": 0,
-        "Defence_Ratio": 0,
-        "Speed_Ratio": 0
-      },
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_Initialize",
+          "stateIDs": [
+            "Itto_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_Camera_Handler",
+          "stateIDs": [
+            "Itto_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_Camera_PushTarget",
+          "stateIDs": [
+            "Itto_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_CameraBlur",
+          "normalizeEnd": 0.91,
+          "normalizeStart": 0.415,
+          "stateID": "Itto_ElementalBurst"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_EmotionControl",
+          "stateIDs": [
+            "Itto_ElementalBurst",
+            "Itto_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange_Pre",
+          "stateIDs": [
+            "Itto_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Itto_ElementalBurst_Invincible",
+          "stateIDs": [
+            "Itto_ElementalBurst",
+            "Itto_ElementalBurst_AS"
+          ]
+        }
+      ],
       "abilityName": "Avatar_Itto_ElementalBurst",
+      "abilitySpecials": {
+        "Buff_Duration": 0.0,
+        "Debuff_SubHurtRatio": 0.0,
+        "Defence_Ratio": 0.0,
+        "Speed_Ratio": 0.0
+      },
       "modifiers": {
         "Avatar_Itto_ElementalBurst_CameraBlur": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ActCameraRadialBlur",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraRadialBlur": {
-                "blurTime": 0.10000000149011612,
-                "fadeTime": 0.10000000149011612,
+                "blurTime": 0.1,
+                "fadeTime": 0.1,
                 "power": 1.5
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
-              "$type": "MAJEEDOIJBP",
-              "CBCFHOMFNCA": [
+              "$type": "TriggerSetShadowRamp",
+              "specialMats": [
                 "Avatar_Male_Claymore_Itto_Mat_Body",
                 "Avatar_Male_Claymore_Itto_Mat_Hair"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "MAJEEDOIJBP",
-              "CBCFHOMFNCA": [
+              "$type": "TriggerSetShadowRamp",
+              "AOPFNLGJCIL": true,
+              "doOffStage": true,
+              "specialMats": [
                 "Avatar_Male_Claymore_Itto_Mat_Body",
                 "Avatar_Male_Claymore_Itto_Mat_Hair"
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Burst",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Itto_ElementalBurst_CameraEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DungeonFogEffects",
+              "cameraFogEffectName": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Fog",
               "enable": true,
               "muteRemoteAction": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "cameraFogEffectName": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Fog",
-              "canBeHandledOnRecover": true
+              "playerFogEffectName": ""
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Body",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Hand",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "DungeonFogEffects",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "cameraFogEffectName": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Fog",
-              "canBeHandledOnRecover": true
+              "doOffStage": true,
+              "playerFogEffectName": ""
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Itto_ElementalBurst_Camera_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EffectChangeAlphaMixin",
+              "KEDFAOKPCHM": "GV_EffectChangeAlphaMixin_Team",
+              "MBPEADFPIGK": true,
+              "endDuration": 0.1,
+              "startDuration": 0.1,
+              "syncToRemote": 0.0,
+              "target": "Team"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 30,
-                    "height": 0.4000000059604645,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 1.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1.399999976158142,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Camera_Thirdparty",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AvatarEnterCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraMoveCfgPath": "Camera_Itto_ElementalBurst",
-                  "enable": true,
-                  "canBeHandledOnRecover": true
+                  "cameraMoveCfgPath": "Camera_Itto_ElementalBurst"
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Avatar_Itto_ElementalBurst_CameraEffect",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Avatar_Itto_ElementalBurst_CameraEffect"
                 },
                 {
                   "$type": "SetAnimatorInt",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "intID": "PRIVATE_SkinFlag"
+                  "intID": "PRIVATE_SkinFlag",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 1.5,
+                        "z": 0.0
+                      }
+                    },
+                    "fanAngle": 30.0,
+                    "height": 0.4,
+                    "radius": 1.4,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
             },
             {
               "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "blend": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
+          "onAvatarOut": [
             {
-              "$type": "GV_EffectChangeAlphaMixin_Team",
-              "startDuration": 0.10000000149011612,
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "EPJMODHHJFD": true,
-              "endDuration": 0.10000000149011612
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": true
+            },
+            {
+              "$type": "AvatarCameraParam",
+              "cameraParam": {
+                "forceRadius": 6.0,
+                "shouldKeepForceRadius": true
+              },
+              "doOffStage": true
+            },
+            {
+              "$type": "EnableHeadControl",
+              "enable": true
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "PRIVATE_SkinFlag",
+              "value": 0.0
             }
           ],
           "onRemoved": [
             {
               "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
+                "forceRadius": 6.0,
+                "shouldKeepForceRadius": true
+              }
             },
             {
               "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
             },
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "PRIVATE_SkinFlag"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "onAvatarOut": [
-            {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "forceRadiusDuration": 0.5,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "PRIVATE_SkinFlag"
+              "intID": "PRIVATE_SkinFlag",
+              "value": 0.0
             }
           ]
         },
         "Avatar_Itto_ElementalBurst_Camera_PushTarget": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "Enemy",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR3",
-              "attenuation": 2,
+              "attenuation": 2.0,
               "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornByTarget"
               },
-              "forceType": "WindZoneType",
+              "innerRadius": 0.0,
+              "modifierName": "",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster",
                     "Grass"
@@ -5436,213 +5367,115 @@
                 },
                 {
                   "$type": "ByTargetWeight",
-                  "target": "Target",
                   "logic": "LesserOrEqual",
-                  "weight": 250
+                  "weight": 250.0
                 }
               ],
-              "strength": -3,
-              "OCHPMJCHEIE": 100
+              "shapeName": "CircleR3",
+              "strength": -3.0,
+              "targetType": "Enemy"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Itto_ElementalBurst_EmotionControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ControlEmotion",
+              "doOffStage": true
             }
           ]
         },
         "Avatar_Itto_ElementalBurst_Initialize": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff_AddDurability",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff_AddDurability"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Itto_ElementalBurst_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "state": "Invincible"
         },
         "Avatar_Itto_ElementalBurst_WeatherChange": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.20000000298023224,
+              "duration": 16.0,
+              "transDuration": 0.2,
               "type": "Skill",
-              "duHPRation": 16,
               "weatherPattern": "Weather_Itto_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Itto_ElementalBurst_WeatherChange_Pre": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.20000000298023224,
+              "duration": 1.5,
+              "transDuration": 0.2,
               "type": "Skill",
-              "duHPRation": 1.5,
               "weatherPattern": "Weather_Itto_ElementalBurst_Pre"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Avatar_Itto_ElementalBurst_Buff": {
-          "onAdded": [
-            {
-              "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 10575,
-              "predicates": [
-                {
-                  "$type": "BySkillReady",
-                  "target": "Target",
-                  "skillID": 10575
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Itto_ElementalBurst_Flag",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Itto_ElementalBurst_PreSheath",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "floatID": "InSubWeapon",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Ghost_Body",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": [
-            "Buff_Duration",
-            1.2999999523162842,
-            "ADD"
-          ],
+          "GIJKMFOJHFA": 0.0,
           "duration": [
             "Buff_Duration",
-            1.7999999523162842,
+            1.8,
             "ADD"
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "ReplaceEventPatternMixin",
-              "actorIceSubHurtDelta": -1,
               "newPatterns": [
                 "Itto_Attack01_Ghost",
                 "Itto_Attack02_Ghost",
@@ -5669,65 +5502,104 @@
               ]
             }
           ],
-          "onRemoved": [
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AvatarSkillStart",
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
+              "predicates": [
+                {
+                  "$type": "BySkillReady",
+                  "skillID": 10575
+                }
+              ],
+              "skillID": 10575
+            },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Itto_ElementalBurst_Flag",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Itto_ElementalBurst_Flag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Itto_ElementalBurst_PreSheath",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
+              "floatID": "InSubWeapon",
+              "value": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Male_Claymore_Itto_ElementalBurst_Ghost_Body",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onAvatarOut": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Itto_ElementalBurst_Flag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorFloat",
               "doOffStage": true,
               "floatID": "InSubWeapon",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Itto_ElementalBurst_WeaponTag",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Itto_ElementalBurst_WeaponTag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange"
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "abilityName": "Avatar_Itto_Constellation_4",
-              "target": "Other",
+              "doOffStage": true,
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Itto_Constellation_4",
-                  "target": "Target"
+                  "talentParam": "Itto_Constellation_4"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "abilityName": "Avatar_Itto_ElementalBurst_ChangeWeapon",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             }
           ],
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
-          "isLimitedProperties": true,
           "properties": {
             "Actor_AttackExtraDelta": [
               "FIGHT_PROP_NONEXTRA_DEFENSE",
@@ -5735,161 +5607,78 @@
               "MUL"
             ],
             "Actor_ElecSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_FireSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_GrassSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_IceSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_PhysicalSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_RockSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_WaterSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Actor_WindSubHurtDelta": [
-              0,
-              1,
+              0.0,
+              1.0,
               "Debuff_SubHurtRatio",
               "MUL",
               "SUB"
             ],
             "Animator_AttackSpeedRatio": "Speed_Ratio"
           },
-          "onAvatarOut": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_Itto_ElementalBurst_Buff",
-              "canBeHandledOnRecover": true
-            }
+          "thinkInterval": [
+            "Buff_Duration",
+            1.3,
+            "ADD"
           ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange_Pre",
-          "canBeHandledOnRecover": true
+          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange_Pre"
         },
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_Initialize",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_Camera_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_Camera_PushTarget",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Itto_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_CameraBlur",
-          "normalizeStart": 0.41499999165534973,
-          "normalizeEnd": 0.9100000262260437,
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst",
-            "Itto_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_EmotionControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange_Pre",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Itto_ElementalBurst",
-            "Itto_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Itto_ElementalBurst_Invincible",
-          "value": -1
+          "modifierName": "Avatar_Itto_ElementalBurst_WeatherChange"
         }
       ]
     }

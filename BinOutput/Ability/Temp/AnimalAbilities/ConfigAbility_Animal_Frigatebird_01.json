@@ -1995,883 +1995,669 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Animal_Frigatebird_01_SingleMagnet_Icon",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_NK_SingleMag_ForbidAbsorb",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_NK_SingleMag_DestoryMixMagnet",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_NK_SingleMag_Pole_1",
-          "value": 2,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_ANIMAL_NodAnimal_01_NSMark",
-              "value": 2
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_NK_SingleMag_Pole_1",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_ANIMAL_NodAnimal_01_NSMark",
-              "value": 1
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_NK_SingleMag_FieldType_1",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Frigatebird_CrystalCore_SingleMagnet_Logic",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Frigatebird_Alert",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityName": "Animal_Frigatebird_Activate_ChangePose",
-      "modifiers": {
-        "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Frigatebird_CrystalCore_SingleMagnet_Logic": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "Blank",
-                "Frigatebird_CrystalCore_SingleMagnet_On"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ANIMAL_Frigate_Swollen"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Frigatebird_CrystalCore_SingleMagnet_On": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CKGHCAKGBBO",
-              "AAIGIHAOGBE": "Animal_FrigateBird_PushPullPoint",
-              "BDONFADLJJO": "SGV_NK_SingleMag_OccupyAuth_",
-              "id": 1,
-              "DBFIONIAIEH": "Animal_FrigateBird_MagCollider",
-              "actorIceSubHurtDelta": -1,
-              "FCPBCLKMNGH": "Animal_FrigateBird_MagPoint",
-              "GAPDDIDKCKO": "GV_NK_SingleMag_ScaleLength",
-              "GKIOOGPABKE": "GV_NK_SingleMag_Pole_1",
-              "ILPLJFAPBDJ": [
-                {
-                  "$type": "SetPoseBool",
-                  "value": true,
-                  "boolID": "ToFlee",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "enable": true,
-                  "triggerID": "HitThrowTrigger",
-                  "mpTriggerOnRemote": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "attachPointName": "Animal_FrigateBird_MagPoint"
-                  },
-                  "effectPattern": "Eff_Monster_Common_Kuuvahki_Coil_Hit",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetEffectFollowPath",
-                  "actorIceSubHurtDelta": -1,
-                  "followPath": "Animal_FrigateBird_MagPoint",
-                  "doOffStage": false,
-                  "attachPoint": "Animal_FrigateBird_MagPoint",
-                  "effectPattern": "Eff_Monster_Common_Kuuvahki_Coil_Hit",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "NFPOLLFHFHN",
-                  "BLKOJGOALKI": true,
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "fieldType": "GV_NK_SingleMag_FieldType_1",
-              "KOOFKIPGMPM": 1,
-              "KPBPPPJMKNE": "NodKrai_MainTag",
-              "LMNMHLHOJDK": "ThrowSinglePole",
-              "NAFKJNHOPAN": "SGV_NK_SingleMag_OccupyMagnetID_",
-              "strength": 25,
-              "NDKOJADFCJC": "GV_NK_SingleMagnet_AngleTolerance",
-              "ODIBLMEGDCA": "SGV_NK_SingleMag_OccupyTarget_",
-              "PEBEENLLNKA": "GV_NK_SingleMag_AttractType",
-              "PJIGBDMIKOD": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_Frigatebird_TurnPos",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "y": 10
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true
-                  },
-                  "setTarget": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_Frigatebird_Alert",
-                      "target": "Target"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "Modifier_TurnInFree",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByAny",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByEntityTypes",
-                          "target": "Target",
-                          "value": -1,
-                          "entityTypes": [
-                            "Team"
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "SetTargetToTargetKey",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "targetKey": "_Frigatebird_TempTarget",
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "Predicated",
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "_ANIMAL_NodAnimal_01_NSMark",
-                          "target": "Target",
-                          "value": 1,
-                          "compareType": "NoneOrEqual"
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "failActions": [
-                        {
-                          "$type": "FireEffect",
-                          "actorIceSubHurtDelta": -1,
-                          "scale": 1,
-                          "doOffStage": false,
-                          "born": {
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2
-                          },
-                          "effectPattern": "Eff_Animal_Common_Magnet_BeHit_Blue",
-                          "effectTempleteID": -1,
-                          "canBeHandledOnRecover": true
-                        }
-                      ],
-                      "successActions": [
-                        {
-                          "$type": "FireEffect",
-                          "actorIceSubHurtDelta": -1,
-                          "scale": 1,
-                          "doOffStage": false,
-                          "born": {
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2
-                          },
-                          "effectPattern": "Eff_Animal_Common_Magnet_BeHit_Red",
-                          "effectTempleteID": -1,
-                          "canBeHandledOnRecover": true
-                        }
-                      ],
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "NFPOLLFHFHN",
-                      "BLKOJGOALKI": true,
-                      "target": "Caster",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "SetAnimatorTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "enable": true,
-                      "triggerID": "HitPullTrigger",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "GV_NK_SingleMag_AttractType",
-                          "value": 1
-                        }
-                      ],
-                      "mpTriggerOnRemote": true,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "SetAnimatorTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "enable": true,
-                      "triggerID": "HitPushTrigger",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "GV_NK_SingleMag_AttractType",
-                          "value": 2
-                        }
-                      ],
-                      "mpTriggerOnRemote": true,
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_AlertByFear": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAnimatorFloat",
-                  "target": "Target",
-                  "value": 1100,
-                  "parameter": "PoseID",
-                  "logic": "Lesser"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "triggerID": "Hit_Trigger",
-                  "mpTriggerOnRemote": true,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_AlertnessGV": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Frigatebird_Alert",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_Frigatebird_Alert",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_Frigatebird_01_PullPushToFlee": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "ToTakeOff",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ToFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_Frigatebird_01_PullPushToFlee_Delay": {
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ToFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_Frigatebird_01_TriggerOhter": {
-          "onAdded": [
-            {
-              "$type": "AEAGJDMBJFP",
-              "DFNFOFLHGGO": "FEAR",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKOELDMHJDA": true,
-              "range": 5,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_ToFlee": {
-          "onAdded": [
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ToFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "ToFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_TriggerHit": {
-          "onAdded": [
-            {
-              "$type": "SetNeuronEnable",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Modifier_TurnInFree": {
-          "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SteerAttackTraceToPosMixin",
-              "AAPNADMFCNO": true,
-              "actorIceSubHurtDelta": -1,
-              "EJNPCEBIFCJ": "_Frigatebird_TurnPos",
-              "EMBOAOPDDKP": 180,
-              "value": -1,
-              "angularSpeed": 240,
-              "steerStateIDs": [
-                "BeHit_Steer"
-              ],
-              "IBMKLKNGDEA": true,
-              "endNormalizedTime": 1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Animal_Frigatebird_01_SingleMagnet_Icon": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "BHBFJOGCDNC",
-              "actorIceSubHurtDelta": -1,
-              "FLECNNBFHCL": "PRIVATE_FrigatebirdIcon_01",
-              "tag": "NodKrai_MainTag"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Frigatebird_01_BeHitPull": {
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Modifier_Frigatebird_01_PullPushToFlee_Delay",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 2.5,
-                  "logic": "GreaterOrEqual"
-                }
-              ],
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_Frigatebird_TempTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_Frigatebird_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": 1.5,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FixedMonsterRushMove",
-                  "DDCHIIGGJIM": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "toPos": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "positionKey": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
-                    "useRotation": true
-                  },
-                  "GKOFKDIFIMA": -1,
-                  "animatorStateIDs": [
-                    "HitPull"
-                  ],
-                  "maxRange": 1.5,
-                  "PGLJIHAEIAD": -1,
-                  "canBeHandledOnRecover": true,
-                  "timeRange": 0.4000000059604645
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_Frigatebird_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": 3,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FixedMonsterRushMove",
-                  "DDCHIIGGJIM": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "toPos": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "positionKey": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
-                    "useRotation": true
-                  },
-                  "GKOFKDIFIMA": -1,
-                  "animatorStateIDs": [
-                    "HitPull"
-                  ],
-                  "maxRange": 3,
-                  "PGLJIHAEIAD": -1,
-                  "canBeHandledOnRecover": true,
-                  "timeRange": 0.4000000059604645
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Frigatebird_01_BeHitPush": {
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Modifier_Frigatebird_01_PullPushToFlee_Delay",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalPos",
-              "key": "_ANIMAL_Frigatebird_01_BeHitPushTargetPosition",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_Frigatebird_TempTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByTargetLinearPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "BADHEOCLPAH": true,
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "FGENBFBPMPJ": 50,
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "linearOffset": -3,
-                "alongGround": true
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FixedMonsterRushMove",
-              "DDCHIIGGJIM": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_ANIMAL_Frigatebird_01_BeHitPushTargetPosition",
-                "useRotation": true
-              },
-              "GKOFKDIFIMA": -1,
-              "animatorStateIDs": [
-                "HitPush"
-              ],
-              "maxRange": 3,
-              "PGLJIHAEIAD": -1,
-              "canBeHandledOnRecover": true,
-              "timeRange": 0.4000000059604645
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_Frigatebird_01_BeHitPull",
           "stateIDs": [
             "HitPull"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_Frigatebird_01_BeHitPull",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_Frigatebird_01_BeHitPush",
           "stateIDs": [
             "HitPush"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_Frigatebird_01_BeHitPush",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Modifier_Frigatebird_01_PullPushToFlee",
           "stateIDs": [
             "HitPush_AS",
             "HitPull_AS",
             "Hit_L_Swollen",
             "Hit_L",
             "HitThrow"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Modifier_Frigatebird_01_PullPushToFlee",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Modifier_Frigatebird_01_TriggerOhter",
           "stateIDs": [
             "HitPush",
             "HitPull",
             "HitThrow"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Modifier_Frigatebird_01_TriggerOhter",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Modifier_ToFlee",
           "alertness": [
             2
-          ]
+          ],
+          "modifierName": "Modifier_ToFlee"
         },
         {
           "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
+          "modifierName": "Modifier_TriggerHit",
           "poseIDs": [
             913
-          ],
-          "modifierName": "Modifier_TriggerHit"
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Modifier_AlertnessGV",
-          "alertness": [
-            2
           ]
         },
         {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2
+          ],
+          "modifierName": "Modifier_AlertnessGV"
+        },
+        {
           "$type": "SteerAttackMixin",
-          "AAPNADMFCNO": true,
-          "actorIceSubHurtDelta": -1,
-          "EMBOAOPDDKP": 180,
-          "value": -1,
-          "angularSpeed": 360,
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 360.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.356,
+          "startNormalizedTime": 0.08,
           "steerStateIDs": [
             "Alert"
-          ],
-          "startNormalizedTime": 0.07999999821186066,
-          "IBMKLKNGDEA": true,
-          "endNormalizedTime": 0.35600000619888306
+          ]
         },
         {
           "$type": "AttachModifierByNeuronMixin",
-          "actorIceSubHurtDelta": -1,
-          "HIEPHCEMPPL": [
-            "FEAR"
-          ],
           "modifierName": "Modifier_AlertByFear",
-          "authorityOnly": true
+          "neuronNameList": [
+            "FEAR"
+          ]
+        }
+      ],
+      "abilityName": "Animal_Frigatebird_Activate_ChangePose",
+      "modifiers": {
+        "Blank": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Frigatebird_CrystalCore_SingleMagnet_Logic": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "globalValueKey": "_ANIMAL_Frigate_Swollen",
+              "modifierNameSteps": [
+                "Blank",
+                "Frigatebird_CrystalCore_SingleMagnet_On"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "Frigatebird_CrystalCore_SingleMagnet_On": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SingleMagnetMixin",
+              "ABEJMOHHAPD": "SGV_NK_SingleMag_OccupyAuth_",
+              "APAFOHAEILC": "Animal_FrigateBird_MagPoint",
+              "BNGINILBJJD": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "z": 10.0
+                    },
+                    "useRotation": true
+                  },
+                  "key": "_Frigatebird_TurnPos"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "Modifier_TurnInFree"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_Frigatebird_Alert",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "SetTargetToTargetKey",
+                      "target": "Target",
+                      "targetKey": "_Frigatebird_TempTarget"
+                    },
+                    {
+                      "$type": "Predicated",
+                      "failActions": [
+                        {
+                          "$type": "FireEffect",
+                          "OGLGNHNJHHO": "",
+                          "effectPattern": "Eff_Animal_Common_Magnet_BeHit_Blue",
+                          "effectTempleteID": -1.0,
+                          "scale": 1.0
+                        }
+                      ],
+                      "successActions": [
+                        {
+                          "$type": "FireEffect",
+                          "OGLGNHNJHHO": "",
+                          "effectPattern": "Eff_Animal_Common_Magnet_BeHit_Red",
+                          "effectTempleteID": -1.0,
+                          "scale": 1.0
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "_ANIMAL_NodAnimal_01_NSMark",
+                          "value": 1.0
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "NotifyMagnetOccupiedTarget",
+                      "KIOJDNAJKKN": true,
+                      "target": "Caster"
+                    },
+                    {
+                      "$type": "SetAnimatorTrigger",
+                      "canBeHandledOnRecover": true,
+                      "mpTriggerOnRemote": true,
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_NK_SingleMag_AttractType",
+                          "target": "Self",
+                          "value": 1.0
+                        }
+                      ],
+                      "triggerID": "HitPullTrigger"
+                    },
+                    {
+                      "$type": "SetAnimatorTrigger",
+                      "canBeHandledOnRecover": true,
+                      "mpTriggerOnRemote": true,
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_NK_SingleMag_AttractType",
+                          "target": "Self",
+                          "value": 2.0
+                        }
+                      ],
+                      "triggerID": "HitPushTrigger"
+                    }
+                  ],
+                  "target": "Other",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByAny",
+                      "predicates": [
+                        {
+                          "$type": "ByEntityTypes",
+                          "entityTypes": [
+                            "Team"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "CLHBGABAMDG": 0.0,
+              "EGIKJIOAFAL": 0.0,
+              "EGNHPHFKOMO": [
+                {
+                  "$type": "SetPoseBool",
+                  "boolID": "ToFlee",
+                  "value": true
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "canBeHandledOnRecover": true,
+                  "mpTriggerOnRemote": true,
+                  "triggerID": "HitThrowTrigger"
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "attachPointName": "Animal_FrigateBird_MagPoint",
+                    "useRotation": true
+                  },
+                  "effectPattern": "Eff_Monster_Common_Kuuvahki_Coil_Hit",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "SetEffectFollowPath",
+                  "attachPoint": "Animal_FrigateBird_MagPoint",
+                  "effectPattern": "Eff_Monster_Common_Kuuvahki_Coil_Hit",
+                  "followPath": "Animal_FrigateBird_MagPoint"
+                },
+                {
+                  "$type": "NotifyMagnetOccupiedTarget",
+                  "KIOJDNAJKKN": true,
+                  "target": "Caster"
+                }
+              ],
+              "EMBBEPPEGGP": "",
+              "GDHGCIALKJE": "SGV_NK_SingleMag_OccupyTarget_",
+              "GLAKDCPKDKA": "NodKrai_MainTag",
+              "HDAGDKIGGFK": "GV_NK_SingleMag_ScaleLength",
+              "IDMDBEGLFJM": "GV_NK_SingleMag_AttractType",
+              "IGLDEEBKJGK": "SGV_NK_SingleMag_OccupyMagnetID_",
+              "ILBLGBHBLLD": "",
+              "INDOJGPGMMP": "Animal_FrigateBird_MagCollider",
+              "LHDKJFHCLGJ": "Animal_FrigateBird_PushPullPoint",
+              "MBICDBBNNMM": "GV_NK_SingleMagnet_AngleTolerance",
+              "MKDAHJOKFEO": "GV_NK_SingleMag_Pole_1",
+              "NJNNLEKBEFN": "ThrowSinglePole",
+              "OIJABPINJCM": 0.0,
+              "fieldType": "GV_NK_SingleMag_FieldType_1",
+              "id": 1,
+              "strength": 25.0
+            }
+          ],
+          "modifierName": ""
+        },
+        "Modifier_AlertByFear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "mpTriggerOnRemote": true,
+                  "triggerID": "Hit_Trigger"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAnimatorFloat",
+                  "logic": "Lesser",
+                  "parameter": "PoseID",
+                  "value": 1100.0
+                }
+              ]
+            }
+          ]
+        },
+        "Modifier_AlertnessGV": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Frigatebird_Alert",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Frigatebird_Alert",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Modifier_Frigatebird_01_PullPushToFlee": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "ToTakeOff",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ToFlee",
+              "value": true
+            }
+          ]
+        },
+        "Modifier_Frigatebird_01_PullPushToFlee_Delay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ToFlee",
+              "value": true
+            }
+          ]
+        },
+        "Modifier_Frigatebird_01_TriggerOhter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "BroadcastNeuronStimulate",
+              "neuronName": "FEAR",
+              "range": 5.0,
+              "stimulate": true
+            }
+          ]
+        },
+        "Modifier_ToFlee": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ToFlee",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ToFlee"
+            }
+          ]
+        },
+        "Modifier_TriggerHit": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetNeuronEnable",
+              "enable": true
+            }
+          ]
+        },
+        "Modifier_TurnInFree": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.5,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SteerAttackTraceToPosMixin",
+              "LPBKMDAAMFD": "",
+              "LPLPDGJHADJ": true,
+              "angularSpeed": 240.0,
+              "attackTrigger": "",
+              "globalPosKey": "_Frigatebird_TurnPos",
+              "steerStateIDs": [
+                "BeHit_Steer"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_Animal_Frigatebird_01_SingleMagnet_Icon": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "RetargetScanEntityIconMixin",
+              "DJLJACFGCKF": "",
+              "POCLJHLFLNH": "PRIVATE_FrigatebirdIcon_01",
+              "tag": "NodKrai_MainTag"
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Frigatebird_01_BeHitPull": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Modifier_Frigatebird_01_PullPushToFlee_Delay"
+            },
+            {
+              "$type": "Predicated",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_Frigatebird_TempTarget"
+              },
+              "failActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_Frigatebird_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 1.5,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "FixedMonsterRushMove",
+                  "animatorStateIDs": [
+                    "HitPull"
+                  ],
+                  "ignoreDetectForward": true,
+                  "maxRange": 1.5,
+                  "overrideMoveCollider": "",
+                  "timeRange": 0.4,
+                  "toPos": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "",
+                    "positionKey": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
+                    "useRotation": true
+                  }
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_Frigatebird_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 3.0,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "FixedMonsterRushMove",
+                  "animatorStateIDs": [
+                    "HitPull"
+                  ],
+                  "ignoreDetectForward": true,
+                  "maxRange": 3.0,
+                  "overrideMoveCollider": "",
+                  "timeRange": 0.4,
+                  "toPos": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "",
+                    "positionKey": "_ANIMAL_Frigatebird_01_BeHitPullTargetPosition",
+                    "useRotation": true
+                  }
+                }
+              ],
+              "target": "TempTarget",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "GreaterOrEqual",
+                  "value": 2.5
+                }
+              ]
+            }
+          ]
+        },
+        "UNIQUE_Frigatebird_01_BeHitPush": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Modifier_Frigatebird_01_PullPushToFlee_Delay"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_Frigatebird_TempTarget"
+              },
+              "born": {
+                "$type": "ConfigBornByTargetLinearPoint",
+                "IBEKGADHOJN": "",
+                "LFINNIMIBKI": "",
+                "NCMBLIDBDEG": false,
+                "alongGround": true,
+                "linearMax": 50.0,
+                "linearMin": 0.0,
+                "linearOffset": -3.0,
+                "useRotation": true
+              },
+              "key": "_ANIMAL_Frigatebird_01_BeHitPushTargetPosition",
+              "setTarget": false,
+              "target": "TempTarget"
+            },
+            {
+              "$type": "FixedMonsterRushMove",
+              "animatorStateIDs": [
+                "HitPush"
+              ],
+              "ignoreDetectForward": true,
+              "maxRange": 3.0,
+              "overrideMoveCollider": "",
+              "timeRange": 0.4,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_ANIMAL_Frigatebird_01_BeHitPushTargetPosition",
+                "useRotation": true
+              }
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Animal_Frigatebird_01_SingleMagnet_Icon"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "GV_NK_SingleMag_ForbidAbsorb",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "GV_NK_SingleMag_DestoryMixMagnet",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_NK_SingleMag_Pole_1",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ANIMAL_NodAnimal_01_NSMark",
+              "target": "Self",
+              "value": 2.0
+            }
+          ],
+          "value": 2.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_NK_SingleMag_Pole_1",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "_ANIMAL_NodAnimal_01_NSMark",
+              "target": "Self",
+              "value": 1.0
+            }
+          ],
+          "value": 1.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_NK_SingleMag_FieldType_1",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Frigatebird_CrystalCore_SingleMagnet_Logic"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_Frigatebird_Alert",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

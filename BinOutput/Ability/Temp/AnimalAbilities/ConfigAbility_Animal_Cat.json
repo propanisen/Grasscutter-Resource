@@ -565,60 +565,43 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "CatFeedPointRegister",
+          "stateIDs": [
+            "HungryAction",
+            "HungryAfterAction"
+          ]
+        }
+      ],
       "abilityName": "Animal_Cat_CatFeedPointRegister",
       "modifiers": {
         "CatFeedPointRegister": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ReleaseAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "CatFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "RegisterAIActionPoint",
+              "pointType": "CatFeedPoint"
             }
           ],
           "onKill": [
             {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "CatFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "CatFeedPoint"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "RegisterAIActionPoint",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "GDBOPPNODMN": "CatFeedPoint",
-              "canBeHandledOnRecover": true
+              "$type": "ReleaseAIActionPoint",
+              "pointType": "CatFeedPoint"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "HungryAction",
-            "HungryAfterAction"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "CatFeedPointRegister",
-          "value": -1
-        }
-      ]
+      }
     }
   }
 ]

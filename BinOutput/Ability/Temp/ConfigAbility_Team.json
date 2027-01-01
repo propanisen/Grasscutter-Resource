@@ -1203,832 +1203,790 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "TeamAbility_StarSuperconductor_Predicate",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "TeamAbility_StarSuperconductor_Snezhnaya_Handler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_StarSuperconductor_AllCountGV",
         "_StarSuperconductor_AllCountGV_OnAvatar",
         "_StarSuperconductor_AllCountGV_OnUI",
         "_ABILITY_Anastasya_PS2_ExtraStack"
       ],
-      "isDynamicAbility": true,
+      "abilityMixins": [
+        {
+          "$type": "DoActionOnTriggerStarSuperconductorFieldMixin",
+          "ILOJBOGMGJK": 1.0,
+          "OBLCBLNDFFL": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "StarSuperconductor_Debuff",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ],
+              "target": "Other"
+            }
+          ],
+          "entityType": "Monster",
+          "onEnter": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "StarSuperconductor_Debuff",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ],
+              "target": "Other"
+            }
+          ],
+          "onExit": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "StarSuperconductor_Debuff",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                }
+              ],
+              "target": "Other"
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifierToOpenStateMixin",
+          "ECMCLKAFLPE": "OPEN_STATE_ICE_CREATURE_PUSH",
+          "FBCCIAMDFBD": [
+            "TeamAbility_StarSuperconductor_Ice_Creature_Push_Unlock"
+          ]
+        }
+      ],
       "abilityName": "TeamAbility_StarSuperconductor",
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "StarSuperconductor_Debuff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_SuperconductorDefenceDown",
               "predicates": [
                 {
                   "$type": "ByHasAbilityState",
-                  "target": "Target",
                   "abilityState": "Superconduct"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Properties_Defense_Down",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "StarSuperconductor_Flag_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "StarSuperconductor_Flag_Handler"
             }
           ],
-          "duration": 2,
           "onReconnect": [
             {
               "$type": "TriggerAbility",
-              "muteRemoteAction": true,
-              "target": "Other",
-              "CFPNOMHBGIA": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "KLPNDIHCGKA": true,
               "abilityName": "TeamAbility_StarSuperconductor",
+              "muteRemoteAction": true,
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Caster",
                   "entityTypes": [
                     "Team"
-                  ]
+                  ],
+                  "isAuthority": 0,
+                  "target": "Caster"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Team"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "onlyRemovebyCaster": true,
               "modifierName": "StarSuperconductor_Debuff",
+              "onlyRemovebyCaster": true,
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Caster",
                   "entityTypes": [
                     "Team"
-                  ]
+                  ],
+                  "isAuthority": 0,
+                  "target": "Caster"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_PhysicalSubHurtDelta": -0.4000000059604645
+            "Actor_PhysicalSubHurtDelta": -0.4
           },
           "state": "StarSuperconduct"
         },
         "StarSuperconductor_Flag_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "LHLDHHKPKJJ": true,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_IS_IN_STARMODE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_IS_IN_STARMODE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasAbilityState",
-                  "target": "Target",
-                  "abilityState": "StarSuperconduct"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
-                  "key": "_IS_IN_STARMODE",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  "key": "_IS_IN_STARMODE",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByHasAbilityState",
+                  "abilityState": "StarSuperconduct"
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "JBIJJOJPICN": true,
-          "isLimitedProperties": true
+          ]
         },
         "TeamAbility_StarSuperconductor_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "JCCLPPIBDFD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "GOMJAMPKNMP": {
+              "$type": "RecordGlobalValue",
+              "CKGDNOCHGCE": {
                 "StarSuperconductor_Buff_AddHurt": "_StarSuperconductor_AllCountGV_OnAvatar"
               },
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "TeamAbility_StarSuperconductor_Buff_AddHurt",
-              "canBeHandledOnRecover": true
+              "modifierName": "TeamAbility_StarSuperconductor_Buff_AddHurt"
             },
             {
-              "$type": "JCCLPPIBDFD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "GOMJAMPKNMP": {
+              "$type": "RecordGlobalValue",
+              "CKGDNOCHGCE": {
                 "StarSuperconductor_Buff_DamageFactors": "_StarSuperconductor_AllCountGV_OnAvatar"
               },
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "TeamAbility_StarSuperconductor_Buff_DamageFactors",
-              "canBeHandledOnRecover": true
+              "modifierName": "TeamAbility_StarSuperconductor_Buff_DamageFactors"
             }
-          ],
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TeamAbility_StarSuperconductor_Buff_AddHurt": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "FDDHBFJHKKJ",
-              "actorIceSubHurtDelta": -1,
-              "PGCNPJNENAG": "_StarSuperconductor_AllCountGV_OnAvatar"
+              "$type": "StarSuperconductorAddHurtDeltaMixin",
+              "AJFKDACMAGG": "_StarSuperconductor_AllCountGV_OnAvatar"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TeamAbility_StarSuperconductor_Buff_DamageFactors": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ModifyDamageMixin",
-              "DMCHBOIOBPL": "_StarSuperconductor_AllCountGV_OnAvatar",
-              "actorIceSubHurtDelta": -1,
+              "DFEDDKBEEML": "_StarSuperconductor_AllCountGV_OnAvatar",
               "attackTags": [
                 "StarSuperconductorElectricDamage"
-              ]
+              ],
+              "damagePercentageRatio": 0.0
             },
             {
               "$type": "ModifyDamageMixin",
-              "DMCHBOIOBPL": "_StarSuperconductor_AllCountGV_OnAvatar",
-              "actorIceSubHurtDelta": -1,
+              "DFEDDKBEEML": "_StarSuperconductor_AllCountGV_OnAvatar",
               "attackTags": [
                 "StarSuperconductorIceDamage"
-              ]
+              ],
+              "damagePercentageRatio": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TeamAbility_StarSuperconductor_FxChange_0": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Mode",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_Element_StarSuperconductor_Field",
-              "canBeHandledOnRecover": true
+              "parameter": "Mode",
+              "type": "Int"
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "TeamAbility_StarSuperconductor_FxChange_1": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Mode",
-              "value": 1,
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_Element_StarSuperconductor_Field",
-              "canBeHandledOnRecover": true
+              "parameter": "Mode",
+              "type": "Int",
+              "value": 1
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "TeamAbility_StarSuperconductor_Ice_Creature_Push_Unlock": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "TeamAbility_StarSuperconductor_Listen": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "StarSuperconductorListenHitEventMixin",
+              "BHHCDCEIGAH": "_StarSuperconductor_AllCountGV",
+              "DEJALCEAIBO": 12.0,
+              "HLNIDIPLCOL": 0.0
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_StarSuperconductor_AllCountGV_OnUI",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_StarSuperconductor_AllCountGV_OnUI",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TeamAbility_StarSuperconductor_UI_Buff",
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 4,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "doOffStage": true,
+                  "key": "_ABILITY_Anastasya_PS2_PendingInitBuff",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "Avatar_Anastasya_PermanentSkill_2_TeamMark",
+                  "target": "Team"
+                }
+              ]
+            },
             {
-              "$type": "DLHFGBIJLDA",
-              "BBFJNMAMKHJ": 12,
-              "actorIceSubHurtDelta": -1,
-              "EIAINKCBIEM": "_StarSuperconductor_AllCountGV",
-              "HKEPFPDMHIN": true
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_StarSuperconductor_AllCountGV",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_StarSuperconductor_AllCountGV",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_StarSuperconductor_AllCountGV_OnUI",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_StarSuperconductor_AllCountGV_OnUI",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "CopyGlobalValue",
-              "dstTarget": "Team",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "srcTarget": "Team",
-              "srcKey": "_StarSuperconductor_AllCountGV",
               "dstKey": "_StarSuperconductor_AllCountGV_OnUI",
-              "canBeHandledOnRecover": true
+              "dstTarget": "Team",
+              "srcKey": "_StarSuperconductor_AllCountGV",
+              "srcTarget": "Team"
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "failActions": [
+                    {
+                      "$type": "AddGlobalValue",
+                      "doOffStage": true,
+                      "key": "_StarSuperconductor_AllCountGV_OnUI",
+                      "maxValue": 12.0,
+                      "minValue": 0.0,
+                      "useLimitRange": true,
+                      "value": "_ABILITY_Anastasya_PS2_ExtraStack"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "CopyGlobalValue",
+                      "doOffStage": true,
+                      "dstKey": "_StarSuperconductor_AllCountGV_OnUI",
+                      "dstTarget": "Team",
+                      "srcKey": "_ABILITY_Anastasya_PS2_InitStack",
+                      "srcTarget": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Anastasya_PS2_PendingInitBuff",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "Avatar_Anastasya_PermanentSkill_2_TeamMark",
+                  "target": "Team"
+                }
+              ]
             },
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TeamAbility_StarSuperconductor_UI_Buff",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "TeamAbility_StarSuperconductor_UI_Buff"
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TeamAbility_StarSuperconductor_UI_Buff",
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
-              "$type": "DGMLIHKKBAP",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "$type": "RemoveOldestModifier",
               "modifierName": "TeamAbility_StarSuperconductor_UI_Buff",
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_StarSuperconductor_AllCountGV",
-                  "target": "Target",
-                  "value": 6,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "IPGCOPKAFFH": {
-                    "$type": "ONBHPNMEKPN",
+                  "LGHCGDIEKGC": {
+                    "$type": "MLOBEDKHAGC",
                     "shapeName": "CircleR15H10",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
+                    "sizeRatio": 1.0,
                     "tag": "StarSuperconductor_StarIce"
                   },
+                  "doOffStage": true,
                   "successActions": [
                     {
                       "$type": "ApplyModifier",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "TeamAbility_StarSuperconductor_FxChange_0",
-                      "canBeHandledOnRecover": true
+                      "target": "Other"
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "IPGCOPKAFFH": {
-                    "$type": "ONBHPNMEKPN",
+                  "LGHCGDIEKGC": {
+                    "$type": "MLOBEDKHAGC",
                     "shapeName": "CircleR15H10",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
+                    "sizeRatio": 1.0,
                     "tag": "StarSuperconductor_StarIce"
                   },
+                  "doOffStage": true,
                   "successActions": [
                     {
                       "$type": "ApplyModifier",
-                      "target": "Other",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "TeamAbility_StarSuperconductor_FxChange_1",
-                      "canBeHandledOnRecover": true
+                      "target": "Other"
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_StarSuperconductor_AllCountGV",
+                  "value": 6.0
+                }
+              ]
             },
             {
               "$type": "CopyGlobalValue",
-              "dstTarget": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
+              "ECDAIMOANGK": true,
               "doOffStage": true,
-              "srcTarget": "Team",
-              "srcKey": "_StarSuperconductor_AllCountGV",
-              "ONKFHCEPMLP": true,
               "dstKey": "_StarSuperconductor_AllCountGV_OnAvatar",
-              "canBeHandledOnRecover": true
+              "dstTarget": "CurTeamAvatars",
+              "srcKey": "_StarSuperconductor_AllCountGV",
+              "srcTarget": "Team"
+            },
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "failActions": [
+                    {
+                      "$type": "AddGlobalValue",
+                      "doOffStage": true,
+                      "key": "_StarSuperconductor_AllCountGV_OnAvatar",
+                      "maxValue": 12.0,
+                      "minValue": 0.0,
+                      "target": "CurTeamAvatars",
+                      "useLimitRange": true,
+                      "value": "_ABILITY_Anastasya_PS2_ExtraStack"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "CopyGlobalValue",
+                      "ECDAIMOANGK": true,
+                      "doOffStage": true,
+                      "dstKey": "_StarSuperconductor_AllCountGV_OnAvatar",
+                      "dstTarget": "CurTeamAvatars",
+                      "srcKey": "_ABILITY_Anastasya_PS2_InitStack",
+                      "srcTarget": "Team"
+                    },
+                    {
+                      "$type": "SetGlobalValue",
+                      "doOffStage": true,
+                      "key": "_ABILITY_Anastasya_PS2_PendingInitBuff",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Anastasya_PS2_PendingInitBuff",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "Avatar_Anastasya_PermanentSkill_2_TeamMark",
+                  "target": "Team"
+                }
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_StarSuperconductor_AllCountGV",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_StarSuperconductor_AllCountGV",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "RemoveModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "TeamAbility_StarSuperconductor_Buff",
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "TeamAbility_StarSuperconductor_Buff",
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 4.0
         },
         "TeamAbility_StarSuperconductor_Predicate": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_IS_IN_STARMODE",
               "modifierNameSteps": [
                 "Blank",
                 "TeamAbility_StarSuperconductor_Listen"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_IS_IN_STARMODE"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TeamAbility_StarSuperconductor_Snezhnaya_AvatarHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "BOIIHECHLLP": true,
               "actions": [
                 {
                   "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "RemoveUniqueModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker",
+                      "target": "Team"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker",
+                      "target": "Team"
+                    }
+                  ],
                   "targetPredicates": [
                     {
                       "$type": "ByHostOrGuest",
-                      "target": "Target",
                       "isHost": true
                     },
                     {
                       "$type": "ByTargetInArea",
-                      "target": "Target",
                       "areas": [
                         8
                       ]
                     },
                     {
                       "$type": "ByCurrentSceneTypes",
-                      "BBKJAMGGAKJ": true,
-                      "target": "Target",
-                      "SceneTypes": [
+                      "FCCOAONPFDL": true,
+                      "sceneTypes": [
                         "SCENE_WORLD",
                         "SCENE_ROOM"
                       ]
                     },
                     {
                       "$type": "ByHasModifier",
-                      "target": "Team",
-                      "modifierName": "TeamAbility_StarSuperconductor_Ice_Creature_Push_Unlock"
+                      "modifierName": "TeamAbility_StarSuperconductor_Ice_Creature_Push_Unlock",
+                      "target": "Team"
                     },
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
-                          "$type": "BJLAIJFJKGF",
-                          "target": "Target"
+                          "$type": "FKAGGFPDOFB"
                         }
                       ]
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "successActions": [
-                    {
-                      "$type": "RemoveUniqueModifier",
-                      "target": "Team",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker",
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "target": "Team",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "modifierName": "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "reactionTypes": [
-                "StarSuperconductor"
-              ],
-              "NGEMAJNHAEJ": true,
-              "range": 20
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "TeamAbility_StarSuperconductor_Snezhnaya_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "TeamAbility_StarSuperconductor_Snezhnaya_AvatarHandler"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "TeamAbility_StarSuperconductor_UI_Buff": {
-          "AIHNJLDFEGJ": "_StarSuperconductor_AllCountGV_OnUI",
-          "stacking": "Multiple",
-          "duration": 5,
-          "elementDurability": 5,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "buffID": 10037
-        },
-        "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker": {
-          "stacking": "Unique",
-          "thinkInterval": 1,
-          "duration": 30,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByIsCombat",
-                      "target": "Target"
                     }
                   ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "reactionTypes": [
+                "StarSuperconductor"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "TeamAbility_StarSuperconductor_Snezhnaya_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "TeamAbility_StarSuperconductor_Snezhnaya_AvatarHandler"
+            }
+          ],
+          "modifierName": ""
+        },
+        "TeamAbility_StarSuperconductor_UI_Buff": {
+          "GIJKMFOJHFA": "_StarSuperconductor_AllCountGV_OnUI",
+          "buffID": 10037,
+          "duration": 5.0,
+          "elementDurability": 5.0,
+          "modifierName": "",
+          "stacking": "Multiple"
+        },
+        "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 30.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "PredicatedBySelectTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "IPGCOPKAFFH": {
-                    "$type": "ONBHPNMEKPN",
-                    "shapeName": "CircleR15H10",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "$type": "ConfigBornByGlobalValue",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 5,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2,
-                      "positionKey": "_StarSuperconductor_ElementPos_Shadow",
-                      "useRotation": true,
-                      "onGround": true
-                    },
-                    "tag": "StarSuperconductor_StarIce"
-                  },
-                  "LAPMNDNLBLI": [
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": true,
-                      "campTargetType": "All",
                       "born": {
                         "$type": "ConfigBornByGlobalValue",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
+                        "FEHKLGKPJDH": 5.0,
+                        "directionKey": "",
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 0.0
                         },
-                        "value": 5,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
+                        "onGround": true,
                         "positionKey": "_StarSuperconductor_ElementPos_Shadow",
-                        "useRotation": true,
-                        "onGround": true
+                        "useRotation": true
                       },
                       "campID": 1001,
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 70950240,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "campTargetType": "All",
+                      "doOffStage": true,
+                      "gadgetID": 70950240
                     },
                     {
                       "$type": "RemoveUniqueModifier",
-                      "target": "Team",
-                      "actorIceSubHurtDelta": -1,
                       "doOffStage": true,
                       "modifierName": "UNIQUE_TeamAbility_StarSuperconductor_Snezhnaya_Ticker",
-                      "canBeHandledOnRecover": true
+                      "target": "Team"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "LGHCGDIEKGC": {
+                    "$type": "MLOBEDKHAGC",
+                    "GPDLPPEPLEA": {
+                      "$type": "ConfigBornByGlobalValue",
+                      "FEHKLGKPJDH": 5.0,
+                      "directionKey": "",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      },
+                      "onGround": true,
+                      "positionKey": "_StarSuperconductor_ElementPos_Shadow",
+                      "useRotation": true
+                    },
+                    "shapeName": "CircleR15H10",
+                    "sizeRatio": 1.0,
+                    "tag": "StarSuperconductor_StarIce"
+                  },
+                  "doOffStage": true
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByIsCombat"
+                    }
+                  ]
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 1.0
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "target": "Other",
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
           "modifierName": "StarSuperconductor_Debuff",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
               "key": "_ANIMAL_ENTITY_TYPE",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
+              "value": 0.0
             }
           ],
-          "canBeHandledOnRecover": true
+          "target": "Other"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "JDJJKACAIIM",
-          "onExit": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "StarSuperconductor_Debuff",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "FKCEBGJFBHE": 1,
-          "onEnter": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "StarSuperconductor_Debuff",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "entityType": "Monster",
-          "LLKCOGHPCDG": [
-            {
-              "$type": "ApplyModifier",
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "StarSuperconductor_Debuff",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ]
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "TeamAbility_StarSuperconductor_Predicate"
         },
         {
-          "$type": "AttachModifierToOpenStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "NOOFAHKNMGB": [
-            "TeamAbility_StarSuperconductor_Ice_Creature_Push_Unlock"
-          ],
-          "OFJCOLHGPOJ": "OPEN_STATE_ICE_CREATURE_PUSH"
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "TeamAbility_StarSuperconductor_Snezhnaya_Handler"
         }
       ]
     }

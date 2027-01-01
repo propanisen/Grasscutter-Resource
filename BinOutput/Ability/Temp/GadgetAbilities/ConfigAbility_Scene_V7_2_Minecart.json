@@ -322,164 +322,108 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_TargetDir_1"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "SceneObj_Area_Zd_Property_Minecart_Transmit_Avatar_By_SGV",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Minecart_Transmit_Avatar_By_SGV",
       "modifiers": {
         "SGV_TransmitAvatar_OnStageReady_1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "StageReadyMixin",
-              "actorIceSubHurtDelta": -1,
               "onStageReady": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "CurLocalAvatar",
-                  "canBeHandledOnRecover": true,
                   "modifierName": "_Transmit_Avatar",
-                  "doOffStage": false
+                  "target": "CurLocalAvatar"
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "SceneObj_Area_Zd_Property_Minecart_Transmit_Avatar_By_SGV": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_TransmitAvatar_OnStageReady",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "SGV_TransmitAvatar_OnStageReady_1"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "_Transmit_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalDir",
-              "actorIceSubHurtDelta": -1,
-              "CKEFLFOBBBL": "Target",
-              "canBeHandledOnRecover": true,
-              "setTarget": true,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "FollowPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "attachPointTargetType": "Caster",
-                "direction": {
-                  "maxAngle": 180
-                }
+                "useRotation": true
               },
               "key": "_TargetDir"
             },
             {
               "$type": "SetGlobalPos",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "setTarget": true,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "FollowPoint",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "attachPointTargetType": "Caster",
-                "direction": {
-                  "maxAngle": 180
-                }
+                "useRotation": true
               },
               "key": "_TargetPos"
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Applier",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "NBIAMAMFECO",
-                  "logic": "LesserOrEqual",
-                  "EMCJHNDPIGA": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "positionKey": "_TargetPos",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "value": 5
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
-                  "$type": "JNHFKADDDJK",
-                  "actorIceSubHurtDelta": -1,
-                  "BFMDDPMPNOD": true,
-                  "NJOIFCOCKOD": 2,
-                  "GDKEPKKICOB": "_TargetDir_1",
-                  "positionKey": "_TargetPos",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "AvatarQuickTransmit",
+                  "CEKBCAMOBKC": true,
+                  "EGHOACDOKGL": "_TargetDir_1",
+                  "IKPAIKPAGCC": 2,
+                  "positionKey": "_TargetPos"
+                }
+              ],
+              "target": "Applier",
+              "targetPredicates": [
+                {
+                  "$type": "IOOMMCDALBB",
+                  "LCBNIKAAHDP": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "",
+                    "positionKey": "_TargetPos"
+                  },
+                  "compareType": "XYZ",
+                  "logic": "LesserOrEqual",
+                  "target": "Self",
+                  "value": 5.0
                 }
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Minecart_Transmit_Avatar_By_SGV",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SceneObj_Area_Zd_Property_Minecart_Transmit_Avatar_By_SGV"
+        }
+      ]
     }
   },
   {
@@ -640,367 +584,295 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_Pause",
         "SGV_DisableCarLight",
         "SGV_DisableSmokeEffect"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ContinueCheckCalamityCrystal",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "GadgetEffect",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "SetNearByAvatar_Endure",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 1,
-          "key": "GV_Audio_7_2_MineCart_IsPlayerIn"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_Pause",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "RunningMinecart",
             "PauseMinecart"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_DisableCarLight",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_DisableCarLight",
           "modifierNameSteps": [
             "EnableCarLight",
             "DisableCarLight"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_DisableSmokeEffect",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_DisableSmokeEffect",
           "modifierNameSteps": [
             "EnableSmokeEffect",
             "DisableSmokeEffect"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Minecart_Player",
       "modifiers": {
         "ContinueCheckCalamityCrystal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "$type": "ApplyModifier",
+              "modifierName": "_Set_GV_ParentDestroy_Immediately_1",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_ParentDestroy_Immediately"
+              }
             }
           ],
-          "thinkInterval": 0.30000001192092896,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.3
         },
         "DisableCarLight": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "ShaderStateMachineSwitchMixin",
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "onThinkInterval": [
+          "modifierName": "",
+          "onAdded": [
             {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "type": "Bool",
-              "canBeHandledOnRecover": true,
-              "parameter": "Disappear",
-              "doOffStage": true,
-              "value": 1
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onRemoved": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
+              "doOffStage": true,
               "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "type": "Bool",
-              "canBeHandledOnRecover": true,
               "parameter": "Disappear",
-              "doOffStage": true
+              "type": "Bool"
             }
           ],
-          "thinkInterval": 1,
-          "minus_one": -1,
-          "modifierMixins": [
+          "onThinkInterval": [
             {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "BGOJEEJGDLD": 1,
-              "LPMBCOFEEFM": -1,
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_Minecart_Ray",
+              "parameter": "Disappear",
+              "type": "Bool",
               "value": 1
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "DisableSmokeEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "EnableCarLight": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "ShaderStateMachineSwitchMixin",
+              "IDOEIIEGEIP": ""
             }
           ],
-          "onThinkInterval": [
+          "modifierName": "",
+          "onAdded": [
             {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "type": "Bool",
-              "canBeHandledOnRecover": true,
-              "parameter": "Disappear",
-              "doOffStage": true
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onRemoved": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "type": "Bool",
-              "canBeHandledOnRecover": true,
-              "parameter": "Disappear",
+              "attachPoint": "",
               "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_Minecart_Ray",
+              "parameter": "Disappear",
+              "type": "Bool",
               "value": 1
             }
           ],
-          "thinkInterval": 1,
-          "minus_one": -1,
-          "modifierMixins": [
+          "onThinkInterval": [
             {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_Minecart_Ray",
+              "parameter": "Disappear",
+              "type": "Bool"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "EnableSmokeEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "GadgetEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "scale": 0.6000000238418579,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 0.6
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_Minecart_Ray",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "ModelRoot"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PauseMinecart": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Audio_7_2_MineCart_MoveState"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "actorIceSubHurtDelta": -1
+              "BGNJMALFCLF": 0.0,
+              "DHJGMOJJHAB": ""
             }
           ],
-          "isLimitedProperties": true
-        },
-        "RunningMinecart": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Audio_7_2_MineCart_MoveState"
+              "key": "GV_Audio_7_2_MineCart_MoveState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
+        },
+        "RunningMinecart": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Audio_7_2_MineCart_MoveState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
         },
         "SetNearByAvatar_Endure": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "onGroundRaycastUpDist": 2,
-                  "direction": {
-                    "maxAngle": 180
-                  }
-                },
-                "shapeName": "CircleR2H3Bottom"
+                "shapeName": "CircleR2H3Bottom",
+                "sizeRatio": 1.0
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_Avatar_SetNearByAvatar_Endure",
+                  "target": "Other"
+                }
+              ],
+              "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
-              ],
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Other",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_Avatar_SetNearByAvatar_Endure",
-                  "doOffStage": false
-                }
               ]
             }
           ],
-          "thinkInterval": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "UNIQUE_Avatar_SetNearByAvatar_Endure": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "RefreshUniqueDurability",
+          "modifierName": "",
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           },
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "RefreshUniqueDurability"
+        },
+        "_Set_GV_ParentDestroy_Immediately_1": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ParentDestroy_Immediately",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "stacking": "Multiple"
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Minecart_Player",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ContinueCheckCalamityCrystal"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "GadgetEffect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SetNearByAvatar_Endure"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Audio_7_2_MineCart_IsPlayerIn",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ]
     }
   },
   {
@@ -1066,7 +938,7 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_SkillHitByPlayer",
         "_Die",
         "SGV_ItemDropWhenLeaveStart",
@@ -1075,798 +947,585 @@
         "_Invincible",
         "GV_InitCompleted"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "InvincibleModifier",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "CheckInView",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "BillboardController",
-          "doOffStage": false
-        },
-        {
-          "$type": "CreateGadget",
-          "ADADIMJGCNE": true,
-          "actorIceSubHurtDelta": -1,
-          "gadgetID": 73120019,
-          "KLGHKKGGHEA": {
-            "DBOLJFPPFGI": 0.5,
-            "CGDBBHHIINM": true,
-            "JOCOGLBCMEJ": 0.5,
-            "JAILLBHLHNO": true
-          },
-          "canBeHandledOnRecover": true,
-          "lifeByOwnerV2": true,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "onGroundRaycastUpDist": 2,
-            "direction": {
-              "maxAngle": 180
-            }
-          }
-        }
-      ],
+      "abilityName": "SceneObj_Area_Common_Property_7_2_EnemyHealth_Skill",
       "modifiers": {
         "BeHitFXModifier_Exp_01": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Multiple",
-          "duration": 1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachSubEmitterEffectMixin",
-              "actorIceSubHurtDelta": -1,
+              "MPKHBELDLJL": "HitFX",
               "effectPattern": "Eff_SceneObj_CharacterBullet_Exp_01",
-              "GKHPNAJNIAA": "HitFX",
-              "value": 3,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "scale": 3.0
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Multiple"
         },
         "BeHitFXModifier_Exp_02": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Multiple",
-          "duration": 1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachSubEmitterEffectMixin",
-              "actorIceSubHurtDelta": -1,
+              "MPKHBELDLJL": "HitFX",
               "effectPattern": "Eff_SceneObj_CharacterBullet_Exp_02",
-              "GKHPNAJNIAA": "HitFX",
-              "value": 3,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "scale": 3.0
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Multiple"
         },
         "BillboardController": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "BillboardV2Mixin",
-              "actorIceSubHurtDelta": -1,
-              "FMEEEHPMHDB": {
-                "IBKFOAEFCHJ": {
-                  "value": 1
+              "PJLCIEODCAL": {
+                "CDAPOPIENKN": {
+                  "MPAMMLMIIEI": true,
+                  "attachPointName": "Billboard",
+                  "showDistance": 200.0
                 },
-                "JEJAGCKKJAA": {
-                  "GPJBCHKCIJO": true,
-                  "CPLHKIEMGAD": 20
-                },
-                "IPFABCFDBGG": {
-                  "CHBMKLMPFNC": {
-                    "FEENOOJONEH": [
+                "DDAPDPPMHON": {
+                  "DOJMCPJFHIB": {},
+                  "MICOLCMJPIP": {
+                    "JEFMKBFCBBE": [
                       "Distance",
                       "Damaged"
                     ],
-                    "GPJBCHKCIJO": true,
-                    "OGBIDMEDGGD": 4,
-                    "showDistance": 200
+                    "showDistance": 200.0
                   },
                   "size": "Big"
                 },
-                "INJHBCKFHJP": {
-                  "attachPointName": "Billboard",
-                  "showDistance": 200,
-                  "FCNBOCKFDBG": true,
-                  "DHCJDPAELEF": true
-                },
-                "DGBLGBHELLG": {
-                  "GPJBCHKCIJO": true,
-                  "KOKGCKKGGDN": {
-                    "OGBIDMEDGGD": 4
-                  },
-                  "LJEDMJFCHMK": 1
-                },
-                "KNNCEDMKCOK": {
-                  "prefabName": "FirmamentCarBoard",
-                  "value": 1
-                },
-                "OKLHEEKHNEJ": {
-                  "KHJOCFJEPJB": [
+                "JPBLPMJGMMG": {
+                  "CFLHFMIGCKN": [
                     {
-                      "CKJFCOKFLCM": true,
-                      "conditions": [
-                        {
-                          "$type": "ONDPIHBCCBK",
-                          "value": 201
-                        }
-                      ],
+                      "NDDOEHPFIEK": true,
                       "actions": [
                         {
-                          "$type": "INNDIPOEGMC",
+                          "$type": "EAOLHFILGMN",
                           "show": true
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "$type": "PDLINJGOJJO",
+                          "state": 201
                         }
                       ]
                     },
                     {
-                      "CKJFCOKFLCM": true,
-                      "conditions": [
-                        {
-                          "$type": "ONDPIHBCCBK"
-                        }
-                      ],
+                      "NDDOEHPFIEK": true,
                       "actions": [
                         {
-                          "$type": "INNDIPOEGMC",
+                          "$type": "EAOLHFILGMN",
                           "show": true
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "$type": "PDLINJGOJJO"
                         }
                       ]
                     }
                   ]
-                },
-                "LGBAPCGFFAK": {
-                  "GPJBCHKCIJO": true,
-                  "ECBEEKENBCN": 20
                 }
               }
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "CheckInView": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "MOFKBDHMHJP",
-                  "BONDOCOMGBI": true,
-                  "LDBCBKCNKDH": [
-                    "EnemyNode"
-                  ]
+                  "$type": "DebugLog",
+                  "content": "Not in camera view, remain invincible."
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_SkillHitByPlayer"
+                  "key": "GV_SkillHitByPlayer",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "GV_InitCompleted"
+                  "key": "GV_InitCompleted",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "InvincibleModifier",
-                  "doOffStage": false
+                  "modifierName": "InvincibleModifier"
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "CheckInView",
-                  "doOffStage": false
+                  "modifierName": "CheckInView"
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "Not in camera view, remain invincible.",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "GICMKEIGKGN",
+                  "HLBGMCFAFHE": [
+                    "EnemyNode"
+                  ],
+                  "MAOBHKMPFEI": true,
+                  "MEACAHHKEAG": false,
+                  "target": "Self"
                 }
               ]
             }
           ],
-          "thinkInterval": 0.3499999940395355,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.35
         },
         "CreateItems": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_DropAlreadyChecked"
+              "key": "_DropAlreadyChecked",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "EnemyNode",
+                "direction": {
+                  "$type": "ConfigDirectionByEntity"
+                },
+                "useRotation": true
+              },
               "gadgetID": 73120020,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
-              },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "SGV_ItemDrop"
+                  "key": "SGV_ItemDrop",
+                  "target": "Self",
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "EnemyNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "$type": "ConfigDirectionByEntity",
-                  "maxAngle": 180
-                }
-              }
+              ]
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "EnemyNode",
+                "direction": {
+                  "$type": "ConfigDirectionByEntity"
+                },
+                "useRotation": true
+              },
               "gadgetID": 73120015,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
-              },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 2,
-                  "key": "SGV_ItemDrop"
+                  "key": "SGV_ItemDrop",
+                  "target": "Self",
+                  "value": 2.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "EnemyNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "$type": "ConfigDirectionByEntity",
-                  "maxAngle": 180
-                }
-              }
+              ]
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "EnemyNode",
+                "direction": {
+                  "$type": "ConfigDirectionByEntity"
+                },
+                "useRotation": true
+              },
               "gadgetID": 73120022,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
-              },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 3,
-                  "key": "SGV_ItemDrop"
+                  "key": "SGV_ItemDrop",
+                  "target": "Self",
+                  "value": 3.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "EnemyNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "$type": "ConfigDirectionByEntity",
-                  "maxAngle": 180
-                }
-              }
+              ]
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "gadgetID": 73120021,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "EnemyNode",
+                "direction": {
+                  "$type": "ConfigDirectionByEntity"
+                },
+                "useRotation": true
               },
+              "gadgetID": 73120021,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 4,
-                  "key": "SGV_ItemDrop"
+                  "key": "SGV_ItemDrop",
+                  "target": "Self",
+                  "value": 4.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "attachPointName": "EnemyNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "$type": "ConfigDirectionByEntity",
-                  "maxAngle": 180
-                }
-              }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "InvincibleModifier": {
-          "state": "Invincible",
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Invincible"
+              "key": "_Invincible",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "HealHP",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "value": 1,
-              "doOffStage": false,
-              "amount": 100
+              "AMAHJLOKEIE": "",
+              "amount": 100.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Invincible"
+              "key": "_Invincible",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "StateMachineHandler",
-              "doOffStage": false
+              "modifierName": "StateMachineHandler"
             },
             {
-              "$type": "GKIAMKAIBCM",
-              "actorIceSubHurtDelta": -1,
+              "$type": "EnableColliderByName",
               "setEnable": true,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "HitBox"
-              ],
-              "doOffStage": false
+              ]
             }
           ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "state": "Invincible"
         },
         "KillSelfModifier": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "compareType": "NoneOrEqual",
-                  "key": "_Invincible"
+                  "$type": "DebugLog",
+                  "content": "KillSelfModifier Failed"
                 },
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "compareType": "NoneOrEqual",
-                  "value": 1,
-                  "key": "GV_InitCompleted"
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_SkillHitByPlayer",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "_Die"
+                  "key": "_Die",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "CallParamList": [
+                  "callParamList": [
                     251187013,
                     251212001,
                     251193002,
                     251199001
                   ],
-                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
+                  "funcName": "SLC_TriggerEnemyDieEvent",
                   "luaCallType": "SpecificGroup",
-                  "funcName": "SLC_TriggerEnemyDieEvent"
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
                 },
                 {
                   "$type": "KillSelf",
-                  "actorIceSubHurtDelta": -1,
-                  "killSelfType": "Normal",
-                  "canBeHandledOnRecover": true,
                   "configIdArray": [
                     73120001,
                     73120002,
                     73120012,
                     73154030
-                  ],
-                  "doOffStage": false
+                  ]
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "KillSelfModifier Failed",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_Invincible",
+                  "target": "Self",
+                  "value": 0.0
                 },
                 {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_SkillHitByPlayer"
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_InitCompleted",
+                  "target": "Self",
+                  "value": 1.0
                 }
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Point_ExitCheckCreateItems": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "CreateItems",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "SGV_ItemDropWhenLeaveStart"
+                  "key": "SGV_ItemDropWhenLeaveStart",
+                  "target": "Self",
+                  "value": 1.0
                 },
                 {
-                  "$type": "MOFKBDHMHJP",
-                  "BONDOCOMGBI": true,
-                  "LDBCBKCNKDH": [
+                  "$type": "GICMKEIGKGN",
+                  "HLBGMCFAFHE": [
                     "EnemyNode"
-                  ]
+                  ],
+                  "MAOBHKMPFEI": true,
+                  "MEACAHHKEAG": false,
+                  "target": "Self"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "CreateItems",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "StateMachineHandler": {
-          "state": "Limbo",
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_SkillHitByPlayer",
+              "modifierNameSteps": [
+                "KillSelfModifier"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_ContextData",
+              "modifierNameSteps": [
+                "Point_ExitCheckCreateItems"
+              ],
+              "valueSteps": [
+                -1.5,
+                -0.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onBeingHit": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "BeHitFXModifier_Exp_01",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "key": "GV_BulletLockMode",
                   "target": "Team",
-                  "key": "GV_BulletLockMode"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "BeHitFXModifier_Exp_01",
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "BeHitFXModifier_Exp_02",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "key": "GV_BulletLockMode",
                   "target": "Team",
-                  "value": 1,
-                  "key": "GV_BulletLockMode"
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "BeHitFXModifier_Exp_02",
-              "doOffStage": false
+              ]
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "GV_IsBoss"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetHPRatio",
-                      "logic": "LesserOrEqual",
-                      "HPRatio": 0.20000000298023224
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_Die"
+                      "key": "_Die",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     },
                     {
                       "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "KillSelfModifier",
-                      "doOffStage": false
+                      "modifierName": "KillSelfModifier"
                     }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
+                  ],
+                  "targetPredicates": [
                     {
                       "$type": "ByAny",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByAttackTags",
-                          "target": "Target",
                           "attackTags": [
                             "_STG_RotateBall"
                           ]
                         },
                         {
                           "$type": "ByTargetHPRatio",
+                          "hpRatio": 0.4,
                           "logic": "LesserOrEqual",
-                          "HPRatio": 0.4000000059604645
+                          "target": "Self"
                         }
                       ]
                     }
-                  ],
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_Die"
+                      "key": "_Die",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     },
                     {
                       "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "KillSelfModifier",
-                      "doOffStage": false
+                      "modifierName": "KillSelfModifier"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetHPRatio",
+                      "hpRatio": 0.2,
+                      "logic": "LesserOrEqual",
+                      "target": "Self"
                     }
                   ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_IsBoss",
+                  "target": "Self",
+                  "value": 1.0
                 }
               ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_LifeEnd",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_LifeEnd"
+              "value": 1.0
             }
           ],
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_SkillHitByPlayer",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "KillSelfModifier"
-              ],
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "GV_ContextData",
-              "valueSteps": [
-                -1.5,
-                -0.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "Point_ExitCheckCreateItems"
-              ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
+          "state": "Limbo"
         }
       },
-      "abilityName": "SceneObj_Area_Common_Property_7_2_EnemyHealth_Skill",
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "InvincibleModifier"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckInView"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BillboardController"
+        },
+        {
+          "$type": "CreateGadget",
+          "ADADIMJGCNE": true,
+          "gadgetID": 73120019
+        }
+      ],
       "onKill": [
         {
-          "$type": "PBIOEEHFHFD",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "MJKPCGCAPLK": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "compareType": "NoneOrEqual",
-              "key": "_DropAlreadyChecked"
-            }
-          ],
+          "$type": "Predicated",
           "successActions": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "CreateItems",
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetHPRatio",
+                      "hpRatio": 0.1,
                       "logic": "Lesser",
-                      "HPRatio": 0.10000000149011612
+                      "target": "Self"
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "GV_SkillHitByPlayer"
+                      "key": "GV_SkillHitByPlayer",
+                      "target": "Self",
+                      "value": 1.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "CreateItems",
-              "doOffStage": false
+              ]
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_DropAlreadyChecked",
+              "target": "Self",
+              "value": 0.0
             }
           ]
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {

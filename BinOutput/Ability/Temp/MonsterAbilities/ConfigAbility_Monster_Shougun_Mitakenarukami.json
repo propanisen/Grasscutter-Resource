@@ -1,229 +1,164 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachAbilityStateResistance",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "durationRatio": 1,
-          "resistanceListID": 13002,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_STAGE_",
+          "modifierNameSteps": [
+            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage1",
+            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage2",
+            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage3",
+            "UNIQUE_Monster_Shougun_Mitakenarukami_Weak"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ]
         },
         {
-          "$type": "SetGlobalPos",
-          "key": "_MONSTER_SHOUGUN_BORN_POS_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "$type": "ConfigDirectionByDefault",
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
-            "onGround": true
-          },
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_",
+          "modifierNameSteps": [
+            "UNIQUE_Monster_Shougun_PhysicalSetting",
+            "UNIQUE_Monster_Shougun_Mitakenarukami_PhysicalSetting"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_CHARGEBAR_VALUE",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onKill": [
-        {
-          "$type": "SetSpecialCamera",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "specialCameraName": "Mitakenarukami",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_",
+          "modifierNameSteps": [
+            "UNIQUE_Monster_Shougun_Elf",
+            "UNIQUE_Monster_Shougun_Mitakenarukami_Elf"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
-          "$type": "SetSpecialCamera",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "specialCameraName": "Mitakenarukami_BurstAtk02",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "CreateGadget",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornByGlobalValue",
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2,
-            "positionKey": "_MONSTER_SHOUGUN_BORN_POS_",
-            "onGround": true
-          },
-          "campID": 4001,
-          "KLGHKKGGHEA": {
-            "CBLLACNAMON": true,
-            "DBOLJFPPFGI": 0.5,
-            "JOCOGLBCMEJ": 0.5,
-            "LKEBJHCDOHB": true
-          },
-          "gadgetID": 42906124,
-          "canBeHandledOnRecover": true,
-          "lifeByOwnerV2": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "SGV_MONSTER_SHOUGUN_MITAKENARUKAMI_TRANSFORM",
+          "modifierNameSteps": [
+            "UNIQUE_Monster_Shougun_CanNotTransform",
+            "UNIQUE_Monster_Shougun_CanTransform"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
       "abilityName": "Monster_Shougun_Mitakenarukami_StageControl",
       "modifiers": {
         "Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_Monster_Shougun_CanNotTransform": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "TransformState"
             }
           ],
           "onReconnect": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "TransformState"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_CanTransform": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
           "onReconnect": [
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "TransformState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "TransformState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Elf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Elf",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_Elf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_ElfLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_PhysicalSetting": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetRenderersEnable",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "Arms_Mitakenarukami",
                 "Basehands_Mitakenarukami",
@@ -232,35 +167,26 @@
                 "Face_Mitakenarukami",
                 "Face_Eye_Mitakenarukami"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "TriggerSetRenderersEnable",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "Body",
                 "Brow",
                 "Face",
                 "Face_Eye"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox_Body_Mitakenarukami",
                 "HeadBox_Mitakenarukami",
@@ -275,39 +201,29 @@
                 "HitBox_Palm_Mitakenarukami_01",
                 "HitBox_Palm_Mitakenarukami_02"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Occluder",
                 "PushCollider_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Mitakenarukami",
                 "PushCollider_Mitakenarukami_Occluder",
                 "PushCollider_Mitakenarukami_Extra"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerSetRenderersEnable",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "Arms_Mitakenarukami",
                 "Basehands_Mitakenarukami",
@@ -315,37 +231,28 @@
                 "Brow_Mitakenarukami",
                 "Face_Mitakenarukami",
                 "Face_Eye_Mitakenarukami"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TriggerSetRenderersEnable",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "Body",
                 "Brow",
                 "Face",
                 "Face_Eye"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox_Body_Mitakenarukami",
                 "HeadBox_Mitakenarukami",
@@ -359,296 +266,239 @@
                 "HitBox_ArmR_Mitakenarukami_02",
                 "HitBox_Palm_Mitakenarukami_01",
                 "HitBox_Palm_Mitakenarukami_02"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Occluder",
                 "PushCollider_Extra"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Mitakenarukami",
                 "PushCollider_Mitakenarukami_Occluder",
                 "PushCollider_Mitakenarukami_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_Stage1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage2"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage3",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage3"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONTYPE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_CHARGESTATE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAISkillGCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 2.75,
-              "canBeHandledOnRecover": true
+              "value": 2.75
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage1"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_Stage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage1"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage3",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage3"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONTYPE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_CHARGESTATE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAISkillGCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 2.75,
-              "canBeHandledOnRecover": true
+              "value": 2.75
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_Stage3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONEFFECT_STATE_",
+              "modifierNameSteps": [
+                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNormal",
+                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectStrong",
+                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNone"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5,
+                2.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Stage3",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage1"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage2"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONTYPE_",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_CHARGESTATE_",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 1,
-              "canBeHandledOnRecover": true,
-              "POMOAMHEPAB": 2
+              "$type": "ChangeEnviroWeather",
+              "climateType": 2,
+              "transDuration": 1.0
             },
             {
               "$type": "SetSpecialCamera",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "default",
-              "canBeHandledOnRecover": true
+              "specialCameraName": "default"
             },
             {
               "$type": "SetSpecialCamera",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "Mitakenarukami",
-              "canBeHandledOnRecover": true
+              "specialCameraName": "Mitakenarukami"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAISkillGCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1.5,
-              "canBeHandledOnRecover": true
+              "value": 1.5
             },
             {
               "$type": "ServerMonsterLog",
@@ -656,70 +506,23 @@
                 2,
                 0,
                 1
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_CHARGEBAR_VALUE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 5,
-          "onReconnect": [
-            {
-              "$type": "SetSpecialCamera",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "Mitakenarukami",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 1,
-              "canBeHandledOnRecover": true,
-              "POMOAMHEPAB": 2
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5,
-                2.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNormal",
-                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectStrong",
-                "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNone"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONEFFECT_STATE_"
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onBeingHit": [
             {
               "$type": "SetAnimatorFloat",
-              "value": 0.25,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "ShakeFlag",
               "predicates": [
                 {
                   "$type": "ByHitBoxName",
-                  "target": "Target",
                   "hitBoxNames": [
                     "HitBox_ArmL_Mitakenarukami_01",
                     "HitBox_ArmL_Mitakenarukami_02",
@@ -730,176 +533,150 @@
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.25
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 0.5,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "ShakeFlag",
               "predicates": [
                 {
                   "$type": "ByHitBoxName",
-                  "target": "Target",
                   "hitBoxNames": [
                     "HitBox_Palm_Mitakenarukami_02"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.5
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 0.75,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "ShakeFlag",
               "predicates": [
                 {
                   "$type": "ByHitBoxName",
-                  "target": "Target",
                   "hitBoxNames": [
                     "HeadBox_Mitakenarukami",
                     "HitBox_Body_Mitakenarukami"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.75
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "ShakeFlag",
               "predicates": [
                 {
                   "$type": "ByHitBoxName",
-                  "target": "Target",
                   "hitBoxNames": [
                     "HitBox_Palm_Mitakenarukami_01"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "ShakeTrigger",
-              "canBeHandledOnRecover": true
+              "triggerID": "ShakeTrigger"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetSpecialCamera",
+              "enable": true,
+              "specialCameraName": "Mitakenarukami"
+            },
+            {
+              "$type": "ChangeEnviroWeather",
+              "climateType": 2,
+              "transDuration": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage3",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage3"
             },
             {
               "$type": "SetSpecialCamera",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "Mitakenarukami",
-              "canBeHandledOnRecover": true
+              "specialCameraName": "Mitakenarukami"
             },
             {
               "$type": "SetSpecialCamera",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "specialCameraName": "default",
-              "canBeHandledOnRecover": true
+              "specialCameraName": "default"
             },
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 0.5,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeEnviroWeather",
+              "transDuration": 0.5
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetAISkillCDAvailableNow",
-              "skillIDs": [
-                9001
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_HASSHIELD_",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillIDs": [
+                9001
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0,
-            "Actor_HpThresholdRatio": 0
-          }
+            "Actor_EndureDelta": 0.0,
+            "Actor_HpThresholdRatio": 0.0
+          },
+          "thinkInterval": 5.0
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_Weak": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage1"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage2"
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Stage3",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Stage3"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_CHARGESTATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ServerMonsterLog",
@@ -907,28 +684,20 @@
                 3,
                 0,
                 1
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_CHARGEBAR_VALUE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "boolID": "WeakState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "WeakState"
             },
             {
               "$type": "ServerMonsterLog",
@@ -937,156 +706,86 @@
                 0,
                 2
               ],
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNone": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_WeaponEffectStrong": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponStrongLoop",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Shougun_PhysicalSetting": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox_Body_Mitakenarukami",
                 "HeadBox_Mitakenarukami",
@@ -1100,51 +799,36 @@
                 "HitBox_ArmR_Mitakenarukami_02",
                 "HitBox_Palm_Mitakenarukami_01",
                 "HitBox_Palm_Mitakenarukami_02"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Occluder",
                 "PushCollider_Extra"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Mitakenarukami",
                 "PushCollider_Mitakenarukami_Occluder",
                 "PushCollider_Mitakenarukami_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox",
                 "HeadBox"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox_Body_Mitakenarukami",
                 "HeadBox_Mitakenarukami",
@@ -1159,107 +843,82 @@
                 "HitBox_Palm_Mitakenarukami_01",
                 "HitBox_Palm_Mitakenarukami_02"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider",
                 "PushCollider_Occluder",
                 "PushCollider_Extra"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Mitakenarukami",
                 "PushCollider_Mitakenarukami_Occluder",
                 "PushCollider_Mitakenarukami_Extra"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage1",
-            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage2",
-            "UNIQUE_Monster_Shougun_Mitakenarukami_Stage3",
-            "UNIQUE_Monster_Shougun_Mitakenarukami_Weak"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_STAGE_"
+          "$type": "AttachAbilityStateResistance",
+          "resistanceListID": 13002
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "UNIQUE_Monster_Shougun_PhysicalSetting",
-            "UNIQUE_Monster_Shougun_Mitakenarukami_PhysicalSetting"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_PHYSICALSTATE_"
+          "$type": "SetGlobalPos",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "direction": {
+              "$type": "ConfigDirectionByDefault",
+              "angleOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            "onGround": true
+          },
+          "key": "_MONSTER_SHOUGUN_BORN_POS_",
+          "setTarget": false
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "UNIQUE_Monster_Shougun_Elf",
-            "UNIQUE_Monster_Shougun_Mitakenarukami_Elf"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_ELF_STATE_"
+          "$type": "SetGlobalValue",
+          "key": "_CHARGEBAR_VALUE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "SetSpecialCamera",
+          "specialCameraName": "Mitakenarukami"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "UNIQUE_Monster_Shougun_CanNotTransform",
-            "UNIQUE_Monster_Shougun_CanTransform"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_MONSTER_SHOUGUN_MITAKENARUKAMI_TRANSFORM"
+          "$type": "SetSpecialCamera",
+          "specialCameraName": "Mitakenarukami_BurstAtk02"
+        },
+        {
+          "$type": "CreateGadget",
+          "born": {
+            "$type": "ConfigBornByGlobalValue",
+            "directionKey": "",
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "onGround": true,
+            "positionKey": "_MONSTER_SHOUGUN_BORN_POS_"
+          },
+          "campID": 4001,
+          "gadgetID": 42906124
         }
       ]
     }
@@ -16738,47 +16397,33 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Monster_Shougun_Mitakenarukami_ChangeEnvi",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Shougun_Mitakenarukami_EnviController",
       "modifiers": {
         "Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_Monster_Shougun_Mitakenarukami_ChangeEnvi": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "FJMDBNBDLLD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "transDuration": 0.5,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeEnviroWeather",
+              "transDuration": 0.5
             }
-          ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Monster_Shougun_Mitakenarukami_ChangeEnvi"
+        }
+      ]
     }
   },
   {
@@ -16825,6 +16470,268 @@
           ],
           "removeAppliedModifier": true,
           "globalValueKey": "SGV_DungeonDifficulty"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONEFFECT_STATE_",
+          "modifierNameSteps": [
+            "Monster_Shougun_Mitakenarukami_WeaponEffectNormal",
+            "Monster_Shougun_Mitakenarukami_WeaponEffectStrong",
+            "Monster_Shougun_Mitakenarukami_WeaponEffectNone"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Shougun_Mitakenarukami_LifeTime",
+          "stateIDs": [
+            "BigBlade"
+          ]
+        }
+      ],
+      "abilityName": "SupportSkill_Shougun_BladeWave",
+      "modifiers": {
+        "Monster_Shougun_Critical_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_CriticalDelta": 1.0
+          }
+        },
+        "Monster_Shougun_Mitakenarukami_LifeTime": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            }
+          ]
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectNone": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectStrong": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponStrongLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetAnimatorTrigger",
+          "triggerID": "Attack1"
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Shougun_Critical_Buff"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_SHOUGUN_MITAKENARUKAMI_WEAPONEFFECT_STATE_",
+          "modifierNameSteps": [
+            "Monster_Shougun_Mitakenarukami_WeaponEffectNormal",
+            "Monster_Shougun_Mitakenarukami_WeaponEffectStrong",
+            "Monster_Shougun_Mitakenarukami_WeaponEffectNone"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Shougun_Mitakenarukami_LifeTime",
+          "stateIDs": [
+            "BladeWave"
+          ]
+        }
+      ],
+      "abilityName": "SupportSkill_Shougun_BigBlade",
+      "modifiers": {
+        "Monster_Shougun_Critical_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_CriticalDelta": 1.0
+          }
+        },
+        "Monster_Shougun_Mitakenarukami_LifeTime": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "KillSelf",
+              "target": "Caster"
+            }
+          ]
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectNone": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectNormal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Monster_Shougun_Mitakenarukami_WeaponEffectStrong": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponNormalLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_VajraLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_WeaponStrongLoop",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetAnimatorTrigger",
+          "triggerID": "Attack2"
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Shougun_Mitakenarukami_Blink_AS",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Shougun_Critical_Buff"
         }
       ]
     }

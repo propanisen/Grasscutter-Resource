@@ -9510,5 +9510,591 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Regisvine_Ice",
+      "abilitySpecials": {
+        "AtkRatio": -0.3,
+        "HPRatio": 1053.75
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monsteraffix_Properties_ActivityTeyvatDispatch_Regisvine_Ice": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Regisvine_Ice"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Drake_DeepSea_Water",
+      "abilitySpecials": {
+        "AtkRatio": -0.3,
+        "HPRatio": 907.61
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monsteraffix_Properties_ActivityTeyvatDispatch_Drake_DeepSea_Water": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Drake_DeepSea_Water"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Fungus_Raptor",
+      "abilitySpecials": {
+        "AtkRatio": -0.3,
+        "HPRatio": 517.77
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monsteraffix_Properties_ActivityTeyvatDispatch_Fungus_Raptor": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Fungus_Raptor"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Natsaurus_Flamingo_Primo",
+      "abilitySpecials": {
+        "AtkRatio": -0.3,
+        "HPRatio": 531.49
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monsteraffix_Properties_ActivityTeyvatDispatch_Natsaurus_Flamingo_Primo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monsteraffix_Properties_ActivityTeyvatDispatch_Natsaurus_Flamingo_Primo"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "_Damage_Received"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "OnAttackReceivedMixin",
+          "actions": [
+            {
+              "$type": "Predicated",
+              "predicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "SummonAttack"
+                  ]
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "GetDamage",
+                  "globalValue": "_Damage_Received"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "GV_DamageTotal",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": "_Damage_Received"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "abilityName": "MonsterAffix_MultiHpStageDetect_ActivityTeyvatDispatch",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_MultiHpStageDetect_ActivityTeyvatDispatch_Common": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToFightPropMixin",
+              "GMPNFLPOFHP": [
+                {
+                  "$type": "ServerLuaCall",
+                  "funcName": "SLC_TeyvatDispatch_BossHpRatioScore",
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
+                }
+              ],
+              "fightProp": "FIGHT_PROP_CUR_HP"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "MonsterAffix_MultiHpStageDetect_ActivityTeyvatDispatch_Common"
+        },
+        {
+          "$type": "SetGlobalValueListV2",
+          "PKNAMEHNBEK": [
+            {
+              "key": "SUMMON_BATTLE_BOSS",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "key": "GV_DamageTotal",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "key": "_NO_ACHIEVEMENT_TRIGGER",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "TeyvatDispatchBOSS"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_SLT_DiePatternSwitch",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "DiePatternSwitch_Apparatus_Enigma": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "CCELFGDCMHO": true,
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 2.0,
+              "dieForceDisappearTime": 4.0,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Chimera_BearDeer": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 1.5,
+              "dieForceDisappearTime": 1.5,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Chimera_CrocodileBoar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 1.25,
+              "dieForceDisappearTime": 1.25,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Chimera_OwlPangolin": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 1.0,
+              "dieForceDisappearTime": 1.0,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Chimera_ScorpionChicken": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 1.25,
+              "dieForceDisappearTime": 1.25,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Mimik": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "CCELFGDCMHO": true,
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 1.0,
+              "dieForceDisappearTime": 1.0,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Ronin": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieEndTime": 2.5,
+              "dieForceDisappearTime": 3.0,
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        },
+        "DiePatternSwitch_Sylph": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DiePatternSwitchMixin",
+              "CCELFGDCMHO": true,
+              "HHNHPEFHGMC": true,
+              "MEDGIMGHNOO": true,
+              "MOLOJHMBCNG": true,
+              "OHHNIPKDOCB": true,
+              "PDAJLIMEONN": true,
+              "dieDisappearEffect": "Eff_Death_Monster_SLT",
+              "dieShaderData": "MonsterDie_ShaderLerp",
+              "hasAnimatorDie": true
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Mimik",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                26010106
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Apparatus_Enigma",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                24020306,
+                24020404
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Ronin",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                25080104,
+                25080205,
+                25080394
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Chimera_OwlPangolin",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                26310202
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Chimera_BearDeer",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                26310403
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Chimera_CrocodileBoar",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                26310702
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Chimera_ScorpionChicken",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                26310802
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "DiePatternSwitch_Sylph",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                20060494
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_PropertiesUp_ForCharMaster_Yae",
+      "abilitySpecials": {
+        "AtkRatio": 0.0,
+        "HPRatio": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_PropertiesUp_ForCharMaster_Yae": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "MonsterAffix_PropertiesUp_ForCharMaster_Yae"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_PropertiesUp_ForCharMaster_Xilonen",
+      "abilitySpecials": {
+        "AtkRatio": 0.0,
+        "HPRatio": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_PropertiesUp_ForCharMaster_Xilonen": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio",
+            "Actor_MaxHPRatio": "HPRatio"
+          },
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "MonsterAffix_PropertiesUp_ForCharMaster_Xilonen"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "_ABILITY_VennessaEvent_BreakNum_"
+      ],
+      "abilityName": "MonsterAffix_MultiHpStageDetect_ActivityVennessaEvent",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterAffix_MultiHpStageDetect_ActivityVennessaEvent_Common": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToMultiHPStageMixin",
+              "FALECAODJEJ": [
+                {
+                  "$type": "ServerLuaCall",
+                  "funcName": "SLC_VennessaEvent_BreakNum",
+                  "luaCallType": "FromGroup",
+                  "param1": "_ABILITY_VennessaEvent_BreakNum_",
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "paramNum": 1
+                }
+              ],
+              "OLCLEKLKOHH": "_ABILITY_VennessaEvent_BreakNum_"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "MonsterAffix_MultiHpStageDetect_ActivityVennessaEvent_Common",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                25134603,
+                25139006,
+                26302107,
+                26220304
+              ],
+              "target": "Caster"
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

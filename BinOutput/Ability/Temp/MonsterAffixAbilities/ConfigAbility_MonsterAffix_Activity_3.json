@@ -15380,5 +15380,68 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "SGV_LoseHP_Level"
+      ],
+      "abilityName": "MonsterAffix_Activity_MonsterChess_Tired_2",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "MonsterChess_LoseHP_By_Tired": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "DebugLog",
+              "content": "MonsterAffix_Activity_MonsterChess_Tired --> LoseHP"
+            },
+            {
+              "$type": "LoseHP",
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amount": 0.0,
+              "amountByTargetMaxHPRatio": "SGV_LoseHP_Level",
+              "disableWhenLoading": true,
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByGameTimeIsLocked"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_MonsterChess_Tired_Handler_2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_LoseHP_Level",
+              "modifierNameSteps": [
+                "MonsterChess_LoseHP_By_Tired"
+              ],
+              "valueSteps": [
+                0.01,
+                999.0
+              ]
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_MonsterChess_Tired_Handler_2"
+        }
+      ]
+    }
   }
 ]

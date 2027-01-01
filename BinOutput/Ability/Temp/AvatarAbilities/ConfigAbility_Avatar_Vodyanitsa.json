@@ -5970,1243 +5970,792 @@
   },
   {
     "Default": {
-      "abilityName": "Avatar_Vodyanitsa_MermaidControl",
-      "modifiers": {
-        "Avatar_Vodyanitsa_ElementalBurst_HideWeapon": {
-          "onAdded": [
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_ElementalBurst_ShowWeapon": {
-          "onAdded": [
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_EmotionControl": {
-          "onAdded": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_MicControl_Hide": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Mic02"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Mic01"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_MicControl_Show": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Mic01"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Mic02"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_Swim_Mermaid_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_CostStaminaRatio": 1
-          }
-        },
-        "Avatar_Vodyanitsa_SwitchToMermaid": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Dress",
-                "Ribbon02"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Tail",
-                "TailDress"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "ArmLight",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Tail",
-                "TailDress"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetRenderersEnableV2",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "renderNames": [
-                "Dress",
-                "Ribbon02"
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "ArmLight",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_SwitchToMermaid_BurstAS": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_ElementalBurst_AS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_SwitchToMermaid_InFX": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_Mermaid_In",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Vodyanitsa_SwitchToMermaid_OutFX": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_Mermaid_Out",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
+      "JGCCHACEKEC": true,
       "abilityMixins": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "ExtraAttack_Charge",
-            "ExtraAttack",
-            "ExtraAttack_AS",
-            "Vodyanitsa_ElementalArt_BS",
-            "Vodyanitsa_ElementalArt_Charge",
-            "Vodyanitsa_ElementalArt_Hold",
-            "Vodyanitsa_ElementalArt_Hold_AS",
-            "Vodyanitsa_ElementalArt_Strike",
-            "Vodyanitsa_ElementalArt_Strike_AS",
-            "Vodyanitsa_ElementalBurst",
-            "Vodyanitsa_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_ElementalBurst_HideWeapon",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Attack01"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_ElementalBurst_ShowWeapon",
-          "value": -1
-        },
-        {
           "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Attack01",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Attack02",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Attack03",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Attack04",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack_Charge",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Charge",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Hold",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Hold_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "FallingAnthem_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "FallingAnthem_Loop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "FallingAnthem_AS_1",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "FallingAnthem_AS_2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "StandbyShow_01",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "StandbyShow_02",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_EmotionControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Swim"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_Swim_Mermaid_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Attack04",
-              "normalizeEnd": 0.5
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeStart": 0.6600000262260437,
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack_AS",
-              "normalizeEnd": 0.24699999392032623
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Charge",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike_AS",
-              "normalizeEnd": 0.37299999594688416
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Hold",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst_AS",
-              "normalizeEnd": 0.20999999344348907
-            },
-            {
-              "stateID": "SwimIdle",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimMove",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimJumpToWater",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_Loop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_Loop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Out",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStream",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJump",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJumpToWater",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJumpToWaterB",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "BeHitDive",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelLoop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveIdle",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveU_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveU_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveF_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveF_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveD_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveD_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurnAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurn2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurnAS2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashB",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveSuperDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveSuperDash2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Up",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Side",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Bottom",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_Up",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamIn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamOut",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamRoll_L",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamRoll_R",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashU",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashD",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFLoop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStruggle",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
           "normalizedStateIDList": [
             {
-              "stateID": "Attack04",
-              "normalizeEnd": 0.5049999952316284
-            },
-            {
-              "stateID": "ExtraAttack",
-              "normalizeStart": 0.6600000262260437,
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ExtraAttack_AS",
-              "normalizeEnd": 0.24199999868869781
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Charge",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Strike_AS",
-              "normalizeEnd": 0.367000013589859
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalArt_Hold",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Vodyanitsa_ElementalBurst_AS",
-              "normalizeEnd": 0.20000000298023224
-            },
-            {
-              "stateID": "SwimIdle",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimMove",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "SwimJumpToWater",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_Loop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannel_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_Loop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveCast_AS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Out",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStream",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJump",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJumpToWater",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveJumpToWaterB",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "BeHitDive",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelLoop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveChannelAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveIdle",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveU_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveU_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveF_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveF_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveD_A",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveMoveD_B",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurnAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurn2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveTurnAS2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveDashB",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveSuperDash",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveSuperDash2",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Up",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Side",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_In_Bottom",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_Up",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamIn",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamOut",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamRoll_L",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStreamRoll_R",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashU",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashD",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFBS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFAS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "Dive_Out_DashFLoop",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "DiveStruggle",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid_OutFX",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
+              "normalizeEnd": 0.5,
               "stateID": "Attack04"
             },
             {
-              "stateID": "ExtraAttack",
-              "normalizeStart": 0.6600000262260437,
-              "normalizeEnd": 1
+              "normalizeStart": 0.66,
+              "stateID": "ExtraAttack"
             },
             {
+              "normalizeEnd": 0.247,
               "stateID": "ExtraAttack_AS"
             },
             {
-              "stateID": "Vodyanitsa_ElementalArt_BS",
-              "normalizeEnd": 1
+              "stateID": "Vodyanitsa_ElementalArt_BS"
             },
             {
-              "stateID": "SwimIdle",
-              "normalizeEnd": 1
+              "stateID": "Vodyanitsa_ElementalArt_Charge"
             },
             {
-              "stateID": "SwimMove",
-              "normalizeEnd": 1
+              "stateID": "Vodyanitsa_ElementalArt_Strike"
             },
             {
-              "stateID": "SwimDash",
-              "normalizeEnd": 1
+              "normalizeEnd": 0.373,
+              "stateID": "Vodyanitsa_ElementalArt_Strike_AS"
             },
             {
-              "stateID": "SwimJumpToWater",
-              "normalizeEnd": 1
+              "stateID": "Vodyanitsa_ElementalArt_Hold"
             },
             {
-              "stateID": "DiveChannel_BS",
-              "normalizeEnd": 1
+              "stateID": "Vodyanitsa_ElementalBurst"
             },
             {
-              "stateID": "DiveChannel_Loop",
-              "normalizeEnd": 1
+              "normalizeEnd": 0.21,
+              "stateID": "Vodyanitsa_ElementalBurst_AS"
             },
             {
-              "stateID": "DiveChannel_AS",
-              "normalizeEnd": 1
+              "stateID": "SwimIdle"
             },
             {
-              "stateID": "DiveCast_BS",
-              "normalizeEnd": 1
+              "stateID": "SwimMove"
             },
             {
-              "stateID": "DiveCast_Loop",
-              "normalizeEnd": 1
+              "stateID": "SwimDash"
             },
             {
-              "stateID": "DiveCast_AS",
-              "normalizeEnd": 1
+              "stateID": "SwimJumpToWater"
             },
             {
-              "stateID": "Dive",
-              "normalizeEnd": 1
+              "stateID": "DiveChannel_BS"
             },
             {
-              "stateID": "Dive_In_Out",
-              "normalizeEnd": 1
+              "stateID": "DiveChannel_Loop"
             },
             {
-              "stateID": "DiveStream",
-              "normalizeEnd": 1
+              "stateID": "DiveChannel_AS"
             },
             {
-              "stateID": "DiveJump",
-              "normalizeEnd": 1
+              "stateID": "DiveCast_BS"
             },
             {
-              "stateID": "DiveJumpToWater",
-              "normalizeEnd": 1
+              "stateID": "DiveCast_Loop"
             },
             {
-              "stateID": "DiveJumpToWaterB",
-              "normalizeEnd": 1
+              "stateID": "DiveCast_AS"
             },
             {
-              "stateID": "BeHitDive",
-              "normalizeEnd": 1
+              "stateID": "Dive"
             },
             {
-              "stateID": "DiveChannelBS",
-              "normalizeEnd": 1
+              "stateID": "Dive_In_Out"
             },
             {
-              "stateID": "DiveChannelLoop",
-              "normalizeEnd": 1
+              "stateID": "DiveStream"
             },
             {
-              "stateID": "DiveChannelAS",
-              "normalizeEnd": 1
+              "stateID": "DiveJump"
             },
             {
-              "stateID": "DiveIdle",
-              "normalizeEnd": 1
+              "stateID": "DiveJumpToWater"
             },
             {
-              "stateID": "DiveMoveBS",
-              "normalizeEnd": 1
+              "stateID": "DiveJumpToWaterB"
             },
             {
-              "stateID": "DiveMoveAS",
-              "normalizeEnd": 1
+              "stateID": "BeHitDive"
             },
             {
-              "stateID": "DiveMoveU_A",
-              "normalizeEnd": 1
+              "stateID": "DiveChannelBS"
             },
             {
-              "stateID": "DiveMoveU_B",
-              "normalizeEnd": 1
+              "stateID": "DiveChannelLoop"
             },
             {
-              "stateID": "DiveMoveF_A",
-              "normalizeEnd": 1
+              "stateID": "DiveChannelAS"
             },
             {
-              "stateID": "DiveMoveF_B",
-              "normalizeEnd": 1
+              "stateID": "DiveIdle"
             },
             {
-              "stateID": "DiveMoveD_A",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveBS"
             },
             {
-              "stateID": "DiveMoveD_B",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveAS"
             },
             {
-              "stateID": "DiveTurn",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveU_A"
             },
             {
-              "stateID": "DiveTurnAS",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveU_B"
             },
             {
-              "stateID": "DiveTurn2",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveF_A"
             },
             {
-              "stateID": "DiveTurnAS2",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveF_B"
             },
             {
-              "stateID": "DiveDashBS",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveD_A"
             },
             {
-              "stateID": "DiveDashAS",
-              "normalizeEnd": 1
+              "stateID": "DiveMoveD_B"
             },
             {
-              "stateID": "DiveDash",
-              "normalizeEnd": 1
+              "stateID": "DiveTurn"
             },
             {
-              "stateID": "DiveDashB",
-              "normalizeEnd": 1
+              "stateID": "DiveTurnAS"
             },
             {
-              "stateID": "DiveSuperDash",
-              "normalizeEnd": 1
+              "stateID": "DiveTurn2"
             },
             {
-              "stateID": "DiveSuperDash2",
-              "normalizeEnd": 1
+              "stateID": "DiveTurnAS2"
             },
             {
-              "stateID": "Dive_In_Up",
-              "normalizeEnd": 1
+              "stateID": "DiveDashBS"
             },
             {
-              "stateID": "Dive_In_Side",
-              "normalizeEnd": 1
+              "stateID": "DiveDashAS"
             },
             {
-              "stateID": "Dive_In_Bottom",
-              "normalizeEnd": 1
+              "stateID": "DiveDash"
             },
             {
-              "stateID": "Dive_Out_Up",
-              "normalizeEnd": 1
+              "stateID": "DiveDashB"
             },
             {
-              "stateID": "DiveStreamIn",
-              "normalizeEnd": 1
+              "stateID": "DiveSuperDash"
             },
             {
-              "stateID": "DiveStreamOut",
-              "normalizeEnd": 1
+              "stateID": "DiveSuperDash2"
             },
             {
-              "stateID": "DiveStreamRoll_L",
-              "normalizeEnd": 1
+              "stateID": "Dive_In_Up"
             },
             {
-              "stateID": "DiveStreamRoll_R",
-              "normalizeEnd": 1
+              "stateID": "Dive_In_Side"
             },
             {
-              "stateID": "Dive_Out_DashU",
-              "normalizeEnd": 1
+              "stateID": "Dive_In_Bottom"
             },
             {
-              "stateID": "Dive_Out_DashD",
-              "normalizeEnd": 1
+              "stateID": "Dive_Out_Up"
             },
             {
-              "stateID": "Dive_Out_DashFBS",
-              "normalizeEnd": 1
+              "stateID": "DiveStreamIn"
             },
             {
-              "stateID": "Dive_Out_DashFAS",
-              "normalizeEnd": 1
+              "stateID": "DiveStreamOut"
             },
             {
-              "stateID": "Dive_Out_DashFLoop",
-              "normalizeEnd": 1
+              "stateID": "DiveStreamRoll_L"
             },
             {
-              "stateID": "DiveStruggle",
-              "normalizeEnd": 1
+              "stateID": "DiveStreamRoll_R"
+            },
+            {
+              "stateID": "Dive_Out_DashU"
+            },
+            {
+              "stateID": "Dive_Out_DashD"
+            },
+            {
+              "stateID": "Dive_Out_DashFBS"
+            },
+            {
+              "stateID": "Dive_Out_DashFAS"
+            },
+            {
+              "stateID": "Dive_Out_DashFLoop"
+            },
+            {
+              "stateID": "DiveStruggle"
             }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid_InFX",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid_OutFX",
           "normalizedStateIDList": [
             {
-              "stateID": "Vodyanitsa_ElementalArt_AS",
-              "normalizeEnd": 0.20600000023841858
+              "normalizeEnd": 0.505,
+              "stateID": "Attack04"
+            },
+            {
+              "normalizeStart": 0.66,
+              "stateID": "ExtraAttack"
+            },
+            {
+              "normalizeEnd": 0.242,
+              "stateID": "ExtraAttack_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_BS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Charge"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Strike"
+            },
+            {
+              "normalizeEnd": 0.367,
+              "stateID": "Vodyanitsa_ElementalArt_Strike_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Hold"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalBurst"
+            },
+            {
+              "normalizeEnd": 0.2,
+              "stateID": "Vodyanitsa_ElementalBurst_AS"
+            },
+            {
+              "stateID": "SwimIdle"
+            },
+            {
+              "stateID": "SwimMove"
+            },
+            {
+              "stateID": "SwimDash"
+            },
+            {
+              "stateID": "SwimJumpToWater"
+            },
+            {
+              "stateID": "DiveChannel_BS"
+            },
+            {
+              "stateID": "DiveChannel_Loop"
+            },
+            {
+              "stateID": "DiveChannel_AS"
+            },
+            {
+              "stateID": "DiveCast_BS"
+            },
+            {
+              "stateID": "DiveCast_Loop"
+            },
+            {
+              "stateID": "DiveCast_AS"
+            },
+            {
+              "stateID": "Dive"
+            },
+            {
+              "stateID": "Dive_In_Out"
+            },
+            {
+              "stateID": "DiveStream"
+            },
+            {
+              "stateID": "DiveJump"
+            },
+            {
+              "stateID": "DiveJumpToWater"
+            },
+            {
+              "stateID": "DiveJumpToWaterB"
+            },
+            {
+              "stateID": "BeHitDive"
+            },
+            {
+              "stateID": "DiveChannelBS"
+            },
+            {
+              "stateID": "DiveChannelLoop"
+            },
+            {
+              "stateID": "DiveChannelAS"
+            },
+            {
+              "stateID": "DiveIdle"
+            },
+            {
+              "stateID": "DiveMoveBS"
+            },
+            {
+              "stateID": "DiveMoveAS"
+            },
+            {
+              "stateID": "DiveMoveU_A"
+            },
+            {
+              "stateID": "DiveMoveU_B"
+            },
+            {
+              "stateID": "DiveMoveF_A"
+            },
+            {
+              "stateID": "DiveMoveF_B"
+            },
+            {
+              "stateID": "DiveMoveD_A"
+            },
+            {
+              "stateID": "DiveMoveD_B"
+            },
+            {
+              "stateID": "DiveTurn"
+            },
+            {
+              "stateID": "DiveTurnAS"
+            },
+            {
+              "stateID": "DiveTurn2"
+            },
+            {
+              "stateID": "DiveTurnAS2"
+            },
+            {
+              "stateID": "DiveDashBS"
+            },
+            {
+              "stateID": "DiveDashAS"
+            },
+            {
+              "stateID": "DiveDash"
+            },
+            {
+              "stateID": "DiveDashB"
+            },
+            {
+              "stateID": "DiveSuperDash"
+            },
+            {
+              "stateID": "DiveSuperDash2"
+            },
+            {
+              "stateID": "Dive_In_Up"
+            },
+            {
+              "stateID": "Dive_In_Side"
+            },
+            {
+              "stateID": "Dive_In_Bottom"
+            },
+            {
+              "stateID": "Dive_Out_Up"
+            },
+            {
+              "stateID": "DiveStreamIn"
+            },
+            {
+              "stateID": "DiveStreamOut"
+            },
+            {
+              "stateID": "DiveStreamRoll_L"
+            },
+            {
+              "stateID": "DiveStreamRoll_R"
+            },
+            {
+              "stateID": "Dive_Out_DashU"
+            },
+            {
+              "stateID": "Dive_Out_DashD"
+            },
+            {
+              "stateID": "Dive_Out_DashFBS"
+            },
+            {
+              "stateID": "Dive_Out_DashFAS"
+            },
+            {
+              "stateID": "Dive_Out_DashFLoop"
+            },
+            {
+              "stateID": "DiveStruggle"
             }
-          ],
-          "actorIceSubHurtDelta": -1,
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid_InFX",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.0,
+              "stateID": "Attack04"
+            },
+            {
+              "normalizeStart": 0.66,
+              "stateID": "ExtraAttack"
+            },
+            {
+              "normalizeEnd": 0.0,
+              "stateID": "ExtraAttack_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_BS"
+            },
+            {
+              "stateID": "SwimIdle"
+            },
+            {
+              "stateID": "SwimMove"
+            },
+            {
+              "stateID": "SwimDash"
+            },
+            {
+              "stateID": "SwimJumpToWater"
+            },
+            {
+              "stateID": "DiveChannel_BS"
+            },
+            {
+              "stateID": "DiveChannel_Loop"
+            },
+            {
+              "stateID": "DiveChannel_AS"
+            },
+            {
+              "stateID": "DiveCast_BS"
+            },
+            {
+              "stateID": "DiveCast_Loop"
+            },
+            {
+              "stateID": "DiveCast_AS"
+            },
+            {
+              "stateID": "Dive"
+            },
+            {
+              "stateID": "Dive_In_Out"
+            },
+            {
+              "stateID": "DiveStream"
+            },
+            {
+              "stateID": "DiveJump"
+            },
+            {
+              "stateID": "DiveJumpToWater"
+            },
+            {
+              "stateID": "DiveJumpToWaterB"
+            },
+            {
+              "stateID": "BeHitDive"
+            },
+            {
+              "stateID": "DiveChannelBS"
+            },
+            {
+              "stateID": "DiveChannelLoop"
+            },
+            {
+              "stateID": "DiveChannelAS"
+            },
+            {
+              "stateID": "DiveIdle"
+            },
+            {
+              "stateID": "DiveMoveBS"
+            },
+            {
+              "stateID": "DiveMoveAS"
+            },
+            {
+              "stateID": "DiveMoveU_A"
+            },
+            {
+              "stateID": "DiveMoveU_B"
+            },
+            {
+              "stateID": "DiveMoveF_A"
+            },
+            {
+              "stateID": "DiveMoveF_B"
+            },
+            {
+              "stateID": "DiveMoveD_A"
+            },
+            {
+              "stateID": "DiveMoveD_B"
+            },
+            {
+              "stateID": "DiveTurn"
+            },
+            {
+              "stateID": "DiveTurnAS"
+            },
+            {
+              "stateID": "DiveTurn2"
+            },
+            {
+              "stateID": "DiveTurnAS2"
+            },
+            {
+              "stateID": "DiveDashBS"
+            },
+            {
+              "stateID": "DiveDashAS"
+            },
+            {
+              "stateID": "DiveDash"
+            },
+            {
+              "stateID": "DiveDashB"
+            },
+            {
+              "stateID": "DiveSuperDash"
+            },
+            {
+              "stateID": "DiveSuperDash2"
+            },
+            {
+              "stateID": "Dive_In_Up"
+            },
+            {
+              "stateID": "Dive_In_Side"
+            },
+            {
+              "stateID": "Dive_In_Bottom"
+            },
+            {
+              "stateID": "Dive_Out_Up"
+            },
+            {
+              "stateID": "DiveStreamIn"
+            },
+            {
+              "stateID": "DiveStreamOut"
+            },
+            {
+              "stateID": "DiveStreamRoll_L"
+            },
+            {
+              "stateID": "DiveStreamRoll_R"
+            },
+            {
+              "stateID": "Dive_Out_DashU"
+            },
+            {
+              "stateID": "Dive_Out_DashD"
+            },
+            {
+              "stateID": "Dive_Out_DashFBS"
+            },
+            {
+              "stateID": "Dive_Out_DashFAS"
+            },
+            {
+              "stateID": "Dive_Out_DashFLoop"
+            },
+            {
+              "stateID": "DiveStruggle"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
           "modifierName": "Avatar_Vodyanitsa_SwitchToMermaid_BurstAS",
-          "value": -1
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 0.206,
+              "stateID": "Vodyanitsa_ElementalArt_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_Swim_Mermaid_Handler",
+          "stateIDs": [
+            "Swim"
+          ]
         },
         {
           "$type": "AttachModifierToOpenStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "FAFAEGDHAEI": [
-            "Avatar_Vodyanitsa_MicControl_Hide"
-          ],
-          "NOOFAHKNMGB": [
+          "ECMCLKAFLPE": "OPEN_STATE_VODYANITSA_OUTLOOK_REWARD",
+          "FBCCIAMDFBD": [
             "Avatar_Vodyanitsa_MicControl_Show"
           ],
-          "OFJCOLHGPOJ": "OPEN_STATE_VODYANITSA_OUTLOOK_REWARD"
+          "HEKOOMEEBDM": [
+            "Avatar_Vodyanitsa_MicControl_Hide"
+          ]
         }
-      ]
+      ],
+      "abilityName": "Avatar_Vodyanitsa_MermaidControl",
+      "modifiers": {
+        "Avatar_Vodyanitsa_MicControl_Hide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval",
+              "doOffStage": true
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Mic02"
+              ]
+            },
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Mic01"
+              ],
+              "setEnable": true
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "Avatar_Vodyanitsa_MicControl_Show": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval",
+              "doOffStage": true
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Mic01"
+              ]
+            },
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Mic02"
+              ],
+              "setEnable": true
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "Avatar_Vodyanitsa_Swim_Mermaid_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_CostStaminaRatio": 1.0
+          }
+        },
+        "Avatar_Vodyanitsa_SwitchToMermaid": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Dress",
+                "Ribbon02"
+              ]
+            },
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Tail",
+                "TailDress"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "ArmLight",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Tail",
+                "TailDress"
+              ]
+            },
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true,
+              "renderNames": [
+                "Dress",
+                "Ribbon02"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "ArmLight"
+            }
+          ]
+        },
+        "Avatar_Vodyanitsa_SwitchToMermaid_BurstAS": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_ElementalBurst_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Avatar_Vodyanitsa_SwitchToMermaid_InFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_Mermaid_In",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Avatar_Vodyanitsa_SwitchToMermaid_OutFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Girl_Catalyst_Vodyanitsa_Mermaid_Out",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      }
     }
   },
   {
@@ -8232,6 +7781,174 @@
           "value": -1
         }
       ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_ElementalBurst_HideWeapon",
+          "stateIDs": [
+            "ExtraAttack_Charge",
+            "ExtraAttack",
+            "ExtraAttack_AS",
+            "Vodyanitsa_ElementalArt_BS",
+            "Vodyanitsa_ElementalArt_Charge",
+            "Vodyanitsa_ElementalArt_Hold",
+            "Vodyanitsa_ElementalArt_Hold_AS",
+            "Vodyanitsa_ElementalArt_Strike",
+            "Vodyanitsa_ElementalArt_Strike_AS",
+            "Vodyanitsa_ElementalBurst",
+            "Vodyanitsa_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_ElementalBurst_ShowWeapon",
+          "stateIDs": [
+            "Attack01"
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Vodyanitsa_EmotionControl",
+          "normalizedStateIDList": [
+            {
+              "stateID": "Attack01"
+            },
+            {
+              "stateID": "Attack02"
+            },
+            {
+              "stateID": "Attack03"
+            },
+            {
+              "stateID": "Attack04"
+            },
+            {
+              "stateID": "ExtraAttack_Charge"
+            },
+            {
+              "stateID": "ExtraAttack"
+            },
+            {
+              "stateID": "ExtraAttack_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_BS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Charge"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Hold"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Hold_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Strike"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalArt_Strike_AS"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalBurst"
+            },
+            {
+              "stateID": "Vodyanitsa_ElementalBurst_AS"
+            },
+            {
+              "stateID": "FallingAnthem_BS"
+            },
+            {
+              "stateID": "FallingAnthem_Loop"
+            },
+            {
+              "stateID": "FallingAnthem_AS_1"
+            },
+            {
+              "stateID": "FallingAnthem_AS_2"
+            },
+            {
+              "stateID": "StandbyShow_01"
+            },
+            {
+              "stateID": "StandbyShow_02"
+            }
+          ]
+        }
+      ],
+      "abilityName": "Avatar_Vodyanitsa_MistControl",
+      "modifiers": {
+        "Avatar_Vodyanitsa_ElementalBurst_HideWeapon": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerHideWeapon",
+              "partNames": [
+                "equip01",
+                "equip02",
+                "sheathPoint"
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "sheathPoint"
+              ],
+              "visible": true
+            }
+          ]
+        },
+        "Avatar_Vodyanitsa_ElementalBurst_ShowWeapon": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "sheathPoint"
+              ],
+              "visible": true
+            }
+          ]
+        },
+        "Avatar_Vodyanitsa_EmotionControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ControlEmotion",
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ControlEmotion",
+              "doOffStage": true
+            }
+          ]
+        }
+      }
     }
   }
 ]

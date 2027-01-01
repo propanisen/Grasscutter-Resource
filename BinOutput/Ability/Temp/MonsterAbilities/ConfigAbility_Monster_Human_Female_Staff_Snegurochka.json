@@ -333,114 +333,80 @@
   },
   {
     "Default": {
-      "abilityName": "Monster_Human_Equip_VisibleControl_Snegurochka",
-      "modifiers": {
-        "WeaponDisappear": {
-          "onAdded": [
-            {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configIdArray": [
-                50004179
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WeaponHide": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onReconnect": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "onChangeAuthority": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ]
-        },
-        "WeaponShow": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "FOJPBCNDLNE": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WeaponDisappear",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
+          "DMMGGANFIBI": true,
+          "globalValueKey": "_WEAPON_HIDE",
           "globalValueTarget": "Owner",
           "modifierNameSteps": [
             "WeaponShow",
             "WeaponHide"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_WEAPON_HIDE",
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_Human_Equip_VisibleControl_Snegurochka",
+      "modifiers": {
+        "WeaponDisappear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                50004179
+              ],
+              "target": "Caster"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            }
+          ]
+        },
+        "WeaponHide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "canBeHandledOnRecover": true
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "TriggerSetVisible"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "TriggerSetVisible"
+            }
+          ]
+        },
+        "WeaponShow": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "visible": true
+            }
+          ]
+        }
+      },
+      "onDetach": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WeaponDisappear"
         }
       ]
     }
@@ -2191,6 +2157,107 @@
         "IAKPBCLBNKF": -1,
         "isLimitedProperties": true
       }
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Female_Staff_Snegurochka_MiningArea_IceShieldBar",
+      "modifiers": {
+        "IceShieldBar_On": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 150.0,
+          "elementType": "Frozen",
+          "modifierMixins": [
+            {
+              "$type": "ShieldBarMixin",
+              "LDFKLBOKIKH": true,
+              "showDamageText": ""
+            }
+          ],
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "AddElementDurability",
+                  "elementType": "Frozen",
+                  "maxValue": 150.0,
+                  "minValue": 0.0,
+                  "modifierName": "IceShieldBar_On",
+                  "useLimitRange": true,
+                  "value": -75.0
+                }
+              ],
+              "target": "Other",
+              "targetPredicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "TPS_NormalAttack"
+                      ]
+                    },
+                    {
+                      "$type": "ByAttackTags",
+                      "attackTags": [
+                        "Shotgun"
+                      ]
+                    },
+                    {
+                      "$type": "ByHitElementDurability",
+                      "compareType": "MoreThan",
+                      "element": "Fire"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                25135005
+              ]
+            }
+          ],
+          "properties": {
+            "Actor_ElecSubHurtDelta": 2.0,
+            "Actor_EndureDelta": 0.0,
+            "Actor_FireSubHurtDelta": 2.0,
+            "Actor_GrassSubHurtDelta": 2.0,
+            "Actor_IceSubHurtDelta": 2.0,
+            "Actor_PhysicalSubHurtDelta": 2.0,
+            "Actor_RockSubHurtDelta": 2.0,
+            "Actor_WaterSubHurtDelta": 2.0,
+            "Actor_WindSubHurtDelta": 2.0
+          }
+        },
+        "Snegurochka_Initial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 14002
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Snegurochka_Initial"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "IceShieldBar_On"
+        }
+      ]
     }
   }
 ]

@@ -1,2808 +1,2162 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AddGlobalValue",
-          "key": "Badminton_Point",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 15
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "Active"
         },
         {
-          "$type": "AddGlobalValue",
-          "key": "Shoot_Count",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 40
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 203,
+          "modifierName": "Active2"
         },
         {
-          "$type": "AddGlobalValue",
-          "key": "In_Border",
-          "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "minValue": 1,
-          "canBeHandledOnRecover": true,
-          "maxValue": 1
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "Is_Badminton_Shootor",
-          "useLimitRange": true,
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "minValue": 1,
-          "canBeHandledOnRecover": true,
-          "maxValue": 1
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "Default"
         }
       ],
       "abilityName": "SceneObj_Gear_Other_Badminton_Shooter",
       "modifiers": {
         "Active": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             },
             {
-              "$type": "KCEPMJCFEKF",
+              "$type": "EnterCameraLock",
+              "canBeHandledOnRecover": true,
               "cfgPath": "Data/Camera/Shot/Camera_Dungeon_Dvalin_S01_Overlook",
-              "transName": "Overlook",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "transName": "Overlook"
             },
             {
               "$type": "AddGlobalValue",
               "key": "In_Active",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Num",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Wich_Ball",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "SetGlobalDir",
-              "key": "Shoot_Dir",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
-                  "maxAngle": 180,
-                  "randomAngleHor": 30
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                  "randomAngleHor": 30.0
+                }
               },
-              "setTarget": true,
-              "target": "Target",
-              "canBeHandledOnRecover": true
+              "key": "Shoot_Dir"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "BadmintonBall_Back"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
               "key": "In_Active",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": -1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Active2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             },
             {
               "$type": "AddGlobalValue",
               "key": "In_Active",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Num",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Wich_Ball",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "SetGlobalDir",
-              "key": "Shoot_Dir",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
-                  "maxAngle": 180,
-                  "randomAngleHor": 30
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                  "randomAngleHor": 30.0
+                }
               },
-              "setTarget": true,
-              "target": "Target",
-              "canBeHandledOnRecover": true
+              "key": "Shoot_Dir"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "BadmintonBall_Back"
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
               "key": "In_Active",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": -1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Count",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Default": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DosController": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UnoShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "DosShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TresShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 3
+                  "value": 3.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DosShootor": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
                   "$type": "ConfigDirectionByGlobalValue",
-                  "maxAngle": 180,
                   "directionKey": "Shoot_Dir"
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                }
               },
-              "trackTarget": "SelfAttackTarget",
-              "bulletID": 70900256,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "bulletID": 70900256
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_4",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "LessAndEqual"
+                  "value": 15.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "MoreThan"
+                  "value": 15.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "LessAndEqual"
+                  "value": 25.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "MoreThan"
+                  "value": 25.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "LessAndEqual"
+                  "value": 50.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "MoreThan"
+                  "value": 50.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "LessAndEqual"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "MoreThan"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootController": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Count",
+              "maxValue": 40.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 40
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Shoot_Num",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "Wich_Ball",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalDir",
-              "key": "Shoot_Dir",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
-                  "maxAngle": 180,
-                  "randomAngleHor": 20
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                  "randomAngleHor": 20.0
+                }
               },
-              "setTarget": true,
-              "target": "Target",
-              "canBeHandledOnRecover": true
+              "key": "Shoot_Dir"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "In_Active",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "AddGlobalValue",
                   "key": "Wich_Ball",
-                  "useLimitRange": true,
-                  "value": 2,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "minValue": 2,
+                  "maxValue": 2.0,
+                  "minValue": 2.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 5,
-                      "compareType": "LessAndEqual"
+                      "value": 5.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 2
+                  "useLimitRange": true,
+                  "value": 2.0
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Shoot_Num",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 5,
-                      "compareType": "LessAndEqual"
+                      "value": 5.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "useLimitRange": true,
+                  "value": 1.0
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Wich_Ball",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "minValue": 1,
+                  "maxValue": 1.0,
+                  "minValue": 1.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 5,
-                      "compareType": "MoreThan"
+                      "value": 5.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 10,
-                      "compareType": "LessAndEqual"
+                      "value": 10.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "useLimitRange": true,
+                  "value": 1.0
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Shoot_Num",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 5,
-                      "compareType": "MoreThan"
+                      "value": 5.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 10,
-                      "compareType": "LessAndEqual"
+                      "value": 10.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "useLimitRange": true,
+                  "value": 1.0
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Wich_Ball",
-                  "useLimitRange": true,
-                  "value": 3,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "minValue": 3,
+                  "maxValue": 3.0,
+                  "minValue": 3.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 10,
-                      "compareType": "MoreThan"
+                      "value": 10.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 15,
-                      "compareType": "LessAndEqual"
+                      "value": 15.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 3
+                  "useLimitRange": true,
+                  "value": 3.0
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Shoot_Num",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 10,
-                      "compareType": "MoreThan"
+                      "value": 10.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 15,
-                      "compareType": "LessAndEqual"
+                      "value": 15.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "useLimitRange": true,
+                  "value": 1.0
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 15,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 20,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 2.0,
+                      "minValue": 2.0,
                       "useLimitRange": true,
-                      "value": 2,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 2,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 2
+                      "value": 2.0
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 15.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 20.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Shoot_Num",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 15,
-                      "compareType": "MoreThan"
+                      "value": 15.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 20,
-                      "compareType": "LessAndEqual"
+                      "value": 20.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "useLimitRange": true,
+                  "value": 1.0
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 20,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 25,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 20.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 25.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "Shoot_Num",
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 20.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 25.0
+                    }
+                  ],
                   "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 20,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 25,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1
+                  "value": 1.0
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 25,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 30,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 25.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 30.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.800000011920929,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 25,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 30,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.8,
                   "failActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 2.0,
+                      "minValue": 2.0,
                       "useLimitRange": true,
-                      "value": 2,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 2,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 2
+                      "value": 2.0
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 25.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 30.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 30,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 35,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 30.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 35.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.800000011920929,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 30,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 35,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.8,
                   "failActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 2.0,
+                      "minValue": 2.0,
                       "useLimitRange": true,
-                      "value": 2,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 2,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 2
+                      "value": 2.0
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 30.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 35.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 35,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 40,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 35.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 40.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.800000011920929,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 35,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 40,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.8,
                   "failActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 3.0,
+                      "minValue": 3.0,
                       "useLimitRange": true,
-                      "value": 3,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 3,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 3
+                      "value": 3.0
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 35.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 40.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 40,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 45,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 40.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 45.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.800000011920929,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 40,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 45,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.8,
                   "failActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 3.0,
+                      "minValue": 3.0,
                       "useLimitRange": true,
-                      "value": 3,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 3,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 3
+                      "value": 3.0
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 40.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 45.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Shoot_Num",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 45,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 50,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 45.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 50.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 45,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 50,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 45.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 50.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 50,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 55,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 50.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 55.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 50,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 55,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 50.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 55.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 55,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 60,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 55.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 60.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 55,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 60,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 55.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 60.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 60,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 65,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 60.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 65.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 60,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 65,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 60.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 65.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 65,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 70,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 65.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 70.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 65,
-                      "compareType": "MoreThan"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 70,
-                      "compareType": "LessAndEqual"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 65.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "Shoot_Count",
+                      "value": 70.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.20000000298023224,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 70,
-                      "compareType": "MoreThan"
-                    }
-                  ],
+                  "chance": 0.2,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.75,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 70.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "Randomed",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "chance": 0.6000000238418579,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "Shoot_Count",
-                      "target": "Target",
-                      "value": 70,
-                      "compareType": "MoreThan"
-                    }
-                  ],
+                  "chance": 0.6,
                   "failActions": [
                     {
                       "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "chance": 0.5,
                       "failActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 3.0,
+                          "minValue": 3.0,
                           "useLimitRange": true,
-                          "value": 3,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 3,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 3
+                          "value": 3.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValue",
                           "key": "Wich_Ball",
+                          "maxValue": 2.0,
+                          "minValue": 2.0,
                           "useLimitRange": true,
-                          "value": 2,
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "minValue": 2,
-                          "canBeHandledOnRecover": true,
-                          "maxValue": 2
+                          "value": 2.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
+                    }
+                  ],
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "Shoot_Count",
+                      "value": 70.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "AddGlobalValue",
                       "key": "Wich_Ball",
+                      "maxValue": 1.0,
+                      "minValue": 1.0,
                       "useLimitRange": true,
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "minValue": 1,
-                      "canBeHandledOnRecover": true,
-                      "maxValue": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UnoController",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UnoController"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "DosController",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Num",
-                      "target": "Target",
-                      "value": 1,
-                      "compareType": "MoreThan"
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "TresController",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "Shoot_Num",
-                      "target": "Target",
-                      "value": 2,
-                      "compareType": "MoreThan"
+                      "value": 2.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "In_Active",
+                  "value": 1.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootTimer_2": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootTimer_2_5": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 2.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootTimer_3": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootTimer_3_5": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 3.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShootTimer_4": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 4,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShootController",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShootController"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TresController": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UnoShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "DosShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TresShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 3
+                  "value": 3.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TresShootor": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
                   "$type": "ConfigDirectionByGlobalValue",
-                  "maxAngle": 180,
                   "directionKey": "Shoot_Dir"
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                }
               },
-              "trackTarget": "SelfAttackTarget",
-              "bulletID": 70900257,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "bulletID": 70900257
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_4",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "LessAndEqual"
+                  "value": 15.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "MoreThan"
+                  "value": 15.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "LessAndEqual"
+                  "value": 25.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "MoreThan"
+                  "value": 25.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "LessAndEqual"
+                  "value": 50.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "MoreThan"
+                  "value": 50.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "LessAndEqual"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "MoreThan"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UnoController": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UnoShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "DosShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "TresShootor",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "Wich_Ball",
-                  "target": "Target",
-                  "value": 3
+                  "value": 3.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UnoShootor": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "Badminton_Point",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
+                "attachPointName": "ShootPoint",
                 "direction": {
                   "$type": "ConfigDirectionByGlobalValue",
-                  "maxAngle": 180,
                   "directionKey": "Shoot_Dir"
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "ShootPoint"
+                }
               },
-              "trackTarget": "SelfAttackTarget",
-              "bulletID": 70900245,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "bulletID": 70900245
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_4",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "LessAndEqual"
+                  "value": 15.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 15,
-                  "compareType": "MoreThan"
+                  "value": 15.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "LessAndEqual"
+                  "value": 25.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_3",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 25,
-                  "compareType": "MoreThan"
+                  "value": 25.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "LessAndEqual"
+                  "value": 50.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2_5",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 50,
-                  "compareType": "MoreThan"
+                  "value": 50.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "LessAndEqual"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShootTimer_2",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "Shoot_Count",
-                  "target": "Target",
-                  "value": 70,
-                  "compareType": "MoreThan"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Active",
-          "gadgetState": 201
+          "$type": "AddGlobalValue",
+          "key": "Badminton_Point",
+          "maxValue": 15.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": 0.0
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Active2",
-          "gadgetState": 203
+          "$type": "AddGlobalValue",
+          "key": "Shoot_Count",
+          "maxValue": 40.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": 0.0
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Default"
+          "$type": "AddGlobalValue",
+          "key": "In_Border",
+          "maxValue": 1.0,
+          "minValue": 1.0,
+          "useLimitRange": true,
+          "value": 1.0
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "Is_Badminton_Shootor",
+          "maxValue": 1.0,
+          "minValue": 1.0,
+          "useLimitRange": true,
+          "value": 1.0
         }
       ]
     }
@@ -3245,41 +2599,28 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Camera_Ready",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Gear_Other_Badminton_Camera_Dummy",
       "modifiers": {
         "Camera_Ready": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "KCEPMJCFEKF",
+              "$type": "EnterCameraLock",
+              "canBeHandledOnRecover": true,
               "cfgPath": "Data/Camera/Shot/Camera_Dungeon_Dvalin_S01_Overlook",
-              "transName": "Overlook",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "transName": "Overlook"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Camera_Ready"
+        }
+      ]
     }
   }
 ]

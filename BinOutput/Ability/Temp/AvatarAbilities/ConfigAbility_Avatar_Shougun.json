@@ -2974,1023 +2974,939 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_Charge_DamageRatio",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ElementalBurst_FakeEnd",
+          "normalizeEnd": 0.622,
+          "stateID": "Shougun_ElementalBurst"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_Katana_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ElementalBurst_End",
+          "normalizeEnd": 0.864,
+          "stateID": "Shougun_ElementalBurst"
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ElementalBurst_CameraShot",
+          "stateIDs": [
+            "Shougun_ElementalBurst"
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_Shougun_ElementalBurst_Weather",
+          "stateIDs": [
+            "Shougun_ElementalBurst"
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ElementalBurst_State",
+          "stateIDs": [
+            "Shougun_ElementalBurst"
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Shougun_KatanaReviveEnergy_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ElementalBurst_NoEmotion",
+          "stateIDs": [
+            "Shougun_ElementalBurst",
+            "Shougun_ElementalBurst_AS"
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Shougun_KatanaIgnoreDefense_Handler",
-          "predicates": [
-            {
-              "$type": "ByUnlockTalentParam",
-              "talentParam": "KatanaIgnoreDefense",
-              "target": "Target"
-            }
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_KatanaSkinControl_ResetBackUp",
+          "stateIDs": [
+            "Shougun_ElementalBurst",
+            "Shougun_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK01"
           ],
-          "canBeHandledOnRecover": true
+          "damagePercentage": "Attack_01_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK02"
+          ],
+          "damagePercentage": "Attack_02_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK03"
+          ],
+          "damagePercentage": "Attack_03_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK04_01"
+          ],
+          "damagePercentage": "Attack_04_01_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK04_02"
+          ],
+          "damagePercentage": "Attack_04_02_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ATK05"
+          ],
+          "damagePercentage": "Attack_05_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "ExtraAttack"
+          ],
+          "damagePercentage": "ExtraAttack_Normal",
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK01"
+          ],
+          "damagePercentage": [
+            "Attack_01_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK02"
+          ],
+          "damagePercentage": [
+            "Attack_02_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK03"
+          ],
+          "damagePercentage": [
+            "Attack_03_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK04_01"
+          ],
+          "damagePercentage": [
+            "Attack_04_01_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK04_02"
+          ],
+          "damagePercentage": [
+            "Attack_04_02_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ATK05"
+          ],
+          "damagePercentage": [
+            "Attack_05_Katana",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ExtraAttack_01"
+          ],
+          "damagePercentage": [
+            "ExtraAttack_Katana_01",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "ModifyDamageMixin",
+          "animEventNames": [
+            "Katana_ExtraAttack_02"
+          ],
+          "damagePercentage": [
+            "ExtraAttack_Katana_02",
+            "KatanaDamageDelta",
+            "ADD"
+          ],
+          "damagePercentageRatio": 0.0
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_CharacterQuest_Shougun_UnendlessKatana_Mark",
+          "modifierNameSteps": [
+            "UNIQUE_CharacterQuest_Shougun_UnendlessKatana_Handler"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
         }
       ],
-      "abilitySpecials": {
-        "Attack_01_Katana": 0,
-        "Attack_01_Normal": 0,
-        "Attack_02_Katana": 0,
-        "Attack_02_Normal": 0,
-        "Attack_03_Katana": 0,
-        "Attack_03_Normal": 0,
-        "Attack_04_01_Katana": 0,
-        "Attack_04_01_Normal": 0,
-        "Attack_04_02_Katana": 0,
-        "Attack_04_02_Normal": 0,
-        "Attack_05_Katana": 0,
-        "Attack_05_Normal": 0,
-        "BurstDamageDelta": 0,
-        "ChargeLevel": 0,
-        "ChargeLevelToBurstDamageRatio": 0,
-        "ChargeLevelToKatanaDamageRatio": 0,
-        "ElementalBurst_BaseDamage": 0,
-        "Elf_Max_ChargeLevel": 0,
-        "ExtraAttack_Katana_01": 0,
-        "ExtraAttack_Katana_02": 0,
-        "ExtraAttack_Normal": 0,
-        "ExtraReviveEnergyRatio": 0,
-        "ExtraReviveEnergy_PropConvertRatio": 0,
-        "ExtraReviveEnergy_ValidProp": 0,
-        "ExtraReviveEnergy_ValidProp_StartPoint": 0,
-        "KatanaDamageDelta": 0,
-        "KatanaIgnoreDefense_Rate": 0,
-        "Max_ReduceBurstCD_Mark": 5,
-        "Max_ReviveEnergy_Mark": 5,
-        "Tachi_BaseReviveEnergy": 0,
-        "Tachi_Duration": 0,
-        "Tachi_ReduceBurstCD_CD": 0,
-        "Tachi_ReduceBurstCD_Delta": 0,
-        "Tachi_ReviveEnergy_CD": 0
-      },
       "abilityName": "Avatar_Shougun_ElementalBurst",
+      "abilitySpecials": {
+        "Attack_01_Katana": 0.0,
+        "Attack_01_Normal": 0.0,
+        "Attack_02_Katana": 0.0,
+        "Attack_02_Normal": 0.0,
+        "Attack_03_Katana": 0.0,
+        "Attack_03_Normal": 0.0,
+        "Attack_04_01_Katana": 0.0,
+        "Attack_04_01_Normal": 0.0,
+        "Attack_04_02_Katana": 0.0,
+        "Attack_04_02_Normal": 0.0,
+        "Attack_05_Katana": 0.0,
+        "Attack_05_Normal": 0.0,
+        "BurstDamageDelta": 0.0,
+        "ChargeLevel": 0.0,
+        "ChargeLevelToBurstDamageRatio": 0.0,
+        "ChargeLevelToKatanaDamageRatio": 0.0,
+        "ElementalBurst_BaseDamage": 0.0,
+        "Elf_Max_ChargeLevel": 0.0,
+        "ExtraAttack_Katana_01": 0.0,
+        "ExtraAttack_Katana_02": 0.0,
+        "ExtraAttack_Normal": 0.0,
+        "ExtraReviveEnergyRatio": 0.0,
+        "ExtraReviveEnergy_PropConvertRatio": 0.0,
+        "ExtraReviveEnergy_ValidProp": 0.0,
+        "ExtraReviveEnergy_ValidProp_StartPoint": 0.0,
+        "KatanaDamageDelta": 0.0,
+        "KatanaIgnoreDefense_Rate": 0.0,
+        "Max_ReduceBurstCD_Mark": 5.0,
+        "Max_ReviveEnergy_Mark": 5.0,
+        "Tachi_BaseReviveEnergy": 0.0,
+        "Tachi_Duration": 0.0,
+        "Tachi_ReduceBurstCD_CD": 0.0,
+        "Tachi_ReduceBurstCD_Delta": 0.0,
+        "Tachi_ReviveEnergy_CD": 0.0
+      },
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Shougun_ElementalBurst_CameraShot": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_BurstCine_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAvatarOut": [
             {
               "$type": "AvatarCameraParam",
-              "actorIceSubHurtDelta": -1,
+              "cameraParam": {
+                "forceRadius": 6.0,
+                "forceRadiusDuration": 0.0,
+                "shouldKeepForceRadius": true
+              },
               "doOffStage": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "cameraParam": {
-                "ELHHLIGJFDD": 1,
-                "shouldKeepForceRadius": true,
-                "OJENIIDAGKM": 1,
-                "forceRadius": 6
-              },
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_BurstCine_Mark",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Shougun_BurstCine_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "AvatarCameraParam",
+              "cameraParam": {
+                "forceRadius": 6.0,
+                "forceRadiusDuration": 0.0,
+                "shouldKeepForceRadius": true
+              },
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_BurstCine_Mark",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "AvatarExitCameraShot",
+              "doOffStage": true,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_BurstCine_Mark",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_BurstCine_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ]
         },
         "Shougun_ElementalBurst_End": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ActCameraRadialBlur",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraRadialBlur": {
-                "blurTime": 0.30000001192092896,
-                "fadeTime": 0.20000000298023224,
-                "power": 1
-              },
-              "canBeHandledOnRecover": true
+                "blurTime": 0.3,
+                "fadeTime": 0.2,
+                "power": 1.0
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Shougun_Tachi_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Shougun_Tachi_Handler"
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "attackTag": "Elemental_Burst",
-                  "forceCameraShake": true,
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV2",
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "retreatType": "ByHitDirection"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 60,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "KDDPAEKEAPE": true,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.11999999731779099,
-                    "shakeRange": 0.4000000059604645
-                  },
-                  "attenuationGroup": "default",
                   "attackProperty": {
-                    "elementType": "Electric",
-                    "elementDurability": 50,
-                    "enBreak": 150,
-                    "elementRank": 1,
+                    "DIEKDGNBHLH": 0.0,
                     "attackType": "Melee",
-                    "strikeType": "Slash",
                     "damagePercentage": [
                       "ElementalBurst_BaseDamage",
                       "BurstDamageDelta",
                       "ADD"
-                    ]
+                    ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Electric",
+                    "enBreak": 150.0,
+                    "strikeType": "Slash"
+                  },
+                  "attackTag": "Elemental_Burst",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "extension": {
+                      "baseOnCamera": true
+                    },
+                    "shakeDistance": 60.0,
+                    "shakeRange": 0.4,
+                    "shakeTime": 0.12
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "LV2",
+                    "onHitEffectName": "default",
+                    "retreatType": "ByHitDirection"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackBox",
-                  "size": {
-                    "x": 4.5,
-                    "z": 8,
-                    "y": 13
-                  },
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": 2.200000047683716,
-                      "z": -0.10000000149011612
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByEntity",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": -0.1,
+                      "y": 2.2,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "massiveAttackRatio": 0.6000000238418579
+                  "massiveAttackRatio": 0.6,
+                  "size": {
+                    "x": 8.0,
+                    "y": 4.5,
+                    "z": 13.0
+                  },
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_ElementalBurst_FakeEnd": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_ElementalBurst_FogFX01": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DungeonFogEffects",
+              "cameraFogEffectName": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_Fog01",
               "enable": true,
               "muteRemoteAction": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "cameraFogEffectName": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_Fog01",
-              "canBeHandledOnRecover": true
+              "playerFogEffectName": ""
             }
           ],
-          "duration": 4,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "DungeonFogEffects",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "cameraFogEffectName": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_Fog01",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "Shougun_ElementalBurst_FogFX01",
-              "canBeHandledOnRecover": true
+              "modifierName": "Shougun_ElementalBurst_FogFX01"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "DungeonFogEffects",
+              "cameraFogEffectName": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_Fog01",
+              "doOffStage": true,
+              "playerFogEffectName": ""
             }
           ]
         },
         "Shougun_ElementalBurst_NoEmotion": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             },
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
             },
             {
               "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "blend": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "enable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_ElementalBurst_PostEffect": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerPostProcessEffectMixin",
-              "actorIceSubHurtDelta": -1,
-              "duHPRation": 4,
               "postEffectAssetName": "PostEffect_Shougun_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "Shougun_ElementalBurst_PostEffect_Handler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToNormalizedTimeMixin",
-              "stateID": "Shougun_ElementalBurst",
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "Shougun_ElementalBurst_PostEffect",
-              "normalizeStart": 0.800000011920929,
-              "normalizeEnd": 1,
-              "value": -1
+              "normalizeStart": 0.8,
+              "stateID": "Shougun_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "Shougun_ElementalBurst_Start": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 10525,
-              "canBeHandledOnRecover": true
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
+              "skillID": 10525
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 0.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 100.0,
+                    "enBreak": 400.0
                   },
+                  "attackTag": "",
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
                   "hitPattern": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "",
                     "onHitEffectName": "none",
                     "overrideHitImpulse": {
-                      "hitImpulseX": 800,
+                      "hitImpulseX": 800.0,
+                      "hitImpulseY": 0.0,
                       "hitLevel": "Heavy"
                     },
                     "retreatType": "ByHitDirection"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    }
-                  },
-                  "attenuationGroup": "default",
-                  "attackProperty": {
-                    "elementDurability": 100,
-                    "enBreak": 400,
-                    "elementRank": 1,
-                    "attackType": "Default",
-                    "strikeType": "None"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 4,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": -2
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByDefault",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                    "offset": {
+                      "x": 0.0,
+                      "y": -2.0,
+                      "z": 0.0
                     }
                   },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 3,
-                  "massiveAttackRatio": 1
+                  "height": 4.0,
+                  "radius": 3.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 360,
-                    "height": 2,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 0.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_ThirdParty",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AvatarEnterCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraMoveCfgPath": "Camera_Shougun_ElementalBurst",
-                  "enable": true,
-                  "canBeHandledOnRecover": true
+                  "cameraMoveCfgPath": "Camera_Shougun_ElementalBurst"
                 },
                 {
                   "$type": "SetGlobalValue",
                   "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_00",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Shougun_ElementalBurst_FogFX01",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Shougun_ElementalBurst_FogFX01"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Shougun_ElementalBurst_FogFX01",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Shougun_ElementalBurst_FogFX01"
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Elf_ChargeFX_Cine",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Shougun_ElementalBurst_PostEffect_Handler",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Shougun_ElementalBurst_PostEffect_Handler"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.5,
+                        "z": 0.0
+                      }
+                    },
+                    "height": 2.0,
+                    "radius": 1.0,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
             },
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Shougun_Elf_ClearLevel",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_ElementalBurst_ChestKatana",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "SkinControl"
+              "intID": "SkinControl",
+              "value": 2.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "SkinTrigger",
-              "canBeHandledOnRecover": true
+              "triggerID": "SkinTrigger"
             },
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 30,
+              "duration": 5.0,
               "materialType": "Hair",
-              "duHPRation": 5,
-              "canBeHandledOnRecover": true
+              "value": 30.0
             }
-          ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_ElementalBurst_State": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ClearEndura",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true
+              "$type": "ClearEndura"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "state": "Invincible"
         },
         "Shougun_Elf_ClearLevel": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_BurstCine_Mark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Shougun_Charge_Level",
-                      "target": "Target",
-                      "compareType": "MoreThan"
-                    }
-                  ],
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Elf_Charge_Disappear",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "effectTempleteID": -1.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "_ABILITY_Shougun_Charge_Level",
-                      "target": "Target",
-                      "value": 10,
-                      "compareType": "MoreThanAndEqual"
-                    },
-                    {
-                      "$type": "ByTargetIsCaster",
-                      "target": "CurLocalAvatar",
-                      "PCPMLJCDNHE": true
+                      "value": 0.0
                     }
                   ],
+                  "scale": 1.0
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Elf_Charge_Disappear_01",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "effectTempleteID": -1.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_ABILITY_Shougun_Charge_Level",
-                      "target": "Target",
-                      "value": 30,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 10.0
                     },
                     {
                       "$type": "ByTargetIsCaster",
-                      "target": "CurLocalAvatar",
-                      "PCPMLJCDNHE": true
+                      "target": "CurLocalAvatar"
                     }
                   ],
+                  "scale": 1.0
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Elf_Charge_Disappear_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "effectTempleteID": -1.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_ABILITY_Shougun_Charge_Level",
-                      "target": "Target",
-                      "value": 50,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 30.0
                     },
                     {
                       "$type": "ByTargetIsCaster",
-                      "target": "CurLocalAvatar",
-                      "PCPMLJCDNHE": true
+                      "target": "CurLocalAvatar"
                     }
                   ],
+                  "scale": 1.0
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Elf_Charge_Disappear_03",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_ABILITY_Shougun_Charge_Level",
+                      "value": 50.0
+                    },
+                    {
+                      "$type": "ByTargetIsCaster",
+                      "target": "CurLocalAvatar"
+                    }
+                  ],
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Charge_Level",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Charge_Level",
               "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_BurstCine_Mark",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Charge_Level",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Charge_Level",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Caster",
+              "value": 0.0
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Shougun_KatanaIgnoreDefense_EnableMark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
-              "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Shougun_KatanaReviveEnergy": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Shougun_Tachi_ReviveEnergy_Handler",
+                  "predicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
+                          "value": "Max_ReviveEnergy_Mark"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Shougun_Tachi_ReduceBurstCD_Handler",
+                  "predicates": [
+                    {
+                      "$type": "ByUnlockTalentParam",
+                      "talentParam": "ReduceBurstCD"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "MoreThanAndEqual",
+                          "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
+                          "value": "Max_ReduceBurstCD_Mark"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Elemental_Burst"
                   ]
@@ -3998,327 +3914,230 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Shougun_Katana_Mark",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
-              ],
-              "target": "Other",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Shougun_Tachi_ReviveEnergy_Handler",
-                  "predicates": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
-                          "target": "Target",
-                          "value": "Max_ReviveEnergy_Mark",
-                          "compareType": "MoreThanAndEqual"
-                        }
-                      ]
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "UNIQUE_Shougun_Tachi_ReduceBurstCD_Handler",
-                  "predicates": [
-                    {
-                      "$type": "ByUnlockTalentParam",
-                      "talentParam": "ReduceBurstCD",
-                      "target": "Target"
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
-                          "target": "Target",
-                          "value": "Max_ReduceBurstCD_Mark",
-                          "compareType": "MoreThanAndEqual"
-                        }
-                      ]
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ]
+          ],
+          "stacking": "Unique"
         },
         "Shougun_KatanaSkinControl_ResetBackUp": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_Mark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "successActions": [
                 {
                   "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "intID": "SkinControl"
+                  "intID": "SkinControl",
+                  "value": 0.0
                 },
                 {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
+                  "$type": "SetEmissionScaler",
                   "doOffStage": true,
-                  "value": 1,
                   "materialType": "Hair",
-                  "canBeHandledOnRecover": true
+                  "value": 1.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
+                  "OGLGNHNJHHO": "",
                   "doOffStage": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
                   "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_Mark",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shougun_Tachi_ReduceBurstCD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ModifyAvatarSkillCD",
-              "skillSlot": [
-                5
-              ],
-              "cdMin": [
-                0,
+              "cdDelta": [
+                0.0,
                 "Tachi_ReduceBurstCD_Delta",
                 "SUB"
               ],
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "skillSlot": [
+                5
+              ]
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Shougun_Tachi_ReviveEnergy": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ReviveElemEnergy",
-              "value": "Tachi_BaseReviveEnergy",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "value": "Tachi_BaseReviveEnergy"
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Shougun_Tachi_ReviveEnergy_Talent": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ReviveElemEnergy",
+              "doOffStage": true,
               "value": [
                 "Tachi_BaseReviveEnergy",
                 "ExtraReviveEnergyRatio",
                 "MUL"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "UNIQUE_CharacterQuest_Shougun_UnendlessKatana_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Shougun_Charge_BurstDamageDelta",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "value": [
                 "Elf_Max_ChargeLevel",
                 "ChargeLevelToBurstDamageRatio",
                 "MUL"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Shougun_Charge_KatanaDamageDelta",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "value": [
                 "Elf_Max_ChargeLevel",
                 "ChargeLevelToKatanaDamageRatio",
                 "MUL"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BurstDamageDelta",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Shougun_Charge_BurstDamageDelta",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BurstDamageDelta"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "KatanaDamageDelta",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "_ABILITY_Shougun_Charge_KatanaDamageDelta",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "KatanaDamageDelta"
             },
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "equip03",
                 "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
-              "value": "Max_ReduceBurstCD_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "Max_ReduceBurstCD_Mark"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
-              "value": "Max_ReviveEnergy_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "Max_ReviveEnergy_Mark"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Shougun_Tachi_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Shougun_Tachi_Handler"
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Shougun_ElementalBurst_Weather": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.30000001192092896,
+              "duration": 1.12,
+              "transDuration": 0.3,
               "type": "Skill",
-              "duHPRation": 1.1200000047683716,
               "weatherPattern": "Weather_Shougun_ElementalBurst_Cine"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Shougun_ElementalBurst_Weather_AfterCine": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.30000001192092896,
+              "duration": 16.0,
+              "transDuration": 0.3,
               "type": "Skill",
-              "duHPRation": 16,
               "weatherPattern": "Weather_Shougun_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Shougun_KatanaIgnoreDefense": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
           "properties": {
             "Actor_DefenseIgnoreRatio": "KatanaIgnoreDefense_Rate"
           },
+          "stacking": "Unique",
           "state": "AttackUp"
         },
         "UNIQUE_Shougun_KatanaIgnoreDefense_Handler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Shougun_KatanaIgnoreDefense_EnableMark",
               "stateIDs": [
                 "Katana_Attack01",
                 "Katana_Attack02",
@@ -4333,38 +4152,35 @@
                 "Katana_FallingAnthem_AS_2",
                 "Shougun_ElementalBurst",
                 "Shougun_ElementalBurst_AS"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Shougun_KatanaIgnoreDefense_EnableMark",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                5.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
               "modifierNameSteps": [
                 "Blank",
                 "UNIQUE_Shougun_KatanaIgnoreDefense"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                5.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_Shougun_KatanaReviveEnergy_Handler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "Shougun_KatanaReviveEnergy",
               "stateIDs": [
                 "Katana_Attack01",
                 "Katana_Attack02",
@@ -4377,2206 +4193,830 @@
                 "Katana_FallingAnthem_Loop",
                 "Katana_FallingAnthem_AS_1",
                 "Katana_FallingAnthem_AS_2"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Shougun_KatanaReviveEnergy",
-              "value": -1
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_Shougun_Tachi_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Tachi_Duration",
+          "elementDurability": "Tachi_Duration",
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "RejectAttackMixin",
+              "attackTag": "ShockDamage"
+            },
+            {
+              "$type": "RejectAttackMixin",
+              "attackTag": "MoonShockDamage"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
               "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_KatanaState",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
+              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "enable": true,
               "floatID": "InSubWeapon",
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Shougun_Katana_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAnimatorInt",
-              "value": 4,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "SkinControl"
+              "intID": "SkinControl",
+              "value": 4.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "triggerID": "SkinTrigger",
-              "canBeHandledOnRecover": true
+              "triggerID": "SkinTrigger"
             },
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 25,
+              "duration": 10.0,
               "materialType": "Hair",
-              "duHPRation": 10,
-              "canBeHandledOnRecover": true
+              "value": 25.0
             },
             {
               "$type": "AddGlobalValue",
+              "doOffStage": true,
               "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Shougun_ElementalBurst_Weather_AfterCine",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Shougun_ElementalBurst_Weather_AfterCine"
+            }
+          ],
+          "onAvatarOut": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Shougun_Tachi_Handler"
             }
           ],
           "onKill": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Shougun_Tachi_Handler",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "RefreshUniqueDurability",
-          "thinkInterval": 0.20000000298023224,
-          "duration": "Tachi_Duration",
-          "elementDurability": "Tachi_Duration",
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "RejectAttackMixin",
-              "attackTag": "ShockDamage",
-              "actorIceSubHurtDelta": -1,
-              "type": "RejectAll"
-            },
-            {
-              "$type": "RejectAttackMixin",
-              "attackTag": "MoonShockDamage",
-              "actorIceSubHurtDelta": -1,
-              "type": "RejectAll"
+              "modifierName": "UNIQUE_Shougun_Tachi_Handler"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "floatID": "InSubWeapon",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_Mark",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Shougun_Katana_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "SkinControl"
+              "intID": "SkinControl",
+              "value": 0.0
             },
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 1,
               "materialType": "Hair",
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
               "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
               "abilityName": "Avatar_Shougun_Talent_BuffAfterKatana",
-              "target": "Other",
+              "doOffStage": true,
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "BuffAfterKatana",
-                  "target": "Target"
+                  "talentParam": "BuffAfterKatana"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AddGlobalValue",
+              "doOffStage": true,
               "key": "_ABILITY_Shougun_KatanaIgnoreDefense_EnableMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "value": -1.0
             },
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-              "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
+              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -1.0
             },
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "visible": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "equip03",
                 "sheathPoint"
               ],
-              "canBeHandledOnRecover": true
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+                  "value": 0.0
+                }
+              ],
+              "visible": true
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetAnimatorFloat",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "InSubWeapon",
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           },
-          "onAvatarOut": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Shougun_Tachi_Handler",
-              "canBeHandledOnRecover": true
-            }
-          ]
+          "stacking": "RefreshUniqueDurability",
+          "thinkInterval": 0.2
         },
         "UNIQUE_Shougun_Tachi_ReduceBurstCD_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Tachi_ReduceBurstCD_CD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": "Max_ReduceBurstCD_Mark"
+              "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
+              "maxValue": "Max_ReduceBurstCD_Mark",
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "target": "AllPlayerAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "Shougun_Tachi_ReduceBurstCD",
               "predicates": [
                 {
                   "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 40,
-                  "logic": "LesserOrEqual"
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 40.0
                 },
                 {
                   "$type": "ByTargetIsCaster",
-                  "target": "Target"
+                  "isCaster": false
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "AllPlayerAvatars"
             }
           ],
-          "stacking": "Unique",
-          "duration": "Tachi_ReduceBurstCD_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Shougun_Tachi_ReviveEnergy_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Tachi_ReviveEnergy_CD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": "Max_ReviveEnergy_Mark"
+              "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
+              "maxValue": "Max_ReviveEnergy_Mark",
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "ExtraReviveEnergy",
-                  "target": "Target"
-                }
-              ],
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "failActions": [
                 {
                   "$type": "ApplyModifier",
-                  "target": "AllPlayerAvatars",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
                   "modifierName": "Shougun_Tachi_ReviveEnergy",
                   "predicates": [
                     {
                       "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 40,
-                      "logic": "LesserOrEqual"
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "logic": "LesserOrEqual",
+                      "value": 40.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "AllPlayerAvatars"
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
+                  "doOffStage": true,
                   "key": "_ABILITY_Shougun_ExtraReviveEnergy_ValidProp",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "value": [
                     "FIGHT_PROP_NONEXTRA_CHARGE_EFFICIENCY",
                     "ExtraReviveEnergy_ValidProp_StartPoint",
                     "SUB"
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "SetGlobalValue",
-                  "key": "_ABILITY_Shougun_ExtraReviveEnergy_ValidProp",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
+                  "key": "_ABILITY_Shougun_ExtraReviveEnergy_ValidProp",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
                       "key": "_ABILITY_Shougun_ExtraReviveEnergy_ValidProp",
-                      "target": "Target",
-                      "compareType": "LessAndEqual"
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValueToOverrideMap",
-                  "overrideMapKey": "ExtraReviveEnergy_ValidProp",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "abilityName": "",
                   "globalValueKey": "_ABILITY_Shougun_ExtraReviveEnergy_ValidProp",
-                  "canBeHandledOnRecover": true
+                  "overrideMapKey": "ExtraReviveEnergy_ValidProp"
                 },
                 {
                   "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "doOffStage": true,
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "ExtraReviveEnergyRatio",
                   "value": [
                     "ExtraReviveEnergy_ValidProp",
                     "ExtraReviveEnergy_PropConvertRatio",
                     "MUL",
-                    100,
+                    100.0,
                     "MUL",
-                    1,
+                    1.0,
                     "ADD"
-                  ],
-                  "overrideMapKey": "ExtraReviveEnergyRatio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "ApplyModifier",
-                  "target": "AllPlayerAvatars",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
                   "modifierName": "Shougun_Tachi_ReviveEnergy_Talent",
                   "predicates": [
                     {
                       "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 40,
-                      "logic": "LesserOrEqual"
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "logic": "LesserOrEqual",
+                      "value": 40.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "AllPlayerAvatars"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "ExtraReviveEnergy"
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "duration": "Tachi_ReviveEnergy_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
       "onAbilityStart": [
         {
           "$type": "RemoveUniqueModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Shougun_Tachi_Handler",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_Shougun_Tachi_Handler"
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "ChargeLevel",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "_ABILITY_Shougun_Charge_Level",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "ChargeLevel"
         },
         {
           "$type": "SetGlobalValue",
           "key": "_ABILITY_Shougun_Charge_BurstDamageDelta",
+          "maxValue": 0.0,
+          "minValue": 0.0,
           "value": [
             "ChargeLevel",
             "ChargeLevelToBurstDamageRatio",
             "MUL"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          ]
         },
         {
           "$type": "SetGlobalValue",
           "key": "_ABILITY_Shougun_Charge_KatanaDamageDelta",
+          "maxValue": 0.0,
+          "minValue": 0.0,
           "value": [
             "ChargeLevel",
             "ChargeLevelToKatanaDamageRatio",
             "MUL"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          ]
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "BurstDamageDelta",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "_ABILITY_Shougun_Charge_BurstDamageDelta",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "BurstDamageDelta"
         },
         {
           "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "KatanaDamageDelta",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "abilityName": "",
           "globalValueKey": "_ABILITY_Shougun_Charge_KatanaDamageDelta",
-          "canBeHandledOnRecover": true
+          "overrideMapKey": "KatanaDamageDelta"
         },
         {
           "$type": "TriggerHideWeapon",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "PIHLOKJAPKO": [
+          "partNames": [
             "equip01",
             "equip02",
             "equip03",
             "sheathPoint"
-          ],
-          "canBeHandledOnRecover": true
+          ]
         },
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Shougun_ElementalBurst_Start",
-          "canBeHandledOnRecover": true
+          "modifierName": "Shougun_ElementalBurst_Start"
         },
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Shougun_ElementalBurst_Start",
-          "canBeHandledOnRecover": true
+          "modifierName": "Shougun_ElementalBurst_Start"
         },
         {
           "$type": "SetGlobalValue",
           "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
           "$type": "SetGlobalValue",
           "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ElementalBurst_FakeEnd",
-          "normalizeEnd": 0.621999979019165,
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_Charge_DamageRatio",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ElementalBurst_End",
-          "normalizeEnd": 0.8640000224113464,
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_Katana_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Shougun_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ElementalBurst_CameraShot",
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Shougun_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_Shougun_ElementalBurst_Weather",
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_ReduceBurstCD_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Shougun_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ElementalBurst_State",
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_ReviveEnergy_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Shougun_ElementalBurst",
-            "Shougun_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ElementalBurst_NoEmotion",
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Shougun_KatanaReviveEnergy_Handler"
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Shougun_ElementalBurst",
-            "Shougun_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_KatanaSkinControl_ResetBackUp",
-          "value": -1
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_01_Normal",
-          "animEventNames": [
-            "ATK01"
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Shougun_KatanaIgnoreDefense_Handler",
+          "predicates": [
+            {
+              "$type": "ByUnlockTalentParam",
+              "talentParam": "KatanaIgnoreDefense"
+            }
           ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_02_Normal",
-          "animEventNames": [
-            "ATK02"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_03_Normal",
-          "animEventNames": [
-            "ATK03"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_04_01_Normal",
-          "animEventNames": [
-            "ATK04_01"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_04_02_Normal",
-          "animEventNames": [
-            "ATK04_02"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "Attack_05_Normal",
-          "animEventNames": [
-            "ATK05"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": "ExtraAttack_Normal",
-          "animEventNames": [
-            "ExtraAttack"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_01_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK01"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_02_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK02"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_03_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK03"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_04_01_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK04_01"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_04_02_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK04_02"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "Attack_05_Katana",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ATK05"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "ExtraAttack_Katana_01",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ExtraAttack_01"
-          ]
-        },
-        {
-          "$type": "ModifyDamageMixin",
-          "actorIceSubHurtDelta": -1,
-          "damagePercentage": [
-            "ExtraAttack_Katana_02",
-            "KatanaDamageDelta",
-            "ADD"
-          ],
-          "animEventNames": [
-            "Katana_ExtraAttack_02"
-          ]
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "UNIQUE_CharacterQuest_Shougun_UnendlessKatana_Handler"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_CharacterQuest_Shougun_UnendlessKatana_Mark"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_Katana_FXMark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_KatanaPoint_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityName": "Avatar_Shougun_HideWeaponControl",
-      "modifiers": {
-        "Attack04Blink": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "equip03",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ElementalArt_HideWeapon_Mark": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ElementalArt_SkinOff_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "value": 4,
-                      "parameter": "SkinControl",
-                      "logic": "Equal"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "intID": "SkinControl"
-                },
-                {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "value": 1,
-                  "materialType": "Hair",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ElementalArt_SkinOff_OnExit": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "value": 4,
-                      "parameter": "SkinControl",
-                      "logic": "Equal"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "intID": "SkinControl"
-                },
-                {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "value": 1,
-                  "materialType": "Hair",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ElementalArt_SkinOn_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "value": 4,
-                      "parameter": "SkinControl",
-                      "logic": "Equal"
-                    }
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "intID": "SkinControl"
-                },
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "triggerID": "SkinTrigger",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ICOIPABINJN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "value": 15,
-                  "materialType": "Hair",
-                  "duHPRation": 5,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "HideWeapon_InElementalArt": {
-          "onAdded": [
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_Mark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_Mark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Katana_Attack04Blink": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "equip03",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Katana_ExtraAttackBlink": {
-          "onAdded": [
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Katana_ExtraAttack_ShowSpark",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "equip03",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_CineKatana_FXHandler": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_Cine",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointTargetType": "Self",
-                "attachPointName": "WeaponR"
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_FXMark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_WeaponFX_Cine_Dissappear",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_ForceHideKatana_OnExit": {
-          "onAdded": [
-            {
-              "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AddGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-              "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 5
-            },
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "visible": true,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "equip03",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_HideCineKatana_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_HideKatana_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_KatanaPoint_CatalystR": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_KatanaPoint_WeaponR": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_FXHandler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "Shougun_Katana_FX_WeaponR",
-                "Shougun_Katana_FX_CatalystR"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_ABILITY_Shougun_KatanaPoint_Mark"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointTargetType": "Self",
-                "attachPointName": "WeaponR"
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Shougun_Katana_FXMark",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_WeaponFX_Dissappear",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_FX_CatalystR": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_CatalystR",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_FX_WeaponR": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_WeaponR",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_SheathSpark": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath_AS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_SheathSpark_NoBurst": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_Katana_SheathSpark_NoStamp": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath_Extra",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_ShowCineKatana_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_ShowKatana_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Shougun_ShowWeapon_OnEnter": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Shougun_Katana_FXMark",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "visible": true,
-              "PIHLOKJAPKO": [
-                "equip01",
-                "equip02",
-                "equip03",
-                "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Show_SkinOn": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorInt",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "SkinControl"
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "SkinTrigger",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "SkinControl"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack01",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 0.20000000298023224,
-          "value": -1
+          "normalizeEnd": 0.2,
+          "stateID": "Katana_Attack01"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack03",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack03"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack05",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack05"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_ExtraAttack"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_FallingAnthem_BS_1",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_FallingAnthem_BS_1"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack01",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.2150000035762787,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.215,
+          "stateID": "Katana_Attack01"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.4300000071525574,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.43,
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack03",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.5199999809265137,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.52,
+          "stateID": "Katana_Attack03"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.47999998927116394,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.48,
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack05",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.33000001311302185,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.33,
+          "stateID": "Katana_Attack05"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack_AS",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.36000001430511475,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.36,
+          "stateID": "Katana_ExtraAttack_AS"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_FallingAnthem_AS_2",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideKatana_OnEnter",
-          "normalizeStart": 0.14000000059604645,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.14,
+          "stateID": "Katana_FallingAnthem_AS_2"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack01",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack01"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeEnd": 0.03500000014901161,
-          "value": -1
+          "normalizeEnd": 0.035,
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "normalizeStart": 0.03500000014901161,
-          "normalizeEnd": 0.3619999885559082,
-          "value": -1
+          "normalizeEnd": 0.362,
+          "normalizeStart": 0.035,
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeStart": 0.3619999885559082,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.362,
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack03",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "normalizeEnd": 0.38199999928474426,
-          "value": -1
+          "normalizeEnd": 0.382,
+          "stateID": "Katana_Attack03"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack03",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeStart": 0.38199999928474426,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.382,
+          "stateID": "Katana_Attack03"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeEnd": 0.1120000034570694,
-          "value": -1
+          "normalizeEnd": 0.112,
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "normalizeStart": 0.1120000034570694,
-          "normalizeEnd": 0.4099999964237213,
-          "value": -1
+          "normalizeEnd": 0.41,
+          "normalizeStart": 0.112,
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeStart": 0.4099999964237213,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.41,
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack05",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Katana_Attack05"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeEnd": 0.6570000052452087,
-          "value": -1
+          "normalizeEnd": 0.657,
+          "stateID": "Katana_ExtraAttack"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "normalizeStart": 0.6570000052452087,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.657,
+          "stateID": "Katana_ExtraAttack"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack_AS",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "normalizeEnd": 0.11500000208616257,
-          "value": -1
+          "normalizeEnd": 0.115,
+          "stateID": "Katana_ExtraAttack_AS"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack_AS",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_KatanaPoint_CatalystR",
-          "normalizeStart": 0.11500000208616257,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.115,
+          "stateID": "Katana_ExtraAttack_AS"
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_KatanaPoint_WeaponR",
           "stateIDs": [
             "Katana_FallingAnthem_BS",
             "Katana_FallingAnthem_Loop",
             "Katana_FallingAnthem_AS_1",
             "Katana_FallingAnthem_AS_2"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_KatanaPoint_WeaponR",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack01",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_Katana_SheathSpark",
-          "normalizeEnd": 0.2150000035762787,
-          "value": -1
+          "normalizeEnd": 0.215,
+          "stateID": "Katana_Attack01"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack02",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_Katana_SheathSpark_NoStamp",
-          "normalizeEnd": 0.041999999433755875,
-          "value": -1
+          "normalizeEnd": 0.042,
+          "stateID": "Katana_Attack02"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack05",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_Katana_SheathSpark",
-          "normalizeStart": 0.12999999523162842,
-          "normalizeEnd": 0.33000001311302185,
-          "value": -1
+          "normalizeEnd": 0.33,
+          "normalizeStart": 0.13,
+          "stateID": "Katana_Attack05"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_Katana_SheathSpark_NoBurst",
           "normalizeEnd": 0.5,
-          "value": -1
+          "stateID": "Katana_ExtraAttack"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_ShowCineKatana_OnEnter",
-          "normalizeEnd": 1,
-          "value": -1
+          "stateID": "Shougun_ElementalBurst"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalBurst_AS",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Shougun_HideCineKatana_OnEnter",
-          "normalizeStart": 0.24799999594688416,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.248,
+          "stateID": "Shougun_ElementalBurst_AS"
         },
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "actorIceSubHurtDelta": -1,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_Shougun_Katana_FXMark",
           "modifierNameSteps": [
             "Blank",
             "Shougun_Katana_FXHandler",
             "Shougun_CineKatana_FXHandler",
             "Blank"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_Shougun_Katana_FXMark"
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Attack04Blink",
-          "normalizeStart": 0.04500000178813934,
-          "normalizeEnd": 0.15000000596046448,
-          "value": -1
+          "normalizeEnd": 0.15,
+          "normalizeStart": 0.045,
+          "stateID": "Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_Attack04",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Katana_Attack04Blink",
-          "normalizeStart": 0.04500000178813934,
-          "normalizeEnd": 0.15000000596046448,
-          "value": -1
+          "normalizeEnd": 0.15,
+          "normalizeStart": 0.045,
+          "stateID": "Katana_Attack04"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Katana_ExtraAttack",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "Katana_ExtraAttackBlink",
-          "normalizeStart": 0.36000001430511475,
-          "normalizeEnd": 0.699999988079071,
-          "value": -1
+          "normalizeEnd": 0.7,
+          "normalizeStart": 0.36,
+          "stateID": "Katana_ExtraAttack"
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HideWeapon_InElementalArt",
           "stateIDs": [
             "Shougun_ElementalArt",
             "Shougun_ElementalArt_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "HideWeapon_InElementalArt",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Show_SkinOn",
           "stateIDs": [
             "StandbyShow_01"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Show_SkinOn",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalArt_SkinOff_OnExit",
           "stateIDs": [
             "Shougun_ElementalArt",
             "Shougun_ElementalArt_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalArt_SkinOff_OnExit",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "ElementalArt_HideWeapon_Mark",
           "stateIDs": [
             "Shougun_ElementalArt"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "ElementalArt_HideWeapon_Mark",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalArt_AS",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "ElementalArt_SkinOff_OnEnter",
-          "normalizeStart": 0.3529999852180481,
-          "normalizeEnd": 1,
-          "value": -1
+          "normalizeStart": 0.353,
+          "stateID": "Shougun_ElementalArt_AS"
         },
         {
           "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Shougun_ElementalArt",
-          "actorIceSubHurtDelta": -1,
+          "LPBKMDAAMFD": "",
           "modifierName": "ElementalArt_SkinOn_OnEnter",
           "normalizeEnd": 0.5,
-          "value": -1
+          "stateID": "Shougun_ElementalArt"
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ForceHideKatana_OnExit",
           "stateIDs": [
             "Katana_Attack01",
             "Katana_Attack02",
@@ -6591,13 +5031,12 @@
             "Katana_FallingAnthem_AS_2",
             "Shougun_ElementalBurst",
             "Shougun_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ForceHideKatana_OnExit",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Shougun_ShowWeapon_OnEnter",
           "stateIDs": [
             "Attack01",
             "Attack02",
@@ -6607,10 +5046,806 @@
             "ExtraAttack",
             "FallingAnthem_BS",
             "NormalMoveWeaponPutaway"
+          ]
+        }
+      ],
+      "abilityName": "Avatar_Shougun_HideWeaponControl",
+      "modifiers": {
+        "Attack04Blink": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true
+            }
           ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Shougun_ShowWeapon_OnEnter",
-          "value": -1
+          "onRemoved": [
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true,
+              "visible": true
+            },
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "equip03",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Blank": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "ElementalArt_HideWeapon_Mark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "ElementalArt_SkinOff_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "SkinControl",
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetEmissionScaler",
+                  "doOffStage": true,
+                  "materialType": "Hair",
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "SkinControl",
+                      "value": 4
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+                  "value": 1.0
+                }
+              ],
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "ElementalArt_SkinOff_OnExit": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "doOffStage": true,
+                  "intID": "SkinControl",
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetEmissionScaler",
+                  "doOffStage": true,
+                  "materialType": "Hair",
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "SkinControl",
+                      "value": 4
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+                  "value": 1.0
+                }
+              ],
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "ElementalArt_SkinOn_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "intID": "SkinControl",
+                  "value": 1.0
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "SkinTrigger"
+                },
+                {
+                  "$type": "SetEmissionScaler",
+                  "duration": 5.0,
+                  "materialType": "Hair",
+                  "value": 15.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "SkinControl",
+                      "value": 4
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "HideWeapon_InElementalArt": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerHideWeapon",
+              "partNames": [
+                "equip01",
+                "equip02",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_Mark",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_Mark",
+                  "value": 0.0
+                }
+              ],
+              "visible": true
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Katana_Attack04Blink": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true,
+              "visible": true
+            },
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "equip03",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Katana_ExtraAttackBlink": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Katana_ExtraAttack_ShowSpark",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerSetVisible",
+              "doOffStage": true,
+              "visible": true
+            },
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "equip03",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+                  "value": 0.0
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_CineKatana_FXHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_Cine",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "WeaponR",
+                "attachPointTargetType": "Self"
+              },
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_WeaponFX_Cine_Dissappear",
+              "effectTempleteID": -1.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_FXMark",
+                  "value": 0.0
+                }
+              ],
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_ForceHideKatana_OnExit": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+              "maxValue": 5.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -1.0
+            },
+            {
+              "$type": "TriggerHideWeapon",
+              "doOffStage": true,
+              "partNames": [
+                "equip01",
+                "equip02",
+                "equip03",
+                "sheathPoint"
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_ShowWeaponMark",
+                  "value": 0.0
+                }
+              ],
+              "visible": true
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_HideCineKatana_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_HideKatana_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_KatanaPoint_CatalystR": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_KatanaPoint_WeaponR": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Shougun_KatanaPoint_Mark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_FXHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_ABILITY_Shougun_KatanaPoint_Mark",
+              "modifierNameSteps": [
+                "Shougun_Katana_FX_WeaponR",
+                "Shougun_Katana_FX_CatalystR"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "WeaponR",
+                "attachPointTargetType": "Self"
+              },
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_WeaponFX_Dissappear",
+              "effectTempleteID": -1.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Shougun_Katana_FXMark",
+                  "value": 0.0
+                }
+              ],
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_FX_CatalystR": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_CatalystR",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_FX_WeaponR": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Tachi_WeaponR",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_SheathSpark": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_SheathSpark_NoBurst": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_Katana_SheathSpark_NoStamp": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Lady_Pole_Shougun_Attack_Spark_Sheath_Extra",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_ShowCineKatana_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_ShowKatana_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Shougun_ShowWeapon_OnEnter": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Shougun_Katana_FXMark",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "TriggerHideWeapon",
+              "partNames": [
+                "equip01",
+                "equip02",
+                "equip03",
+                "sheathPoint"
+              ],
+              "visible": true
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "Show_SkinOn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "SkinControl",
+              "value": 3.0
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "SkinTrigger"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "SkinControl",
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_Katana_FXMark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_KatanaPoint_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_ElementalArt_SkinOn_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Shougun_ElementalArt_HideWeapon_Mark",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

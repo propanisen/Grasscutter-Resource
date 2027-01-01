@@ -1,85 +1,63 @@
 [
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "WarmSource_CameraDetect",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "ActivityAbility_PhotoGraphV72_WarmSource",
+      "isDynamicAbility": true,
       "modifiers": {
         "WarmSource_CameraDetect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "OMLCENCHFCO",
-                  "target": "Target",
-                  "IFKACJEBAKF": [
-                    "Photograph"
-                  ]
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ChangeGadgetState",
-                  "actorIceSubHurtDelta": -1,
-                  "BOEADPKMKGC": "WhiteList",
-                  "otherTargets": {
-                    "$type": "DBPHPMIHBCO",
-                    "tag": "IceCreature_PortableHeat_Carried"
-                  },
-                  "value": 202,
-                  "canBeHandledOnRecover": true,
+                  "HNKGPPNPIBK": "WhiteList",
                   "configIdArray": [
                     73094042
                   ],
-                  "doOffStage": false,
-                  "PLNNNJAHCBP": [
+                  "fromStates": [
                     0
-                  ]
+                  ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByTag",
+                    "tag": "IceCreature_PortableHeat_Carried"
+                  },
+                  "state": 202
                 },
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
+                  "doOffStage": true,
                   "modifierName": "UNIQUE_PortableHeat_Picked_OnTeam",
-                  "doOffStage": true
+                  "target": "Team"
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "WarmSource_CameraDetect",
-                  "doOffStage": false
+                  "modifierName": "WarmSource_CameraDetect"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "EDHCOKPBGCF",
+                  "AGCAHOECIHM": [
+                    "Photograph"
+                  ]
                 }
               ]
             }
           ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         }
       },
-      "abilityName": "ActivityAbility_PhotoGraphV72_WarmSource",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "WarmSource_CameraDetect",
+          "target": "Team"
+        }
+      ]
     }
   }
 ]

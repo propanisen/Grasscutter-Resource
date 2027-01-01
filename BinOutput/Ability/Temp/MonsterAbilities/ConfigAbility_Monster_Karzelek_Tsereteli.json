@@ -2989,1115 +2989,796 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_Handler",
+          "stateIDs": [
+            "CreateIceCannon_BS",
+            "CreateIceCannon_BS2",
+            "CreateIceCannon_Loop",
+            "CreateIceCannon_AS",
+            "CreateIceCannon_Hit"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_CreateGadget",
+          "normalizeStart": 0.568,
+          "stateID": "CreateIceCannon_BS"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_CreateEnd",
+          "normalizeStart": 0.266,
+          "stateID": "CreateIceCannon_AS"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffectRemove",
+          "stateIDs": [
+            "CreateIceCannon_BS",
+            "CreateIceCannon_BS2",
+            "CreateIceCannon_Loop"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_StarModeHandler",
+          "stateIDs": [
+            "CreateIceCannon_Loop"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_Karzelek_Tsereteli_CreateIceCannon_Count_",
+          "modifierNameSteps": [
+            "Karzelek_Tsereteli_CreateIceCannon_Watcher"
+          ],
+          "valueSteps": [
+            2.5,
+            3.5
+          ]
+        }
       ],
       "abilityName": "Monster_Karzelek_Tsereteli_CreateIceCannon",
       "modifiers": {
         "Karzelek_Tsereteli_CreateIceCannon_CreateEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockKill_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_State_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_CreateGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
+              "$type": "ClearEndura"
+            },
+            {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "HPANBNKJCMI",
-                  "target": "Caster",
-                  "value": 18.5,
-                  "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "topLimit": 1,
-                "configID": 42513911
-              },
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Karzelek_Tsereteli_Abyss_",
-                  "target": "Caster",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
               "failActions": [
                 {
-                  "$type": "NMLPCEFNLCO",
-                  "sortType": "Nearest",
-                  "topLimit": 1,
-                  "DPENJPGJLEI": [
+                  "$type": "DoActionBySelectTargetsInShape",
+                  "GPDLPPEPLEA": {
+                    "$type": "ConfigBornBySelf",
+                    "alongGround": true,
+                    "offset": {
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": 3.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
                         "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
                       },
-                      "value": true,
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 3,
-                          "y": 0.5
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
                         "alongGround": true,
-                        "onGround": true
+                        "offset": {
+                          "x": 1.0,
+                          "y": 0.0,
+                          "z": 3.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "gadgetID": 42513905
                     }
                   ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FLIKHKHIBCC": [
+                  "LBGJONLFEKM": [
                     42513906,
                     42513907,
                     42513908,
                     42513909
                   ],
-                  "shapeName": "CircleR2H2",
-                  "JCPGJJLJCMI": true,
-                  "JPEDALGEMBM": "Or",
-                  "sizeRatio": 1,
-                  "LAPMNDNLBLI": [
+                  "MHDFOMMHELM": "",
+                  "MJOBOHNIAPD": true,
+                  "NKNBACPDMCN": [
                     {
                       "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
                         "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
                       },
-                      "value": true,
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 1,
-                          "y": 3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
                         "alongGround": true,
-                        "onGround": true
+                        "offset": {
+                          "x": 3.0,
+                          "y": 0.0,
+                          "z": 0.5
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "gadgetID": 42513905
                     }
                   ],
-                  "NLNIBNNOOCK": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "z": 1,
-                      "y": 3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "alongGround": true,
-                    "onGround": true
-                  },
-                  "OHPBIMKFIDK": true,
-                  "canBeHandledOnRecover": true
+                  "PAJJIDAKOIO": true,
+                  "PEDKENJFJAH": "Or",
+                  "shapeName": "CircleR2H2",
+                  "sizeRatio": 1.0,
+                  "sortType": "Nearest",
+                  "topLimit": 1
+                }
+              ],
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42513911,
+                "topLimit": 1
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Karzelek_Tsereteli_Abyss_",
+                  "target": "Caster",
+                  "value": 0.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "DoActionBySelectTargetsInShape",
+                      "GPDLPPEPLEA": {
+                        "$type": "ConfigBornBySelf",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 1.0,
+                          "y": 0.0,
+                          "z": 3.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "KHNBKLMBLPM": [
+                        {
+                          "$type": "CreateGadget",
+                          "ADADIMJGCNE": true,
+                          "PFNAPOHLIJJ": {
+                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                          },
+                          "born": {
+                            "$type": "ConfigBornBySelf",
+                            "alongGround": true,
+                            "offset": {
+                              "x": 1.0,
+                              "y": 0.0,
+                              "z": 3.0
+                            },
+                            "onGround": true,
+                            "useRotation": true
+                          },
+                          "gadgetID": 42513905
+                        }
+                      ],
+                      "LBGJONLFEKM": [
+                        42513906,
+                        42513907,
+                        42513908,
+                        42513909
+                      ],
+                      "MHDFOMMHELM": "",
+                      "MJOBOHNIAPD": true,
+                      "NKNBACPDMCN": [
+                        {
+                          "$type": "CreateGadget",
+                          "ADADIMJGCNE": true,
+                          "PFNAPOHLIJJ": {
+                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                          },
+                          "born": {
+                            "$type": "ConfigBornBySelf",
+                            "alongGround": true,
+                            "offset": {
+                              "x": 3.0,
+                              "y": 0.0,
+                              "z": 0.5
+                            },
+                            "onGround": true,
+                            "useRotation": true
+                          },
+                          "gadgetID": 42513905
+                        }
+                      ],
+                      "PAJJIDAKOIO": true,
+                      "PEDKENJFJAH": "Or",
+                      "shapeName": "CircleR2H2",
+                      "sizeRatio": 1.0,
+                      "sortType": "Nearest",
+                      "topLimit": 1
+                    }
+                  ],
+                  "otherTargets": {
+                    "$type": "SelectTargetsByChildren",
+                    "configID": 42513911,
+                    "topLimit": 1
+                  },
+                  "successActions": [
+                    {
+                      "$type": "DoActionBySelectTargetsInShape",
+                      "GPDLPPEPLEA": {
+                        "$type": "ConfigBornBySelf",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 1.0,
+                          "y": 0.0,
+                          "z": -3.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "KHNBKLMBLPM": [
+                        {
+                          "$type": "CreateGadget",
+                          "ADADIMJGCNE": true,
+                          "PFNAPOHLIJJ": {
+                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                          },
+                          "born": {
+                            "$type": "ConfigBornBySelf",
+                            "alongGround": true,
+                            "offset": {
+                              "x": 1.0,
+                              "y": 0.0,
+                              "z": -3.0
+                            },
+                            "onGround": true,
+                            "useRotation": true
+                          },
+                          "gadgetID": 42513905
+                        }
+                      ],
+                      "LBGJONLFEKM": [
+                        42513906,
+                        42513907,
+                        42513908,
+                        42513909
+                      ],
+                      "MHDFOMMHELM": "",
+                      "MJOBOHNIAPD": true,
+                      "NKNBACPDMCN": [
+                        {
+                          "$type": "CreateGadget",
+                          "ADADIMJGCNE": true,
+                          "PFNAPOHLIJJ": {
+                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                          },
+                          "born": {
+                            "$type": "ConfigBornBySelf",
+                            "alongGround": true,
+                            "offset": {
+                              "x": 3.0,
+                              "y": 0.0,
+                              "z": -0.5
+                            },
+                            "onGround": true,
+                            "useRotation": true
+                          },
+                          "gadgetID": 42513905
+                        }
+                      ],
+                      "PAJJIDAKOIO": true,
+                      "PEDKENJFJAH": "Or",
+                      "shapeName": "CircleR2H2",
+                      "sizeRatio": 1.0,
+                      "sortType": "Nearest",
+                      "topLimit": 1
+                    }
+                  ],
                   "targetPredicates": [
                     {
                       "$type": "BySelfForwardAndTargetPosition",
-                      "target": "Target",
-                      "value": true,
-                      "logic": "Lesser"
+                      "NGMANAJGHCL": false,
+                      "logic": "Lesser",
+                      "namedTransform": "",
+                      "value": 0.0
                     }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "otherTargets": {
-                    "$type": "SelectTargetsByChildren",
-                    "topLimit": 1,
-                    "configID": 42513911
-                  },
-                  "failActions": [
-                    {
-                      "$type": "NMLPCEFNLCO",
-                      "sortType": "Nearest",
-                      "topLimit": 1,
-                      "DPENJPGJLEI": [
-                        {
-                          "$type": "CreateGadget",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "FCLMJDMLPMI": {
-                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                          },
-                          "value": true,
-                          "born": {
-                            "$type": "ConfigBornBySelf",
-                            "offset": {
-                              "z": 3,
-                              "y": 0.5
-                            },
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "useRotation": true,
-                            "alongGround": true,
-                            "onGround": true
-                          },
-                          "KLGHKKGGHEA": {
-                            "CBLLACNAMON": true,
-                            "DBOLJFPPFGI": 0.5,
-                            "JOCOGLBCMEJ": 0.5,
-                            "LKEBJHCDOHB": true
-                          },
-                          "gadgetID": 42513905,
-                          "canBeHandledOnRecover": true,
-                          "lifeByOwnerV2": true
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FLIKHKHIBCC": [
-                        42513906,
-                        42513907,
-                        42513908,
-                        42513909
-                      ],
-                      "shapeName": "CircleR2H2",
-                      "JCPGJJLJCMI": true,
-                      "JPEDALGEMBM": "Or",
-                      "sizeRatio": 1,
-                      "LAPMNDNLBLI": [
-                        {
-                          "$type": "CreateGadget",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "FCLMJDMLPMI": {
-                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                          },
-                          "value": true,
-                          "born": {
-                            "$type": "ConfigBornBySelf",
-                            "offset": {
-                              "z": 1,
-                              "y": 3
-                            },
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "useRotation": true,
-                            "alongGround": true,
-                            "onGround": true
-                          },
-                          "KLGHKKGGHEA": {
-                            "CBLLACNAMON": true,
-                            "DBOLJFPPFGI": 0.5,
-                            "JOCOGLBCMEJ": 0.5,
-                            "LKEBJHCDOHB": true
-                          },
-                          "gadgetID": 42513905,
-                          "canBeHandledOnRecover": true,
-                          "lifeByOwnerV2": true
-                        }
-                      ],
-                      "NLNIBNNOOCK": {
-                        "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 1,
-                          "y": 3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "OHPBIMKFIDK": true,
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "NMLPCEFNLCO",
-                      "sortType": "Nearest",
-                      "topLimit": 1,
-                      "DPENJPGJLEI": [
-                        {
-                          "$type": "CreateGadget",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "FCLMJDMLPMI": {
-                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                          },
-                          "value": true,
-                          "born": {
-                            "$type": "ConfigBornBySelf",
-                            "offset": {
-                              "z": 3,
-                              "y": -0.5
-                            },
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "useRotation": true,
-                            "alongGround": true,
-                            "onGround": true
-                          },
-                          "KLGHKKGGHEA": {
-                            "CBLLACNAMON": true,
-                            "DBOLJFPPFGI": 0.5,
-                            "JOCOGLBCMEJ": 0.5,
-                            "LKEBJHCDOHB": true
-                          },
-                          "gadgetID": 42513905,
-                          "canBeHandledOnRecover": true,
-                          "lifeByOwnerV2": true
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FLIKHKHIBCC": [
-                        42513906,
-                        42513907,
-                        42513908,
-                        42513909
-                      ],
-                      "shapeName": "CircleR2H2",
-                      "JCPGJJLJCMI": true,
-                      "JPEDALGEMBM": "Or",
-                      "sizeRatio": 1,
-                      "LAPMNDNLBLI": [
-                        {
-                          "$type": "CreateGadget",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "FCLMJDMLPMI": {
-                            "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                          },
-                          "value": true,
-                          "born": {
-                            "$type": "ConfigBornBySelf",
-                            "offset": {
-                              "z": 1,
-                              "y": -3
-                            },
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "useRotation": true,
-                            "alongGround": true,
-                            "onGround": true
-                          },
-                          "KLGHKKGGHEA": {
-                            "CBLLACNAMON": true,
-                            "DBOLJFPPFGI": 0.5,
-                            "JOCOGLBCMEJ": 0.5,
-                            "LKEBJHCDOHB": true
-                          },
-                          "gadgetID": 42513905,
-                          "canBeHandledOnRecover": true,
-                          "lifeByOwnerV2": true
-                        }
-                      ],
-                      "NLNIBNNOOCK": {
-                        "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 1,
-                          "y": -3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "OHPBIMKFIDK": true,
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_",
+                  "target": "Caster",
+                  "value": 18.5
+                }
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
+              "failActions": [
                 {
-                  "$type": "HPANBNKJCMI",
-                  "target": "Caster",
-                  "value": 18.5,
-                  "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
+                  "$type": "DoActionBySelectTargetsInShape",
+                  "GPDLPPEPLEA": {
+                    "$type": "ConfigBornBySelf",
+                    "alongGround": true,
+                    "offset": {
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": 3.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "KHNBKLMBLPM": [
+                    {
+                      "$type": "CreateGadget",
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 1.0,
+                          "y": 0.0,
+                          "z": 3.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "gadgetID": 42513905
+                    }
+                  ],
+                  "LBGJONLFEKM": [
+                    42513906,
+                    42513907,
+                    42513908,
+                    42513909
+                  ],
+                  "MHDFOMMHELM": "",
+                  "MJOBOHNIAPD": true,
+                  "NKNBACPDMCN": [
+                    {
+                      "$type": "CreateGadget",
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
+                      "born": {
+                        "$type": "ConfigBornByTarget",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 2.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "gadgetID": 42513905,
+                      "target": "Target"
+                    }
+                  ],
+                  "PAJJIDAKOIO": true,
+                  "PEDKENJFJAH": "Or",
+                  "shapeName": "CircleR2H2",
+                  "sizeRatio": 1.0,
+                  "sortType": "Nearest",
+                  "topLimit": 1
+                },
+                {
+                  "$type": "DoActionBySelectTargetsInShape",
+                  "GPDLPPEPLEA": {
+                    "$type": "ConfigBornBySelf",
+                    "alongGround": true,
+                    "offset": {
+                      "x": 1.0,
+                      "y": 0.0,
+                      "z": -3.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "KHNBKLMBLPM": [
+                    {
+                      "$type": "CreateGadget",
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
+                      "born": {
+                        "$type": "ConfigBornBySelf",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 1.0,
+                          "y": 0.0,
+                          "z": -3.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "gadgetID": 42513905
+                    }
+                  ],
+                  "LBGJONLFEKM": [
+                    42513906,
+                    42513907,
+                    42513908,
+                    42513909
+                  ],
+                  "MHDFOMMHELM": "",
+                  "MJOBOHNIAPD": true,
+                  "NKNBACPDMCN": [
+                    {
+                      "$type": "CreateGadget",
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
+                      "born": {
+                        "$type": "ConfigBornByTarget",
+                        "alongGround": true,
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": -2.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "gadgetID": 42513905,
+                      "target": "Target"
+                    }
+                  ],
+                  "PAJJIDAKOIO": true,
+                  "PEDKENJFJAH": "Or",
+                  "shapeName": "CircleR2H2",
+                  "sizeRatio": 1.0,
+                  "sortType": "Nearest",
+                  "topLimit": 1
                 }
               ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Karzelek_Tsereteli_Abyss_",
                   "target": "Caster",
-                  "value": 1
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "NMLPCEFNLCO",
-                  "sortType": "Nearest",
-                  "topLimit": 1,
-                  "DPENJPGJLEI": [
-                    {
-                      "$type": "CreateGadget",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
-                      "born": {
-                        "$type": "ConfigBornByTarget",
-                        "offset": {
-                          "y": 2
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FLIKHKHIBCC": [
-                    42513906,
-                    42513907,
-                    42513908,
-                    42513909
-                  ],
-                  "shapeName": "CircleR2H2",
-                  "JCPGJJLJCMI": true,
-                  "JPEDALGEMBM": "Or",
-                  "sizeRatio": 1,
-                  "LAPMNDNLBLI": [
-                    {
-                      "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 1,
-                          "y": 3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
-                    }
-                  ],
-                  "NLNIBNNOOCK": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "z": 1,
-                      "y": 3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "alongGround": true,
-                    "onGround": true
-                  },
-                  "OHPBIMKFIDK": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "NMLPCEFNLCO",
-                  "sortType": "Nearest",
-                  "topLimit": 1,
-                  "DPENJPGJLEI": [
-                    {
-                      "$type": "CreateGadget",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
-                      "born": {
-                        "$type": "ConfigBornByTarget",
-                        "offset": {
-                          "y": -2
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FLIKHKHIBCC": [
-                    42513906,
-                    42513907,
-                    42513908,
-                    42513909
-                  ],
-                  "shapeName": "CircleR2H2",
-                  "JCPGJJLJCMI": true,
-                  "JPEDALGEMBM": "Or",
-                  "sizeRatio": 1,
-                  "LAPMNDNLBLI": [
-                    {
-                      "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
-                      "born": {
-                        "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "z": 1,
-                          "y": -3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
-                    }
-                  ],
-                  "NLNIBNNOOCK": {
-                    "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "z": 1,
-                      "y": -3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "alongGround": true,
-                    "onGround": true
-                  },
-                  "OHPBIMKFIDK": true,
-                  "canBeHandledOnRecover": true
+                  "value": 1.0
                 }
               ],
               "successActions": [
                 {
-                  "$type": "NMLPCEFNLCO",
-                  "sortType": "Nearest",
-                  "topLimit": 1,
-                  "DPENJPGJLEI": [
+                  "$type": "DoActionBySelectTargetsInShape",
+                  "GPDLPPEPLEA": {
+                    "$type": "LNHBJIOONDE",
+                    "HIANIMFLELF": {
+                      "$type": "ConfigBornBySelf",
+                      "direction": {
+                        "$type": "BJIDKLPGIJC",
+                        "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
+                      },
+                      "useRotation": true
+                    },
+                    "alongGround": true,
+                    "offset": {
+                      "x": 3.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "CreateGadget",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
+                      "ADADIMJGCNE": true,
                       "born": {
-                        "$type": "KPJLJHODAOA",
-                        "offset": {
-                          "z": 1.5,
-                          "y": 2.5
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "NKABAJOFAHD": {
+                        "$type": "LNHBJIOONDE",
+                        "HIANIMFLELF": {
                           "$type": "ConfigBornBySelf",
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
                           "direction": {
-                            "$type": "KGABBJLNDMF",
-                            "maxAngle": 180,
+                            "$type": "BJIDKLPGIJC",
                             "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
                           },
-                          "onGroundRaycastUpDist": 2,
                           "useRotation": true
                         },
-                        "onGround": true
+                        "alongGround": true,
+                        "offset": {
+                          "x": 3.0,
+                          "y": 0.0,
+                          "z": 0.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "gadgetID": 42513905
                     }
                   ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FLIKHKHIBCC": [
+                  "LBGJONLFEKM": [
                     42513906,
                     42513907,
                     42513908,
                     42513909
                   ],
-                  "shapeName": "CircleR2H2",
-                  "JCPGJJLJCMI": true,
-                  "JPEDALGEMBM": "Or",
-                  "sizeRatio": 1,
-                  "LAPMNDNLBLI": [
+                  "MHDFOMMHELM": "",
+                  "MJOBOHNIAPD": true,
+                  "NKNBACPDMCN": [
                     {
                       "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "value": true,
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
                       "born": {
-                        "$type": "KPJLJHODAOA",
-                        "offset": {
-                          "z": 3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "NKABAJOFAHD": {
+                        "$type": "LNHBJIOONDE",
+                        "HIANIMFLELF": {
                           "$type": "ConfigBornBySelf",
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
                           "direction": {
-                            "$type": "KGABBJLNDMF",
-                            "maxAngle": 180,
+                            "$type": "BJIDKLPGIJC",
                             "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
                           },
-                          "onGroundRaycastUpDist": 2,
                           "useRotation": true
                         },
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
+                        "alongGround": true,
+                        "offset": {
+                          "x": 1.5,
+                          "y": 0.0,
+                          "z": 2.5
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
                       "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "target": "Target"
                     }
                   ],
-                  "NLNIBNNOOCK": {
-                    "$type": "KPJLJHODAOA",
-                    "offset": {
-                      "z": 3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "alongGround": true,
-                    "NKABAJOFAHD": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "$type": "KGABBJLNDMF",
-                        "maxAngle": 180,
-                        "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
-                      },
-                      "onGroundRaycastUpDist": 2,
-                      "useRotation": true
-                    },
-                    "onGround": true
-                  },
-                  "OHPBIMKFIDK": true,
-                  "canBeHandledOnRecover": true
+                  "PAJJIDAKOIO": true,
+                  "PEDKENJFJAH": "Or",
+                  "shapeName": "CircleR2H2",
+                  "sizeRatio": 1.0,
+                  "sortType": "Nearest",
+                  "topLimit": 1
                 },
                 {
-                  "$type": "NMLPCEFNLCO",
-                  "sortType": "Nearest",
-                  "topLimit": 1,
-                  "DPENJPGJLEI": [
+                  "$type": "DoActionBySelectTargetsInShape",
+                  "GPDLPPEPLEA": {
+                    "$type": "LNHBJIOONDE",
+                    "HIANIMFLELF": {
+                      "$type": "ConfigBornBySelf",
+                      "direction": {
+                        "$type": "BJIDKLPGIJC",
+                        "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
+                      },
+                      "useRotation": true
+                    },
+                    "alongGround": true,
+                    "offset": {
+                      "x": -3.0,
+                      "y": 0.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "useRotation": true
+                  },
+                  "KHNBKLMBLPM": [
                     {
                       "$type": "CreateGadget",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "FCLMJDMLPMI": {
-                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
-                      },
-                      "value": true,
+                      "ADADIMJGCNE": true,
                       "born": {
-                        "$type": "KPJLJHODAOA",
-                        "offset": {
-                          "z": -1.5,
-                          "y": 2.5
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "NKABAJOFAHD": {
+                        "$type": "LNHBJIOONDE",
+                        "HIANIMFLELF": {
                           "$type": "ConfigBornBySelf",
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
                           "direction": {
-                            "$type": "KGABBJLNDMF",
-                            "maxAngle": 180,
+                            "$type": "BJIDKLPGIJC",
                             "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
                           },
-                          "onGroundRaycastUpDist": 2,
                           "useRotation": true
                         },
-                        "onGround": true
+                        "alongGround": true,
+                        "offset": {
+                          "x": -3.0,
+                          "y": 0.0,
+                          "z": 0.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
-                      },
-                      "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "gadgetID": 42513905
                     }
                   ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FLIKHKHIBCC": [
+                  "LBGJONLFEKM": [
                     42513906,
                     42513907,
                     42513908,
                     42513909
                   ],
-                  "shapeName": "CircleR2H2",
-                  "JCPGJJLJCMI": true,
-                  "JPEDALGEMBM": "Or",
-                  "sizeRatio": 1,
-                  "LAPMNDNLBLI": [
+                  "MHDFOMMHELM": "",
+                  "MJOBOHNIAPD": true,
+                  "NKNBACPDMCN": [
                     {
                       "$type": "CreateGadget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "value": true,
+                      "ADADIMJGCNE": true,
+                      "PFNAPOHLIJJ": {
+                        "_ABILITY_Karzelek_Tsereteli_IceBlockType_": "_ABILITY_Karzelek_Tsereteli_IceBlockType_"
+                      },
                       "born": {
-                        "$type": "KPJLJHODAOA",
-                        "offset": {
-                          "z": -3
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "alongGround": true,
-                        "NKABAJOFAHD": {
+                        "$type": "LNHBJIOONDE",
+                        "HIANIMFLELF": {
                           "$type": "ConfigBornBySelf",
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
                           "direction": {
-                            "$type": "KGABBJLNDMF",
-                            "maxAngle": 180,
+                            "$type": "BJIDKLPGIJC",
                             "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
                           },
-                          "onGroundRaycastUpDist": 2,
                           "useRotation": true
                         },
-                        "onGround": true
-                      },
-                      "KLGHKKGGHEA": {
-                        "CBLLACNAMON": true,
-                        "DBOLJFPPFGI": 0.5,
-                        "JOCOGLBCMEJ": 0.5,
-                        "LKEBJHCDOHB": true
+                        "alongGround": true,
+                        "offset": {
+                          "x": -1.5,
+                          "y": 0.0,
+                          "z": 2.5
+                        },
+                        "onGround": true,
+                        "useRotation": true
                       },
                       "gadgetID": 42513905,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "target": "Target"
                     }
                   ],
-                  "NLNIBNNOOCK": {
-                    "$type": "KPJLJHODAOA",
-                    "offset": {
-                      "z": -3
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "alongGround": true,
-                    "NKABAJOFAHD": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "$type": "KGABBJLNDMF",
-                        "maxAngle": 180,
-                        "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_"
-                      },
-                      "onGroundRaycastUpDist": 2,
-                      "useRotation": true
-                    },
-                    "onGround": true
-                  },
-                  "OHPBIMKFIDK": true,
-                  "canBeHandledOnRecover": true
+                  "PAJJIDAKOIO": true,
+                  "PEDKENJFJAH": "Or",
+                  "shapeName": "CircleR2H2",
+                  "sizeRatio": 1.0,
+                  "sortType": "Nearest",
+                  "topLimit": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "positionKey": "_ABILITY_Karzelek_Tsereteli_InitialPos_",
+                  "target": "Caster",
+                  "value": 18.5
+                }
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "LeyLineChallenge_MonsterLevelHigh",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetAnimatorBool",
-                  "value": true,
                   "boolID": "LeyLine",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": true
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetAnimatorBool",
-                  "boolID": "LeyLine",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "boolID": "LeyLine"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_HandEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Karzelek_CreateIceCannon_LHand",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Karzelek_CreateIceCannon_RHand",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_HandEffectRemove": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockKill_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockKill_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockType_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ServerMonsterLog",
@@ -4105,214 +3786,106 @@
                 0,
                 0,
                 0
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockKill_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_StarModeAction": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "Fx_ChestNode"
+                "attachPointName": "Fx_ChestNode",
+                "useRotation": true
               },
               "effectPattern": "Eff_Monster_Common_AffectedByStarReaction_Flash",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockType_",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_IceBlockKill_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Karzelek_Tsereteli_State_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect"
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "StarModeHit",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "StarModeHit"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Karzelek_Tsereteli_CreateIceCannon_StarModeHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                0.5,
-                2.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_IS_IN_STARMODE",
               "modifierNameSteps": [
                 "Karzelek_Tsereteli_CreateIceCannon_StarModeAction"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_IS_IN_STARMODE"
+              "valueSteps": [
+                0.5,
+                2.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Karzelek_Tsereteli_CreateIceCannon_Watcher": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "WATCHER_3_SUCCESS",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "CreateIceCannon_BS",
-            "CreateIceCannon_BS2",
-            "CreateIceCannon_Loop",
-            "CreateIceCannon_AS",
-            "CreateIceCannon_Hit"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "CreateIceCannon_BS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_CreateGadget",
-          "normalizeStart": 0.5680000185966492,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "CreateIceCannon_AS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_CreateEnd",
-          "normalizeStart": 0.26600000262260437,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "CreateIceCannon_BS",
-            "CreateIceCannon_BS2",
-            "CreateIceCannon_Loop"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffectRemove",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "CreateIceCannon_Loop"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_StarModeHandler",
-          "value": -1
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            2.5,
-            3.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Karzelek_Tsereteli_CreateIceCannon_Watcher"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_Karzelek_Tsereteli_CreateIceCannon_Count_"
+          "modifierName": "Karzelek_Tsereteli_CreateIceCannon_HandEffect"
         }
       ]
     }

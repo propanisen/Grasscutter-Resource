@@ -1,675 +1,512 @@
 [
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_PyroArchonRacing_ForceTransfer_Active",
         "SGV_PyroArchonRacing_ForceTransfer_SavePointIndex"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "AttachModifierToAvatar",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_PyroArchonRacing_ForceTransfer_Active"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_SaveNyxPoints"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_Event_Transfer"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ServerGVHandler",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ArcLight_V7_2",
+      "isDynamicAbility": true,
       "modifiers": {
         "AttachModifierToAvatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Skill_Input"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DoGetOn_Retry": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "value": 1,
-                  "key": "GV_AvatarIn_ArcLight_Common"
-                },
-                {
-                  "$type": "FGFGOFGAEHK",
-                  "target": "CurLocalAvatar",
-                  "stateIDs": [
-                    "CurveMovePlugin",
-                    "CurveMove"
-                  ]
+                  "$type": "EntityDoSkill",
+                  "isHold": true,
+                  "skillID": 11062
                 }
               ],
               "successActions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Skill_Input",
-                  "doOffStage": false
+                  "modifierName": "Skill_Input"
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "EntityDoSkill",
-                  "skillID": 11062,
-                  "actorIceSubHurtDelta": -1,
-                  "ODJAADENFNI": true,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_AvatarIn_ArcLight_Common",
+                  "target": "Team",
+                  "value": 1.0
+                },
+                {
+                  "$type": "NJNJHGLBHAO",
+                  "stateIDs": [
+                    "CurveMovePlugin",
+                    "CurveMove"
+                  ],
+                  "target": "CurLocalAvatar"
                 }
               ]
             }
           ],
-          "thinkInterval": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "ForceTransferOnArcLight_CountDown_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "BDHBNCEEPPK": "CurLocalAvatar",
               "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ForceTransfer_V7_2",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "abilitySpecials": {
-                "Transfer_Type": 0
+                "Transfer_Type": 0.0
               },
-              "LPFPKHHKGIB": "Other"
+              "target": "CurLocalAvatar"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ForceTransferOnArcLight_DifficultyChange_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "BDHBNCEEPPK": "CurLocalAvatar",
               "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ForceTransfer_V7_2",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "abilitySpecials": {
-                "Transfer_Type": 1
+                "Transfer_Type": 1.0
               },
-              "LPFPKHHKGIB": "Other"
+              "target": "CurLocalAvatar"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ServerGVHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "CallParamList": [
-                220381001
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "SpecificGroup",
-              "funcName": "SLC_PyroArchonRacing_Reconnect"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "key": "GV_PyroArchonRacing_ForceTransfer_Active"
+              "key": "GV_PyroArchonRacing_ForceTransfer_Active",
+              "maxValue": 0.0,
+              "minValue": 0.0
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_PyroArchonRacing_ForceTransfer_Active",
-              "valueSteps": [
-                0.5,
-                1.5,
-                2.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "ForceTransferOnArcLight_CountDown_Team",
                 "ForceTransferOnArcLight_DifficultyChange_Team"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5,
+                2.5
+              ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueKey": "SGV_PyroArchonRacing_ForceTransfer_SavePointIndex",
               "actions": [
                 {
                   "$type": "CopyGlobalValue",
-                  "actorIceSubHurtDelta": -1,
-                  "srcKey": "GV_NyxPoints",
                   "dstKey": "GV_SaveNyxPoints",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "dstTarget": "Self",
+                  "srcKey": "GV_NyxPoints",
+                  "srcTarget": "Self"
                 }
-              ]
+              ],
+              "globalValueKey": "SGV_PyroArchonRacing_ForceTransfer_SavePointIndex"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ServerLuaCall",
+              "callParamList": [
+                220381001
+              ],
+              "funcName": "SLC_PyroArchonRacing_Reconnect",
+              "luaCallType": "SpecificGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
+            }
+          ]
         },
         "Skill_Input": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "DoGetOn_Retry",
-              "doOffStage": false
+              "modifierName": "DoGetOn_Retry"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ArcLight_V7_2",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AttachModifierToAvatar"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_PyroArchonRacing_ForceTransfer_Active",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_SaveNyxPoints",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Event_Transfer",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ServerGVHandler"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": "Transfer_Type",
-          "key": "GV_Transfer_Type"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 1,
-          "key": "GV_ReadyToTrans_Avatar"
-        }
-      ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ForceTransfer_Avatar_Init",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ForceTransfer_Except",
-          "doOffStage": false
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_PyroArchonRacing_ForceTransfer_SavePointIndex"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_ReadyToTrans_Avatar"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_IsSpeedUp"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_ForceExitSpeedUp"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "CheckIfPlayerExitSpecialMove",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ForceTransfer_V7_2",
+      "abilitySpecials": {
+        "Transfer_Type": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "CheckIfPlayerExitSpecialMove": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "_ABILITY_Mavuika_IsSpecialMove",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "PlayerExitSpecialMove",
                 "Normal"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ForceTransferCurv_Avatar_Pre_Not": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ForceTransferCurve_Avatar_Pre": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "ForceTransferCurve_CountDown_Avatar",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "key": "GV_Transfer_Type"
+                  "key": "GV_Transfer_Type",
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "ForceTransferCurve_CountDown_Avatar",
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "ForceTransferCurve_ChangeDifficulty_Avatar",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "GV_Transfer_Type"
+                  "key": "GV_Transfer_Type",
+                  "target": "Self",
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "ForceTransferCurve_ChangeDifficulty_Avatar",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ForceTransferCurve_ChangeDifficulty_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Event_Transfer",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Event_Transfer"
+              "value": 1.0
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 2,
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 1,
-              "CallParamList": [
+              "callParamList": [
                 220381001
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_PyroArchonRacing_BlackScreen",
               "luaCallType": "SpecificGroup",
-              "funcName": "SLC_PyroArchonRacing_BlackScreen"
+              "param1": 2.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "stacking": "Unique",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Event_Transfer",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Event_Transfer"
+              "value": 0.0
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "value": 1,
-                  "key": "GV_AvatarIn_ArcLight_Common"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_ForceExitSpeedUp",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "GV_IsSpeedUp"
+                      "key": "GV_IsSpeedUp",
+                      "target": "Self",
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "GV_ForceExitSpeedUp"
+                  "value": 1.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_QteStart",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "GV_QteStart"
+                      "key": "GV_QteStart",
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_QteStart"
+                  "value": 0.0
                 },
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "##[PyroArchonRacing] transfer success",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "content": "##[PyroArchonRacing] transfer success"
                 },
                 {
-                  "$type": "EDIAAKJLNIJ",
-                  "actorIceSubHurtDelta": -1,
-                  "DABKOPMKFFM": true,
-                  "HFALIBOPJPJ": "ArcLight",
-                  "canBeHandledOnRecover": true,
-                  "LCKMIOBMAJB": true,
-                  "BONNLFFLLDM": 10001,
-                  "doOffStage": false
+                  "$type": "ShiftTransPlayerToCurve",
+                  "GLCMAMHMJAE": "ArcLight",
+                  "NBMCLPMAPKM": 10001,
+                  "NJIMMAFLCNJ": true
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_NyxPoints",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_NyxPoints"
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_PyroArchonRacing_ForceTransfer_Active",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_PyroArchonRacing_ForceTransfer_Active"
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_ReadyToTrans_Avatar"
+                  "key": "GV_ReadyToTrans_Avatar",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_AvatarIn_ArcLight_Common",
+                  "target": "Team",
+                  "value": 1.0
                 }
               ]
             }
           ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "ForceTransferCurve_CountDown_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Event_Transfer",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_Event_Transfer"
+              "value": 1.0
             },
             {
               "$type": "ServerLuaCall",
-              "param1": 1,
-              "actorIceSubHurtDelta": -1,
-              "paramNum": 1,
-              "CallParamList": [
+              "callParamList": [
                 220381001
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
+              "funcName": "SLC_PyroArchonRacing_BlackScreen",
               "luaCallType": "SpecificGroup",
-              "funcName": "SLC_PyroArchonRacing_BlackScreen"
+              "param1": 1.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "stacking": "Unique",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_Event_Transfer",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Event_Transfer"
+              "value": 0.0
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "value": 1,
-                  "key": "GV_AvatarIn_ArcLight_Common"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_ForceExitSpeedUp",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "value": 1,
-                      "key": "GV_IsSpeedUp"
+                      "key": "GV_IsSpeedUp",
+                      "target": "Self",
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "GV_ForceExitSpeedUp"
+                  "value": 1.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_QteStart",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "GV_QteStart"
+                      "key": "GV_QteStart",
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_QteStart"
+                  "value": 0.0
                 },
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "##[PyroArchonRacing] transfer success",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "content": "##[PyroArchonRacing] transfer success"
                 },
                 {
                   "$type": "CopyGlobalValue",
-                  "actorIceSubHurtDelta": -1,
-                  "srcKey": "SGV_PyroArchonRacing_ForceTransfer_SavePointIndex",
                   "dstKey": "GV_PyroArchonRacing_ForceTransfer_SavePointIndex",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
+                  "dstTarget": "Self",
+                  "srcKey": "SGV_PyroArchonRacing_ForceTransfer_SavePointIndex",
                   "srcTarget": "Team"
                 },
                 {
-                  "$type": "NOMANJFJBPN",
-                  "actorIceSubHurtDelta": -1,
-                  "FKPKBNOINEG": {
-                    "$type": "AFKDGJBEGHN",
-                    "name": "GV_PyroArchonRacing_ForceTransfer_SavePointIndex"
-                  },
-                  "NGHBADANOHL": [
+                  "$type": "DoActionByGlobalValue",
+                  "FEHIJIOIEFC": [
                     [
                       {
-                        "$type": "EDIAAKJLNIJ",
-                        "BKJPMLGAICK": 3,
-                        "actorIceSubHurtDelta": -1,
-                        "DABKOPMKFFM": true,
-                        "HFALIBOPJPJ": "ArcLight",
-                        "canBeHandledOnRecover": true,
-                        "LCKMIOBMAJB": true,
-                        "BONNLFFLLDM": 10001,
-                        "doOffStage": false
+                        "$type": "ShiftTransPlayerToCurve",
+                        "GLCMAMHMJAE": "ArcLight",
+                        "GNOEIGMKMDO": 3,
+                        "NBMCLPMAPKM": 10001,
+                        "NJIMMAFLCNJ": true
                       }
                     ],
                     [
                       {
-                        "$type": "EDIAAKJLNIJ",
-                        "BKJPMLGAICK": 12,
-                        "actorIceSubHurtDelta": -1,
-                        "DABKOPMKFFM": true,
-                        "HFALIBOPJPJ": "ArcLight",
-                        "canBeHandledOnRecover": true,
-                        "LCKMIOBMAJB": true,
-                        "BONNLFFLLDM": 10005,
-                        "doOffStage": false
+                        "$type": "ShiftTransPlayerToCurve",
+                        "GLCMAMHMJAE": "ArcLight",
+                        "GNOEIGMKMDO": 12,
+                        "NBMCLPMAPKM": 10005,
+                        "NJIMMAFLCNJ": true
                       }
                     ],
                     [
                       {
-                        "$type": "EDIAAKJLNIJ",
-                        "BKJPMLGAICK": 29,
-                        "actorIceSubHurtDelta": -1,
-                        "DABKOPMKFFM": true,
-                        "HFALIBOPJPJ": "ArcLight",
-                        "canBeHandledOnRecover": true,
-                        "LCKMIOBMAJB": true,
-                        "BONNLFFLLDM": 10006,
-                        "doOffStage": false
+                        "$type": "ShiftTransPlayerToCurve",
+                        "GLCMAMHMJAE": "ArcLight",
+                        "GNOEIGMKMDO": 29,
+                        "NBMCLPMAPKM": 10006,
+                        "NJIMMAFLCNJ": true
                       }
                     ],
                     [
                       {
-                        "$type": "EDIAAKJLNIJ",
-                        "BKJPMLGAICK": 9,
-                        "actorIceSubHurtDelta": -1,
-                        "DABKOPMKFFM": true,
-                        "HFALIBOPJPJ": "ArcLight",
-                        "canBeHandledOnRecover": true,
-                        "LCKMIOBMAJB": true,
-                        "BONNLFFLLDM": 10008,
-                        "doOffStage": false
+                        "$type": "ShiftTransPlayerToCurve",
+                        "GLCMAMHMJAE": "ArcLight",
+                        "GNOEIGMKMDO": 9,
+                        "NBMCLPMAPKM": 10008,
+                        "NJIMMAFLCNJ": true
                       }
                     ],
                     [
                       {
-                        "$type": "EDIAAKJLNIJ",
-                        "BKJPMLGAICK": 10,
-                        "actorIceSubHurtDelta": -1,
-                        "DABKOPMKFFM": true,
-                        "HFALIBOPJPJ": "ArcLight",
-                        "canBeHandledOnRecover": true,
-                        "LCKMIOBMAJB": true,
-                        "BONNLFFLLDM": 10015,
-                        "doOffStage": false
+                        "$type": "ShiftTransPlayerToCurve",
+                        "GLCMAMHMJAE": "ArcLight",
+                        "GNOEIGMKMDO": 10,
+                        "NBMCLPMAPKM": 10015,
+                        "NJIMMAFLCNJ": true
                       }
                     ]
                   ],
-                  "canBeHandledOnRecover": true,
+                  "MMBGJEJPFHK": [
+                    {
+                      "$type": "ShiftTransPlayerToCurve",
+                      "GLCMAMHMJAE": "ArcLight",
+                      "GNOEIGMKMDO": 3,
+                      "NBMCLPMAPKM": 10001,
+                      "NJIMMAFLCNJ": true
+                    }
+                  ],
+                  "OOOELMDIGKK": {
+                    "$type": "MIMHFHCNIFC",
+                    "name": "GV_PyroArchonRacing_ForceTransfer_SavePointIndex"
+                  },
                   "valueSteps": [
                     -0.5,
                     0.5,
@@ -677,276 +514,272 @@
                     2.5,
                     3.5,
                     4.5
-                  ],
-                  "doOffStage": false,
-                  "MMBGJEJPFHK": [
-                    {
-                      "$type": "EDIAAKJLNIJ",
-                      "BKJPMLGAICK": 3,
-                      "actorIceSubHurtDelta": -1,
-                      "DABKOPMKFFM": true,
-                      "HFALIBOPJPJ": "ArcLight",
-                      "canBeHandledOnRecover": true,
-                      "LCKMIOBMAJB": true,
-                      "BONNLFFLLDM": 10001,
-                      "doOffStage": false
-                    }
                   ]
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_PyroArchonRacing_ForceTransfer_Active",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_PyroArchonRacing_ForceTransfer_Active"
+                  "value": 0.0
                 },
                 {
                   "$type": "CopyGlobalValue",
-                  "actorIceSubHurtDelta": -1,
-                  "srcKey": "GV_SaveNyxPoints",
                   "dstKey": "GV_NyxPoints",
                   "dstTarget": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
+                  "srcKey": "GV_SaveNyxPoints",
                   "srcTarget": "Team"
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_ReadyToTrans_Avatar"
+                  "key": "GV_ReadyToTrans_Avatar",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 },
                 {
                   "$type": "ServerLuaTriggerEvent",
-                  "sourceName": "TransportCompleted",
-                  "actorIceSubHurtDelta": -1,
-                  "CallParamList": [
+                  "callParamList": [
                     220381001
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "luaCallType": "SpecificGroup"
+                  "luaCallType": "SpecificGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "sourceName": "TransportCompleted"
                 },
                 {
                   "$type": "PostStoryboardEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "LAJDDBLOPIO": 110702700,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MOBNBDAJCPL": "TransportCompleted"
+                  "LBILEMCMJGM": "",
+                  "eventKey": "TransportCompleted",
+                  "storyId": 110702700
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_AvatarIn_ArcLight_Common",
+                  "target": "Team",
+                  "value": 1.0
                 }
               ]
             }
           ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "ForceTransfer_Avatar_Init": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAvatarLogicMoveStateMixin",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "ForceTransfer_Ready",
               "stateIDs": [
                 "CurveMovePlugin",
                 "CurveMove"
-              ],
-              "modifierName": "ForceTransfer_Ready"
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "ForceTransfer_Except": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionByStateIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": -1,
-              "stateIDs": [
-                "ArcLightDash",
-                "ArcLightChangeRail"
-              ],
+              "LPBKMDAAMFD": "",
               "enterActions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "ForceTransfer_Avatar_Init",
-                  "doOffStage": false
+                  "modifierName": "ForceTransfer_Avatar_Init"
                 }
               ],
-              "AJAPIFCKFHP": [
+              "exitActions": [
                 {
                   "$type": "AttachModifierToAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "ForceTransfer_Avatar_Init",
-                  "doOffStage": false,
-                  "BFEHEAKKJJP": true
+                  "FGMIPKILBEF": true,
+                  "modifierName": "ForceTransfer_Avatar_Init"
                 }
+              ],
+              "stateIDs": [
+                "ArcLightDash",
+                "ArcLightChangeRail"
               ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "globalValueKey": "GV_QteStart",
+              "AIIHGIPLJNE": true,
               "actions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
+                  "modifierName": "ForceTransfer_Avatar_Init",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "GV_QteStart"
+                      "key": "GV_QteStart",
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "ForceTransfer_Avatar_Init",
-                  "doOffStage": false
+                  ]
                 },
                 {
                   "$type": "AttachModifierToAbility",
-                  "actorIceSubHurtDelta": -1,
+                  "FGMIPKILBEF": true,
+                  "modifierName": "ForceTransfer_Avatar_Init",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "GV_QteStart"
+                      "key": "GV_QteStart",
+                      "value": 0.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "ForceTransfer_Avatar_Init",
-                  "doOffStage": false,
-                  "BFEHEAKKJJP": true
+                  ]
                 }
-              ]
+              ],
+              "globalValueKey": "GV_QteStart"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ForceTransfer_Ready": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_ReadyToTrans_Avatar",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "ForceTransferCurv_Avatar_Pre_Not",
                 "ForceTransferCurve_Avatar_Pre"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                999.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "AttachModifierToAbility",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "PlayerExitSpecialMove_Tick",
-              "doOffStage": false,
-              "BFEHEAKKJJP": true
+              "FGMIPKILBEF": true,
+              "modifierName": "PlayerExitSpecialMove_Tick"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PlayerExitSpecialMove": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "PlayerExitSpecialMove_Tick": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "key": "_ABILITY_Mavuika_IsSpecialMove"
+                  "$type": "RemoveModifier",
+                  "modifierName": "PlayerExitSpecialMove_Tick"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ServerLuaTriggerEvent",
-                  "sourceName": "PlayerExitSpecialMove",
-                  "actorIceSubHurtDelta": -1,
-                  "CallParamList": [
+                  "callParamList": [
                     220381001
                   ],
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "luaCallType": "SpecificGroup"
+                  "luaCallType": "SpecificGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "sourceName": "PlayerExitSpecialMove"
                 },
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "PlayerExitSpecialMove_Tick",
-                  "doOffStage": false
+                  "modifierName": "PlayerExitSpecialMove_Tick"
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "PlayerExitSpecialMove_Tick",
-                  "doOffStage": false
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Mavuika_IsSpecialMove",
+                  "value": 0.0
                 }
               ]
             }
           ],
-          "thinkInterval": 3,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 3.0
         }
       },
-      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_ForceTransfer_V7_2",
-      "abilitySpecials": {
-        "Transfer_Type": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_Transfer_Type",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": "Transfer_Type"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ReadyToTrans_Avatar",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ForceTransfer_Avatar_Init"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ForceTransfer_Except"
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_PyroArchonRacing_ForceTransfer_SavePointIndex",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ReadyToTrans_Avatar",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_IsSpeedUp",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_ForceExitSpeedUp",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckIfPlayerExitSpecialMove"
+        }
+      ]
     }
   },
   {
@@ -1907,620 +1740,502 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_IncreaseOnce"
       ],
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "maxValue": 1,
-          "value": 0.20000000298023224,
-          "key": "GV_IncreaseOnce"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "CheckSpeedUpBall",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_CheckSpeedUpBall_V7_2",
+      "isDynamicAbility": true,
       "modifiers": {
         "CheckSpeedUpBall": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "LocalTeamTriggerMixin",
-              "actorIceSubHurtDelta": -1,
-              "triggerName": "PyroArchonRacing_SpeedUpBall_LCTri",
-              "IHIMIAKHJFH": {
+              "GLNFNGPJMJN": {
+                "JCKPEEKPPGN": "InterTarget",
                 "campTargetType": "All",
-                "GGIHLEMLIGN": "InterTarget",
-                "triggerType": "TriggerAlways",
+                "prefabName": "",
                 "shapeName": "SphereR1",
-                "triggerCD": 0.10000000149011612
+                "triggerCD": 0.1,
+                "triggerType": "TriggerAlways"
               },
-              "CNOKKMALIAP": [
+              "HIAKKDJNKLA": "RootNode",
+              "JKMJMNAEAEI": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByHasTag",
-                      "target": "Target",
-                      "tag": "SpeedUpBall"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "GV_CanCollide"
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "GV_SpeedUpBall_Audio"
+                      "key": "GV_SpeedUpBall_Audio",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
+                      "key": "GV_CanCollide",
+                      "maxValue": 1.0,
+                      "minValue": 0.0,
                       "target": "Target",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "maxValue": 1,
-                      "value": 1,
-                      "key": "GV_CanCollide"
+                      "value": 1.0
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
+                      "key": "GV_PlayerEntered",
+                      "maxValue": 1.0,
+                      "minValue": 0.0,
                       "target": "Target",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "maxValue": 1,
-                      "value": 1,
-                      "key": "GV_PlayerEntered"
+                      "value": 1.0
                     },
                     {
-                      "$type": "PBIOEEHFHFD",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Target",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "MJKPCGCAPLK": [
+                      "$type": "Predicated",
+                      "failActions": [
                         {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Target",
-                          "key": "SGV_Ball_Size"
+                          "$type": "SetGlobalValueV2",
+                          "key": "GV_NyxPoints",
+                          "maxValue": 1.0,
+                          "minValue": 0.0,
+                          "target": "Team",
+                          "value": 1.0
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "AddGlobalValueV2",
-                          "actorIceSubHurtDelta": -1,
+                          "key": "GV_NyxPoints",
+                          "maxValue": 1.0,
+                          "minValue": 0.0,
                           "target": "Team",
                           "useLimitRange": true,
-                          "canBeHandledOnRecover": true,
-                          "doOffStage": false,
-                          "maxValue": 1,
-                          "value": "GV_IncreaseOnce",
-                          "key": "GV_NyxPoints"
+                          "value": "GV_IncreaseOnce"
                         }
                       ],
-                      "failActions": [
+                      "target": "Target",
+                      "targetPredicates": [
                         {
-                          "$type": "SetGlobalValueV2",
-                          "actorIceSubHurtDelta": -1,
-                          "target": "Team",
-                          "canBeHandledOnRecover": true,
-                          "doOffStage": false,
-                          "maxValue": 1,
-                          "value": 1,
-                          "key": "GV_NyxPoints"
+                          "$type": "ByTargetGlobalValue",
+                          "key": "SGV_Ball_Size",
+                          "value": 0.0
                         }
                       ]
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByHasTag",
+                      "tag": "SpeedUpBall"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_CanCollide",
+                      "value": 0.0
                     }
                   ]
                 }
               ],
-              "OFDNNHAMJIP": "RootNode"
+              "LGBCNMBFHJJ": "PyroArchonRacing_SpeedUpBall_LCTri"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_CheckSpeedUpBall_V7_2",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_IncreaseOnce",
+          "maxValue": 1.0,
+          "minValue": 0.0,
+          "value": 0.2
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "CheckSpeedUpBall"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_SlowMotionTimeScale",
         "GV_SlowMotionTimeDuration",
         "GV_AudioPattern"
       ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "SlowMotion_Init_Team",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Event_Receiver",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_SlowMotion_V7_2",
+      "isDynamicAbility": true,
       "modifiers": {
         "CheckCurveEvent_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "LevelCurveMixin",
-              "actorIceSubHurtDelta": -1,
-              "EDFJOMKHLFM": [
+              "DJBCIKCEECN": [
                 [
                   {
                     "$type": "SetCurveProgressInfoToGlobalValue",
-                    "actorIceSubHurtDelta": -1,
-                    "canBeHandledOnRecover": true,
-                    "PFCIBLHFIAL": "GV_CurveEventParam_",
-                    "doOffStage": false
+                    "CFDMNMFNMHF": "GV_CurveEventParam_"
                   },
                   {
                     "$type": "CopyGlobalValue",
-                    "actorIceSubHurtDelta": -1,
-                    "srcKey": "GV_CurveEventParam_0",
                     "dstKey": "GV_SlowMotionTimeScale",
                     "dstTarget": "Team",
                     "predicates": [
                       {
                         "$type": "ByTargetGlobalValue",
-                        "target": "Target",
                         "compareType": "MoreThan",
-                        "key": "GV_CurveEventParam_0"
+                        "key": "GV_CurveEventParam_0",
+                        "value": 0.0
                       }
                     ],
-                    "canBeHandledOnRecover": true,
-                    "doOffStage": false
+                    "srcKey": "GV_CurveEventParam_0",
+                    "srcTarget": "Self"
                   },
                   {
                     "$type": "CopyGlobalValue",
-                    "actorIceSubHurtDelta": -1,
-                    "srcKey": "GV_CurveEventParam_1",
                     "dstKey": "GV_SlowMotionTimeDuration",
                     "dstTarget": "Team",
                     "predicates": [
                       {
                         "$type": "ByTargetGlobalValue",
-                        "target": "Target",
                         "compareType": "MoreThan",
-                        "key": "GV_CurveEventParam_1"
+                        "key": "GV_CurveEventParam_1",
+                        "value": 0.0
                       }
                     ],
-                    "canBeHandledOnRecover": true,
-                    "doOffStage": false
+                    "srcKey": "GV_CurveEventParam_1",
+                    "srcTarget": "Self"
                   },
                   {
                     "$type": "CopyGlobalValue",
-                    "actorIceSubHurtDelta": -1,
-                    "srcKey": "GV_CurveEventParam_2",
                     "dstKey": "GV_AudioPattern",
                     "dstTarget": "Team",
                     "predicates": [
                       {
                         "$type": "ByTargetGlobalValue",
-                        "target": "Target",
                         "compareType": "MoreThan",
-                        "key": "GV_CurveEventParam_2"
+                        "key": "GV_CurveEventParam_2",
+                        "value": 0.0
                       }
                     ],
-                    "canBeHandledOnRecover": true,
-                    "doOffStage": false
+                    "srcKey": "GV_CurveEventParam_2",
+                    "srcTarget": "Self"
                   },
                   {
                     "$type": "SetGlobalValueV2",
-                    "actorIceSubHurtDelta": -1,
+                    "key": "GV_Is_SlowMotion",
+                    "maxValue": 0.0,
+                    "minValue": 0.0,
                     "target": "Team",
-                    "canBeHandledOnRecover": true,
-                    "doOffStage": false,
-                    "value": 1,
-                    "key": "GV_Is_SlowMotion"
+                    "value": 1.0
                   }
                 ]
               ],
-              "HPFCGICMFMF": [
+              "HJPAEKAEFOL": [
                 "GV_CurveEventParam_0",
                 "GV_CurveEventParam_1",
                 "GV_CurveEventParam_2"
               ],
-              "BEDOJLFENKK": [
+              "PKOOPGJGLLI": [
                 "7.2_PyroArchonRacing_SlowMotion_Active"
               ],
               "tag": "ArcLight"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "CheckSlowMotion": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Is_SlowMotion",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "PyroArchonRacing_SlowMotion"
               ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Event_Receiver": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "globalValueKey": "GV_Event_Transfer",
-              "actions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "GV_Event_Transfer"
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "RemoveModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "PyroArchonRacing_SlowMotion",
-                      "doOffStage": false
-                    }
-                  ]
-                }
+              "valueSteps": [
+                0.5,
+                1.5
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
+        },
+        "Event_Receiver": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "AIIHGIPLJNE": true,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "RemoveModifier",
+                      "modifierName": "PyroArchonRacing_SlowMotion"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_Event_Transfer",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "globalValueKey": "GV_Event_Transfer"
+            }
+          ],
+          "modifierName": ""
         },
         "PyroArchonRacing_SlowMotion": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": "GV_SlowMotionTimeDuration",
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LevelTimeScaleControlMixin",
+              "CACAACDHEBD": "GV_SlowMotionTimeScale",
+              "LJCCLNNGIEH": "GV_SlowMotionTimeDuration"
+            },
+            {
+              "$type": "DisableMainPageMixin",
+              "OLLAJMHIOMA": "DisablePyroArchonRacingSlowMotion"
+            }
+          ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Is_SlowMotion"
+              "key": "GV_Is_SlowMotion",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "abilityName": "DynamicAbility_Activity_PyroArchonRacing_DisableMainPage_V7_2",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "LPFPKHHKGIB": "Other"
+              "abilityName": "DynamicAbility_Activity_PyroArchonRacing_DisableMainPage_V7_2"
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_AudioPattern"
+              "key": "GV_AudioPattern",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "duration": "GV_SlowMotionTimeDuration",
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "PBOKJOJNNLA",
-              "actorIceSubHurtDelta": -1,
-              "LOIJOKJAHJO": "GV_SlowMotionTimeDuration",
-              "AKCNDHOCGKJ": "GV_SlowMotionTimeScale",
-              "JKPEBFEJGDF": 5,
-              "JDEGPKNJGEF": 0.10000000149011612
-            },
-            {
-              "$type": "BONBLHALJBI",
-              "actorIceSubHurtDelta": -1,
-              "EIPHAHAIEPL": "DisablePyroArchonRacingSlowMotion"
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "SlowMotion_Init_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 0.20000000298023224,
-              "key": "GV_SlowMotionTimeScale"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "GV_SlowMotionTimeDuration"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_Is_SlowMotion"
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "CheckSlowMotion",
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "CheckCurveEvent_Avatar"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_SlowMotionTimeScale",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.2
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_SlowMotionTimeDuration",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Is_SlowMotion",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "CheckSlowMotion"
+            }
+          ]
         }
       },
-      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_SlowMotion_V7_2",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "SlowMotion_Init_Team"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Event_Receiver"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_TotalProgress_QTE"
       ],
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "CurLocalAvatar",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_QteStart"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "useLimitRange": true,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "maxValue": 1,
-          "value": 1,
-          "key": "GV_NyxPoints"
-        },
-        {
-          "$type": "TriggerAbility",
-          "actorIceSubHurtDelta": -1,
-          "BDHBNCEEPPK": "CurLocalAvatar",
-          "abilityName": "DynamicAbility_Activity_PyroArchonRacing_SpeedUp_V7_2",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "LPFPKHHKGIB": "Other"
-        }
-      ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "PyroArchonRacing_QTE_Handler",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_QTE_V7_2",
+      "isDynamicAbility": true,
       "modifiers": {
         "PyroArchonRacing_QTE_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "LevelCurveMixin",
-              "actorIceSubHurtDelta": -1,
-              "EDFJOMKHLFM": [
+              "DJBCIKCEECN": [
                 [
                   {
                     "$type": "SetGlobalValueV2",
-                    "actorIceSubHurtDelta": -1,
+                    "key": "GV_QteStart",
+                    "maxValue": 1.0,
+                    "minValue": 0.0,
                     "predicates": [
                       {
                         "$type": "ByNot",
-                        "target": "Target",
                         "predicates": [
                           {
                             "$type": "ByTargetGlobalValue",
+                            "key": "GV_Event_Transfer",
                             "target": "Team",
-                            "value": 1,
-                            "key": "GV_Event_Transfer"
+                            "value": 1.0
                           }
                         ]
                       }
                     ],
-                    "canBeHandledOnRecover": true,
-                    "doOffStage": false,
-                    "maxValue": 1,
-                    "value": 1,
-                    "key": "GV_QteStart"
+                    "value": 1.0
                   }
                 ]
               ],
-              "BEDOJLFENKK": [
+              "PKOOPGJGLLI": [
                 "7.2_PyroArchonRacing_QTE_ShowUp"
               ],
               "tag": "ArcLight"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_QteStart",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "PyroArchonRacing_QTE_Start"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "PyroArchonRacing_QTE_Avatar_Pre": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_QteStart"
+              "key": "GV_QteStart",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "PyroArchonRacing_QTE_Avatar",
-              "doOffStage": false
+              "modifierName": "PyroArchonRacing_QTE_Avatar"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PyroArchonRacing_QTE_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "CEMHBBDAIOO": true,
+              "AMKEMFIPBDC": true,
               "modifierName": "PyroArchonRacing_QTE_Avatar_Pre"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "PyroArchonRacing_QTE_Start": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "TriggerWitchTimeMixin",
+              "BGCANEPBBEM": "",
+              "OFIOEIMEGJB": false,
+              "OHPLJAPFAGF": "",
+              "duration": 3.5,
+              "weatherPattern": ""
+            },
+            {
+              "$type": "CameraModifierMixin",
+              "FMONGBEJFIO": {
+                "$type": "MGPHPBLNJJD",
+                "MGINIAALMCE": 0.4,
+                "PNCFECMKPBE": 1.2,
+                "fov": 45.0,
+                "priority": "SkillSpecial"
+              },
+              "KECJENOBCIK": [
+                "Normal",
+                "Locking",
+                "CurveMove"
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 1,
-                      "key": "GV_Event_Transfer"
-                    }
-                  ]
+                  "$type": "TriggerAbility",
+                  "abilityName": "DynamicAbility_Activity_PyroArchonRacing_QTE_Fail_V7_2",
+                  "target": "Team"
                 }
               ],
               "successActions": [
                 {
-                  "$type": "AMEGAEEBPCC",
-                  "actorIceSubHurtDelta": -1,
-                  "FKJEGCGDMBB": 1,
-                  "EMLPJALDIBO": "TriggerSkill3Event",
-                  "FKKPPDDIIJO": "DynamicAbility_Activity_PyroArchonRacing_QTE_Fail_V7_2",
-                  "IJBFFHNHLCH": "ART/UI/Atlas/SkillIcons/Skill_S_Mavuika_04",
-                  "canBeHandledOnRecover": true,
-                  "pageName": "InLevelQuestMavuikaRacingDialog",
-                  "KKDKGJLMPEA": "DynamicAbility_Activity_PyroArchonRacing_QTE_V7_2",
-                  "doOffStage": false,
-                  "duHPRation": 3.5,
-                  "OMJLMBNKIPA": "RightShoulderEvent",
-                  "PHLNFCDEFPA": "DisablePyroArchonRacingQTE",
-                  "NAELHGHHMLI": "InLevelQTEBtn"
+                  "$type": "NotifyUIQte",
+                  "APHALFFLJFA": "DisablePyroArchonRacingQTE",
+                  "DGDKJCPLCAC": "InLevelQTEBtn",
+                  "EBDMHGEMLBA": "InLevelQuestMavuikaRacingDialog",
+                  "JEIFJGGDOMB": "RightShoulderEvent",
+                  "JFDOCFFOOEK": "ART/UI/Atlas/SkillIcons/Skill_S_Mavuika_04",
+                  "KIFMFMLFKPF": "TriggerSkill3Event",
+                  "KPFHACDLAOB": "DynamicAbility_Activity_PyroArchonRacing_QTE_V7_2",
+                  "LBLOLPACAJB": "DynamicAbility_Activity_PyroArchonRacing_QTE_Fail_V7_2",
+                  "LKOGFPCDHLO": "",
+                  "duration": 3.5
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "BDHBNCEEPPK": "Team",
-                  "abilityName": "DynamicAbility_Activity_PyroArchonRacing_QTE_Fail_V7_2",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "LPFPKHHKGIB": "Other"
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_Event_Transfer",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ]
                 }
               ]
             }
@@ -2528,52 +2243,40 @@
           "onRemoved": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "abilityName": "DynamicAbility_Activity_PyroArchonRacing_DisableMainPage_V7_2",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "LPFPKHHKGIB": "Other"
+              "abilityName": "DynamicAbility_Activity_PyroArchonRacing_DisableMainPage_V7_2"
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "TriggerWitchTimeMixin",
-              "AKHKDPFPCJN": true,
-              "actorIceSubHurtDelta": -1,
-              "IIGJJOFJGJC": 0.5,
-              "NECCFLFIBPF": 0.05000000074505806,
-              "DLCLPJEMPJB": 0.10000000149011612,
-              "duHPRation": 3.5
-            },
-            {
-              "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "ODEKOPPBIDO": [
-                "Normal",
-                "Locking",
-                "CurveMove"
-              ],
-              "HKNMIFLOKGI": {
-                "$type": "KOPOJKGHLDH",
-                "OIOHDNHEHPE": 1.2000000476837158,
-                "JCBINFMOIHM": 0.4000000059604645,
-                "priority": "SkillSpecial",
-                "fov": 45
-              }
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "DynamicAbility_Activity_PyroArchonRacing_QTE_V7_2",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_QteStart",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "CurLocalAvatar",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_NyxPoints",
+          "maxValue": 1.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": 1.0
+        },
+        {
+          "$type": "TriggerAbility",
+          "abilityName": "DynamicAbility_Activity_PyroArchonRacing_SpeedUp_V7_2",
+          "target": "CurLocalAvatar"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "PyroArchonRacing_QTE_Handler"
+        }
+      ]
     }
   },
   {
@@ -2600,156 +2303,121 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "AudioGV_Monitor",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_PyroArchRacing_Audio_Avatar",
+      "isDynamicAbility": true,
       "modifiers": {
         "AudioGV_Monitor": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_Is_SlowMotion",
-              "valueSteps": [
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "Audio_SlowMotion"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                999.0
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_QteStart",
-              "valueSteps": [
-                0.5,
-                999
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "Audio_QTE"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                999.0
+              ]
             },
             {
-              "$type": "JEGMMGHBFCJ",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "gvInTalk": true,
-              "JINJMNFMHBC": true,
+              "$type": "DoActionOnGlobalValueListChangeMixin",
+              "AIIHGIPLJNE": true,
+              "HJPAEKAEFOL": [
+                "GV_SpeedUpBall_Audio"
+              ],
+              "HMAJFJDFLNP": true,
               "actions": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "GV_SpeedUpBall_Audio"
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "TriggerAudioV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "pattern": "v7_2_MavikaRacing_EXP",
-                      "doOffStage": false
+                      "AACNIJNDHPI": "v7_2_MavikaRacing_EXP"
                     },
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
+                      "key": "GV_SpeedUpBall_Audio",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "key": "GV_SpeedUpBall_Audio"
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Team",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_SpeedUpBall_Audio",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "HPFCGICMFMF": [
-                "GV_SpeedUpBall_Audio"
-              ]
+              "globalValueTarget": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Audio_QTE": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAudioV2",
-              "actorIceSubHurtDelta": -1,
+              "AACNIJNDHPI": "v7_2_MavikaRacing_QTE",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "GV_QteStart"
+                  "key": "GV_QteStart",
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "pattern": "v7_2_MavikaRacing_QTE",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Audio_SlowMotion": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAudioV2",
-              "actorIceSubHurtDelta": -1,
+              "AACNIJNDHPI": "v7_2_MavikaRacing_SlowMotionWhoosh_01",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "key": "GV_AudioPattern",
                   "target": "Team",
-                  "value": 1,
-                  "key": "GV_AudioPattern"
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "pattern": "v7_2_MavikaRacing_SlowMotionWhoosh_01",
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "DynamicAbility_PyroArchRacing_Audio_Avatar",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AudioGV_Monitor"
+        }
+      ]
     }
   },
   {
@@ -3153,319 +2821,220 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "enable": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
           "globalValueKey": "GV_BlockTrigger",
+          "modifierNameSteps": [
+            "Eff",
+            "Delay"
+          ],
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "modifierNameSteps": [
-            "Eff",
-            "Delay"
           ]
         }
       ],
-      "onFieldEnter": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "otherTargets": {
-            "$type": "MEINAOLKNBJ",
-            "KMOMNIEAJOK": {
-              "$type": "LIDABPKFBNF",
-              "target": "Target"
-            },
-            "MFMHOMKOLEF": {
-              "$type": "LIDABPKFBNF",
-              "target": "TargetVehicle"
-            }
-          },
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "GV_BlockTrigger"
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "modifierName": "FollowEff",
-          "doOffStage": false
-        },
-        {
-          "$type": "ActCameraShake",
-          "actorIceSubHurtDelta": -1,
-          "cameraShake": {
-            "extension": {
-              "cycleDamping": 0.11999999731779099,
-              "baseOnCamera": true,
-              "rangeAttenuation": 0.5,
-              "KDDPAEKEAPE": true,
-              "baseCycle": 0.11999999731779099
-            },
-            "shakeTime": 1,
-            "shakeDistance": 5,
-            "shakeRange": 0.699999988079071
-          },
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "onGroundRaycastUpDist": 2,
-            "direction": {
-              "maxAngle": 180
-            }
-          }
-        },
-        {
-          "$type": "SetGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 1,
-          "key": "GV_BlockTrigger"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ForceExitSpeedUp",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "SceneObj_Area_Common_Property_Ani_PyroArchonRacing_HuGuang_Block",
       "modifiers": {
         "Delay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaTriggerEvent",
-              "sourceName": "Arklight_Item_Touch",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "Arklight_Item_Touch"
             }
           ],
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_BlockTrigger"
+              "key": "GV_BlockTrigger",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "thinkInterval": 5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 5.0
         },
         "Eff": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_ArcShield_Spawn",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_ArcShield_Destroy",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "FollowEff": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "FollowEff_Avatar",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "FollowEff_Avatar",
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "FollowEff_Vehicle",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Vehicle"
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "FollowEff_Vehicle",
-              "doOffStage": false
+              ]
             }
-          ],
-          "duration": 2,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "FollowEff_Avatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_ArcShield_Hit_Avatar",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "duration": 2,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "FollowEff_Vehicle": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_ArcShield_Hit",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "duration": 2,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ForceExitSpeedUp": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurLocalAvatar",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "GV_IsSpeedUp"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_ForceExitSpeedUp",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "CurLocalAvatar",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "GV_ForceExitSpeedUp"
+                  "value": 1.0
+                }
+              ],
+              "target": "CurLocalAvatar",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_IsSpeedUp",
+                  "value": 1.0
                 }
               ]
             },
             {
               "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_NyxPoints",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "target": "Team",
               "useLimitRange": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "maxValue": 1,
-              "value": -0.20000000298023224,
-              "key": "GV_NyxPoints"
+              "value": -0.2
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "abilityName": "SceneObj_Area_Common_Property_Ani_PyroArchonRacing_HuGuang_Block",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onFieldEnter": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FollowEff",
+          "otherTargets": {
+            "$type": "JOICOMBLNLC",
+            "BDKALJFDCCB": {
+              "$type": "FNCDMNFBGFE",
+              "target": "TargetVehicle"
+            },
+            "HDOPKKDBDON": {
+              "$type": "FNCDMNFBGFE",
+              "target": "Target"
+            }
+          },
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "GV_BlockTrigger",
+              "target": "Self",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "ActCameraShake",
+          "cameraShake": {
+            "CPJLIDMLMCA": "",
+            "extension": {
+              "baseOnCamera": true
+            },
+            "shakeDistance": 5.0,
+            "shakeRange": 0.7,
+            "shakeTime": 1.0
+          }
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "GV_BlockTrigger",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ForceExitSpeedUp"
+        }
+      ]
     }
   },
   {

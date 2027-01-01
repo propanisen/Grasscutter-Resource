@@ -548,219 +548,157 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ReturnToBorn_Start",
+          "poseIDs": [
+            901,
+            902,
+            903
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "ReturnToBorn_Start",
+          "poseIDs": [
+            101
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "SurroundAnchorSet",
+          "poseIDs": [
+            101
+          ]
+        }
+      ],
       "abilityName": "Monster_Centaur_ReturnToBorn",
       "modifiers": {
         "GadgetForceDisappear": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkAS1",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 0.009999999776482582,
-              "canBeHandledOnRecover": true
+              "duration": 0.01
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ReturnToBorn_Start": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "value": 1,
               "canBeHandledOnRecover": true,
-              "intID": "StateFlag"
+              "intID": "StateFlag",
+              "value": 1
             },
             {
               "$type": "SetGlobalValue",
               "key": "CentaurWeakRecover",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_Golem_Centaur_ReviveCout_",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "Attack08Watcher",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "TriggerSetRenderersEnableV2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "EffectWater",
                 "MonEquip_Golem_Centaur_SwordShield_02"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TriggerSetRenderersEnableV2",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "renderNames": [
                 "MonEquip_Golem_Centaur_SwordShield_01",
                 "MonEquip_Golem_Centaur_SwordShield_02"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42614001
-              },
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "GadgetForceDisappear",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42614001
-              },
-              "modifierName": "GadgetForceDisappear",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42614002
-              },
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SurroundAnchorSet": {
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
-                  "$type": "OFJJHKLIIBM",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "actionPointType": "SurroundPoint",
-                  "canBeHandledOnRecover": true
+                  "$type": "SetSurroundAnchor",
+                  "actionPointType": "SurroundPoint"
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "OFJJHKLIIBM",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "SetSurroundAnchor",
+                  "setPoint": false
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "OFJJHKLIIBM",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "SurroundPoint",
-              "canBeHandledOnRecover": true
+              "$type": "SetSurroundAnchor",
+              "actionPointType": "SurroundPoint"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            901,
-            902,
-            903
-          ],
-          "modifierName": "ReturnToBorn_Start"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            101
-          ],
-          "modifierName": "ReturnToBorn_Start"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            101
-          ],
-          "modifierName": "SurroundAnchorSet"
-        }
-      ]
+      }
     }
   },
   {
@@ -5849,550 +5787,366 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_DelayEffect_",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Golem_Centaur_OverCharge_CircleFire_ElementDuration",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Golem_Centaur_Circle_OpenBillBoardDelay",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Golem_Centaur_Circle_CircleEffectDelay",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Golem_Centaur_Circle_EndEffect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Golem_Centaur_Circle_BulletOnGround",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Attack07LineEffectGadget",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Golem_Centaur_FireBall1",
       "modifiers": {
         "Attack07LineEffectGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_GadgetEnd",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectLineMonsterEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "BGFDEAEDGLB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "MonsterAS",
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_Line",
-              "canBeHandledOnRecover": true
+              "parameter": "MonsterAS"
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gadget_DenyLockOn": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "DenyLockOn"
         },
         "Gadget_IsGhostToEnemy": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "IsGhostToEnemy"
         },
         "Gadget_KillSelf": {
-          "duration": 0.4000000059604645,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.4,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_Circle_BulletOnGround": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onBeingHit": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CIRCLE_BROKEN",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CIRCLE_INACTIVE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "AddElementDurability",
-                  "useLimitRange": true,
-                  "value": -10,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 50.0,
+                  "minValue": 0.0,
                   "modifierName": "Golem_Centaur_OverCharge_CircleFire_ElementDuration",
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 50
+                  "useLimitRange": true,
+                  "value": -10.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkBeHit",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_CIRCLE_BROKEN",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_CIRCLE_INACTIVE",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_Circle_CircleEffectDelay": {
-          "duration": 0.4235000014305115,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.4235,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_DelayEffect_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_Circle_EndEffect": {
-          "duration": 7.185999870300293,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.186,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Golem_Centaur_OverCharge_CircleFireEnd",
               "predicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_Circle_OpenBillBoardDelay": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gadget_DenyLockOn",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gadget_IsGhostToEnemy",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 1.100000023841858,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachActionToModifierMixin",
               "onAdded": [
                 {
                   "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "hide": true,
-                  "canBeHandledOnRecover": true
+                  "hide": true
                 },
                 {
                   "$type": "EnableHitBoxByName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "hitBoxNames": [
                     "HitBox"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
-                  "$type": "HideUIBillBoard",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "HideUIBillBoard"
                 },
                 {
                   "$type": "EnableHitBoxByName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "hitBoxNames": [
                     "HitBox"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Gadget_DenyLockOn"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Gadget_IsGhostToEnemy"
+            }
+          ]
         },
         "Golem_Centaur_OverCharge_CircleFire2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
-                  "$type": "ConfigDirectionByWorld",
-                  "maxAngle": 180
+                  "$type": "ConfigDirectionByWorld"
                 },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkBS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_OverCharge_CircleFireEnd": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
-                  "$type": "ConfigDirectionByWorld",
-                  "maxAngle": 180
+                  "$type": "ConfigDirectionByWorld"
                 },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkAS1",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Golem_Centaur_OverCharge_CircleFire_ElementDuration": {
-          "elementDurability": 60,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 60.0,
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "maxShieldByHPRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "FLBGAEIBCNA": 360
+              "ABJGLMLPODJ": "",
+              "damageRatio": 0.0,
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": ""
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_CIRCLE_BROKEN",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkAS2",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Golem_Centaur_OverCharge_CircleFire2",
-              "canBeHandledOnRecover": true
+              "modifierName": "Golem_Centaur_OverCharge_CircleFire2"
             },
             {
               "$type": "ApplyModifier",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "SacredEnergyRecoverLabel",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_WQStage_",
                   "target": "OriginOwner",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_IS_BOSSRUSH_CENTAUR",
                   "target": "OriginOwner",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner"
             },
             {
               "$type": "ApplyModifier",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "SacredEnergyRecoverLabel1_WQ",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_WQStage_",
                   "target": "OriginOwner",
-                  "value": 1
+                  "value": 1.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_IS_BOSSRUSH_CENTAUR",
                   "target": "OriginOwner",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner"
             },
             {
               "$type": "ApplyModifier",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "SacredEnergyRecoverLabel_BossRush",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_IS_BOSSRUSH_CENTAUR",
                   "target": "OriginOwner",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SacredEnergyRecoverLabel": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "watcherId": 82190,
+              "inThreatListOnly": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_WQStage_",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_IS_BOSSRUSH_CENTAUR",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "MKJCLAFINBM": true,
-              "canBeHandledOnRecover": true
+              "watcherId": 82190
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_MonsterBehit",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AddElementDurability",
               "elementType": "Rock",
-              "useLimitRange": true,
-              "value": -160,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 800.0,
+              "minValue": 0.0,
               "modifierName": "UNIQUE_Centaurs_Shield",
+              "useLimitRange": true,
               "useMutiPlayerFixData": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 800
+              "value": -160.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Attack07Break",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "Attack07Break"
             },
             {
-              "$type": "BGFDEAEDGLB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "PlayerAS",
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_Line",
-              "canBeHandledOnRecover": true
+              "parameter": "PlayerAS"
             },
             {
               "$type": "ServerMonsterLog",
@@ -6400,345 +6154,263 @@
                 0,
                 0,
                 2
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SacredEnergyRecoverLabel1_WQ": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_MonsterBehit",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AddElementDurability",
               "elementType": "Rock",
-              "useLimitRange": true,
-              "value": -160,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 800.0,
+              "minValue": 0.0,
               "modifierName": "UNIQUE_Centaurs_Shield_WQ",
+              "useLimitRange": true,
               "useMutiPlayerFixData": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 800
+              "value": -160.0
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Attack07Break",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "Attack07Break"
             },
             {
-              "$type": "BGFDEAEDGLB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "PlayerAS",
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_Line",
-              "canBeHandledOnRecover": true
+              "parameter": "PlayerAS"
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SacredEnergyRecoverLabel_BossRush": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_MonsterBehit",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_Monster_Level_2",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "AddElementDurability",
                   "elementType": "Rock",
-                  "useLimitRange": true,
-                  "value": -160,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1600.0,
+                  "minValue": 0.0,
                   "modifierName": "UNIQUE_Centaurs_Shield_Recover_BossRushV53",
+                  "useLimitRange": true,
                   "useMutiPlayerFixData": true,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1600
+                  "value": -160.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AddElementDurability",
                   "elementType": "Rock",
-                  "useLimitRange": true,
-                  "value": -160,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 1600.0,
+                  "minValue": 0.0,
                   "modifierName": "UNIQUE_Centaurs_Shield_Normal_BossRushV53",
+                  "useLimitRange": true,
                   "useMutiPlayerFixData": true,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 1600
+                  "value": -160.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_Monster_Level_2",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ]
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Attack07Break",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "Attack07Break"
             },
             {
-              "$type": "BGFDEAEDGLB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "PlayerAS",
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
               "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_Line",
-              "canBeHandledOnRecover": true
+              "parameter": "PlayerAS"
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Golem_Centaur_OverCharge_CircleFire": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "$type": "ConfigDirectionByWorld",
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true
-              },
-              "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_MonsterBS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 6.317299842834473,
-          "duration": 8,
-          "elementDurability": 100,
-          "onThinkIntervalIsFixedUpdate": true,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 8.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "globalValueKey": "_DelayEffect_",
               "modifierNameSteps": [
                 "Golem_Centaur_OverCharge_CircleFire2"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_DelayEffect_",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "direction": {
+                  "$type": "ConfigDirectionByWorld"
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_MonsterBS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gadget_KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
               "key": "_CIRCLE_INACTIVE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "target": "OriginOwner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectLineMonsterEnd",
-              "canBeHandledOnRecover": true
+              "target": "OriginOwner"
             },
             {
               "$type": "HideUIBillBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "hide": true,
-              "canBeHandledOnRecover": true
+              "hide": true
             },
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "hitBoxNames": [
                 "HitBox"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushColliderAvatar"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gadget_DenyLockOn",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gadget_DenyLockOn"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gadget_IsGhostToEnemy",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gadget_IsGhostToEnemy"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CIRCLE_BROKEN",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "onGround": true
+                    "onGround": true,
+                    "useRotation": true
                   },
                   "effectPattern": "Eff_Monster_Golem_Centaur_TuningFork_ForkRing",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 },
                 {
                   "$type": "TriggerBullet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "onGround": true
+                    "onGround": true,
+                    "useRotation": true
                   },
-                  "trackTarget": "SelfAttackTarget",
-                  "value": true,
                   "bulletID": 42614008,
-                  "canBeHandledOnRecover": true,
                   "lifeByOwnerV2": true
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_CIRCLE_BROKEN",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "onThinkIntervalIsFixedUpdate": true,
+          "thinkInterval": 6.3173
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_DelayEffect_",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_Golem_Centaur_OverCharge_CircleFire"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Golem_Centaur_OverCharge_CircleFire_ElementDuration"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Golem_Centaur_Circle_OpenBillBoardDelay"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Golem_Centaur_Circle_CircleEffectDelay"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Golem_Centaur_Circle_EndEffect"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Golem_Centaur_Circle_BulletOnGround"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Attack07LineEffectGadget"
+        }
+      ]
     }
   },
   {

@@ -5823,1495 +5823,1233 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "isAdd": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "tag": "UnintelligentRobot_SearchLight"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Ability_SearchLamp_Light",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Ability_UnintelligenteRobot_ComponentType",
-          "value": 3,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Ability_SearchLight_TargetNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "SearchLamp_AvatarInField",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_UnintelligentRobot_FireDelay",
         "SGV_UnintelligentRobot_FireInterval"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "State_0_Logic"
+        },
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 901,
+          "modifierName": "State_901_Logic"
+        },
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "State_201_Logic"
+        },
+        {
+          "$type": "FieldEntityCountChangeMixin",
+          "campTargetType": "All",
+          "replaceOnAddedInTick": true,
+          "simpleCountGlobaValueKey": "SearchLamp_AvatarInField",
+          "simpleCountMaxValue": 1.0,
+          "simpleCountMinValue": 0.0,
+          "simpleCountUseLimitRange": true,
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "RaycastSelectTargetMixin",
+          "EBPMOBLENKD": 0.05,
+          "FCMECDJLLEE": [
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                201
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_Ability_UnintelligentRobot_CoolDown",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "state": 901
+            }
+          ],
+          "FEFCJCFGLOK": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "CoolDown",
+              "predicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 901,
+                  "target": "Self"
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "SGV_UnintelligentRobot_SearchLightType",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                901
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_UnintelligentRobot_SearchLightType",
+                  "value": 3.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_UnintelligentRobot_BanLuaNotify",
+                  "value": 0.0
+                }
+              ],
+              "state": 201
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                901
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_UnintelligentRobot_SearchLightType",
+                  "value": 3.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_UnintelligentRobot_BanLuaNotify",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "DebugLog",
+              "content": "SearchLight-onTargetUnselected"
+            }
+          ],
+          "HELLFHGDJCO": "AllTeams",
+          "JDCGKJFMKMD": "RootNode",
+          "JNAHHFEINJD": "LightAttachPoint",
+          "LNKCLMAJFMC": [
+            {
+              "$type": "ByAny",
+              "predicates": [
+                {
+                  "$type": "BySelfForwardAndTargetPosition",
+                  "isXZ": false,
+                  "logic": "Lesser",
+                  "namedTransform": "LightObj",
+                  "value": 8.5
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "SearchLamp_AvatarInField",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "ByAvatarIsHost",
+              "target": "TargetCurLocalAvatar"
+            },
+            {
+              "$type": "ByTargetPositionToSelfPosition",
+              "CIHKOBPDEJF": "LightObj",
+              "LMEABIEHPJG": "",
+              "compareType": "XYZ",
+              "logic": "LesserOrEqual",
+              "target": "TargetCurLocalAvatar",
+              "value": 120.0
+            }
+          ],
+          "MHDFOMMHELM": "_Ability_SearchLight_TargetNum"
+        }
       ],
       "abilityName": "SceneObj_Area_NK_Property_Ani_Prop_SearchLamp_01",
       "modifiers": {
         "BanLuaNotify": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BombFound": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_LookAtBomb",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BombNotFound": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_LookAtBomb",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "CoolDown": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CoolDown",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CoolDown",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "state": 201
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Ability_SearchLight_TargetNum",
-                  "target": "Target"
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "ChangeGadgetState",
-                  "value": 201,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_searchLamp_02_light_red_dis_01"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "FireBullet": {
-          "thinkInterval": "SGV_UnintelligentRobot_FireInterval",
+          "GIJKMFOJHFA": 0.0,
           "duration": [
             "SGV_UnintelligentRobot_FireInterval",
-            0.20000000298023224,
+            0.2,
             "ADD"
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "CoolDown",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
               "configIdArray": [
                 73137019,
                 73137020,
                 73064025
               ],
+              "fromStates": [
+                901
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                901
-              ]
+              "state": 201
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "LightAttachPoint"
+                "attachPointName": "LightAttachPoint",
+                "useRotation": true
               },
               "effectPattern": "Eff_SceneObj_SearchlightComponent_01_Fire",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
+                "attachPointName": "ShootPoint",
                 "attachPointTargetType": "Self",
-                "attachPointName": "ShootPoint"
+                "useRotation": true
               },
-              "trackTarget": "CurLocalAvatar",
               "bulletID": 73137018,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "trackTarget": "CurLocalAvatar"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": "SGV_UnintelligentRobot_FireInterval"
         },
         "FireBullet_Pre": {
+          "GIJKMFOJHFA": 0.0,
           "duration": [
             "SGV_UnintelligentRobot_FireDelay",
-            0.20000000298023224,
+            0.2,
             "ADD"
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": "SGV_UnintelligentRobot_FireDelay",
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "FireBullet",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "FireBullet"
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "FireBullet_Pre_Special",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "SGV_UnintelligentRobot_SearchLightType",
-                      "target": "Target",
-                      "value": 1
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
-              ]
+              ],
+              "thinkInterval": "SGV_UnintelligentRobot_FireDelay"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "FireBullet_Pre_Special": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 4,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "FireBullet",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "FireBullet"
                 }
-              ]
+              ],
+              "thinkInterval": 4.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "LookAtAvatar": {
-          "onAdded": [
-            {
-              "$type": "EnablePartControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "LightObj"
-              ],
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPartControlTarget",
-              "targetType": "ActionSetTarget",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "LightObj"
-              ],
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 1,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "EnablePartControl",
+                  "doOffStage": true,
                   "enable": true,
-                  "actorIceSubHurtDelta": -1,
                   "partRootNames": [
                     "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "SetPartControlTarget",
-                  "targetType": "ActionSetTarget",
-                  "target": "CurLocalAvatar",
-                  "actorIceSubHurtDelta": -1,
+                  "attachPoint": "",
+                  "doOffStage": true,
                   "partRootNames": [
                     "LightObj"
                   ],
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
+                  "target": "CurLocalAvatar"
                 }
-              ]
+              ],
+              "thinkInterval": 1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "LookAtBomb": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnablePartControl",
+              "doOffStage": true,
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "Stay",
+              "partRootNames": [
+                "LightObj"
+              ]
+            },
+            {
+              "$type": "SetPartControlTarget",
+              "attachPoint": "",
+              "doOffStage": true,
               "partRootNames": [
                 "LightObj"
               ],
+              "target": "CurLocalAvatar"
+            }
+          ]
+        },
+        "LookAtBomb": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnablePartControl",
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOnUnEabled": "Stay",
+              "enable": true,
+              "partRootNames": [
+                "LightObj"
+              ]
             },
             {
               "$type": "SetPartControlParam",
               "paramList": [
                 {
-                  "floatValue": 40
+                  "floatValue": 40.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetPartControlTarget",
-              "targetType": "ActionSetTarget",
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "LightObj"
-              ],
+              "attachPoint": "",
               "doOffStage": true,
               "otherTargets": {
-                "$type": "DBPHPMIHBCO",
+                "$type": "SelectTargetsByTag",
                 "tag": "GravityBomb"
               },
-              "canBeHandledOnRecover": true
+              "partRootNames": [
+                "LightObj"
+              ]
             },
             {
               "$type": "AttachModifier",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "NotifyRobot_FromLight_Bomb",
-              "canBeHandledOnRecover": true
+              "target": "TempTarget"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LookAtBomb_Pre": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "RaycastSelectTargetMixin",
-              "CJFKFJLHMAK": "_Ability_SearchLight_TargetNum_Bomb",
-              "CLCHEHLPFCM": [
+              "EBPMOBLENKD": 0.05,
+              "FCMECDJLLEE": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_Ability_UnintelligentRobot_LookAtBomb",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "FEFCJCFGLOK": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_Ability_UnintelligentRobot_LookAtBomb",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "IFLGKCANHGG": {
+                "$type": "SelectTargetsByTag",
+                "tag": "GravityBomb"
+              },
+              "JDCGKJFMKMD": "RootNode",
+              "JNAHHFEINJD": "LightAttachPoint",
+              "LNKCLMAJFMC": [
                 {
                   "$type": "BySelfForwardAndTargetPosition",
-                  "target": "Target",
-                  "value": true,
+                  "isXZ": false,
                   "logic": "Lesser",
-                  "namedTransform": "LightObj"
+                  "namedTransform": "LightObj",
+                  "value": 12.0
                 },
                 {
                   "$type": "ByTargetPositionToSelfPosition",
-                  "target": "TargetCurLocalAvatar",
-                  "value": 120,
+                  "CIHKOBPDEJF": "LightObj",
+                  "LMEABIEHPJG": "",
                   "compareType": "XYZ",
                   "logic": "LesserOrEqual",
-                  "NJICAELBCCB": "LightObj"
+                  "target": "TargetCurLocalAvatar",
+                  "value": 120.0
                 }
               ],
-              "DGJJBBBLBMA": 1,
-              "actorIceSubHurtDelta": -1,
-              "HIEJIALGNLF": "RootNode",
-              "IFAGEOOENNG": "Scene",
-              "JOPNLKPDBOP": true,
-              "MCBMBIKLLPH": {
-                "$type": "DBPHPMIHBCO",
-                "tag": "GravityBomb"
-              },
-              "NAANHKGDGKH": 0.05000000074505806,
-              "OFEFKHGLIDK": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_Ability_UnintelligentRobot_LookAtBomb",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "OLPGGKEELEC": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "_Ability_UnintelligentRobot_LookAtBomb",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "PPFOJDHFKAA": "LightAttachPoint"
+              "MHDFOMMHELM": "_Ability_SearchLight_TargetNum_Bomb"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                100
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_Ability_SearchLight_TargetNum_Bomb",
               "modifierNameSteps": [
                 "BombNotFound",
                 "BombFound"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Ability_SearchLight_TargetNum_Bomb",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                100.0
+              ]
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_LookAtBomb",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_SearchLight_TargetNum_Bomb",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LookAtOthers": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1000000000
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_NodKrai_FollowTarget_1",
               "modifierNameSteps": [
                 "LookAtTarget",
                 "LookAtRobot"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_NodKrai_FollowTarget_1"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1000000000.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "LookAtRobot": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "OMIDNPLBAHJ",
-                  "target": "Target",
-                  "__unk_Q16140806": "SGV_NodKrai_FollowTarget",
-                  "OIGFOJBODGL": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "EnablePartControl",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "DPMMJNDONLO": "Stay",
-                  "partRootNames": [
-                    "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetPartControlTarget",
-                  "targetType": "ActionSetTarget",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "partRootNames": [
-                    "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "attachPoint": "LightLookAtPoint",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 1,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "OMIDNPLBAHJ",
-                      "target": "Target",
-                      "__unk_Q16140806": "SGV_NodKrai_FollowTarget",
-                      "OIGFOJBODGL": true
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "EnablePartControl",
+                      "doOffStage": true,
+                      "doOnUnEabled": "Stay",
                       "enable": true,
-                      "actorIceSubHurtDelta": -1,
-                      "DPMMJNDONLO": "Stay",
                       "partRootNames": [
                         "LightObj"
-                      ],
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "SetPartControlTarget",
-                      "targetType": "ActionSetTarget",
-                      "target": "TempTarget",
-                      "isOnStageFalseSwitchValue": {
-                        "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
+                      "NMDLCJGAMOI": {
+                        "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
                       },
-                      "actorIceSubHurtDelta": -1,
+                      "attachPoint": "LightLookAtPoint",
+                      "doOffStage": true,
                       "partRootNames": [
                         "LightObj"
                       ],
-                      "doOffStage": true,
-                      "attachPoint": "LightLookAtPoint",
-                      "canBeHandledOnRecover": true
+                      "target": "TempTarget"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "NONLKDFCOPP",
+                      "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
+                    }
+                  ]
+                }
+              ],
+              "thinkInterval": 1.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "EnablePartControl",
+                  "doOffStage": true,
+                  "doOnUnEabled": "Stay",
+                  "enable": true,
+                  "partRootNames": [
+                    "LightObj"
+                  ]
+                },
+                {
+                  "$type": "SetPartControlTarget",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
+                  },
+                  "attachPoint": "LightLookAtPoint",
+                  "doOffStage": true,
+                  "partRootNames": [
+                    "LightObj"
+                  ],
+                  "target": "TempTarget"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "NONLKDFCOPP",
+                  "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
                 }
               ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LookAtRobot_ForState_901": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "OMIDNPLBAHJ",
-                  "target": "Target",
-                  "__unk_Q16140806": "SGV_NodKrai_FollowTarget",
-                  "OIGFOJBODGL": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "EnablePartControl",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "DPMMJNDONLO": "Stay",
-                  "partRootNames": [
-                    "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetPartControlTarget",
-                  "targetType": "ActionSetTarget",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "partRootNames": [
-                    "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "attachPoint": "LightLookAtPoint",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 1,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "OMIDNPLBAHJ",
-                      "target": "Target",
-                      "__unk_Q16140806": "SGV_NodKrai_FollowTarget",
-                      "OIGFOJBODGL": true
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "EnablePartControl",
+                      "doOffStage": true,
+                      "doOnUnEabled": "Stay",
                       "enable": true,
-                      "actorIceSubHurtDelta": -1,
-                      "DPMMJNDONLO": "Stay",
                       "partRootNames": [
                         "LightObj"
-                      ],
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "SetPartControlTarget",
-                      "targetType": "ActionSetTarget",
-                      "target": "TempTarget",
-                      "isOnStageFalseSwitchValue": {
-                        "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
+                      "NMDLCJGAMOI": {
+                        "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
                       },
-                      "actorIceSubHurtDelta": -1,
+                      "attachPoint": "LightLookAtPoint",
+                      "doOffStage": true,
                       "partRootNames": [
                         "LightObj"
                       ],
-                      "doOffStage": true,
-                      "attachPoint": "LightLookAtPoint",
-                      "canBeHandledOnRecover": true
+                      "target": "TempTarget"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "NONLKDFCOPP",
+                      "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
+                    }
+                  ]
                 }
-              ]
+              ],
+              "thinkInterval": 1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "LookAtTarget": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityIsAlive",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "FODOKCBNJJH"
-              },
               "successActions": [
                 {
                   "$type": "EnablePartControl",
+                  "doOffStage": true,
+                  "doOnUnEabled": "Stay",
                   "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "DPMMJNDONLO": "Stay",
                   "partRootNames": [
                     "LightObj"
-                  ],
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetPartControlParam",
-                  "paramList": [
-                    {
-                      "floatValue": 10
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "SetPartControlTarget",
-                  "targetType": "ActionSetTarget",
-                  "actorIceSubHurtDelta": -1,
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
+                  },
+                  "attachPoint": "LightLookAtPoint",
+                  "doOffStage": true,
                   "partRootNames": [
                     "LightObj"
                   ],
-                  "doOffStage": true,
-                  "otherTargets": {
-                    "$type": "FODOKCBNJJH"
-                  },
-                  "canBeHandledOnRecover": true
+                  "target": "TempTarget"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "NONLKDFCOPP",
+                  "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          ]
+        },
+        "LookAtTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ThinkIntervalMixin",
-              "thinkInterval": 1,
-              "actorIceSubHurtDelta": -1,
               "onThinkInterval": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByEntityIsAlive",
-                      "target": "Target"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "otherTargets": {
-                    "$type": "FODOKCBNJJH"
+                    "$type": "MFHEBHIIHDH",
+                    "CBPMEOPFKEB": 0.0
                   },
                   "successActions": [
                     {
                       "$type": "EnablePartControl",
+                      "doOffStage": true,
+                      "doOnUnEabled": "Stay",
                       "enable": true,
-                      "actorIceSubHurtDelta": -1,
-                      "DPMMJNDONLO": "Stay",
                       "partRootNames": [
                         "LightObj"
-                      ],
-                      "doOffStage": true,
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "SetPartControlParam",
                       "paramList": [
                         {
-                          "floatValue": 10
+                          "floatValue": 10.0
                         }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "SetPartControlTarget",
-                      "targetType": "ActionSetTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "partRootNames": [
-                        "LightObj"
-                      ],
+                      "attachPoint": "",
                       "doOffStage": true,
                       "otherTargets": {
-                        "$type": "FODOKCBNJJH"
+                        "$type": "MFHEBHIIHDH",
+                        "CBPMEOPFKEB": 0.0
                       },
-                      "canBeHandledOnRecover": true
+                      "partRootNames": [
+                        "LightObj"
+                      ]
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByEntityIsAlive"
+                    }
+                  ]
+                }
+              ],
+              "thinkInterval": 1.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              },
+              "successActions": [
+                {
+                  "$type": "EnablePartControl",
+                  "doOffStage": true,
+                  "doOnUnEabled": "Stay",
+                  "enable": true,
+                  "partRootNames": [
+                    "LightObj"
+                  ]
+                },
+                {
+                  "$type": "SetPartControlParam",
+                  "paramList": [
+                    {
+                      "floatValue": 10.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "SetPartControlTarget",
+                  "attachPoint": "",
+                  "doOffStage": true,
+                  "otherTargets": {
+                    "$type": "MFHEBHIIHDH",
+                    "CBPMEOPFKEB": 0.0
+                  },
+                  "partRootNames": [
+                    "LightObj"
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityIsAlive"
                 }
               ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NotifyRobot_FromLight": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CurveSpeed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CurveSpeed",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NotifyRobot_FromLight_Bomb": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CurveSpeed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_UnintelligentRobot_CurveSpeed",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_0_Logic": {
-          "onAdded": [
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "LightObj"
-              ],
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "HIJJCMPHDLA": true,
-              "value": 1,
-              "LPMBCOFEEFM": -1
+              "CKNPPDNDCNG": true,
+              "GBNJGIDPFPK": 2,
+              "IDOEIIEGEIP": ""
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnablePartControl",
+              "doOffStage": true,
+              "partRootNames": [
+                "LightObj"
+              ]
+            }
+          ]
         },
         "State_201_Logic": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "CKNPPDNDCNG": true,
+              "IDOEIIEGEIP": ""
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_Ability_UnintelligentRobot_LookAtBomb",
+              "modifierNameSteps": [
+                "LookAtOthers",
+                "LookAtBomb"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "SGV_UnintelligentRobot_BanLuaNotify",
+              "modifierNameSteps": [
+                "BanLuaNotify"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
               "setEnable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Light"
               ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_201_Recover",
-              "canBeHandledOnRecover": true
+              "modifierName": "State_201_Recover"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "LookAtBomb_Pre",
-              "canBeHandledOnRecover": true
+              "modifierName": "LookAtBomb_Pre"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "HIJJCMPHDLA": true,
-              "LPMBCOFEEFM": -1,
-              "value": 1
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "LookAtOthers",
-                "LookAtBomb"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Ability_UnintelligentRobot_LookAtBomb"
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "BanLuaNotify"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_UnintelligentRobot_BanLuaNotify"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_201_Recover": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_Ability_SearchLight_TargetNum",
               "modifierNameSteps": [
                 "State_201_YetTargetFound"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Ability_SearchLight_TargetNum",
-              "PNELLOCFHCP": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "State_201_YetTargetFound": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
               "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "State_201_YetTargetFound_CoolDownOff"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Ability_UnintelligentRobot_CoolDown"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "State_201_YetTargetFound_CoolDownOff": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "ChangeGadgetState",
-              "value": 901,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Ability_UnintelligentRobot_CoolDown",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                201
+                0.5,
+                1.5
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
+        },
+        "State_201_YetTargetFound": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_Ability_UnintelligentRobot_CoolDown",
+              "modifierNameSteps": [
+                "State_201_YetTargetFound_CoolDownOff"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "State_201_YetTargetFound_CoolDownOff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                201
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_Ability_UnintelligentRobot_CoolDown",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "state": 901
+            }
+          ],
+          "thinkInterval": 1.0
         },
         "State_901_Logic": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "CKNPPDNDCNG": true,
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnablePartControl",
+              "doOffStage": true,
               "enable": true,
-              "actorIceSubHurtDelta": -1,
               "partRootNames": [
                 "LightObj"
-              ],
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetPartControlParam",
               "paramList": [
                 {
-                  "floatValue": 100
+                  "floatValue": 100.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "LookAtAvatar",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "SGV_UnintelligentRobot_SearchLightType",
-                      "value": 3
+                      "target": "Self",
+                      "value": 3.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "LookAtRobot_ForState_901",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "value": 3
+                  "target": "Self",
+                  "value": 3.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "luaCallType": "FromGroup",
-              "sourceName": "SearchlightComponent_FindAvatar",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "value": 3
+                  "target": "Self",
+                  "value": 3.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_UnintelligentRobot_BanLuaNotify",
-                  "compareType": "NoneOrEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "sourceName": "SearchlightComponent_FindAvatar"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "FireBullet_Pre",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "FireBullet_Pre_Special",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "SGV_NodKrai_FollowTarget"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "SGV_NodKrai_FollowTarget"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "NotifyRobot_FromLight",
-              "canBeHandledOnRecover": true
+              "target": "TempTarget"
             },
             {
               "$type": "TriggerAudio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "operation": {
                 "$type": "ConfigAudioEventOp",
                 "operation": {
                   "text": "Play_amb_sceneObj_gear_searchLamp_02_light_red"
                 }
-              },
-              "canBeHandledOnRecover": true
+              }
             }
           ],
           "onReconnect": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "FireBullet_Pre",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "FireBullet_Pre_Special",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "HIJJCMPHDLA": true,
-              "value": 1,
-              "LPMBCOFEEFM": -1
+              ]
             }
           ],
           "onRemoved": [
             {
               "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "DPMMJNDONLO": "Stay",
+              "doOffStage": true,
+              "doOnUnEabled": "Stay",
               "partRootNames": [
                 "LightObj"
-              ],
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "FireBullet",
-              "canBeHandledOnRecover": true
+              "modifierName": "FireBullet"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "FireBullet_Pre_Special",
-              "canBeHandledOnRecover": true
+              "modifierName": "FireBullet_Pre_Special"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "State_0_Logic"
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "UnintelligentRobot_SearchLight"
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "State_901_Logic",
-          "gadgetState": 901
+          "$type": "SetGlobalValueV2",
+          "key": "_Ability_SearchLamp_Light",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "State_201_Logic",
-          "gadgetState": 201
+          "$type": "SetGlobalValueV2",
+          "key": "_Ability_UnintelligenteRobot_ComponentType",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 3.0
         },
         {
-          "$type": "FieldEntityCountChangeMixin",
-          "targetPredicates": [
-            {
-              "$type": "ByEntityTypes",
-              "target": "Target",
-              "value": -1,
-              "entityTypes": [
-                "Avatar"
-              ]
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "simpleCountUseLimitRange": true,
-          "simpleCountGlobaValueKey": "SearchLamp_AvatarInField",
-          "campTargetType": "All",
-          "simpleCountMaxValue": 1,
-          "LHEEECGFGJF": true,
-          "PMECOANPKHN": true
+          "$type": "SetGlobalValueV2",
+          "key": "_Ability_SearchLight_TargetNum",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "RaycastSelectTargetMixin",
-          "CGAMMHDOFOF": "AllTeams",
-          "CJFKFJLHMAK": "_Ability_SearchLight_TargetNum",
-          "CLCHEHLPFCM": [
-            {
-              "$type": "ByAny",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "BySelfForwardAndTargetPosition",
-                  "target": "Target",
-                  "value": true,
-                  "logic": "Lesser",
-                  "namedTransform": "LightObj"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SearchLamp_AvatarInField",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ]
-            },
-            {
-              "$type": "ByAvatarIsHost",
-              "target": "TargetCurLocalAvatar",
-              "isHost": true
-            },
-            {
-              "$type": "ByTargetPositionToSelfPosition",
-              "target": "TargetCurLocalAvatar",
-              "value": 120,
-              "compareType": "XYZ",
-              "logic": "LesserOrEqual",
-              "NJICAELBCCB": "LightObj"
-            }
-          ],
-          "DGJJBBBLBMA": 1,
-          "actorIceSubHurtDelta": -1,
-          "HIEJIALGNLF": "RootNode",
-          "IFAGEOOENNG": "Scene",
-          "JOPNLKPDBOP": true,
-          "NAANHKGDGKH": 0.05000000074505806,
-          "OFEFKHGLIDK": [
-            {
-              "$type": "ChangeGadgetState",
-              "value": 901,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Ability_UnintelligentRobot_CoolDown",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                201
-              ]
-            }
-          ],
-          "OLPGGKEELEC": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "CoolDown",
-              "predicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "gadgetState": 901
-                },
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SGV_UnintelligentRobot_SearchLightType",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "value": 3
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_UnintelligentRobot_BanLuaNotify",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                901
-              ]
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_UnintelligentRobot_SearchLightType",
-                  "target": "Target",
-                  "value": 3
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_UnintelligentRobot_BanLuaNotify",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                901
-              ]
-            },
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "SearchLight-onTargetUnselected",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "PPFOJDHFKAA": "LightAttachPoint"
+          "$type": "SetGlobalValueV2",
+          "key": "SearchLamp_AvatarInField",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

@@ -40,6 +40,7 @@ Restart the server after updating the resources.
 | `Server/world_quest_starts.json` | When world quests start that have no start condition in the data |
 | `Server/exploration.json` | Chests and oculi that count for the exploration progress of an area (from Fontaine on with the usual points of their kind), written by `tools/build_exploration.py` |
 | `Server/quest_hand_in_items.json` | Quest items a hand-in asks for that nothing else gives, written by `tools/build_hand_in_items.py` |
+| `Server/quest_step_triggers.json` | Scene groups a quest step loads so that it can go on ([where they come from](docs/open-shen-quest-triggers.md)) |
 | `TextMap/` | Display texts |
 | `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
 | `docs/` | Update notes and compatibility notes |
@@ -56,7 +57,9 @@ License, see [LICENSE](LICENSE).
 
 About 11,500 scene scripts, mostly open-world groups, come from
 [Open-Shen-Resources](https://gitlab.com/ys4e/open-shen-resources) and stay under its AGPL-3.0
-licence. See [docs/open-shen-scripts.md](docs/open-shen-scripts.md).
+licence. See [docs/open-shen-scripts.md](docs/open-shen-scripts.md). About 340 small scripts that let
+quest steps go on come from there too: see
+[docs/open-shen-quest-triggers.md](docs/open-shen-quest-triggers.md).
 
 Unofficial fan project for research and preservation, not for commercial use. The game data belongs
 to its owners.

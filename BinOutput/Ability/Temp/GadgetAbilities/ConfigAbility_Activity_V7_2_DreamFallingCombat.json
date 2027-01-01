@@ -244,7 +244,7 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_DreamFallingCombat_QTE_TotalProgress",
         "GV_DreamFallingCombat_QTE_IncreaseProgress",
         "GV_DreamFallingCombat_QTE_Progress",
@@ -255,871 +255,666 @@
         "SGV_DreamFallingCombat_EnterLevelCurveMove",
         "SGV_DreamFallingCombat_ArriveSpeedPoint"
       ],
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 100,
-          "key": "GV_DreamFallingCombat_QTE_TotalProgress"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 10,
-          "key": "GV_DreamFallingCombat_QTE_IncreaseProgress"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_DreamFallingCombat_QTE_Progress"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "OceanCurrentStateHandler",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DreamFallingCombat_Phase2_QTE_Handler",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DreamFallingCombat_QTEEndTransfer_Handler",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "modifierName": "DreamFallingCombat_ReconnectNotifier",
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
-          "$type": "CameraCollisionMixin",
-          "actorIceSubHurtDelta": -1
+          "$type": "CameraCollisionMixin"
         }
       ],
+      "abilityName": "V7_2_DynamicAbility_DreamFallingCombat_CurveMoveAbility",
+      "abilitySpecials": {
+        "CurveMoveSpeed": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "DreamFallingCombat_Phase2_QTE": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "InLevelQTEMixin",
+              "BDFOPHNENJP": 1,
+              "CICLKKIHHID": "Play_UI_QTEButton_Doctor_Click",
+              "EMCNKKLNIEA": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+              "FFCFNJEOMAM": "GV_DreamFallingCombat_QTE_Progress",
+              "HJEPMHHBPNL": "Btn_QTE_Touch",
+              "IDDGOGDDFDP": 0.2,
+              "IIOCMHFIGMJ": "GV_DreamFallingCombat_QTE_FallbackTime",
+              "JMILCPCBNBG": true,
+              "KHLMDEICKKF": "UI_INLEVEL_DREAMTRIAL_QTETEXT",
+              "LOCIIKNAFLH": "",
+              "NHGLCCLGODH": "GV_DreamFallingCombat_QTE_IncreaseProgress",
+              "NHKDGGIDPAJ": "GV_DreamFallingCombat_QTE_TotalProgress",
+              "NNIGCJLCHBE": 14,
+              "OHBLHFPPJGG": 0.15,
+              "PMPKDLMCKJD": ""
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "GV_DreamFallingCombat_QTE_Progress",
+              "modifierNameSteps": [
+                "DreamFallingCombat_Phase2_QTE_Finish"
+              ],
+              "valueSteps": [
+                99.5,
+                150.5
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "GV_DreamFallingCombat_QTE_Progress",
+              "modifierNameSteps": [
+                "DreamFallingCombat_Phase2_QTE_NoDecay"
+              ],
+              "valueSteps": [
+                99.5,
+                150.5
+              ]
+            },
+            {
+              "$type": "TailListenerToContextEntitySphereDistanceMixin",
+              "DDGNNKNDGNI": "",
+              "KNAKBIECIEP": 200.0,
+              "OAMDAGNJCDP": true
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual",
-                  "key": "GV_DreamFallingCombat_QTE_Entered"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_DreamFallingCombat_QTE_Progress",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_DreamFallingCombat_QTE_Progress"
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "value": 10,
-                  "key": "GV_DreamFallingCombat_QTE_FallbackSpeed"
+                  "key": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "Team",
+                  "value": 10.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "value": 0.5,
-                  "key": "GV_DreamFallingCombat_QTE_FallbackTime"
+                  "key": "GV_DreamFallingCombat_QTE_FallbackTime",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "Team",
+                  "value": 0.5
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
                   "modifierName": "DreamFallingCombat_Phase2_QTE_AutoFillDelay",
-                  "doOffStage": false
+                  "target": "Team"
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
-                  "value": 1,
-                  "key": "GV_DreamFallingCombat_QTE_Entered"
+                  "key": "GV_DreamFallingCombat_QTE_Entered",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "Team",
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_DreamFallingCombat_QTE_Entered",
+                  "target": "Team",
+                  "value": 0.0
                 }
               ]
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "PFEIJPEAMBE",
-              "actorIceSubHurtDelta": -1,
-              "CIAHPMACNGB": 0.15000000596046448,
-              "IGIFIGENALG": "Play_UI_QTEButton_Doctor_Click",
-              "NAPMMOOCEPN": "Btn_QTE_Touch",
-              "EPPCKHHBKKE": "UI_INLEVEL_DREAMTRIAL_QTETEXT",
-              "HGPGJOPCFND": "GV_DreamFallingCombat_QTE_FallbackTime",
-              "BGIHABNFFEI": "GV_DreamFallingCombat_QTE_IncreaseProgress",
-              "IECJPDJOHOC": 1,
-              "JLHDLIHCJJB": 0.20000000298023224,
-              "OIJEAGJLAOI": "GV_DreamFallingCombat_QTE_TotalProgress",
-              "MPLHHNPOCGN": "GV_DreamFallingCombat_QTE_FallbackSpeed",
-              "HLACMMDEKDC": "GV_DreamFallingCombat_QTE_Progress",
-              "KNGDABGDJPO": 14,
-              "PCGOOBMIDHN": true
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "enable": true,
-              "globalValueKey": "GV_DreamFallingCombat_QTE_Progress",
-              "valueSteps": [
-                99.5,
-                150.5
-              ],
-              "modifierNameSteps": [
-                "DreamFallingCombat_Phase2_QTE_Finish"
-              ]
-            },
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "enable": true,
-              "globalValueKey": "GV_DreamFallingCombat_QTE_Progress",
-              "valueSteps": [
-                99.5,
-                150.5
-              ],
-              "modifierNameSteps": [
-                "DreamFallingCombat_Phase2_QTE_NoDecay"
-              ]
-            },
-            {
-              "$type": "OEMHPPCEMKH",
-              "actorIceSubHurtDelta": -1,
-              "DMDCAGGNGCI": true,
-              "JKOJOIPJANH": 999999,
-              "KKPIMBHLMHI": 200,
-              "MCMMGCKFCGJ": true,
-              "OHFKKDDNOOG": 5
-            }
-          ],
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "DreamFallingCombat_Phase2_QTE_AutoFillDelay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
+          "duration": 30.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "value": -5,
-              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed"
+              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": -5.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_DreamFallingCombat_QTE_FallbackTime"
+              "key": "GV_DreamFallingCombat_QTE_FallbackTime",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "modifierName": "DreamFallingCombat_Phase2_QTE_AutoFillTick",
-              "doOffStage": false
+              "target": "Team"
             }
           ],
-          "duration": 30,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "DreamFallingCombat_Phase2_QTE_AutoFillTick": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "MultiplyGlobalValue",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1.25,
-              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed"
+              "value": 1.25
             }
           ],
           "stacking": "Unique",
-          "thinkInterval": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "DreamFallingCombat_Phase2_QTE_Finish": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "CallParamList": [
+              "callParamList": [
                 220385001
               ],
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_DreamFallingCombat_QTE_End",
               "luaCallType": "SpecificGroup",
-              "funcName": "SLC_DreamFallingCombat_QTE_End"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
-          ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DreamFallingCombat_Phase2_QTE_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
+              "MHDNFIFFBLJ": true,
               "globalValueKey": "SGV_DreamFallingCombat_Phase",
-              "valueSteps": [
-                1.5,
-                2.5
-              ],
-              "MAEJHFJIKDH": true,
-              "MDKGPCMDPCF": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DreamFallingCombat_Phase2_QTE"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                1.5,
+                2.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
+              "MHDNFIFFBLJ": true,
               "globalValueKey": "SGV_DreamFallingCombat_Phase",
-              "valueSteps": [
-                1.5,
-                3.5
-              ],
-              "MAEJHFJIKDH": true,
-              "MDKGPCMDPCF": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DreamFallingCombat_QTE_HideMainPage"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                1.5,
+                3.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
+              "MHDNFIFFBLJ": true,
               "globalValueKey": "SGV_DreamFallingCombat_Phase",
-              "valueSteps": [
-                -0.5,
-                1.25
-              ],
-              "MAEJHFJIKDH": true,
-              "MDKGPCMDPCF": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DreamFallingCombat_QTE_ResetProgress"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                1.25
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "DreamFallingCombat_Phase2_QTE_HideMainPage": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "BONBLHALJBI",
-              "actorIceSubHurtDelta": -1,
-              "EIPHAHAIEPL": "DreamFallingCombat_QTE"
+              "$type": "DisableMainPageMixin",
+              "OLLAJMHIOMA": "DreamFallingCombat_QTE"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "DreamFallingCombat_Phase2_QTE_NoDecay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed"
+              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             }
           ],
-          "stacking": "Unique",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "doOffStage": true,
+              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": 10,
-              "key": "GV_DreamFallingCombat_QTE_FallbackSpeed"
+              "value": 10.0
             }
           ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "DreamFallingCombat_QTEEndTransfer_Effect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "CameraScreenEffect",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "muteRemoteAction": true,
-              "GKJHPJKDANC": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "effectName": "Eff_SceneObj_Stages_DreamTrial_WhiteTrans_01"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "CameraScreenEffect",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "muteRemoteAction": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "effectName": "Eff_SceneObj_Stages_DreamTrial_WhiteTrans_01"
-            }
-          ],
-          "duration": 6,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "DreamFallingCombat_QTEEndTransfer_EffectDelay": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onRemoved": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "DreamFallingCombat_QTEEndTransfer_Effect",
-              "doOffStage": false
-            }
-          ],
-          "duration": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "DreamFallingCombat_QTEEndTransfer_Handler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SGV_DreamFallingCombat_Phase",
-              "valueSteps": [
-                2.5,
-                3.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "DreamFallingCombat_QTEEndTransfer_Handler_1"
-              ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "DreamFallingCombat_QTEEndTransfer_Handler_1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "DreamFallingCombat_QTEEndTransfer_EffectDelay",
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "DreamFallingCombat_QTE_HideMainPage": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "modifierName": "DreamFallingCombat_Phase2_QTE_HideMainPage",
-              "doOffStage": false
+              "target": "Team"
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "DreamFallingCombat_QTE_ResetProgress": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_DreamFallingCombat_QTE_Progress"
+              "key": "GV_DreamFallingCombat_QTE_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_DreamFallingCombat_QTE_Entered"
+              "key": "GV_DreamFallingCombat_QTE_Entered",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "DreamFallingCombat_ReconnectNotifier": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "CallParamList": [
+              "callParamList": [
                 220385001
               ],
+              "doOffStage": true,
+              "funcName": "SLC_DreamFallingCombat_OnReconnect",
+              "luaCallType": "SpecificGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
               "predicates": [
                 {
-                  "$type": "ByIsInReconnect",
-                  "target": "Target"
+                  "$type": "ByIsInReconnect"
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "luaCallType": "SpecificGroup",
-              "funcName": "SLC_DreamFallingCombat_OnReconnect"
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "OceanCurrentStateHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_DreamFallingCombat_Phase",
               "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SGV_DreamFallingCombat_EnterLevelCurveMove",
+              "modifierNameSteps": [
+                "OceanCurrent_EnterState",
+                "OceanCurrent_LeaveState"
+              ],
               "valueSteps": [
                 -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "OceanCurrent_LeaveState",
-                "OceanCurrent_EnterState"
-              ],
-              "PNELLOCFHCP": true
+                2.5,
+                3.5
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
+              "MHDNFIFFBLJ": true,
               "globalValueKey": "SGV_DreamFallingCombat_Phase",
-              "valueSteps": [
-                -0.5,
-                3
-              ],
-              "MAEJHFJIKDH": true,
-              "MDKGPCMDPCF": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "OceanCurrent_ProtectEnterCurve"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                3.0
+              ]
             },
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "OceanCurrent_AvatarHandler"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "OceanCurrent_AvatarHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "Intercept_Dive_WaterState"
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "Intercept_Dive_WaterState"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAvatarLogicMoveStateMixin",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "OceanCurrent_InCurve",
               "stateIDs": [
                 "OceanCurrent"
-              ],
-              "modifierName": "OceanCurrent_InCurve"
+              ]
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_DreamFallingCombat_ArriveSpeedPoint",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "OceanCurrent_DefaultSpeed",
                 "UNIQUE_OceanCurrent_OverrideSpeed"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "Intercept_Dive_WaterState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "Intercept_Dive_WaterState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
         },
         "OceanCurrent_DefaultSpeed": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "OceanCurrent_DefaultSpeed",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "content": "OceanCurrent_DefaultSpeed"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OceanCurrent_EnterState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "OceanCurrent_EnterState",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "content": "OceanCurrent_EnterState"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OceanCurrent_InCurve": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangePlayMode",
-              "actorIceSubHurtDelta": -1,
-              "muteRemoteAction": true,
-              "authorityOnly": true,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "muteRemoteAction": true,
               "toPlayMode": "AirOceanCurrent"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_OceanCurrent_DisableSpeedLine",
-              "doOffStage": false
+              "modifierName": "UNIQUE_OceanCurrent_DisableSpeedLine"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_OceanCurrent_LockHp",
-              "doOffStage": false
+              "modifierName": "UNIQUE_OceanCurrent_LockHp"
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "DreamFallingCombat_OceanCurrent_InCurve",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "content": "DreamFallingCombat_OceanCurrent_InCurve"
             }
           ],
           "onRemoved": [
             {
               "$type": "ChangePlayMode",
-              "actorIceSubHurtDelta": -1,
-              "FPFLACICBBN": "AirOceanCurrent",
-              "muteRemoteAction": true,
-              "authorityOnly": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true
+              "GOMHFFMCPAL": "AirOceanCurrent",
+              "doOffStage": true,
+              "muteRemoteAction": true
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "CallParamList": [
+              "callParamList": [
                 220385001
               ],
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
+              "funcName": "SLC_ResetEnterOceanCurrentFlag",
               "luaCallType": "SpecificGroup",
-              "funcName": "SLC_ResetEnterOceanCurrentFlag"
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OceanCurrent_LeaveState": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarExitCurveMove",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurLocalAvatar",
-              "HBCOKOPFLJD": true,
               "predicates": [
                 {
-                  "$type": "ADGJCFLPIPK",
-                  "target": "CurLocalAvatar",
-                  "HKNHCBAPADC": "OCEAN_CURRENT"
+                  "$type": "HNAEJGGKBOM",
+                  "AEOCFEOPMML": "OCEAN_CURRENT",
+                  "target": "CurLocalAvatar"
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "target": "CurLocalAvatar"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OceanCurrent_ProtectEnterCurve": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "CurLocalAvatar",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ADGJCFLPIPK",
-                      "target": "Target",
-                      "HKNHCBAPADC": "OCEAN_CURRENT"
-                    }
-                  ]
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "ServerLuaCall",
-                  "actorIceSubHurtDelta": -1,
-                  "CallParamList": [
+                  "callParamList": [
                     220385001
                   ],
-                  "canBeHandledOnRecover": true,
                   "doOffStage": true,
+                  "funcName": "SLC_DreamFallingCombat_RequestEnterCurve",
                   "luaCallType": "SpecificGroup",
-                  "funcName": "SLC_DreamFallingCombat_RequestEnterCurve"
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0
+                }
+              ],
+              "target": "CurLocalAvatar",
+              "targetPredicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "HNAEJGGKBOM",
+                      "AEOCFEOPMML": "OCEAN_CURRENT"
+                    }
+                  ]
                 }
               ]
             }
           ],
           "stacking": "Unique",
-          "thinkInterval": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "UNIQUE_OceanCurrent_DisableSpeedLine": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
-              "$type": "HCDPBKEEPMF",
-              "actorIceSubHurtDelta": -1,
-              "GGLGMLJGOAM": 1,
-              "NABHCGHKECH": 1
+              "$type": "OceanCurrentOverrideParamMixin",
+              "ICJHDLCCHPN": 1.0,
+              "IJAECHEMABO": 1.0
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_OceanCurrent_LockHp": {
-          "state": "Limbo",
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "state": "Limbo"
         },
         "UNIQUE_OceanCurrent_OverrideSpeed": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "UNIQUE_OceanCurrent_OverrideSpeed",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "actorIceSubHurtDelta": -1,
-              "AMHOFDLHIFE": 0.10000000149011612,
-              "JKKIFHJPKGJ": 0.10000000149011612,
-              "AMGFHPIKHDB": "CurveMoveSpeed"
+              "BGNJMALFCLF": "CurveMoveSpeed",
+              "DHJGMOJJHAB": "",
+              "GGKBCCMOIJD": 0.1,
+              "HKHIDLBPLBO": 0.1
             },
             {
               "$type": "OverrideCameraModuleParamMixin",
-              "actorIceSubHurtDelta": -1,
-              "LKEEIOFIMMG": [
+              "GOGAEHBKPHE": [
                 {
-                  "$type": "OKCBAILKGKM",
-                  "priority": "PlayModeExtra",
-                  "FPBINHDGKBM": 0.10000000149011612,
-                  "EPPPFIHNLHO": 3,
-                  "EBMAJHJDBOI": 2,
-                  "fov": 70,
-                  "EAABOPNFALF": 7,
-                  "PJGPJFKBGKO": true,
-                  "BKMFALNHCEK": 0.10000000149011612
+                  "$type": "KGDLELFNJJI",
+                  "AAPCADIMGHB": 7.0,
+                  "AGNMKFPAFFD": 0.1,
+                  "FNOGIKBILLB": true,
+                  "HFCGLLEIOIN": 0.1,
+                  "curveLength": 2.0,
+                  "fov": 70.0,
+                  "priority": "PlayModeExtra"
                 }
               ],
               "stateName": "OceanCurrent"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "UNIQUE_OceanCurrent_OverrideSpeed"
+            }
+          ],
+          "stacking": "Unique"
         }
       },
-      "abilityName": "V7_2_DynamicAbility_DreamFallingCombat_CurveMoveAbility",
-      "abilitySpecials": {
-        "CurveMoveSpeed": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DreamFallingCombat_QTE_TotalProgress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 100.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DreamFallingCombat_QTE_IncreaseProgress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 10.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_DreamFallingCombat_QTE_Progress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "OceanCurrentStateHandler",
+          "target": "Team"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DreamFallingCombat_Phase2_QTE_Handler",
+          "target": "Team"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DreamFallingCombat_ReconnectNotifier",
+          "target": "Team"
+        }
+      ]
     }
   }
 ]

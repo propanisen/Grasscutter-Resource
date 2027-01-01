@@ -4892,401 +4892,341 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueV2",
-          "key": "_Ability_UnintelligentRobot_HPMin",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "LocalTeamTriggerMixin",
+          "GLNFNGPJMJN": {
+            "JCKPEEKPPGN": "InterTarget",
+            "campTargetType": "AllExceptSelf",
+            "prefabName": "MTP_LocalTeamTriggerMixin_UnintelligentRobot",
+            "shapeName": "",
+            "triggerCD": 0.1,
+            "triggerType": "TriggerAlways"
+          },
+          "HIAKKDJNKLA": "PushCollider",
+          "JKMJMNAEAEI": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "UnintelligentRobot: trigger action!!!"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "NotifySpecialRobot_FromTeam",
+                  "target": "Other"
+                },
+                {
+                  "$type": "Predicated",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_Ability_UnintelligenteRobot_Grouped",
+                      "value": 1.0
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "TriggerAudioV2",
+                      "AACNIJNDHPI": "v6_7_Motion_amb_sceneObj_gear_BombComponent_inCurrent",
+                      "muteRemoteAction": true,
+                      "target": "CurLocalAvatar"
+                    },
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "LoseHP_10_Avatar",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetHPRatio",
+                          "hpRatio": 0.1,
+                          "target": "CurLocalAvatar"
+                        }
+                      ],
+                      "target": "CurLocalAvatar"
+                    },
+                    {
+                      "$type": "ServerLuaCall",
+                      "callParamList": [
+                        10039
+                      ],
+                      "funcName": "SLC_MoonCurrent_TransferToCurvePoint",
+                      "luaCallType": "LevelBankZoneContainsGroup",
+                      "param1": 0.0,
+                      "param2": 0.0,
+                      "param3": 0.0,
+                      "predicates": [
+                        {
+                          "$type": "ByTargetHPRatio",
+                          "hpRatio": 0.1,
+                          "logic": "LesserOrEqual",
+                          "target": "CurLocalAvatar"
+                        }
+                      ]
+                    }
+                  ],
+                  "target": "Other"
+                },
+                {
+                  "$type": "Predicated",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_Ability_UnintelligenteRobot_Grouped",
+                      "value": 2.0
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "LoseHP_30_Avatar",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetHPRatio",
+                          "hpRatio": 0.3,
+                          "target": "CurLocalAvatar"
+                        }
+                      ],
+                      "target": "CurLocalAvatar"
+                    },
+                    {
+                      "$type": "ServerLuaCall",
+                      "callParamList": [
+                        10039
+                      ],
+                      "funcName": "SLC_MoonCurrent_TransferToCurvePoint",
+                      "luaCallType": "LevelBankZoneContainsGroup",
+                      "param1": 0.0,
+                      "param2": 0.0,
+                      "param3": 0.0,
+                      "predicates": [
+                        {
+                          "$type": "ByTargetHPRatio",
+                          "hpRatio": 0.3,
+                          "logic": "LesserOrEqual",
+                          "target": "CurLocalAvatar"
+                        }
+                      ]
+                    }
+                  ],
+                  "target": "Other"
+                },
+                {
+                  "$type": "Predicated",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_Ability_UnintelligenteRobot_Grouped",
+                      "value": 3.0
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "LoseHP_10_Avatar_Lethal",
+                      "target": "CurLocalAvatar"
+                    }
+                  ],
+                  "target": "Other"
+                }
+              ],
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_Ability_UnintelligenteRobot_Grouped",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGadgetState"
+                }
+              ]
+            }
+          ],
+          "LGBCNMBFHJJ": "UnintelligentRobot_Current"
         },
         {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_IsInCurve",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "GV_CurveSpeed",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "CurLocalAvatarMixinV2",
+          "modifierName": "CheckHP_Avatar"
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "DynamicAbility_Team_UnintelligentRobot_OceanCurrent_Follow",
+      "isDynamicAbility": true,
       "modifiers": {
         "CheckHP_Avatar": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "properties": {
-            "Actor_HpThresholdRatio": 0.05000000074505806
+            "Actor_HpThresholdRatio": 0.05
           }
         },
         "InLevelCurve_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "HealHP",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "amountByTargetMaxHPRatio": 1,
-              "canBeHandledOnRecover": true
+              "AMAHJLOKEIE": "",
+              "amountByTargetMaxHPRatio": 1.0
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "luaCallType": "LevelBankZoneContainsGroup",
-              "CallParamList": [
+              "callParamList": [
                 10039
               ],
               "funcName": "SLC_MoonCurrent_EnterCurve",
-              "canBeHandledOnRecover": true
+              "luaCallType": "LevelBankZoneContainsGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoseHP_10_Avatar": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "LoseHP",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "amountByTargetMaxHPRatio": 0.10000000149011612,
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 0.1,
               "enableLockHP": true,
-              "canBeHandledOnRecover": true
+              "lethal": false,
+              "target": "CurLocalAvatar"
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoseHP_10_Avatar_Lethal": {
-          "onAdded": [
-            {
-              "$type": "LoseHP",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "amountByTargetMaxHPRatio": 0.10000000149011612,
-              "enableInvincible": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "AMGFHPIKHDB": 1,
-              "AMHOFDLHIFE": 0.11999999731779099,
-              "actorIceSubHurtDelta": -1,
-              "JKKIFHJPKGJ": 0.3199999928474426
+              "BGNJMALFCLF": 1.0,
+              "DHJGMOJJHAB": "",
+              "GGKBCCMOIJD": 0.12,
+              "HKHIDLBPLBO": 0.32
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "LoseHP",
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 0.1,
+              "target": "CurLocalAvatar"
+            }
+          ]
         },
         "LoseHP_30_Avatar": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "LoseHP",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "amountByTargetMaxHPRatio": 0.30000001192092896,
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 0.3,
               "enableLockHP": true,
-              "canBeHandledOnRecover": true
+              "lethal": false,
+              "target": "CurLocalAvatar"
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoseHP_Avatar": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "LoseHP",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "amountByTargetMaxHPRatio": 0.10000000149011612,
+              "OBLDOGGKKMI": "",
+              "PKFEKIACDAG": "",
+              "amountByTargetMaxHPRatio": 0.1,
               "enableLockHP": true,
+              "lethal": false,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Ability_UnintelligentRobot_HPMin",
-                  "target": "Team"
+                  "target": "Team",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NotifySpecialRobot_FromTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 73137043,
                 73137044,
                 73137040,
                 73137064
               ],
-              "canBeHandledOnRecover": true
+              "state": 202
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NotifyStone_FromTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
               "configIdArray": [
                 73137064
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 202
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "LocalTeamTriggerMixin",
-          "CNOKKMALIAP": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_Ability_UnintelligenteRobot_Grouped",
-                  "target": "Target",
-                  "value": 1,
-                  "compareType": "MoreThanAndEqual"
-                },
-                {
-                  "$type": "ByTargetGadgetState",
-                  "target": "Target"
-                }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "UnintelligentRobot: trigger action!!!",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "NotifySpecialRobot_FromTeam",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_Ability_UnintelligenteRobot_Grouped",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "TriggerAudioV2",
-                      "muteRemoteAction": true,
-                      "target": "CurLocalAvatar",
-                      "pattern": "v6_7_Motion_amb_sceneObj_gear_BombComponent_inCurrent",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "AttachModifier",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "LoseHP_10_Avatar",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetHPRatio",
-                          "target": "CurLocalAvatar",
-                          "HPRatio": 0.10000000149011612
-                        }
-                      ],
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "ServerLuaCall",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "luaCallType": "LevelBankZoneContainsGroup",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetHPRatio",
-                          "target": "CurLocalAvatar",
-                          "logic": "LesserOrEqual",
-                          "HPRatio": 0.10000000149011612
-                        }
-                      ],
-                      "CallParamList": [
-                        10039
-                      ],
-                      "funcName": "SLC_MoonCurrent_TransferToCurvePoint",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_Ability_UnintelligenteRobot_Grouped",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "LoseHP_30_Avatar",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetHPRatio",
-                          "target": "CurLocalAvatar",
-                          "HPRatio": 0.30000001192092896
-                        }
-                      ],
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "ServerLuaCall",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "luaCallType": "LevelBankZoneContainsGroup",
-                      "predicates": [
-                        {
-                          "$type": "ByTargetHPRatio",
-                          "target": "CurLocalAvatar",
-                          "logic": "LesserOrEqual",
-                          "HPRatio": 0.30000001192092896
-                        }
-                      ],
-                      "CallParamList": [
-                        10039
-                      ],
-                      "funcName": "SLC_MoonCurrent_TransferToCurvePoint",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_Ability_UnintelligenteRobot_Grouped",
-                      "target": "Target",
-                      "value": 3
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "LoseHP_10_Avatar_Lethal",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "IHIMIAKHJFH": {
-            "prefabName": "MTP_LocalTeamTriggerMixin_UnintelligentRobot",
-            "GGIHLEMLIGN": "InterTarget",
-            "campTargetType": "AllExceptSelf",
-            "triggerCD": 0.10000000149011612,
-            "triggerType": "TriggerAlways"
-          },
-          "triggerName": "UnintelligentRobot_Current",
-          "OFDNNHAMJIP": "PushCollider"
+          "$type": "SetGlobalValueV2",
+          "key": "_Ability_UnintelligentRobot_HPMin",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
-          "$type": "CurLocalAvatarMixinV2",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "CheckHP_Avatar"
+          "$type": "SetGlobalValueV2",
+          "key": "GV_IsInCurve",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_CurveSpeed",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

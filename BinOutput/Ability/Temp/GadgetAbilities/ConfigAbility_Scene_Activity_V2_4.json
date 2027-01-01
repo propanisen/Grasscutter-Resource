@@ -1128,131 +1128,82 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_BeHit",
-          "value": -1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "BulletLifeTime": 3
-      },
       "abilityName": "SceneObj_Area_Common_Property_Ani_Prop_FireworksLauncher_Bullet_01",
+      "abilitySpecials": {
+        "BulletLifeTime": 3.0
+      },
       "modifiers": {
         "AttachTailEffectModifier": {
-          "onAdded": [
-            {
-              "$type": "JINJEPDFLBI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "value": 1,
-              "effectPattern": "Eff_SceneObj_Fireworks_Bullet",
-              "canBeHandledOnRecover": true
-            }
-          ],
+          "GIJKMFOJHFA": 0.0,
           "duration": [
             "BulletLifeTime",
-            0.20000000298023224,
+            0.2,
             "SUB"
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffectFirework",
+              "effectPattern": "Eff_SceneObj_Fireworks_Bullet"
+            }
+          ]
         },
         "BulletLifeTimeModifier": {
+          "GIJKMFOJHFA": 0.0,
           "duration": "BulletLifeTime",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
-              "$type": "MKEBAPEILDK",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "value": 1,
+              "$type": "FireEffectFirework",
+              "effectPattern": "Eff_SceneObj_Fireworks_01",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_BeHit",
-                  "compareType": "LessAndEqual"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "effectPattern": "Eff_SceneObj_Fireworks_01",
-              "canBeHandledOnRecover": true
+              ]
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "碰撞！",
-          "canBeHandledOnRecover": true
+          "content": "碰撞！"
         },
         {
           "$type": "SetGlobalValue",
           "key": "_BeHit",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BulletLifeTimeModifier",
-          "canBeHandledOnRecover": true
+          "modifierName": "BulletLifeTimeModifier"
         },
         {
           "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "AttachTailEffectModifier",
-          "canBeHandledOnRecover": true
+          "modifierName": "AttachTailEffectModifier"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_BeHit",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": -1.0
+        }
+      ]
     }
   },
   {

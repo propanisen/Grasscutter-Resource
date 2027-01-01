@@ -212,69 +212,43 @@
   },
   {
     "Default": {
-      "abilityName": "Avatar_Bow_Aim_EmoController",
-      "modifiers": {
-        "AimLoop_EmoController": {
-          "onAdded": [
-            {
-              "$type": "DDFEAGOAOAF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "OKMJCMEJFGP": "Cutscene/ShortDialog/Cs_Emo_Avatar_Simple_Common_Set/Cs_Emo_Avatar_Common_Bow_Fight_Aim",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "DDFEAGOAOAF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "OKMJCMEJFGP": "Cutscene/ShortDialog/Cs_Emo_Avatar_Simple_Common_Set/Cs_Emo_Avatar_Common_Normal",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "AimLoop_EmoController",
           "stateIDs": [
             "Aim"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "AimLoop_EmoController",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "Avatar_Bow_Aim_EmoController",
+      "modifiers": {
+        "AimLoop_EmoController": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "PlayEmoSync",
+              "emoSyncAssetPath": "Cutscene/ShortDialog/Cs_Emo_Avatar_Simple_Common_Set/Cs_Emo_Avatar_Common_Bow_Fight_Aim"
+            },
+            {
+              "$type": "ControlEmotion",
+              "IHKCGJDBDCO": false
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "PlayEmoSync",
+              "emoSyncAssetPath": "Cutscene/ShortDialog/Cs_Emo_Avatar_Simple_Common_Set/Cs_Emo_Avatar_Common_Normal"
+            },
+            {
+              "$type": "ControlEmotion"
+            }
+          ]
+        }
+      }
     }
   },
   {
@@ -2083,135 +2057,170 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "Visible_Initializer_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "PushCollider_Initializer_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "HitBox_Initializer_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "ElectricFairy_Initializer_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "modifierName": "HDMesh_Initializer_Handler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "Avatar_Component_Initializer",
+      "isDynamicAbility": true,
       "modifiers": {
+        "Anastasya_Sealed_Reconnect_Initializer": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Anastasya_IsSealed",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_ABILITY_Anastasya_IsSealed",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Avatar_Anastasya_IsSealed_Holder"
+                    }
+                  ]
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Anastasya_SealedBuffActive",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_ABILITY_Anastasya_SealedBuffActive",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Avatar_Anastasya_SealedBuff_Holder"
+                    }
+                  ]
+                }
+              ],
+              "value": 0.0
+            }
+          ]
+        },
         "ElectricFairy_Initializer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "HAS_ELECTRIC_FAIRY_BUFF_Team",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "HAS_ELECTRIC_FAIRY_BUFF_Team",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HDMesh_Initializer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableHDMesh",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "hdMeshKey": "Default",
-              "canBeHandledOnRecover": true
+              "enable": true,
+              "hdMeshKey": "Default"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "HitBox_Initializer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
+              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "enable": true,
               "hitBoxNames": [
                 "HitBox"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PushCollider_Initializer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetPassThrough",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "doOffStage": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Visible_Initializer_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
+              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "visible": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "visible": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "Visible_Initializer_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "PushCollider_Initializer_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "HitBox_Initializer_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "ElectricFairy_Initializer_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "HDMesh_Initializer_Handler"
+        },
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "Anastasya_Sealed_Reconnect_Initializer"
+        }
+      ]
     }
   },
   {

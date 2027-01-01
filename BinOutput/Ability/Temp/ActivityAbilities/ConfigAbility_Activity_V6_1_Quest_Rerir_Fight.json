@@ -1,68 +1,83 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
+          "$type": "AttachModifierToGlobalValueMixin",
+          "globalValueKey": "GV_V6_1_Quest_Rerir_Fight_IsNeferSpecialElementalBurst",
+          "globalValueTarget": "Team",
+          "modifierNameSteps": [
+            "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst_Handler"
+          ],
+          "valueSteps": [
+            0.5,
+            999.0
+          ]
+        },
+        {
+          "$type": "ButtonHoldChargeMixin",
+          "chargeTime": 0.1,
+          "onBeginUncharged": [
+            {
+              "$type": "DebugLog",
+              "content": "【奈芙尔】按下了特殊大招"
+            },
+            {
+              "$type": "DebugLog",
+              "content": "【奈芙尔】放了特殊大招",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
+                  "target": "Self",
+                  "value": 99.0
+                }
+              ]
+            },
+            {
+              "$type": "ServerLuaCall",
+              "callParamList": [
+                111101349,
+                220286001
+              ],
+              "doOffStage": true,
+              "funcName": "SLC_AVATAR_Q_Pressed",
+              "luaCallType": "SpecificGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
+                  "target": "Self",
+                  "value": 99.0
+                }
+              ]
+            }
+          ],
+          "secondChargeTime": 99.0,
+          "skillID": 20633
+        },
+        {
+          "$type": "SwitchSkillIDMixin",
+          "priority": "Quest",
           "skillID": 20633,
-          "predicates": [
-            {
-              "$type": "ByHasFeatureTag",
-              "featureTagIDs": [
-                10122
-              ]
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_V6_1_Quest_Rerir_Fight_IsNeferSpecialElementalBurst",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "predicates": [
-            {
-              "$type": "ByHasFeatureTag",
-              "featureTagIDs": [
-                10122
-              ]
-            }
-          ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "predicates": [
-            {
-              "$type": "ByHasFeatureTag",
-              "featureTagIDs": [
-                10122
-              ]
-            }
-          ],
-          "canBeHandledOnRecover": true
+          "skillIndex": 4
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst",
+      "isDynamicAbility": true,
       "modifiers": {
         "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst_Handler": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst_OnAvatar",
               "predicates": [
@@ -74,110 +89,77 @@
                   "target": "CurLocalAvatar"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         },
         "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst_OnAvatar": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "srcTarget": "Team",
-              "srcKey": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
               "dstKey": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
-              "canBeHandledOnRecover": true
+              "dstTarget": "Self",
+              "srcKey": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
+              "srcTarget": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            999
-          ],
-          "actorIceSubHurtDelta": -1,
-          "enable": true,
-          "globalValueTarget": "Team",
-          "modifierNameSteps": [
-            "V6_1_Quest_Rerir_Fight_Nefer_SpecialElementalBurst_Handler"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "GV_V6_1_Quest_Rerir_Fight_IsNeferSpecialElementalBurst",
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "ButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "OnBeginUncharged": [
+          "$type": "AddAvatarSkillInfo",
+          "doOffStage": true,
+          "predicates": [
             {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "【奈芙尔】按下了特殊大招",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "【奈芙尔】放了特殊大招",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
-                  "value": 99,
-                  "compareType": "MoreThanAndEqual"
-                }
+              "$type": "ByHasFeatureTag",
+              "featureTagIDs": [
+                10122
               ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "luaCallType": "SpecificGroup",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
-                  "value": 99,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
-              "CallParamList": [
-                111101349,
-                220286001
-              ],
-              "funcName": "SLC_AVATAR_Q_Pressed",
-              "canBeHandledOnRecover": true
+              "target": "Self"
             }
           ],
-          "skillID": 20633,
-          "secondChargeTime": 99,
-          "chargeTime": 0.10000000149011612
+          "skillID": 20633
         },
         {
-          "$type": "SwitchSkillIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "skillID": 20633,
-          "skillIndex": 4,
-          "priority": "Quest"
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "GV_V6_1_Quest_Rerir_Fight_IsNeferSpecialElementalBurst",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByHasFeatureTag",
+              "featureTagIDs": [
+                10122
+              ],
+              "target": "Self"
+            }
+          ],
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "GV_V6_1_Quest_Rerir_Fight_NeferSpecialEnergy",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByHasFeatureTag",
+              "featureTagIDs": [
+                10122
+              ],
+              "target": "Self"
+            }
+          ],
+          "target": "Team",
+          "value": 0.0
         }
       ]
     }

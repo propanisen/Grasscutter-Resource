@@ -1,2020 +1,223 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "BrickWall_HP_Normal",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "actions": [
             {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_BrickWall_HP_Normal",
-              "target": "Target",
-              "compareType": "MoreThan"
+              "$type": "ApplyModifier",
+              "modifierName": "BrickWall_DelaySLC"
             }
           ],
-          "globalValueKey": "SGV_BrickWall_HP_Normal",
-          "canBeHandledOnRecover": true
+          "globalValueKey": "GV_BrickWall_Counter"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "BrickWall_HP_Stamina",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "actions": [
             {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_BrickWall_HP_Stamina",
-              "target": "Target",
-              "compareType": "MoreThan"
+              "$type": "ApplyModifier",
+              "modifierName": "BrickWall_ReportSLC"
             }
           ],
-          "globalValueKey": "SGV_BrickWall_HP_Stamina",
-          "canBeHandledOnRecover": true
+          "globalValueKey": "SGV_BrickWall_Report"
         },
         {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "BrickWall_HP_Line",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_BrickWall_HP_Line",
-              "target": "Target",
-              "compareType": "MoreThan"
-            }
-          ],
-          "globalValueKey": "SGV_BrickWall_HP_Line",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "BrickWall_HP_All",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "SGV_BrickWall_HP_All",
-              "target": "Target",
-              "compareType": "MoreThan"
-            }
-          ],
-          "globalValueKey": "SGV_BrickWall_HP_All",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BrickWall_EraseBrick",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BrickWall_CreateLocalGadget",
-          "canBeHandledOnRecover": true
+          "$type": "DisableCineMachineMixin"
         }
       ],
-      "abilitySpecials": {
-        "BirckWall_StaminaRecover": 300,
-        "BrickWall_BuffTime": 10,
-        "BrickWall_Counter": 0,
-        "BrickWall_Counter_All": 0,
-        "BrickWall_Counter_Line": 0,
-        "BrickWall_Counter_Normal": 0,
-        "BrickWall_Counter_Stamina": 0,
-        "BrickWall_HP_All": 1200,
-        "BrickWall_HP_Line": 500,
-        "BrickWall_HP_Normal": 130,
-        "BrickWall_HP_Stamina": 200
-      },
       "abilityName": "SceneObj_Area_Common_Property_Prop_BrickWall_01",
+      "abilitySpecials": {
+        "BirckWall_StaminaRecover": 300.0,
+        "BrickWall_BuffTime": 10.0,
+        "BrickWall_Counter": 0.0,
+        "BrickWall_Counter_All": 0.0,
+        "BrickWall_Counter_Line": 0.0,
+        "BrickWall_Counter_Normal": 0.0,
+        "BrickWall_Counter_Stamina": 0.0,
+        "BrickWall_HP_All": 1200.0,
+        "BrickWall_HP_Line": 500.0,
+        "BrickWall_HP_Normal": 130.0,
+        "BrickWall_HP_Stamina": 200.0
+      },
       "modifiers": {
         "BirckWall_StaminaBuffEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "BrickWall_BuffTime",
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_DIK_BUFFC_01_Buff",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "CurLocalAvatar"
             }
-          ],
-          "duration": "BrickWall_BuffTime",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BirckWall_StaminaRecover": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ReviveStamina",
               "target": "CurLocalAvatar",
-              "value": "BirckWall_StaminaRecover",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": "BirckWall_StaminaRecover"
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "BrickWall_CreateLocalGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320029,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "y": 3
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 3.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320030,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "y": 6
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 6.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320031,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "y": 9
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 9.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320032,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "y": 12
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 12.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320033,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "y": 15
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 15.0
+                }
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 70320034,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BrickWall_DelaySLC": {
-          "stacking": "Multiple",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BrickWall_Counter",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "GV_BrickWall_Counter",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BrickWall_Counter"
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_CharAmusePillar_BrickCount",
               "luaCallType": "FromGroup",
               "param1": "BrickWall_Counter",
-              "paramNum": 1,
-              "funcName": "SLC_CharAmusePillar_BrickCount",
-              "canBeHandledOnRecover": true
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "BrickWall_Disappear": {
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "EntityDitherMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "EntityDitherMixin"
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "BrickWall_FadeIn",
-              "canBeHandledOnRecover": true
+              "modifierName": "BrickWall_FadeIn"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BrickWall_EraseBrick": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EraseBrickActivityMixin",
-              "AEHMBLOHJPB": {
-                "All": "GV_BrickWall_Counter_All",
-                "Line": "GV_BrickWall_Counter_Line",
-                "Normal": "GV_BrickWall_Counter_Normal",
-                "Normal_Reverse": "GV_BrickWall_Counter_Normal",
-                "Stamina": "GV_BrickWall_Counter_Stamina"
+              "EFHGMCKDOJD": {
+                "All": 3.0,
+                "Line": 3.0,
+                "Normal": 1.0,
+                "Normal_Reverse": 1.0,
+                "Stamina": 3.0
               },
-              "AKILNHEMCMO": 3,
-              "CBDHADMBKIP": [
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5,
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5,
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5,
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5,
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": -3.5,
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612,
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612,
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612,
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612,
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.10000000149011612,
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  },
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224,
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224,
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224,
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224,
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.20000000298023224,
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448,
-                        "y": 3
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448,
-                        "y": 6
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448,
-                        "y": 9
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448,
-                        "y": 12
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "FireEffect",
-                    "actorIceSubHurtDelta": -1,
-                    "scale": 1,
-                    "doOffStage": false,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "z": 0.15000000596046448,
-                        "y": 15
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
-                    "effectTempleteID": -1,
-                    "canBeHandledOnRecover": true
-                  }
-                ],
-                [
-                  {
-                    "$type": "ApplyModifier",
-                    "actorIceSubHurtDelta": -1,
-                    "doOffStage": false,
-                    "modifierName": "BrickWall_Disappear",
-                    "canBeHandledOnRecover": true
-                  }
-                ]
-              ],
-              "DNEDCGGBBLJ": "GV_BrickWall_Counter",
-              "actorIceSubHurtDelta": -1,
-              "FEIFGNEMAGE": [
-                {
-                  "brickType": "Line",
-                  "predicates": [
-                    {
-                      "brickType": "Line",
-                      "value": 2,
-                      "HLPCFDAGAOB": "Less"
-                    }
-                  ]
-                },
-                {
-                  "brickType": "All",
-                  "predicates": [
-                    {
-                      "brickType": "All",
-                      "value": 1,
-                      "HLPCFDAGAOB": "Less"
-                    }
-                  ]
-                }
-              ],
-              "FKAMINFHAOP": "BrickHP",
-              "FKMPEHKFAIH": 0.6499999761581421,
-              "HABGIGACCML": [
-                {
-                  "FEIFGNEMAGE": [
-                    {
-                      "brickType": "Line",
-                      "predicates": [
-                        {
-                          "brickType": "Line",
-                          "value": 1,
-                          "HLPCFDAGAOB": "Less"
-                        }
-                      ]
-                    }
-                  ],
-                  "index": 25
-                },
-                {
-                  "FEIFGNEMAGE": [
-                    {
-                      "brickType": "Line",
-                      "predicates": [
-                        {
-                          "brickType": "Line",
-                          "value": 2,
-                          "HLPCFDAGAOB": "Less"
-                        }
-                      ]
-                    }
-                  ],
-                  "index": 60
-                },
-                {
-                  "FEIFGNEMAGE": [
-                    {
-                      "brickType": "Line",
-                      "predicates": [
-                        {
-                          "brickType": "Line",
-                          "value": 2,
-                          "HLPCFDAGAOB": "Less"
-                        }
-                      ]
-                    },
-                    {
-                      "brickType": "All",
-                      "predicates": [
-                        {
-                          "brickType": "All",
-                          "value": 1,
-                          "HLPCFDAGAOB": "Less"
-                        }
-                      ]
-                    }
-                  ],
-                  "index": 120
-                }
-              ],
-              "HCPFAEOKPGL": {
-                "1": [
-                  {
-                    "FEIFGNEMAGE": [
-                      {
-                        "brickType": "Line",
-                        "predicates": [
-                          {
-                            "brickType": "Line",
-                            "value": 1,
-                            "HLPCFDAGAOB": "Less"
-                          }
-                        ]
-                      }
-                    ],
-                    "index": 45
-                  },
-                  {
-                    "FEIFGNEMAGE": [
-                      {
-                        "brickType": "Line",
-                        "predicates": [
-                          {
-                            "brickType": "Line",
-                            "value": 2,
-                            "HLPCFDAGAOB": "Less"
-                          }
-                        ]
-                      }
-                    ],
-                    "index": 100
-                  },
-                  {
-                    "FEIFGNEMAGE": [
-                      {
-                        "brickType": "Line",
-                        "predicates": [
-                          {
-                            "brickType": "Line",
-                            "value": 2,
-                            "HLPCFDAGAOB": "Less"
-                          }
-                        ]
-                      },
-                      {
-                        "brickType": "All",
-                        "predicates": [
-                          {
-                            "brickType": "All",
-                            "value": 1,
-                            "HLPCFDAGAOB": "Less"
-                          }
-                        ]
-                      }
-                    ],
-                    "index": 240
-                  }
-                ]
-              },
-              "IHEJHIKPLIJ": [
-                "GV_BrickWall_Durability_01",
-                "GV_BrickWall_Durability_02",
-                "GV_BrickWall_Durability_03",
-                "GV_BrickWall_Durability_04",
-                "GV_BrickWall_Durability_05",
-                "GV_BrickWall_Durability_06"
-              ],
-              "KDMMFMECJIO": {
-                "All": "BrickWall_HP_All",
-                "Line": "BrickWall_HP_Line",
-                "Normal": "BrickWall_HP_Normal",
-                "Normal_Reverse": "BrickWall_HP_Normal",
-                "Stamina": "BrickWall_HP_Stamina"
-              },
-              "KFHLDGHEHFB": {
+              "JGHNCACLMEN": 3.0,
+              "clearRule": {
                 "1": [
                   "Line"
                 ],
@@ -2023,942 +226,2184 @@
                   "Line"
                 ]
               },
-              "MANIAGBJMKN": {
-                "All": 3,
-                "Line": 3,
-                "Normal": 1,
-                "Normal_Reverse": 1,
-                "Stamina": 3
+              "countParaName": "GV_BrickWall_Counter",
+              "durabilityChangedGVList": [
+                "GV_BrickWall_Durability_01",
+                "GV_BrickWall_Durability_02",
+                "GV_BrickWall_Durability_03",
+                "GV_BrickWall_Durability_04",
+                "GV_BrickWall_Durability_05",
+                "GV_BrickWall_Durability_06"
+              ],
+              "explodeDelay": 0.65,
+              "hpMap": {
+                "All": "BrickWall_HP_All",
+                "Line": "BrickWall_HP_Line",
+                "Normal": "BrickWall_HP_Normal",
+                "Normal_Reverse": "BrickWall_HP_Normal",
+                "Stamina": "BrickWall_HP_Stamina"
               },
-              "NCPJLAPDLAM": "SGV_BrickWall_Mode",
-              "OGLDNKNCKCO": "BrickState",
-              "OLBGCEKAPMB": [
+              "hpParaName": "BrickHP",
+              "onStaminaBroken": [
                 {
-                  "ADHEHHHIHJG": [
+                  "$type": "ApplyModifier",
+                  "modifierName": "BirckWall_StaminaRecover",
+                  "target": "AllTeams"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "BirckWall_StaminaBuffEffect",
+                  "target": "AllTeams"
+                }
+              ],
+              "otherRuleSteps": {
+                "1": [
+                  {
+                    "index": 45,
+                    "rule": [
+                      {
+                        "brickType": "Line",
+                        "predicates": [
+                          {
+                            "brickType": "Line",
+                            "op": "Less",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "index": 100,
+                    "rule": [
+                      {
+                        "brickType": "Line",
+                        "predicates": [
+                          {
+                            "brickType": "Line",
+                            "op": "Less",
+                            "value": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "index": 240,
+                    "rule": [
+                      {
+                        "brickType": "Line",
+                        "predicates": [
+                          {
+                            "brickType": "Line",
+                            "op": "Less",
+                            "value": 2
+                          }
+                        ]
+                      },
+                      {
+                        "brickType": "All",
+                        "predicates": [
+                          {
+                            "brickType": "All",
+                            "op": "Less",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rule": [
+                {
+                  "brickType": "Line",
+                  "predicates": [
+                    {
+                      "brickType": "Line",
+                      "op": "Less",
+                      "value": 2
+                    }
+                  ]
+                },
+                {
+                  "brickType": "All",
+                  "predicates": [
+                    {
+                      "brickType": "All",
+                      "op": "Less",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "ruleStepGvKey": "SGV_BrickWall_Mode",
+              "ruleSteps": [
+                {
+                  "index": 25,
+                  "rule": [
+                    {
+                      "brickType": "Line",
+                      "predicates": [
+                        {
+                          "brickType": "Line",
+                          "op": "Less",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "index": 60,
+                  "rule": [
+                    {
+                      "brickType": "Line",
+                      "predicates": [
+                        {
+                          "brickType": "Line",
+                          "op": "Less",
+                          "value": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "index": 120,
+                  "rule": [
+                    {
+                      "brickType": "Line",
+                      "predicates": [
+                        {
+                          "brickType": "Line",
+                          "op": "Less",
+                          "value": 2
+                        }
+                      ]
+                    },
+                    {
+                      "brickType": "All",
+                      "predicates": [
+                        {
+                          "brickType": "All",
+                          "op": "Less",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "staminaBuffDuration": "BrickWall_BuffTime",
+              "stateParaName": "BrickState",
+              "stateParaValues": [
+                {
+                  "paraValue": 10.0
+                },
+                {
+                  "paraValue": 10.0,
+                  "state": "ToExplode"
+                },
+                {
+                  "paraValue": 11.0,
+                  "state": "Falling"
+                },
+                {
+                  "paraValue": 12.0,
+                  "state": "Cleared"
+                },
+                {
+                  "brickType": "Normal_Reverse",
+                  "paraValue": 50.0
+                },
+                {
+                  "brickType": "Normal_Reverse",
+                  "paraValue": 50.0,
+                  "state": "ToExplode"
+                },
+                {
+                  "brickType": "Normal_Reverse",
+                  "paraValue": 51.0,
+                  "state": "Falling"
+                },
+                {
+                  "brickType": "Normal_Reverse",
+                  "paraValue": 52.0,
+                  "state": "Cleared"
+                },
+                {
+                  "brickType": "Stamina",
+                  "paraValue": 20.0
+                },
+                {
+                  "brickType": "Stamina",
+                  "paraValue": 20.0,
+                  "state": "ToExplode"
+                },
+                {
+                  "brickType": "Stamina",
+                  "paraValue": 21.0,
+                  "state": "Falling"
+                },
+                {
+                  "brickType": "Stamina",
+                  "paraValue": 22.0,
+                  "state": "Cleared"
+                },
+                {
+                  "brickType": "Line",
+                  "paraValue": 30.0
+                },
+                {
+                  "brickType": "Line",
+                  "paraValue": 33.0,
+                  "state": "ToExplode"
+                },
+                {
+                  "brickType": "Line",
+                  "paraValue": 31.0,
+                  "state": "Falling"
+                },
+                {
+                  "brickType": "Line",
+                  "paraValue": 32.0,
+                  "state": "Cleared"
+                },
+                {
+                  "brickType": "All",
+                  "paraValue": 40.0
+                },
+                {
+                  "brickType": "All",
+                  "paraValue": 43.0,
+                  "state": "ToExplode"
+                },
+                {
+                  "brickType": "All",
+                  "paraValue": 41.0,
+                  "state": "Falling"
+                },
+                {
+                  "brickType": "All",
+                  "paraValue": 42.0,
+                  "state": "Cleared"
+                }
+              ],
+              "stateSwitchActionArray": [
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_01_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.1,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_04_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_03_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_05_Blast",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  },
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_SceneObj_RockWall_DownSmoke",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.2,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 3.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 6.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 9.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 12.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "FireEffect",
+                    "OGLGNHNJHHO": "",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.15,
+                        "y": 0.0,
+                        "z": 15.0
+                      }
+                    },
+                    "effectPattern": "Eff_Sceneobj_RockWall_RedWarning",
+                    "effectTempleteID": -1.0,
+                    "scale": 1.0
+                  }
+                ],
+                [
+                  {
+                    "$type": "ApplyModifier",
+                    "modifierName": "BrickWall_Disappear"
+                  }
+                ]
+              ],
+              "stateSwitchActions": [
+                {
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     0
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Normal",
+                    "Normal_Reverse"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Normal",
-                    "Normal_Reverse"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     0
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     0
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
-                    0
+                  "fromStates": [
+                    "Idle"
                   ],
-                  "FGGLGIHJIHJ": [
-                    "Attack"
-                  ],
-                  "KJKKKALHGGP": [
-                    "Falling"
-                  ],
-                  "NBIBCDOPLCJ": [
-                    "Normal",
-                    "Normal_Reverse",
-                    "Stamina",
-                    "Line",
-                    "All"
-                  ],
-                  "PBEADPMELLO": [
+                  "fromTypes": [
                     "Stamina"
                   ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
+                  "index": [
+                    0
+                  ],
+                  "reasons": [
+                    "Attack"
+                  ],
+                  "toStates": [
+                    "Falling"
+                  ],
+                  "toTypes": [
+                    "Normal",
+                    "Normal_Reverse",
+                    "Stamina",
+                    "Line",
+                    "All"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Stamina"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Stamina"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Stamina"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Stamina"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Stamina"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Stamina"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Stamina"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Stamina"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Stamina"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "Attack"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Falling"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Stamina"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     0
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "Line"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "Line"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     0
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     1
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     2
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     3
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     4
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "ToExplode"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle"
                   ]
                 },
                 {
-                  "ADHEHHHIHJG": [
+                  "fromStates": [
+                    "Idle",
+                    "ToExplode"
+                  ],
+                  "fromTypes": [
+                    "All"
+                  ],
+                  "index": [
                     0,
                     1,
                     2,
@@ -2966,265 +2411,162 @@
                     4,
                     5
                   ],
-                  "FGGLGIHJIHJ": [
+                  "reasons": [
                     "None",
                     "Attack",
                     "Explode",
                     "Cleared"
                   ],
-                  "KJKKKALHGGP": [
+                  "toStates": [
                     "Cleared"
                   ],
-                  "NBIBCDOPLCJ": [
+                  "toTypes": [
                     "Normal",
                     "Normal_Reverse",
                     "Stamina",
                     "Line",
                     "All"
-                  ],
-                  "PBEADPMELLO": [
-                    "All"
-                  ],
-                  "PLNNNJAHCBP": [
-                    "Idle",
-                    "ToExplode"
                   ]
                 }
               ],
-              "OMOIKCPGLGF": [
-                {
-                  "OJOALPIDHNA": 10
-                },
-                {
-                  "OJOALPIDHNA": 10,
-                  "state": "ToExplode"
-                },
-                {
-                  "OJOALPIDHNA": 11,
-                  "state": "Falling"
-                },
-                {
-                  "OJOALPIDHNA": 12,
-                  "state": "Cleared"
-                },
-                {
-                  "brickType": "Normal_Reverse",
-                  "OJOALPIDHNA": 50
-                },
-                {
-                  "brickType": "Normal_Reverse",
-                  "OJOALPIDHNA": 50,
-                  "state": "ToExplode"
-                },
-                {
-                  "brickType": "Normal_Reverse",
-                  "OJOALPIDHNA": 51,
-                  "state": "Falling"
-                },
-                {
-                  "brickType": "Normal_Reverse",
-                  "OJOALPIDHNA": 52,
-                  "state": "Cleared"
-                },
-                {
-                  "brickType": "Stamina",
-                  "OJOALPIDHNA": 20
-                },
-                {
-                  "brickType": "Stamina",
-                  "OJOALPIDHNA": 20,
-                  "state": "ToExplode"
-                },
-                {
-                  "brickType": "Stamina",
-                  "OJOALPIDHNA": 21,
-                  "state": "Falling"
-                },
-                {
-                  "brickType": "Stamina",
-                  "OJOALPIDHNA": 22,
-                  "state": "Cleared"
-                },
-                {
-                  "brickType": "Line",
-                  "OJOALPIDHNA": 30
-                },
-                {
-                  "brickType": "Line",
-                  "OJOALPIDHNA": 33,
-                  "state": "ToExplode"
-                },
-                {
-                  "brickType": "Line",
-                  "OJOALPIDHNA": 31,
-                  "state": "Falling"
-                },
-                {
-                  "brickType": "Line",
-                  "OJOALPIDHNA": 32,
-                  "state": "Cleared"
-                },
-                {
-                  "brickType": "All",
-                  "OJOALPIDHNA": 40
-                },
-                {
-                  "brickType": "All",
-                  "OJOALPIDHNA": 43,
-                  "state": "ToExplode"
-                },
-                {
-                  "brickType": "All",
-                  "OJOALPIDHNA": 41,
-                  "state": "Falling"
-                },
-                {
-                  "brickType": "All",
-                  "OJOALPIDHNA": 42,
-                  "state": "Cleared"
-                }
-              ],
-              "OPHMOBNNHHL": [
-                {
-                  "$type": "ApplyModifier",
-                  "target": "AllTeams",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BirckWall_StaminaRecover",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "AllTeams",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "BirckWall_StaminaBuffEffect",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "PPDJNCNODDH": "BrickWall_BuffTime"
+              "typeCountParaName": {
+                "All": "GV_BrickWall_Counter_All",
+                "Line": "GV_BrickWall_Counter_Line",
+                "Normal": "GV_BrickWall_Counter_Normal",
+                "Normal_Reverse": "GV_BrickWall_Counter_Normal",
+                "Stamina": "GV_BrickWall_Counter_Stamina"
+              }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "BrickWall_FadeIn": {
-          "duration": 0.4000000059604645,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.4,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "EntityDitherMixin",
-              "cutOutTime": 0.5,
-              "actorIceSubHurtDelta": -1
+              "cutOutTime": 0.5
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "BrickWall_ReportSLC": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BrickWall_Counter_Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "GV_BrickWall_Counter_Normal",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BrickWall_Counter_Normal"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BrickWall_Counter_Stamina",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "GV_BrickWall_Counter_Stamina",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BrickWall_Counter_Stamina"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BrickWall_Counter_Line",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "GV_BrickWall_Counter_Line",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BrickWall_Counter_Line"
             },
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "BrickWall_Counter_All",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "abilityName": "",
               "globalValueKey": "GV_BrickWall_Counter_All",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "BrickWall_Counter_All"
             },
             {
               "$type": "ServerLuaCall",
-              "param3": "BrickWall_Counter_All",
-              "param2": "BrickWall_Counter_Line",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_CharAmusePillar_Report_UnNormal",
               "luaCallType": "FromGroup",
               "param1": "BrickWall_Counter_Stamina",
-              "paramNum": 3,
-              "funcName": "SLC_CharAmusePillar_Report_UnNormal",
-              "canBeHandledOnRecover": true
+              "param2": "BrickWall_Counter_Line",
+              "param3": "BrickWall_Counter_All",
+              "paramNum": 3
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_CharAmusePillar_Report_Normal",
               "luaCallType": "FromGroup",
               "param1": "BrickWall_Counter_Normal",
-              "paramNum": 1,
-              "funcName": "SLC_CharAmusePillar_Report_Normal",
-              "canBeHandledOnRecover": true
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "actions": [
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "SGV_BrickWall_HP_Normal",
+          "overrideMapKey": "BrickWall_HP_Normal",
+          "predicates": [
             {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "BrickWall_DelaySLC",
-              "canBeHandledOnRecover": true
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_BrickWall_HP_Normal",
+              "value": 0.0
             }
-          ],
-          "globalValueKey": "GV_BrickWall_Counter"
+          ]
         },
         {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "actions": [
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "SGV_BrickWall_HP_Stamina",
+          "overrideMapKey": "BrickWall_HP_Stamina",
+          "predicates": [
             {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "BrickWall_ReportSLC",
-              "canBeHandledOnRecover": true
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_BrickWall_HP_Stamina",
+              "value": 0.0
             }
-          ],
-          "globalValueKey": "SGV_BrickWall_Report"
+          ]
         },
         {
-          "$type": "DisableCineMachineMixin",
-          "actorIceSubHurtDelta": -1,
-          "NPMHGHGBACL": true
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "SGV_BrickWall_HP_Line",
+          "overrideMapKey": "BrickWall_HP_Line",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_BrickWall_HP_Line",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "SGV_BrickWall_HP_All",
+          "overrideMapKey": "BrickWall_HP_All",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_BrickWall_HP_All",
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BrickWall_EraseBrick"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BrickWall_CreateLocalGadget"
         }
       ]
     }

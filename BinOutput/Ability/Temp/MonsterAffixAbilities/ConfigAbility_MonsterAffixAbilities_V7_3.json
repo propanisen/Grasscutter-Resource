@@ -1,0 +1,888 @@
+[
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Vulture_Eremite_Wind_Disappear",
+          "poseIDs": [
+            1,
+            102
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "AppearDelay"
+            }
+          ],
+          "stateIDs": [
+            "WindAttack01_BS"
+          ]
+        }
+      ],
+      "abilityName": "Monster_Vulture_Eremite_Wind_StateControl_MonsterChessPve",
+      "modifiers": {
+        "AppearDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "IsAppear",
+              "value": true
+            }
+          ]
+        },
+        "Monster_Vulture_Eremite_Wind_DefenseDown_Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Properties_Defense_Down",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Monster_Vulture_Eremite_Wind_Disappear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ChangeBillboardV2ShowStateMixin",
+              "JKNOMFLOLKH": "ForceHide"
+            },
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "HideUIBillBoard",
+                  "hide": true
+                },
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HitBox_Sky"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider",
+                    "PushCollider_Sky"
+                  ]
+                },
+                {
+                  "$type": "EnableHDMesh",
+                  "canBeHandledOnRecover": true,
+                  "hdMeshKey": "Default"
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HitBox_Sky"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider",
+                    "PushCollider_Sky"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "HideUIBillBoard"
+                },
+                {
+                  "$type": "EnableHDMesh",
+                  "enable": true,
+                  "hdMeshKey": "Default"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetVisible"
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HitBox_Sky"
+              ]
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider",
+                "PushCollider_Sky"
+              ]
+            },
+            {
+              "$type": "EnableHDMesh",
+              "canBeHandledOnRecover": true,
+              "hdMeshKey": "Default"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "TriggerSetVisible",
+              "visible": true
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HitBox_Sky"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider",
+                "PushCollider_Sky"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "HideUIBillBoard"
+            },
+            {
+              "$type": "EnableHDMesh",
+              "enable": true,
+              "hdMeshKey": "Default"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Monster_Vulture_Eremite_Wind_StateControl"
+            }
+          ],
+          "properties": {
+            "Actor_ElecSubHurtDelta": 2.0,
+            "Actor_FireSubHurtDelta": 2.0,
+            "Actor_GrassSubHurtDelta": 2.0,
+            "Actor_IceSubHurtDelta": 2.0,
+            "Actor_PhysicalSubHurtDelta": 2.0,
+            "Actor_RockSubHurtDelta": 2.0,
+            "Actor_WaterSubHurtDelta": 2.0,
+            "Actor_WindSubHurtDelta": 2.0
+          },
+          "state": "DenyLockOn"
+        },
+        "Monster_Vulture_Eremite_Wind_StateControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "IsAppear",
+              "canBeHandledOnRecover": true
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "IsAppear",
+              "value": true
+            },
+            {
+              "$type": "TriggerSetVisible",
+              "canBeHandledOnRecover": true,
+              "visible": true
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "IsAppear",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "IsAppear",
+              "canBeHandledOnRecover": true,
+              "value": true
+            }
+          ]
+        },
+        "Monster_Vulture_Eremite_Wind_Visable": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "TriggerSetVisible",
+              "canBeHandledOnRecover": true,
+              "visible": true
+            }
+          ]
+        },
+        "Vulture_AddEndure": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_EndureDelta": 0.15
+          }
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Vulture_AddEndure"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Vulture_Eremite_Wind_StateControl"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Mimik_Underground_MonsterChessPve",
+      "modifiers": {
+        "UNIQUE_Underground_MonsterChessPve": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_DisappearState_MonsterChessPve",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "hide": true
+            },
+            {
+              "$type": "TriggerSetCastShadow"
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider"
+              ]
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HitBox_Fruit",
+                "HeadBox"
+              ]
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UnderGround_DenyLockOn"
+            },
+            {
+              "$type": "EnableHDMesh",
+              "canBeHandledOnRecover": true,
+              "hdMeshKey": "Default"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_DisappearState_MonsterChessPve",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "HideUIBillBoard",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "MonsterAffix_TowwerDefensePvz_HideBillboard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "EnableHitBoxByName",
+              "hitBoxNames": [
+                "HitBox",
+                "HitBox_Fruit",
+                "HeadBox"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "TriggerSetCastShadow",
+              "castShadow": true
+            },
+            {
+              "$type": "EnablePushColliderName",
+              "pushColliderNames": [
+                "PushCollider"
+              ],
+              "setEnable": true
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "UnderGround_DenyLockOn"
+            },
+            {
+              "$type": "EnableHDMesh",
+              "enable": true,
+              "hdMeshKey": "Default"
+            }
+          ]
+        },
+        "UnderGround_DenyLockOn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "DenyLockOn"
+        },
+        "UnderGround_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "state": "Invincible"
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Underground_MonsterChessPve"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Underground_MonsterChessPve"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Mimik_RemoveUniqueModifier",
+          "stateIDs": [
+            "ShrinkedStandby",
+            "Standby",
+            "HitThrowDrop",
+            "Hit_H",
+            "Struggle"
+          ]
+        }
+      ],
+      "abilityName": "Monster_Mimik_RemoveUnderground_MonsterChessPve",
+      "modifiers": {
+        "Mimik_RemoveUniqueModifier": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Underground_MonsterChessPve"
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_Underground_MonsterChessPve"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Mimik_Attack01_MonsterChessPve",
+      "modifiers": {
+        "ThornAttackStep1": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "alongGround": true,
+                "directionKey": "",
+                "offset": {
+                  "x": -4.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+              },
+              "effectPattern": "Eff_Monster_Mimik_Attack01_01_MonsterChessPve",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 1.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Ice",
+                    "enBreak": 25.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "Mimik_Common",
+                  "attenuationTag": "Mimik_Ice_ThornAttack",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": 1.0
+                    },
+                    "shakeDistance": 7.5,
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.09,
+                    "shakeType": "CustomVector"
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV4",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackBox",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "alongGround": true,
+                    "directionKey": "",
+                    "offset": {
+                      "x": -4.0,
+                      "y": 1.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+                  },
+                  "size": {
+                    "x": 1.5,
+                    "y": 2.0,
+                    "z": 1.6
+                  },
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ThornAttackStep2"
+            }
+          ]
+        },
+        "ThornAttackStep2": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "alongGround": true,
+                "directionKey": "",
+                "offset": {
+                  "x": -2.5,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+              },
+              "effectPattern": "Eff_Monster_Mimik_Attack01_01_MonsterChessPve",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 1.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Ice",
+                    "enBreak": 25.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "Mimik_Common",
+                  "attenuationTag": "Mimik_Ice_ThornAttack",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": 1.0
+                    },
+                    "shakeDistance": 7.5,
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.09,
+                    "shakeType": "CustomVector"
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackBox",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "alongGround": true,
+                    "directionKey": "",
+                    "offset": {
+                      "x": -2.5,
+                      "y": 1.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+                  },
+                  "size": {
+                    "x": 1.5,
+                    "y": 2.0,
+                    "z": 1.6
+                  },
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ThornAttackStep3"
+            }
+          ]
+        },
+        "ThornAttackStep3": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByGlobalValue",
+                "alongGround": true,
+                "directionKey": "",
+                "offset": {
+                  "x": -1.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+              },
+              "effectPattern": "Eff_Monster_Mimik_Attack01_01_MonsterChessPve",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 1.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 50.0,
+                    "elementType": "Ice",
+                    "enBreak": 25.0,
+                    "strikeType": "Default"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "Mimik_Common",
+                  "attenuationTag": "Mimik_Ice_ThornAttack",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": 1.0
+                    },
+                    "shakeDistance": 7.5,
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.09,
+                    "shakeType": "CustomVector"
+                  },
+                  "forceCameraShake": true,
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackBox",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "alongGround": true,
+                    "directionKey": "",
+                    "offset": {
+                      "x": -1.0,
+                      "y": 1.0,
+                      "z": 0.0
+                    },
+                    "onGround": true,
+                    "positionKey": "_MONSTER_MIMIK_ATTACK01_THORN_POS"
+                  },
+                  "size": {
+                    "x": 1.5,
+                    "y": 2.0,
+                    "z": 1.6
+                  },
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ThornAttackStep1"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Escadron_Ice_ChangePose",
+          "stateIDs": [
+            "StickAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackTraceMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 100.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 99.0,
+          "steerStateIDs": [
+            "Turn"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.1,
+          "steerStateIDs": [
+            "RushAtk"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.3,
+          "startNormalizedTime": 0.12,
+          "steerStateIDs": [
+            "RushAtk"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.64,
+          "startNormalizedTime": 0.53,
+          "steerStateIDs": [
+            "MeleeAttack1"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.27,
+          "steerStateIDs": [
+            "MeleeAttack1"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.1,
+          "steerStateIDs": [
+            "MeleeAttack2"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.5,
+          "steerStateIDs": [
+            "MustKill_BS"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "startNormalizedTime": 0.74,
+          "steerStateIDs": [
+            "MustKill_First"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.1,
+          "steerStateIDs": [
+            "MustKill_Second"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.48,
+          "startNormalizedTime": 0.39,
+          "steerStateIDs": [
+            "MustKill_Second"
+          ]
+        },
+        {
+          "$type": "SteerAttackTraceMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.12,
+          "startNormalizedTime": 0.04,
+          "steerStateIDs": [
+            "StickAttack"
+          ]
+        },
+        {
+          "$type": "SteerAttackTraceMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 480.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.12,
+          "steerStateIDs": [
+            "MeleeStick"
+          ]
+        }
+      ],
+      "abilityName": "Monster_Escadron_Ice_Steer_MonsterChessPve",
+      "modifiers": {
+        "Monster_Escadron_Ice_ChangePose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ICE_IN_DODGEATK",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ICE_IN_DODGEATK",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        }
+      }
+    }
+  }
+]

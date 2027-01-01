@@ -2,28 +2,15 @@
   {
     "Default": {
       "abilityName": "Monster_Equip_SelfDestroy",
-      "FOJPBCNDLNE": [
+      "onDetach": [
         {
-          "$type": "KillSelf",
-          "killSelfType": "Normal",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "KillSelf"
         },
         {
           "$type": "HideUIBillBoard",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "hide": true,
-          "canBeHandledOnRecover": true
+          "hide": true
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -259,55 +246,44 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "NormalDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ForceDefend",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Monster_Weapon_ShieldDefend",
       "modifiers": {
         "ForceDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 360,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "alwaysRecover": false,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 4.0,
+              "defendTriggerID": "DefendTrigger",
               "stateIDs": [
                 "BeHit",
                 "BeHitThrow"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "defendProbability": 1,
-              "defendTimeInterval": 4,
-              "defendTriggerID": "DefendTrigger",
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "NormalDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 90,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "defendAngle": 90.0,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.0,
+              "defendTriggerID": "DefendTrigger",
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
@@ -315,1736 +291,1148 @@
                 "ShieldSmash",
                 "Defend",
                 "Defend_AS"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "defendProbability": 1,
-              "defendTriggerID": "DefendTrigger",
-              "canDefenceWhileEndureFull": true,
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "FOJPBCNDLNE": [
+      "onAdded": [
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "$type": "ApplyModifier",
           "modifierName": "NormalDefend",
-          "canBeHandledOnRecover": true
+          "target": "Owner"
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "$type": "ApplyModifier",
           "modifierName": "ForceDefend",
-          "canBeHandledOnRecover": true
+          "target": "Owner"
         }
       ],
       "onAttach": [
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "NormalDefend",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "ForceDefend",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onDetach": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "NormalDefend",
+          "target": "Target"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "ForceDefend",
+          "target": "Target"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BurningDetect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
-          "useLimitRange": true,
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
-        }
-      ],
       "abilityName": "Monster_Weapon_ShieldDefendAttack",
       "modifiers": {
         "BeFreezed": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "InDefend"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "ReDefend",
               "otherTargets": {
                 "$type": "SelectTargetsByEquipParts",
-                "partNames": [
+                "equipPartNames": [
                   "equip02"
                 ]
               },
-              "modifierName": "ReDefend",
               "predicates": [
                 {
                   "$type": "ByHasElement",
-                  "target": "Target",
                   "element": "Grass"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "BurningDetect": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAbilityStateMixin",
-              "actorIceSubHurtDelta": -1,
               "abilityStates": [
                 "ElementBurning"
               ],
               "modifierName": "WeaponOnFire"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DefendAttack": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Monster_Hili_None_Shield",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Monster_Hili_None_ShieldCreate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 90,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "attackType": "Melee",
+              "defendAngle": 90.0,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.0,
+              "defendTriggerID": "DefendAttackTrigger",
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Hili_None_Block",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.18
+                  }
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "maxValue": 4.0,
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": -5.0
+                }
+              ],
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
                 "Defend",
                 "DefendAttack",
                 "BeHit"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Monster_Hili_None_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ActCameraShake",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.18000000715255737,
-                    "shakeRange": 0.03999999910593033
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
-                  "useLimitRange": true,
-                  "value": -5,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 4
-                }
-              ],
-              "attackType": "Melee",
-              "defendProbability": 1,
-              "defendTriggerID": "DefendAttackTrigger",
-              "canDefenceWhileEndureFull": true,
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Hili_None_Shield",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Hili_None_ShieldCreate",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Hili_None_ShieldDestroy",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ForceDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 360,
-              "stateIDs": [
-                "BeHit",
-                "BeHitThrow"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "alwaysRecover": false,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 4.0,
+              "defendTriggerID": "DefendTrigger",
               "onDefendSucceded": [
                 {
                   "$type": "ActCameraShake",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
                   "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.18000000715255737,
-                    "shakeRange": 0.03999999910593033
-                  },
-                  "canBeHandledOnRecover": true
+                    "CPJLIDMLMCA": "",
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.18
+                  }
                 },
                 {
                   "$type": "AddGlobalValue",
                   "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "maxValue": 4.0,
+                  "minValue": 0.0,
                   "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 4
+                  "value": 1.0
                 }
               ],
-              "defendProbability": 1,
-              "defendTimeInterval": 4,
-              "defendTriggerID": "DefendTrigger",
-              "value": -1,
-              "PEICCHEMFFH": true
+              "stateIDs": [
+                "BeHit",
+                "BeHitThrow"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
             "Actor_EndureDelta": 0.5
           }
         },
         "FreezeDetect": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAbilityStateMixin",
-              "actorIceSubHurtDelta": -1,
               "abilityStates": [
                 "ElementFreeze"
               ],
               "modifierName": "BeFreezed"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "InDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NormalDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "NormalDefend"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceDefend"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 90,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "defendAngle": 90.0,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.0,
+              "defendTriggerID": "DefendTrigger",
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Hili_None_Block",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "ActCameraShake",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeRange": 0.04,
+                    "shakeTime": 0.18
+                  }
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+                  "maxValue": 4.0,
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": 1.0
+                }
+              ],
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
                 "Defend",
                 "DefendAttack"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Monster_Hili_None_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ActCameraShake",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "cameraShake": {
-                    "shakeDistance": 20,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.18000000715255737,
-                    "shakeRange": 0.03999999910593033
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 4
-                }
-              ],
-              "defendProbability": 1,
-              "defendTriggerID": "DefendTrigger",
-              "canDefenceWhileEndureFull": true,
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
             "Actor_EndureDelta": 0.5
           }
         },
         "ReDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShieldBroken_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "hitPattern": {
-                  "hitImpulseType": "LV4",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
-                "cameraShake": {
-                  "shakeDistance": 20,
-                  "extension": {
-                    "rangeAttenuation": 0.5,
-                    "baseOnCamera": true,
-                    "baseCycle": 0.11999999731779099,
-                    "cycleDamping": 0.11999999731779099
-                  }
-                },
-                "attenuationGroup": "default",
                 "attackProperty": {
-                  "elementDurability": 100,
-                  "enBreak": 1000,
-                  "elementRank": 1,
-                  "attackType": "Default"
+                  "DIEKDGNBHLH": 0.0,
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 100.0,
+                  "enBreak": 1000.0,
+                  "strikeType": "Default"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV4",
+                  "onHitEffectName": "default"
                 }
-              },
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Weapon_GrassMatrial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 50.0,
           "elementType": "Wood",
-          "stacking": "Unique",
-          "elementDurability": 50,
-          "minus_one": -1,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "damageRatio": 0.2,
               "elementType": "Grass",
-              "maxShieldByHPRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "damageRatio": 0.20000000298023224,
-              "FLBGAEIBCNA": 360
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": ""
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Undead_01_Shield_Broken",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "WeaponOnFire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "target": "Owner",
-              "value": true,
               "boolID": "WeaponOnFire",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "target": "Owner",
+              "value": true
             },
             {
               "$type": "RemoveModifier",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetPoseBool",
-              "target": "Owner",
               "boolID": "WeaponOnFire",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ReDefend",
               "predicates": [
                 {
                   "$type": "ByHasElement",
-                  "target": "Target",
                   "element": "Grass"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "FOJPBCNDLNE": [
+      "onAdded": [
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Monster_Weapon_GrassMatrial"
+        },
+        {
+          "$type": "ApplyModifier",
           "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
+          "target": "Owner"
         },
         {
-          "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BurningDetect",
-          "canBeHandledOnRecover": true
+          "$type": "ApplyModifier",
+          "modifierName": "BurningDetect"
         },
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "$type": "ApplyModifier",
           "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ClearGlobalValue",
-          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ShieldBroken_Attack",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ResetAnimatorTrigger",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "triggerID": "DefendTrigger",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onAttach": [
-        {
-          "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BurningDetect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
+          "target": "Owner"
         },
         {
           "$type": "AddGlobalValue",
           "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "target": "Owner",
           "useLimitRange": true,
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 4
+          "value": 0.0
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAttach": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "InDefend",
+          "target": "Target"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "BurningDetect"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Target"
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+          "maxValue": 4.0,
+          "minValue": 0.0,
+          "target": "Target",
+          "useLimitRange": true,
+          "value": 0.0
+        }
+      ],
+      "onDetach": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "InDefend",
+          "target": "Target"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "BurningDetect"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Target"
+        },
+        {
+          "$type": "ClearGlobalValue",
+          "key": "_ABILITY_WEAPON_SHIELD_DEFEND_COUNT",
+          "target": "Target"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ShieldBroken_Attack",
+          "target": "Target"
+        },
+        {
+          "$type": "ResetAnimatorTrigger",
+          "target": "Target",
+          "triggerID": "DefendTrigger"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Monster_Weapon_RockMatrial",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Monster_Weapon_RockShield_DefendAttack",
       "modifiers": {
         "BeFreezed": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "InDefend"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "ReDefend",
               "otherTargets": {
                 "$type": "SelectTargetsByEquipParts",
-                "partNames": [
+                "equipPartNames": [
                   "equip02"
                 ]
               },
-              "modifierName": "ReDefend",
               "predicates": [
                 {
                   "$type": "ByHasElement",
-                  "target": "Target",
                   "element": "Rock"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ForceDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 360,
-              "stateIDs": [
-                "BeHit",
-                "BeHitThrow"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "alwaysRecover": false,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 4.0,
+              "defendTriggerID": "DefendTrigger",
               "onDefendSucceded": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Monster_Hili_Rock_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "defendProbability": 1,
-              "defendTimeInterval": 4,
-              "defendTriggerID": "DefendTrigger",
-              "value": -1,
-              "PEICCHEMFFH": true
+              "stateIDs": [
+                "BeHit",
+                "BeHitThrow"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
-            "Actor_EndureDelta": 1
+            "Actor_EndureDelta": 1.0
           }
         },
         "FreezeDetect": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAbilityStateMixin",
-              "actorIceSubHurtDelta": -1,
               "abilityStates": [
                 "ElementFreeze"
               ],
               "modifierName": "BeFreezed"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "InDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NormalDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "NormalDefend"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceDefend"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 90,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "defendAngle": 90.0,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.0,
+              "defendTriggerID": "DefendTrigger",
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Hili_Rock_Block",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
                 "Defend",
                 "DefendAttack"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Monster_Hili_Rock_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "defendProbability": 1,
-              "defendTriggerID": "DefendTrigger",
-              "canDefenceWhileEndureFull": true,
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
             "Actor_EndureDelta": 0.25
           }
         },
         "ReDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShieldBroken_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "hitPattern": {
-                  "hitImpulseType": "LV4",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
-                "cameraShake": {
-                  "shakeDistance": 20,
-                  "extension": {
-                    "rangeAttenuation": 0.5,
-                    "baseOnCamera": true,
-                    "baseCycle": 0.11999999731779099,
-                    "cycleDamping": 0.11999999731779099
-                  }
-                },
-                "attenuationGroup": "default",
                 "attackProperty": {
-                  "elementDurability": 100,
-                  "enBreak": 1000,
-                  "elementRank": 1,
-                  "attackType": "Default"
+                  "DIEKDGNBHLH": 0.0,
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 100.0,
+                  "enBreak": 1000.0,
+                  "strikeType": "Default"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV4",
+                  "onHitEffectName": "default"
                 }
-              },
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shield_Stage01": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "Damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Damaged"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Hili_Rock_ShieldDamaged",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Owner"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "Damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShiledActivityNotice": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_BuffDungeon_50_Add_Counter",
               "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "ShieldActivity",
-                  "compareType": "MoreThan"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "funcName": "SLC_BuffDungeon_50_Add_Counter",
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Weapon_RockMatrial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 200.0,
           "elementType": "Rock",
-          "stacking": "Unique",
-          "elementDurability": 200,
-          "minus_one": -1,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "AFDNNPEEDFI": [
+              "ABJGLMLPODJ": "",
+              "damageRatio": 0.2,
+              "elementType": "Rock",
+              "onShieldFailed": [
                 {
                   "$type": "FireEffect",
-                  "target": "Owner",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Monster_Hili_Rock_BlockSuccess",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Owner"
                 }
               ],
-              "elementType": "Rock",
-              "maxShieldByHPRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "damageRatio": 0.20000000298023224,
-              "FLBGAEIBCNA": 360
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": ""
             },
             {
               "$type": "AttachModifierToElementDurabilityMixin",
+              "modifierNameSteps": [
+                "Empty",
+                "Shield_Stage01"
+              ],
               "valueSteps": [
                 0.5,
                 100.5,
                 200.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "Empty",
-                "Shield_Stage01"
               ]
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Hili_Rock_ShieldDestroy",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Owner"
             },
             {
               "$type": "ApplyModifier",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "ShiledActivityNotice",
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "FOJPBCNDLNE": [
+      "onAdded": [
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Monster_Weapon_RockMatrial"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ShieldBroken_Attack",
-          "canBeHandledOnRecover": true
+          "modifierName": "InDefend",
+          "target": "Owner"
         },
         {
-          "$type": "ResetAnimatorTrigger",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "triggerID": "DefendTrigger",
-          "canBeHandledOnRecover": true
+          "$type": "ApplyModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Owner"
         }
       ],
       "onAttach": [
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onDetach": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "InDefend",
+          "target": "Target"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Target"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ShieldBroken_Attack",
+          "target": "Target"
+        },
+        {
+          "$type": "ResetAnimatorTrigger",
+          "target": "Target",
+          "triggerID": "DefendTrigger"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Monster_Weapon_IceMatrial",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Monster_Weapon_IceShield_DefendAttack",
       "modifiers": {
         "BeFreezed": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "InDefend"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "ReDefend",
               "otherTargets": {
                 "$type": "SelectTargetsByEquipParts",
-                "partNames": [
+                "equipPartNames": [
                   "equip02"
                 ]
               },
-              "modifierName": "ReDefend",
               "predicates": [
                 {
                   "$type": "ByHasElement",
-                  "target": "Target",
                   "element": "Rock"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Empty": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ForceDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 360,
-              "stateIDs": [
-                "BeHit",
-                "BeHitThrow"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "alwaysRecover": false,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 4.0,
+              "defendTriggerID": "DefendTrigger",
               "onDefendSucceded": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Monster_Hili_Rock_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "defendProbability": 1,
-              "defendTimeInterval": 4,
-              "defendTriggerID": "DefendTrigger",
-              "value": -1,
-              "PEICCHEMFFH": true
+              "stateIDs": [
+                "BeHit",
+                "BeHitThrow"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
-            "Actor_EndureDelta": 1
+            "Actor_EndureDelta": 1.0
           }
         },
         "FreezeDetect": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToAbilityStateMixin",
-              "actorIceSubHurtDelta": -1,
               "abilityStates": [
                 "ElementFreeze"
               ],
               "modifierName": "BeFreezed"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "InDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NormalDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "NormalDefend"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceDefend",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceDefend"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NormalDefend": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 90,
+              "KNONBHGDFHJ": "",
+              "LPBKMDAAMFD": "",
+              "defendAngle": 90.0,
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.0,
+              "defendTriggerID": "DefendTrigger",
+              "onDefendSucceded": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Hili_Rock_Block",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                }
+              ],
               "stateIDs": [
                 "NormalIdle",
                 "NormalMove",
                 "Defend",
                 "DefendAttack"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onDefendSucceded": [
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Monster_Hili_Rock_Block",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "defendProbability": 1,
-              "defendTriggerID": "DefendTrigger",
-              "canDefenceWhileEndureFull": true,
-              "value": -1,
-              "PEICCHEMFFH": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
             "Actor_EndureDelta": 0.25
           }
         },
         "ReDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "InDefend",
-              "canBeHandledOnRecover": true
+              "target": "Owner"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShieldBroken_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DamageByAttackValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "hitPattern": {
-                  "hitImpulseType": "LV4",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
-                "cameraShake": {
-                  "shakeDistance": 20,
-                  "extension": {
-                    "rangeAttenuation": 0.5,
-                    "baseOnCamera": true,
-                    "baseCycle": 0.11999999731779099,
-                    "cycleDamping": 0.11999999731779099
-                  }
-                },
-                "attenuationGroup": "default",
                 "attackProperty": {
-                  "elementDurability": 100,
-                  "enBreak": 1000,
-                  "elementRank": 1,
-                  "attackType": "Default"
+                  "DIEKDGNBHLH": 0.0,
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 100.0,
+                  "enBreak": 1000.0,
+                  "strikeType": "Default"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV4",
+                  "onHitEffectName": "default"
                 }
-              },
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shield_Stage01": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "Damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Damaged"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Hili_Rock_ShieldDamaged",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Owner"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "Damaged",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Monster_Weapon_IceMatrial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 200.0,
           "elementType": "Frozen",
-          "stacking": "Unique",
-          "elementDurability": 200,
-          "minus_one": -1,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "ElementShieldMixin",
-              "AFDNNPEEDFI": [
+              "ABJGLMLPODJ": "",
+              "damageRatio": 0.2,
+              "elementType": "Ice",
+              "onShieldFailed": [
                 {
                   "$type": "FireEffect",
-                  "target": "Owner",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Monster_Hili_Rock_BlockSuccess",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Owner"
                 }
               ],
-              "elementType": "Ice",
-              "maxShieldByHPRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "damageRatio": 0.20000000298023224,
-              "FLBGAEIBCNA": 360
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": ""
             },
             {
               "$type": "AttachModifierToElementDurabilityMixin",
+              "modifierNameSteps": [
+                "Empty",
+                "Shield_Stage01"
+              ],
               "valueSteps": [
                 0.5,
                 100.5,
                 200.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "Empty",
-                "Shield_Stage01"
               ]
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "target": "Owner",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Hili_Rock_ShieldDestroy",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Owner"
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "FOJPBCNDLNE": [
+      "onAdded": [
         {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "RemoveModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Monster_Weapon_IceMatrial"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ShieldBroken_Attack",
-          "canBeHandledOnRecover": true
+          "modifierName": "InDefend",
+          "target": "Owner"
         },
         {
-          "$type": "ResetAnimatorTrigger",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "triggerID": "DefendTrigger",
-          "canBeHandledOnRecover": true
+          "$type": "ApplyModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Owner"
         }
       ],
       "onAttach": [
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "InDefend",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "FreezeDetect",
-          "canBeHandledOnRecover": true
+          "target": "Target"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onDetach": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "InDefend",
+          "target": "Target"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "FreezeDetect",
+          "target": "Target"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "ShieldBroken_Attack",
+          "target": "Target"
+        },
+        {
+          "$type": "ResetAnimatorTrigger",
+          "target": "Target",
+          "triggerID": "DefendTrigger"
+        }
+      ]
     }
   },
   {

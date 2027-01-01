@@ -1941,5 +1941,414 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "BMHLNEGPMCM": [
+        "_ABILITY_Weapon_Bow_Ullr_ExtendCount"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "OnAvatarUseSkillMixin",
+          "clearSkillIdDelay": 0.2,
+          "onTriggerSkill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff"
+            }
+          ],
+          "onTriggerUltimateSkill": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff"
+            }
+          ]
+        }
+      ],
+      "abilityName": "Weapon_Bow_Ullr",
+      "abilitySpecials": {
+        "AtkRatio": 0.0,
+        "Duration": 0.0,
+        "Energy": 0.0,
+        "EnergyCD": 0.0,
+        "ExtendCD": 0.0,
+        "ExtendDuration": 0.0,
+        "ExtendMax": 0.0,
+        "StarCritHurt": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "UNIQUE_Weapon_Bow_Ullr_Buff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Duration",
+          "elementDurability": "Duration",
+          "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "StarSuperconductorIceDamage",
+                "StarSuperconductorElectricDamage"
+              ],
+              "bonusCriticalHurt": "StarCritHurt",
+              "damagePercentageRatio": 0.0
+            },
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "StarSwirlIceDamage",
+                "StarSwirlWindDamage"
+              ],
+              "bonusCriticalHurt": "StarCritHurt",
+              "damagePercentageRatio": 0.0
+            },
+            {
+              "$type": "ModifyNewElementReactionDamageMixin",
+              "attackTags": [
+                "StarSwirlIceDamage",
+                "StarSwirlWindDamage"
+              ],
+              "bonusCriticalHurt": "StarCritHurt"
+            },
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Bow_Ullr_OnStar"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "reactionTypes": [
+                "StarSuperconductor",
+                "StarSwirlIce"
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onHittingOther": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Bow_Ullr_OnStar"
+                }
+              ],
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "StarSuperconductorIceDamage",
+                    "StarSuperconductorElectricDamage",
+                    "StarSwirlIceDamage",
+                    "StarSwirlWindDamage"
+                  ]
+                }
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "properties": {
+            "Actor_AttackRatio": "AtkRatio"
+          },
+          "state": "AttackUp"
+        },
+        "UNIQUE_Weapon_Bow_Ullr_EnergyCD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "EnergyCD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Weapon_Bow_Ullr_EnergyHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByElementReactionMixin",
+              "BOIIHECHLLP": true,
+              "actions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ReviveElemEnergy",
+                      "doOffStage": true,
+                      "value": "Energy"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Bow_Ullr_EnergyCD"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_Weapon_Bow_Ullr_EnergyCD",
+                          "target": "Self"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "reactionTypes": [
+                "StarSuperconductor",
+                "StarSwirlIce"
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onHittingOther": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "ReviveElemEnergy",
+                      "doOffStage": true,
+                      "value": "Energy"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_Weapon_Bow_Ullr_EnergyCD"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_Weapon_Bow_Ullr_EnergyCD",
+                          "target": "Self"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_ENTITY_TYPE",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "StarSuperconductorIceDamage",
+                    "StarSuperconductorElectricDamage",
+                    "StarSwirlIceDamage",
+                    "StarSwirlWindDamage"
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Weapon_Bow_Ullr_ExtendCD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "ExtendCD",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_Weapon_Bow_Ullr_OnStar": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "AddElementDurability",
+                  "doOffStage": true,
+                  "maxValue": [
+                    "Duration",
+                    "ExtendDuration",
+                    "ExtendMax",
+                    "MUL",
+                    "ADD"
+                  ],
+                  "minValue": 0.0,
+                  "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff",
+                  "useLimitRange": true,
+                  "value": "ExtendDuration"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "doOffStage": true,
+                  "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+                  "maxValue": "ExtendMax",
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": 1.0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Weapon_Bow_Ullr_ExtendCD"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+                  "target": "Self",
+                  "value": [
+                    "ExtendMax",
+                    1.0,
+                    "SUB"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Weapon_Bow_Ullr_ExtendCD",
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Weapon_Bow_Ullr_AnastasyaFlag",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Bow_Ullr_EnergyHandler"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "RemoveUniqueModifier",
+          "doOffStage": true,
+          "modifierName": "UNIQUE_Weapon_Bow_Ullr_Buff"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Weapon_Bow_Ullr_ExtendCount",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "ClearGlobalValue",
+          "doOffStage": true,
+          "key": "_ABILITY_Weapon_Bow_Ullr_AnastasyaFlag"
+        }
+      ]
+    }
   }
 ]

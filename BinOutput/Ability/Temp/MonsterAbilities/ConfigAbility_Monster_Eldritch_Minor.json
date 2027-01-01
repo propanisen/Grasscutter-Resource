@@ -1,335 +1,249 @@
 [
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachAbilityStateResistance",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "durationRatio": 1,
-          "resistanceListID": 13002,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_MONSTER_Eldritch_Minor_PositionID",
+          "modifierNameSteps": [
+            "Monster_Eldritch_Minor_PositionLeft",
+            "Monster_Eldritch_Minor_PositionMiddle",
+            "Monster_Eldritch_Minor_PositionRight"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5,
+            2.5,
+            3.5
+          ]
         },
         {
-          "$type": "EnableAIStealthy",
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "Blank",
+            "Monster_Eldritch_Minor_Energy_Stage1",
+            "Monster_Eldritch_Minor_Energy_Stage2",
+            "Monster_Eldritch_Minor_Energy_Stage3"
+          ],
+          "valueSteps": [
+            0.66,
+            0.33,
+            0.02
+          ]
         }
       ],
       "abilityName": "Monster_Eldritch_Minor_Initialize",
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Eldritch_AllDie": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
-              "modifierName": "Eldritch_Minor_KillSelf",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "_MONSTER_Eldritch_Minor_PositionID",
-                  "target": "Target",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 0.20000000298023224,
-              "canBeHandledOnRecover": true
+              "duration": 0.2
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Eldritch_Minor_Gadget_KillSelf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 42608002,
                 42608003,
                 42608004,
                 42608005
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Eldritch_Minor_KillSelf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608002
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608003
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608004
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608005
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "TryFindBlinkPointByBorn",
-              "limitY": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "Eldritch_SkillPosition_LeftFar"
               },
+              "hitSceneTest": false,
+              "limitY": 30.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_DiePattern",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TryFindBlinkPointByBorn",
-              "limitY": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "Eldritch_SkillPosition_RightFar"
               },
+              "hitSceneTest": false,
+              "limitY": 30.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_DiePattern",
-                  "value": 2
+                  "target": "Self",
+                  "value": 2.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
-              "$type": "DoBlink",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "DoBlink"
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "duHPRation": 0.20000000298023224,
               "configIdArray": [
                 26080101
               ],
-              "canBeHandledOnRecover": true
+              "duration": 0.2
             },
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Eldritch_Minor_CenterPosition"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Eldrtich_AlertTrigger": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
-              "triggerID": "AlertTrigger",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "_MONSTER_Eldritch_Minor_PositionID",
-                  "target": "Target",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "triggerID": "AlertTrigger"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_LastAlive",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_NormalFlag",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ForceNextRound_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "UnderWater",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "CastSkill",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "CastSkill"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_ForceNewRound",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ReTriggerAISkillInitialCD",
@@ -343,1105 +257,841 @@
                 242,
                 251,
                 252
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_SkillLatency_Timer",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_SkillLatency_Timer"
             }
           ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_ForceNewRound",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608002
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608002,
+                "sortType": "Reversed"
+              }
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608003
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608003,
+                "sortType": "Reversed"
+              }
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608004
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608004,
+                "sortType": "Reversed"
+              }
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_Energy_Stage1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 1,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_Energy_Stage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 2,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 2.0
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Eldritch_Minor_Initial_LowHP",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 1,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 1.0
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Eldritch_Minor_Initial_LowHP",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_Energy_Stage3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 3,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 3.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 2,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 2.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "GenerateElemBall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "configID": 2018,
+              "baseEnergy": 6.0,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
+                "actionPointType": "AureaePoint",
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 3,
-                  "minRandomRange": 1
+                  "maxRandomRange": 3.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "baseEnergy": 6,
-              "ratio": 1,
+              "configID": 2018,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
                       "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-                      "target": "Target",
-                      "value": 1,
-                      "compareType": "MoreThanAndEqual"
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "ratio": 1.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_Energy_Stage",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_InitAsh_Latency": {
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetUICombatBarAsh",
               "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByAnimatorFloat",
-                      "target": "Target",
-                      "value": 103,
+                      "logic": "Equal",
                       "parameter": "PoseID",
-                      "logic": "Equal"
+                      "value": 103.0
                     },
                     {
                       "$type": "ByAnimatorFloat",
-                      "target": "Target",
-                      "value": 104,
+                      "logic": "Equal",
                       "parameter": "PoseID",
-                      "logic": "Equal"
+                      "value": 104.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "HEDENEJAFFI": true,
+              "fore": true,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 1
+                      "value": 1.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 3
+                      "value": 3.0
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_Mini_Osial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_MONSTER_Eldritch_Minor_BillBoard_Active",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "HEDENEJAFFI": true,
-              "show": true,
+              "fore": true,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 1
+                      "value": 1.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 3
+                      "value": 3.0
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_BillBoard_Active",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "show": true
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_ResetLayout_Latency",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Eldritch_Minor_ResetLayout_Latency"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_PositionLeft": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "PositionID"
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalPos",
-              "key": "_MONSTER_Eldritch_Minor_CenterPosition",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "born": {
-                "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
-                "selectType": {
-                  "$type": "SelectActionPointByID",
-                  "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
-              },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onReconnect": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42608002
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42608003
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42608004
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceNextRound_Handler",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_MONSTER_Eldritch_Minor_BillBoard_Active",
               "modifierNameSteps": [
                 "UNIQUE_Eldritch_Minor_HideBillboard"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_MONSTER_Eldritch_Minor_BillBoard_Active"
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_EndureDelta": 0
-          }
-        },
-        "Monster_Eldritch_Minor_PositionMiddle": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "PositionID"
-            },
-            {
-              "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "lifeByOwnerIsAlive": true,
-              "born": {
-                "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
-                "selectType": {
-                  "$type": "SelectActionPointByID",
-                  "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
-              },
-              "campID": 4001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 42608006,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "intID": "PositionID",
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_MONSTER_Eldritch_Minor_CenterPosition",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "actionPointType": "AureaePoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalPos",
-              "key": "_MONSTER_Eldritch_Minor_InitialPosition",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_PositionMiddle_DieCheck",
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "key": "_MONSTER_Eldritch_Minor_CenterPosition"
             }
           ],
           "onReconnect": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608002
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608003
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608004
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByChildren",
-                "configID": 42608005
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceNextRound_Handler"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceNextRound_Handler",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_NextRound_CountDown",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_NextRound_CountDown",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_PositionMiddle_DieCheck",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "properties": {
+            "Actor_EndureDelta": 0.0
+          }
+        },
+        "Monster_Eldritch_Minor_PositionMiddle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                1.5,
-                2.5,
-                3.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_MONSTER_Eldritch_LowHP_Count",
               "modifierNameSteps": [
                 "Eldrtich_AlertTrigger",
                 "Eldritch_AllDie"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_MONSTER_Eldritch_LowHP_Count"
+              "valueSteps": [
+                1.5,
+                2.5,
+                3.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "PositionID",
+              "value": 2.0
+            },
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornByActionPoint",
+                "actionPointType": "AureaePoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
+                "selectType": {
+                  "$type": "SelectActionPointByID",
+                  "actionPointID": 1
+                }
+              },
+              "byServer": true,
+              "campID": 4001,
+              "gadgetID": 42608006,
+              "lifeByOwnerIsAlive": true,
+              "sightGroupWithOwner": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornByActionPoint",
+                "actionPointType": "AureaePoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
+                "selectType": {
+                  "$type": "SelectActionPointByID",
+                  "actionPointID": 1
+                }
+              },
+              "canBeHandledOnRecover": true,
+              "key": "_MONSTER_Eldritch_Minor_CenterPosition"
+            },
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornBySelf"
+              },
+              "key": "_MONSTER_Eldritch_Minor_InitialPosition"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Monster_Eldritch_Minor_PositionMiddle_DieCheck"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42608002
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42608003
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42608004
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
+              "otherTargets": {
+                "$type": "SelectTargetsByChildren",
+                "configID": 42608005
+              }
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ForceNextRound_Handler"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_NextRound_CountDown"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_NextRound_CountDown"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Monster_Eldritch_Minor_PositionMiddle_DieCheck"
+            }
+          ],
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Monster_Eldritch_Minor_PositionMiddle_DieCheck": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_LowHP_Count_CheckTemp",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Eldritch_Minor_PositionID",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                },
-                {
-                  "$type": "ByHasModifier",
-                  "target": "Target",
-                  "modifierName": "LowHP_Flag"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "successActions": [
                 {
                   "$type": "AddGlobalValue",
                   "key": "_MONSTER_Eldritch_LowHP_Count_CheckTemp",
+                  "maxValue": 3.0,
+                  "minValue": 0.0,
                   "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 3
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_MONSTER_Eldritch_Minor_PositionID",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "LowHP_Flag"
+                }
+              ]
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_LowHP_Count",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_LowHP_Count_CheckTemp",
-                  "value": 3
+                  "target": "Self",
+                  "value": 3.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 3.0
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Monster_Eldritch_Minor_PositionRight": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_MONSTER_Eldritch_Minor_BillBoard_Active",
+              "modifierNameSteps": [
+                "UNIQUE_Eldritch_Minor_HideBillboard"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "PositionID"
+              "intID": "PositionID",
+              "value": 3.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_MONSTER_Eldritch_Minor_CenterPosition",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "actionPointType": "AureaePoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 1
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "canBeHandledOnRecover": true,
+              "key": "_MONSTER_Eldritch_Minor_CenterPosition"
             }
           ],
           "onReconnect": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608002
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608003
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42608004
-              },
-              "modifierName": "Eldritch_Minor_Gadget_KillSelf",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ForceNextRound_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceNextRound_Handler"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Eldritch_Minor_InitAsh_Latency"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "UNIQUE_Eldritch_Minor_HideBillboard"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_MONSTER_Eldritch_Minor_BillBoard_Active"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Monster_Eldritch_Minor_ResetLayout_Latency": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RefreshUICombatBarLayout",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "RefreshUICombatBarLayout"
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NextRound_StartLatency": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Eldritch_Minor_CenterPosition"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetSelfAttackTarget",
-              "turnToTargetImmediately": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -1449,270 +1099,168 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_PlatForm_Center",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "turnToTargetImmediately": true
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Eldritch_Minor_RoundStart",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Eldritch_Minor_RoundStart"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Eldritch_Minor_HideBillboard": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "HEDENEJAFFI": true,
+              "canBeHandledOnRecover": true,
+              "fore": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_Mini_Osial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RefreshUICombatBarLayout",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_Mini_Osial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ShowUICombatBar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "HEDENEJAFFI": true,
-              "show": true,
+              "canBeHandledOnRecover": true,
+              "fore": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_Mini_Osial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "show": true
             },
             {
               "$type": "RefreshUICombatBarLayout",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "SGV_Mini_Osial",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_NextRound_CountDown": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 1,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "AureaePoint",
-              "canBeHandledOnRecover": true
+              "actionPointType": "AureaePoint"
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Eldritch_Minor_Rounds_TempCount",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "TryFindBlinkPointByBorn",
-                  "limitY": 30,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
                     "positionKey": "_MONSTER_Eldritch_Minor_InitialPosition"
                   },
-                  "canBeHandledOnRecover": true
+                  "hitSceneTest": false,
+                  "limitY": 30.0
                 },
                 {
-                  "$type": "DoBlink",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "DoBlink"
                 }
               ],
               "successActions": [
                 {
                   "$type": "TryFindBlinkPointByBorn",
-                  "limitY": 30,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
                     "positionKey": "Eldritch_SkillPosition_MidFar"
                   },
-                  "canBeHandledOnRecover": true
+                  "hitSceneTest": false,
+                  "limitY": 30.0
                 },
                 {
-                  "$type": "DoBlink",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "DoBlink"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_MONSTER_Eldritch_Minor_Rounds_TempCount",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "stacking": "MultipleRefresh",
-          "duration": 4,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Eldritch_Minor_MovingAS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Moving"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NextRound_StartLatency",
-              "canBeHandledOnRecover": true
+              "modifierName": "NextRound_StartLatency"
             }
           ],
+          "stacking": "MultipleRefresh",
           "stackingOption": {
-            "maxModifierNumForMultipleType": 1
-          },
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
+          }
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5,
-            2.5,
-            3.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Monster_Eldritch_Minor_PositionLeft",
-            "Monster_Eldritch_Minor_PositionMiddle",
-            "Monster_Eldritch_Minor_PositionRight"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_MONSTER_Eldritch_Minor_PositionID"
+          "$type": "AttachAbilityStateResistance",
+          "resistanceListID": 13002
         },
         {
-          "$type": "AttachModifierToHPPercentMixin",
-          "valueSteps": [
-            0.6600000262260437,
-            0.33000001311302185,
-            0.019999999552965164
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Blank",
-            "Monster_Eldritch_Minor_Energy_Stage1",
-            "Monster_Eldritch_Minor_Energy_Stage2",
-            "Monster_Eldritch_Minor_Energy_Stage3"
-          ]
+          "$type": "EnableAIStealthy",
+          "enable": true
         }
       ]
     }
@@ -4293,280 +3841,184 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "MovingTime": 3
-      },
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Eldritch_Minor_SkillEnd_Manager",
+          "stateIDs": [
+            "SkillDiveIn",
+            "Gnaw_AS",
+            "WaterJet_DiveIn"
+          ]
+        }
+      ],
       "abilityName": "Monster_Eldritch_Minor_DiveIn",
+      "abilitySpecials": {
+        "MovingTime": 3.0
+      },
       "modifiers": {
         "Monster_Eldritch_Minor_SkillEnd_Manager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "GnawOnBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "GnawOnBoard"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Eldrtich_Minor_RoundMonitor",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Eldrtich_Minor_RoundMonitor"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Eldritch_Minor_Rounds_TempFinish",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "sortType": "Random",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0,
+                "sortType": "Random"
               },
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_PositionID",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_LastHead",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetPoseBool",
-              "boolID": "CastSkill",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "UnderWater",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Eldritch_Minor_LastHead",
-                  "target": "Target",
-                  "value": 1,
-                  "compareType": "NoneOrEqual"
+                  "key": "_MONSTER_Eldritch_Minor_Rounds_TempFinish",
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "CastSkill"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "UnderWater",
+              "value": true
+            },
+            {
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetRandomOverrideMapValue",
-                  "valueRangeMax": 5,
                   "overrideMapKey": "MovingTime",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "valueRangeMin": 4,
-                  "canBeHandledOnRecover": true
+                  "valueRangeMax": 5.0,
+                  "valueRangeMin": 4.0
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "modifierName": "UNIQUE_NextRound_CountDown",
                   "otherTargets": {
                     "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR100H80",
                     "campTargetType": "SelfCamp",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    }
+                    "shapeName": "CircleR100H80",
+                    "sizeRatio": 1.0
                   },
-                  "modifierName": "UNIQUE_NextRound_CountDown",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 2
+                      "value": 2.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornBySelf"
+                  },
                   "key": "_MONSTER_Eldritch_Minor_NewRoundPos",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "otherTargets": {
                     "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR100H80",
                     "campTargetType": "SelfCamp",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    }
+                    "shapeName": "CircleR100H80",
+                    "sizeRatio": 1.0
                   },
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "setTarget": true,
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "value": 2
+                      "value": 2.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "SetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_LastHead",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "otherTargets": {
                     "$type": "SelectTargetsByShape",
-                    "shapeName": "CircleR100H80",
                     "campTargetType": "SelfCamp",
-                    "sizeRatio": 1,
-                    "NLNIBNNOOCK": {
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    }
+                    "shapeName": "CircleR100H80",
+                    "sizeRatio": 1.0
                   },
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "_MONSTER_Eldritch_Minor_PositionID",
-                      "target": "Target",
-                      "compareType": "MoreThan"
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Eldritch_Minor_LastHead",
+                  "value": 1.0
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NextRound_StartLatency": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Eldritch_Minor_CenterPosition"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetSelfAttackTarget",
-              "turnToTargetImmediately": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -4574,137 +4026,70 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_PlatForm_Center",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "turnToTargetImmediately": true
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Eldritch_Minor_RoundStart",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Eldritch_Minor_RoundStart"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_NextRound_CountDown": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "MovingTime",
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Eldritch_Minor_MainHead_NewRoundBlink",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Eldritch_Minor_MainHead_NewRoundBlink"
             },
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 1,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "AureaePoint",
-              "canBeHandledOnRecover": true
+              "actionPointType": "AureaePoint"
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "stacking": "MultipleRefresh",
-          "duration": "MovingTime",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Eldritch_Minor_MovingAS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Moving"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NextRound_StartLatency",
-              "canBeHandledOnRecover": true
+              "modifierName": "NextRound_StartLatency"
             }
           ],
+          "stacking": "MultipleRefresh",
           "stackingOption": {
-            "maxModifierNumForMultipleType": 1
-          },
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
+          }
         }
       },
       "onAbilityStart": [
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_Monster_Eldritch_Minor_DiveIn",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "SkillDiveIn",
-            "Gnaw_AS",
-            "WaterJet_DiveIn"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Eldritch_Minor_SkillEnd_Manager",
-          "value": -1
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         }
       ]
     }
@@ -7442,255 +6827,189 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Eldritch_Minor_Alert_PositionAdjust",
+          "stateIDs": [
+            "AlertM",
+            "AlertL",
+            "AlertR"
+          ]
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Monster_Eldritch_Minor_AlertManager",
+          "stateIDs": [
+            "AlertM"
+          ]
+        }
+      ],
       "abilityName": "Monster_Eldritch_Minor_Alert",
       "modifiers": {
         "Monster_Eldritch_Minor_AlertManager": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarEnterCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "cameraMoveCfgPath": "Camera_Monster_Eldritch_Minor_Alert",
-              "enable": true,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_MONSTER_Eldritch_LowHP_Count",
-                      "target": "Target",
-                      "value": 3
+                      "value": 3.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Eldritch_Minor_Alert_BulletManager",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Eldritch_Minor_Alert_BulletManager"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_ForceNewRound",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_SkillLatency_Timer",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
-              "modifierName": "UNIQUE_SkillLatency_Timer",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "_MONSTER_Eldritch_Minor_PositionID",
-                  "target": "Target",
-                  "compareType": "MoreThan"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Eldritch_Minor_ForceNewRound",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "TryFindBlinkPointByBorn",
-              "limitY": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "Eldritch_SkillPosition_MidFar"
               },
-              "canBeHandledOnRecover": true
+              "hitSceneTest": false,
+              "limitY": 30.0
             },
             {
-              "$type": "DoBlink",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "DoBlink"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_NextRound_CountDown",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_NextRound_CountDown"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Eldritch_Minor_Alert_PositionAdjust": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorBool",
-              "target": "Target",
               "boolID": "GnawOnBoard",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "target": "Target"
             },
             {
               "$type": "EnablePushColliderName",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "pushColliderNames": [
                 "PushCollider_Head",
                 "PushCollider_Neck01",
                 "PushCollider_Neck02",
                 "PushCollider_Neck03",
                 "PushCollider_Neck04"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608002
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608002,
+                "sortType": "Reversed"
+              }
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608003
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608003,
+                "sortType": "Reversed"
+              }
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
-                "sortType": "Reversed",
-                "configID": 42608004
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+                "configID": 42608004,
+                "sortType": "Reversed"
+              }
             },
             {
               "$type": "TryFindBlinkPointByBorn",
-              "limitY": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "actionPointType": "AureaePoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
                 "selectType": {
                   "$type": "SelectActionPointByID",
                   "actionPointID": 2
-                },
-                "actionPointType": "AureaePoint",
-                "onGround": true
+                }
               },
-              "canBeHandledOnRecover": true
+              "hitSceneTest": false,
+              "limitY": 30.0
             },
             {
-              "$type": "DoBlink",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "DoBlink"
             },
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Eldritch_Minor_CenterPosition"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetSelfAttackTarget",
-              "turnToTargetImmediately": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -7698,91 +7017,51 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_PlatForm_Center",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "turnToTargetImmediately": true
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "UnderWater",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "CastSkill",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "CastSkill"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Eldrtich_Minor_RoundMonitor",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Eldrtich_Minor_RoundMonitor"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "NextRound_StartLatency": {
+          "GIJKMFOJHFA": 0.0,
           "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "_MONSTER_Eldritch_Minor_CenterPosition"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "SetSelfAttackTarget",
-              "turnToTargetImmediately": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR100H80",
                 "campTargetType": "SelfCamp",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR100H80",
+                "sizeRatio": 1.0
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -7790,119 +7069,59 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Eldritch_Minor_PlatForm_Center",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "turnToTargetImmediately": true
             },
             {
               "$type": "TriggerAbility",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "abilityName": "Monster_Eldritch_Minor_RoundStart",
-              "target": "Other",
-              "canBeHandledOnRecover": true
+              "abilityName": "Monster_Eldritch_Minor_RoundStart"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_NextRound_CountDown": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "OFJJHKLIIBM",
+              "$type": "SetSurroundAnchor",
               "actionPointID": 1,
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "actionPointType": "AureaePoint",
-              "canBeHandledOnRecover": true
+              "actionPointType": "AureaePoint"
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "stacking": "MultipleRefresh",
-          "duration": 4,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Eldritch_Minor_MovingAS",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "Moving",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Moving"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "NextRound_StartLatency",
-              "canBeHandledOnRecover": true
+              "modifierName": "NextRound_StartLatency"
             }
           ],
+          "stacking": "MultipleRefresh",
           "stackingOption": {
-            "maxModifierNumForMultipleType": 1
-          },
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
+          }
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "AlertM",
-            "AlertL",
-            "AlertR"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Eldritch_Minor_Alert_PositionAdjust",
-          "value": -1
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "AlertM"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Eldritch_Minor_AlertManager",
-          "value": -1
-        }
-      ]
+      }
     }
   },
   {

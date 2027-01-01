@@ -5982,443 +5982,429 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_NIHIL_STATE1_FAR_FROM_TARGET",
+          "modifierNameSteps": [
+            "Nihil_TargetNear",
+            "Nihil_TargetFar"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Nihil_ShadowDodge_CheckOpen",
+          "poseIDs": [
+            101
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_NIHIL_IN_DODGE_POSE",
+          "modifierNameSteps": [
+            "Nihil_NotIn_DodgePose",
+            "Nihil_In_DodgePose"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2,
+            3
+          ],
+          "modifierName": "Monster_Nihil_ShadowDodge_StoryV71"
+        }
+      ],
       "abilityName": "Monster_Nihil_ShadowDodge",
       "modifiers": {
         "Monster_Nihil_Go_DodgePose": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_IN_DODGE_POSE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_IN_DODGE_POSE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Monster_Nihil_ShadowDodge_CheckOpen": {
-          "thinkInterval": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_NIHIL_IN_STORY_V71",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_NIHIL_STATE1_FAR_FROM_TARGET",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "Predicated",
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_NIHIL_IN_STORY_V71",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              ]
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 7
-                    }
-                  ],
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "_NIHIL_STATE1_FAR_FROM_TARGET",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "_NIHIL_STATE1_FAR_FROM_TARGET",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "SelfAttackTarget",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "value": 7.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_NIHIL_IN_STORY_V71",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
         },
         "Monster_Nihil_ShadowDodge_DefendCheck": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "MonsterDefendMixin",
-              "defendAngle": 360,
-              "stateIDs": [
-                "NormalIdle",
-                "NormalMove"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "DNNIJGCOGIM": false,
+              "KNONBHGDFHJ": "",
+              "LFJGLEDCCPN": true,
+              "LPBKMDAAMFD": "",
+              "defendCountInterval": 0,
+              "defendProbability": 1.0,
+              "defendProbabilityDelta": 0.0,
+              "defendTimeInterval": 0.1,
+              "defendTriggerID": "DefenHitTest",
+              "doNotTurnDirection": true,
               "onDefendSucceded": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "HPANBNKJCMI",
-                      "target": "Target",
-                      "value": 20,
-                      "positionKey": "_NIHIL_BORN_POS",
-                      "logic": "Lesser"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SetTargetToTargetKey",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "otherTargets": {
                         "$type": "SelectTargetsByChildren",
                         "configID": 42910001
                       },
-                      "targetKey": "_NIHIL_SHADOWDODGE_BORN_TARGET",
-                      "canBeHandledOnRecover": true
+                      "targetKey": "_NIHIL_SHADOWDODGE_BORN_TARGET"
                     },
                     {
                       "$type": "SetGlobalPos",
-                      "key": "_NIHIL_SHADOWDODGE_POS",
-                      "target": "TempTarget",
-                      "isOnStageFalseSwitchValue": {
-                        "__unk_Q16140806": "_NIHIL_SHADOWDODGE_BORN_TARGET"
+                      "NMDLCJGAMOI": {
+                        "LONLBMANHNO": "_NIHIL_SHADOWDODGE_BORN_TARGET"
                       },
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "born": {
                         "$type": "ConfigBornByTargetLinearPoint",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "BADHEOCLPAH": true,
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "FGENBFBPMPJ": 50,
-                        "onGroundRaycastUpDist": 2,
-                        "linearOffset": 5
+                        "IBEKGADHOJN": "",
+                        "LFINNIMIBKI": "",
+                        "NCMBLIDBDEG": false,
+                        "linearMax": 50.0,
+                        "linearMin": 0.0,
+                        "linearOffset": 5.0
                       },
-                      "canBeHandledOnRecover": true
+                      "key": "_NIHIL_SHADOWDODGE_POS",
+                      "setTarget": false,
+                      "target": "TempTarget"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "Predicated",
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "key": "_NIHIL_IN_STORY_V71",
-                          "target": "Target",
-                          "compareType": "NoneOrEqual"
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "failActions": [
                         {
                           "$type": "Predicated",
-                          "targetPredicates": [
-                            {
-                              "$type": "ByTargetGlobalValue",
-                              "key": "_NIHIL_SHADOWDODGE_DIR",
-                              "target": "Target",
-                              "compareType": "NoneOrEqual"
-                            }
-                          ],
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
                           "failActions": [
                             {
                               "$type": "SetGlobalPos",
-                              "key": "_NIHIL_SHADOWDODGE_POS",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
                               "born": {
                                 "$type": "ConfigBornBySelf",
                                 "offset": {
-                                  "z": -1.5,
-                                  "y": -1.5
+                                  "x": -1.5,
+                                  "y": 0.0,
+                                  "z": -1.5
                                 },
-                                "APKLAIJMEIL": {
-                                  "HHNLJKNBKPP": 180
-                                },
-                                "value": 10,
-                                "direction": {
-                                  "maxAngle": 180
-                                },
-                                "onGroundRaycastUpDist": 2,
                                 "useRotation": true
                               },
-                              "setTarget": true,
-                              "canBeHandledOnRecover": true
+                              "key": "_NIHIL_SHADOWDODGE_POS"
                             }
                           ],
                           "successActions": [
                             {
                               "$type": "SetGlobalPos",
-                              "key": "_NIHIL_SHADOWDODGE_POS",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
                               "born": {
                                 "$type": "ConfigBornBySelf",
                                 "offset": {
-                                  "z": -1.5,
-                                  "y": 1.5
+                                  "x": -1.5,
+                                  "y": 0.0,
+                                  "z": 1.5
                                 },
-                                "APKLAIJMEIL": {
-                                  "HHNLJKNBKPP": 180
-                                },
-                                "value": 10,
-                                "direction": {
-                                  "maxAngle": 180
-                                },
-                                "onGroundRaycastUpDist": 2,
                                 "useRotation": true
                               },
-                              "setTarget": true,
-                              "canBeHandledOnRecover": true
+                              "key": "_NIHIL_SHADOWDODGE_POS"
                             }
                           ],
-                          "canBeHandledOnRecover": true
+                          "targetPredicates": [
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "compareType": "NoneOrEqual",
+                              "key": "_NIHIL_SHADOWDODGE_DIR",
+                              "value": 0.0
+                            }
+                          ]
                         }
                       ],
                       "successActions": [
                         {
                           "$type": "Predicated",
-                          "targetPredicates": [
-                            {
-                              "$type": "ByTargetGlobalValue",
-                              "key": "_NIHIL_SHADOWDODGE_DIR",
-                              "target": "Target",
-                              "compareType": "NoneOrEqual"
-                            }
-                          ],
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
                           "failActions": [
                             {
                               "$type": "SetGlobalPos",
-                              "key": "_NIHIL_SHADOWDODGE_POS",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
                               "born": {
                                 "$type": "ConfigBornBySelf",
                                 "offset": {
-                                  "z": 1.5,
-                                  "y": -4
+                                  "x": 1.5,
+                                  "y": 0.0,
+                                  "z": -4.0
                                 },
-                                "APKLAIJMEIL": {
-                                  "HHNLJKNBKPP": 180
-                                },
-                                "value": 10,
-                                "direction": {
-                                  "maxAngle": 180
-                                },
-                                "onGroundRaycastUpDist": 2,
                                 "useRotation": true
                               },
-                              "setTarget": true,
-                              "canBeHandledOnRecover": true
+                              "key": "_NIHIL_SHADOWDODGE_POS"
                             }
                           ],
                           "successActions": [
                             {
                               "$type": "SetGlobalPos",
-                              "key": "_NIHIL_SHADOWDODGE_POS",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
                               "born": {
                                 "$type": "ConfigBornBySelf",
                                 "offset": {
-                                  "z": 1.5,
-                                  "y": 4
+                                  "x": 1.5,
+                                  "y": 0.0,
+                                  "z": 4.0
                                 },
-                                "APKLAIJMEIL": {
-                                  "HHNLJKNBKPP": 180
-                                },
-                                "value": 10,
-                                "direction": {
-                                  "maxAngle": 180
-                                },
-                                "onGroundRaycastUpDist": 2,
                                 "useRotation": true
                               },
-                              "setTarget": true,
-                              "canBeHandledOnRecover": true
+                              "key": "_NIHIL_SHADOWDODGE_POS"
                             }
                           ],
-                          "canBeHandledOnRecover": true
+                          "targetPredicates": [
+                            {
+                              "$type": "ByTargetGlobalValue",
+                              "compareType": "NoneOrEqual",
+                              "key": "_NIHIL_SHADOWDODGE_DIR",
+                              "value": 0.0
+                            }
+                          ]
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "_NIHIL_IN_STORY_V71",
+                          "value": 0.0
+                        }
+                      ]
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPosToGlobalPosDistance",
+                      "logic": "Lesser",
+                      "positionKey": "_NIHIL_BORN_POS",
+                      "value": 20.0
+                    }
+                  ]
                 },
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Monster_Nihil_ShadowDodge_Handler",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Monster_Nihil_ShadowDodge_Handler"
                 }
               ],
-              "defendProbability": 1,
-              "defendTimeInterval": 0.10000000149011612,
-              "defendTriggerID": "DefenHitTest",
-              "canDefenceWhileEndureFull": true,
-              "doNotTurnDirection": true,
-              "MBCFKEMIHDL": true,
-              "value": -1
+              "stateIDs": [
+                "NormalIdle",
+                "NormalMove"
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Monster_Nihil_ShadowDodge_Dodge1ChangeDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_STATE1_FAR_FROM_TARGET",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 15,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_STATE1_FAR_FROM_TARGET",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Nihil_ShadowDodge_Dodge2ChangeDuration",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Nihil_ShadowDodge_Dodge2ChangeDuration"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Nihil_ShadowDodge_Dodge2ChangeDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_STATE2_FAR_FROM_TARGET",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 15,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_NIHIL_STATE2_FAR_FROM_TARGET",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Nihil_ShadowDodge_Dodge1ChangeDuration",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Nihil_ShadowDodge_Dodge1ChangeDuration"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Nihil_ShadowDodge_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachActionToModifierMixin",
+              "onAdded": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HeadHitBox"
+                  ]
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider"
+                  ]
+                },
+                {
+                  "$type": "EnableAfterImage",
+                  "enable": true
+                }
+              ],
+              "onRemoved": [
+                {
+                  "$type": "EnableHitBoxByName",
+                  "hitBoxNames": [
+                    "HitBox",
+                    "HeadHitBox"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnablePushColliderName",
+                  "pushColliderNames": [
+                    "PushCollider"
+                  ],
+                  "setEnable": true
+                },
+                {
+                  "$type": "EnableAfterImage"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FixedMonsterRushMove",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_NIHIL_SHADOWDODGE_POS"
-              },
-              "GKOFKDIFIMA": -1,
               "animatorStateIDs": [
                 "WalkF",
                 "WalkB",
@@ -6426,275 +6412,128 @@
                 "WalkR",
                 "Standby"
               ],
-              "maxRange": 6,
-              "PGLJIHAEIAD": -1,
-              "canBeHandledOnRecover": true,
-              "timeRange": 0.20000000298023224
+              "maxRange": 6.0,
+              "overrideMoveCollider": "",
+              "timeRange": 0.2,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_NIHIL_SHADOWDODGE_POS"
+              }
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Monster_Nihil_ShadowDodge_Trail",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_NIHIL_SHADOWDODGE_DIR",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_NIHIL_SHADOWDODGE_DIR",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_NIHIL_SHADOWDODGE_DIR",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachActionToModifierMixin",
-              "onAdded": [
+              "targetPredicates": [
                 {
-                  "$type": "EnableHitBoxByName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "hitBoxNames": [
-                    "HitBox",
-                    "HeadHitBox"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnableAfterImage",
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "onRemoved": [
-                {
-                  "$type": "EnableHitBoxByName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "hitBoxNames": [
-                    "HitBox",
-                    "HeadHitBox"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "pushColliderNames": [
-                    "PushCollider"
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "EnableAfterImage",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_NIHIL_SHADOWDODGE_DIR",
+                  "value": 0.0
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Monster_Nihil_ShadowDodge_StoryV71": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Monster_Nihil_ShadowDodge_StoryV71_Handler",
-              "canBeHandledOnRecover": true
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_NIHIL_IN_STORY_V71",
+                  "value": 1.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Nihil_ShadowDodge_StoryV71_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Monster_Nihil_ShadowDodge_Dodge1ChangeDuration",
-              "canBeHandledOnRecover": true
+              "modifierName": "Monster_Nihil_ShadowDodge_Dodge1ChangeDuration"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Nihil_In_DodgePose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "Dodge",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Nihil_NotIn_DodgePose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "boolID": "Dodge",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "Dodge"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Nihil_TargetFar": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "isCheckOnAttach": true,
+              "modifierName": "Monster_Nihil_ShadowDodge_DefendCheck",
               "stateIDs": [
                 "NormalMove"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Monster_Nihil_ShadowDodge_DefendCheck",
-              "value": -1,
-              "isCheckOnAttach": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Nihil_TargetNear": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Nihil_TargetNear",
-            "Nihil_TargetFar"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_NIHIL_STATE1_FAR_FROM_TARGET"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            101
-          ],
-          "modifierName": "Monster_Nihil_ShadowDodge_CheckOpen"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Nihil_NotIn_DodgePose",
-            "Nihil_In_DodgePose"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_NIHIL_IN_DODGE_POSE"
-        },
-        {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Monster_Nihil_ShadowDodge_StoryV71",
-          "alertness": [
-            2,
-            3
-          ]
-        }
-      ]
+      }
     }
   },
   {

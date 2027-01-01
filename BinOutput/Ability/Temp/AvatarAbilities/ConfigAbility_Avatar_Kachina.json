@@ -5407,479 +5407,381 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Life_Timer",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kachina_ElementalBurst_Field_Handler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kachina_Constellation_4_Handler",
-          "predicates": [
-            {
-              "$type": "ByUnlockTalentParam",
-              "talentParam": "Kachina_Constellation_4",
-              "target": "Target"
-            }
-          ],
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "Defence_Ratio": 0,
-        "Defence_Ratio_Lv1": 0,
-        "Defence_Ratio_Lv2": 0,
-        "Defence_Ratio_Lv3": 0,
-        "Defence_Ratio_Lv4": 0,
-        "Field_Timer": 0
-      },
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Kachina_ElementalBurst_Field_Handler",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Avatar_Kachina_ElementalBurst_Field",
+      "abilitySpecials": {
+        "Defence_Ratio": 0.0,
+        "Defence_Ratio_Lv1": 0.0,
+        "Defence_Ratio_Lv2": 0.0,
+        "Defence_Ratio_Lv3": 0.0,
+        "Defence_Ratio_Lv4": 0.0,
+        "Field_Timer": 0.0
+      },
       "modifiers": {
         "Avatar_Kachina_Constellation_4_Handler": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "FieldEntityCountChangeMixin",
+              "campTargetType": "Enemy",
+              "onFieldEnter": [
+                {
+                  "$type": "SetTargetNumToGlobalValue",
+                  "dstTarget": "Self",
+                  "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                  "maxValue": 4.0,
+                  "minValue": 0.0,
+                  "srcOtherTargets": {
+                    "$type": "SelectTargetsByLCTrigger",
+                    "campTargetType": "Enemy"
+                  },
+                  "srcPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Monster"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ANIMAL_ENTITY_TYPE",
+                      "value": 0.0
+                    }
+                  ],
+                  "useLimitRange": true
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 0.0
+                    }
+                  ],
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 1.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv1"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 2.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv2"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 3.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv3"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 4.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv4"
+                }
+              ],
+              "onFieldExit": [
+                {
+                  "$type": "SetTargetNumToGlobalValue",
+                  "dstTarget": "Self",
+                  "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                  "maxValue": 4.0,
+                  "minValue": 0.0,
+                  "srcOtherTargets": {
+                    "$type": "SelectTargetsByLCTrigger",
+                    "campTargetType": "Enemy"
+                  },
+                  "srcPredicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Monster"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ANIMAL_ENTITY_TYPE",
+                      "value": 0.0
+                    }
+                  ],
+                  "useLimitRange": true
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 0.0
+                    }
+                  ],
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 1.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv1"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 2.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv2"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 3.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv3"
+                },
+                {
+                  "$type": "SetOverrideMapValue",
+                  "abilityName": "",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "overrideMapKey": "Defence_Ratio",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
+                      "value": 4.0
+                    }
+                  ],
+                  "value": "Defence_Ratio_Lv4"
+                }
+              ],
+              "simpleCountGlobaValueKey": "",
+              "simpleCountMaxValue": 0.0,
+              "simpleCountMinValue": 0.0,
               "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "simpleCountUseLimitRange": true,
-              "campTargetType": "Enemy",
-              "onFieldExit": [
-                {
-                  "$type": "HHNMPIONIMG",
-                  "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                  "useLimitRange": true,
-                  "srcOtherTargets": {
-                    "$type": "LKMPMCNIGCC",
-                    "campTargetType": "Enemy"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "JGELKCDJAMN": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "Monster"
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ANIMAL_ENTITY_TYPE",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 4
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv1",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv2",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv3",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 3
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv4",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 4
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "onFieldEnter": [
-                {
-                  "$type": "HHNMPIONIMG",
-                  "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                  "useLimitRange": true,
-                  "srcOtherTargets": {
-                    "$type": "LKMPMCNIGCC",
-                    "campTargetType": "Enemy"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "JGELKCDJAMN": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "Monster"
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ANIMAL_ENTITY_TYPE",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 4
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv1",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv2",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv3",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 3
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetOverrideMapValue",
-                  "value": "Defence_Ratio_Lv4",
-                  "overrideMapKey": "Defence_Ratio",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "target": "Target",
-                      "value": 4
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
+                  "value": 0.0
                 }
               ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
                   "otherTargets": {
                     "$type": "SelectTargetsByLCTriggerAll"
                   },
-                  "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Avatar"
                       ]
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
                   "otherTargets": {
                     "$type": "SelectTargetsByLCTriggerAll"
                   },
-                  "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Avatar"
                       ]
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
                       "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                      "compareType": "MoreThan"
+                      "target": "Self",
+                      "value": 0.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
               "globalValueKey": "_ABILITY_Kachina_Constellation_EnemyNum"
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
           "onThinkInterval": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
-              "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
-              "modifierName": "UNIQUE_Avatar_Kachina_Constellation_4_Buff",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "_ABILITY_Kachina_Constellation_EnemyNum",
-                  "compareType": "MoreThan"
+                  "target": "Self",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Avatar_Kachina_ElementalBurst_Field_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Loli_Pole_Kachina_ElementalBurst_Field",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerThinkInterval"
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Avatar_Kachina_ElementalBurst_InField",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
-              "modifierName": "Avatar_Kachina_ElementalBurst_InField",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Avatar_Kachina_ElementalBurst_InField",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
-              "modifierName": "Avatar_Kachina_ElementalBurst_InField",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget"
                   ]
@@ -5887,92 +5789,104 @@
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Kachina_Top_IsAlive",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Avatar_Kachina_ElementalBurst_InField": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Kachina_IsInField",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Kachina_IsInField",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "thinkInterval": 0.5,
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Kachina_IsInField",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Kachina_IsInField",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Kachina_IsInField",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Kachina_IsInField",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Life_Timer": {
+          "GIJKMFOJHFA": 0.0,
           "duration": "Field_Timer",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 41100005
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Avatar_Kachina_Constellation_4_Buff": {
-          "stacking": "Unique",
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
           "properties": {
             "Actor_DefenceRatio": "Defence_Ratio"
           },
+          "stacking": "Unique",
           "state": "DefenseUp"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Life_Timer"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Kachina_ElementalBurst_Field_Handler"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Kachina_Constellation_4_Handler",
+          "predicates": [
+            {
+              "$type": "ByUnlockTalentParam",
+              "talentParam": "Kachina_Constellation_4"
+            }
+          ]
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Avatar_Kachina_ElementalBurst_Field_Handler"
+        }
+      ]
     }
   },
   {

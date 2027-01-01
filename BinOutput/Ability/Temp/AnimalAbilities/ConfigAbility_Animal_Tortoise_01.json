@@ -5356,5 +5356,1072 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Animal_Tortoise_01_BeforeBattle",
+          "poseIDs": [
+            0,
+            1,
+            11
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Animal_Tortoise_04_StoneUnBroken_BeforeBattle",
+          "poseIDs": [
+            11
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Animal_Tortoise_01_OutOfBattle",
+          "poseIDs": [
+            901
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_AttackEffAS",
+          "stateIDs": [
+            "Attack_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_InDefendAnim",
+          "stateIDs": [
+            "Defend_Loop",
+            "Standby_Defend_Loop"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_CanShake",
+          "stateIDs": [
+            "Defend_BS",
+            "Defend_Loop",
+            "Defend_AS"
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "AIIHGIPLJNE": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_TORTOISE_04_STONE_BROKEN",
+          "modifierNameSteps": [
+            "StoneUnbroken",
+            "StoneBroken"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Animal_Tortoise_04_Initial",
+      "modifiers": {
+        "Animal_Tortoise_01_AttackEffAS": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Animal_Tortoise_Attack_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Animal_Tortoise_01_BeforeBattle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_CanShake": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "CanShake",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "CanShake"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_InDefendAnim": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefendAnim",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefendAnim"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_Initial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "HideUIBillBoard",
+              "canBeHandledOnRecover": true,
+              "hide": true
+            },
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 12001
+            }
+          ],
+          "state": "LockHP"
+        },
+        "Animal_Tortoise_01_OutOfBattle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_StoneBrokenHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onBeingHit": [
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Animal_Tortoise_04_StoneBroken",
+                  "effectTempleteID": -1.0,
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_TORTOISE_04_STONE_BROKEN",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ],
+                  "scale": 1.0
+                },
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "mpTriggerOnRemote": true,
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_TORTOISE_04_STONE_BROKEN",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ],
+                  "triggerID": "ShakeTrigger_Once"
+                },
+                {
+                  "$type": "ServerLuaTriggerEvent",
+                  "luaCallType": "FromGroup",
+                  "param1": 0.0,
+                  "param2": 0.0,
+                  "param3": 0.0,
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_TORTOISE_04_STONE_BROKEN",
+                      "target": "Self",
+                      "value": 0.0
+                    }
+                  ],
+                  "sourceName": "Tortoise_04_StoneBroken"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_TORTOISE_04_STONE_BROKEN",
+                  "maxValue": 1.0,
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackTags",
+                  "attackTags": [
+                    "IceCraftedPickaxe_Dig"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Animal_Tortoise_04_BeHitHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_BE_HIT_TIMES",
+              "modifierNameSteps": [
+                "Peace",
+                "Defend"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                11.0
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_DEFEND_BE_HIT_TIMES",
+              "modifierNameSteps": [
+                "InDefend",
+                "Attack"
+              ],
+              "valueSteps": [
+                -0.5,
+                5.0,
+                11.0
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onBeingHit": [
+            {
+              "$type": "AddGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 10.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
+            },
+            {
+              "$type": "AddGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 10.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ]
+        },
+        "Animal_Tortoise_04_StoneUnBroken_BeforeBattle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAIHitFeeling"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAIHitFeeling",
+              "enable": true
+            }
+          ],
+          "state": "MuteTaunt"
+        },
+        "Animal_Tortoise_AttackDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Animal_Tortoise_DefendDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 20.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Animal_Tortoise_DefendDuration_FirstTime": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "GoAttack"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack",
+              "value": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_AttackDuration"
+            }
+          ],
+          "onBeingHit": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_AttackDuration"
+            }
+          ]
+        },
+        "Defend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "GoDefend"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "InDefend",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend",
+              "value": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            }
+          ]
+        },
+        "InDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            }
+          ]
+        },
+        "Peace": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "InDefend"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            }
+          ]
+        },
+        "StoneBroken": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerSetRenderersEnableV2",
+              "renderNames": [
+                "Rock"
+              ]
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "StoneBroken",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "StoneBroken",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Animal_Tortoise_04_BeHitHandler"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration_FirstTime"
+            }
+          ]
+        },
+        "StoneUnbroken": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DenyElementStickMixin"
+            },
+            {
+              "$type": "RigidBodyFreezeMixin"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend",
+              "value": true
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Animal_Tortoise_01_Initial"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Animal_Tortoise_01_StoneBrokenHandler"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Animal_Tortoise_01_BeforeBattle",
+          "poseIDs": [
+            0,
+            1
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Animal_Tortoise_01_OutOfBattle",
+          "poseIDs": [
+            901
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_AttackEffAS",
+          "stateIDs": [
+            "Attack_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_InDefendAnim",
+          "stateIDs": [
+            "Defend_Loop",
+            "Standby_Defend_Loop"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Animal_Tortoise_01_CanShake",
+          "stateIDs": [
+            "Defend_BS",
+            "Defend_Loop",
+            "Defend_AS"
+          ]
+        }
+      ],
+      "abilityName": "Animal_Tortoise_04_NoRock_Initial",
+      "modifiers": {
+        "Animal_Tortoise_01_Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "TriggerAttackEvent",
+              "attackEvent": {
+                "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "damagePercentage": 1.0,
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 100.0,
+                    "enBreak": 120.0,
+                    "strikeType": "Blunt"
+                  },
+                  "attackTag": "",
+                  "attenuationGroup": "Tortoise_Attack",
+                  "attenuationTag": "Tortoise_Attack",
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitHaltTimeScale": 0.05,
+                    "hitImpulseType": "LV4",
+                    "onHitEffectName": "default"
+                  }
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "useRotation": true
+                  },
+                  "height": 2.0,
+                  "radius": 1.8,
+                  "triggerType": "TriggerNoRepeat"
+                }
+              },
+              "targetType": "Enemy"
+            }
+          ],
+          "thinkInterval": 0.2
+        },
+        "Animal_Tortoise_01_AttackEffAS": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Animal_Tortoise_Attack_AS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Animal_Tortoise_01_BeHitHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_BE_HIT_TIMES",
+              "modifierNameSteps": [
+                "Peace",
+                "Defend"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                11.0
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_DEFEND_BE_HIT_TIMES",
+              "modifierNameSteps": [
+                "InDefend",
+                "Attack"
+              ],
+              "valueSteps": [
+                -0.5,
+                5.0,
+                11.0
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onBeingHit": [
+            {
+              "$type": "AddGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 10.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
+            },
+            {
+              "$type": "AddGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 10.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ]
+        },
+        "Animal_Tortoise_01_BeforeBattle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "FieldEntityCountChangeMixin",
+              "campTargetType": "AllExceptSelf",
+              "simpleCountGlobaValueKey": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "simpleCountMaxValue": 10.0,
+              "simpleCountMinValue": 0.0,
+              "simpleCountUseLimitRange": true,
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar",
+                    "Vehicle"
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "modifierNameSteps": [
+                "No_AvatarNear",
+                "AvatarNear"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5,
+                11.0
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_CanShake": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "CanShake",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "CanShake"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_InDefendAnim": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefendAnim",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefendAnim"
+            }
+          ]
+        },
+        "Animal_Tortoise_01_Initial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "HideUIBillBoard",
+              "canBeHandledOnRecover": true,
+              "hide": true
+            },
+            {
+              "$type": "AttachAbilityStateResistance",
+              "resistanceListID": 12001
+            }
+          ],
+          "state": "LockHP"
+        },
+        "Animal_Tortoise_01_OutOfBattle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_AVATAR_NUMS_NEAR_TORTOISE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend"
+            }
+          ]
+        },
+        "Animal_Tortoise_AttackDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 4.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Animal_Tortoise_DefendDuration": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 20.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_DEFEND_BE_HIT_TIMES",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Attack": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "GoAttack"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack",
+              "value": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_AttackDuration"
+            }
+          ],
+          "onBeingHit": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_AttackDuration"
+            }
+          ]
+        },
+        "AvatarNear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend",
+              "value": true
+            }
+          ]
+        },
+        "Defend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "GoDefend"
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "InDefend",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend",
+              "value": true
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Animal_Tortoise_DefendDuration"
+            }
+          ]
+        },
+        "InDefend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InAttack"
+            }
+          ]
+        },
+        "No_AvatarNear": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InStandbyDefend"
+            }
+          ]
+        },
+        "Peace": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "InDefend"
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "InDefend"
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Animal_Tortoise_01_Initial"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Animal_Tortoise_01_BeHitHandler"
+        }
+      ]
+    }
   }
 ]

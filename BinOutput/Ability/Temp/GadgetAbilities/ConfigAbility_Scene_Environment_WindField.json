@@ -2331,276 +2331,185 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WindZone",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Tornado_Monitor",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Environment_WindField_DragonNest_Tornado_Bullet",
       "modifiers": {
         "Struggle_Count": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_DragonNest_Tornado_Bullet_SlowDown",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_AddGravityScale": -1.2999999523162842
-          }
+            "Actor_AddGravityScale": -1.3
+          },
+          "stacking": "Unique"
         },
         "Tornado_Monitor": {
-          "thinkInterval": 28.5,
-          "duration": 30,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 30.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Tornado_Die",
-              "value": 1,
-              "type": "Bool",
+              "attachPoint": "",
               "effectPattern": "Eff_DragonNest_Tornado",
-              "canBeHandledOnRecover": true
+              "parameter": "Tornado_Die",
+              "type": "Bool",
+              "value": 1
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "WindZone",
-              "canBeHandledOnRecover": true
+              "modifierName": "WindZone"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 28.5
         },
         "Tornado_Struggle": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "JBCLAKECOGF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "SetAvatarCanShakeOff"
             }
           ],
-          "stacking": "Unique",
-          "duration": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "JBCLAKECOGF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "EIBAFDBAEDA": true,
-              "canBeHandledOnRecover": true
+              "$type": "SetAvatarCanShakeOff",
+              "canShakeOff": true
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Struggle_Count",
-              "canBeHandledOnRecover": true
+              "modifierName": "Struggle_Count"
             },
             {
               "$type": "DamageByAttackValue",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackInfo": {
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
+                "attackProperty": {
+                  "DIEKDGNBHLH": 0.0,
+                  "damageExtra": 100.0,
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 40.0
                 },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
                 "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.01,
                   "hitImpulseType": "LV0",
-                  "hitHaltTimeScale": 0.009999999776482582,
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
                   "onHitEffectName": " ",
                   "overrideHitImpulse": {
-                    "hitImpulseY": 420
+                    "hitImpulseX": 0.0,
+                    "hitImpulseY": 420.0
                   }
-                },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
-                "cameraShake": {
-                  "shakeDistance": 20,
-                  "extension": {
-                    "rangeAttenuation": 0.5,
-                    "baseOnCamera": true,
-                    "baseCycle": 0.11999999731779099,
-                    "cycleDamping": 0.11999999731779099
-                  }
-                },
-                "attenuationGroup": "default",
-                "attackProperty": {
-                  "elementDurability": 40,
-                  "enBreak": 30,
-                  "elementRank": 1,
-                  "attackType": "Default",
-                  "strikeType": "None",
-                  "damageExtra": 100
                 }
               },
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "stacking": "Unique",
           "state": "Struggle"
         },
         "WindZone": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "PAINAPKBDGB",
-              "targetType": "All",
-              "DLJKIJDGEHP": 50,
-              "actorIceSubHurtDelta": -1,
-              "HMILIFHDJAJ": 2,
-              "IGFNOLFOJAJ": [
-                {
-                  "offset": {
-                    "y": -5
-                  },
-                  "maxNum": 12,
-                  "FCCMFADENII": 10,
-                  "shapeName": "CircleR40H40",
-                  "strength": 2,
-                  "OCHPMJCHEIE": 100
-                },
-                {
-                  "offset": {
-                    "y": -5
-                  },
-                  "maxNum": 12,
-                  "FCCMFADENII": 10,
-                  "shapeName": "CircleR10H30",
-                  "strength": 5,
-                  "OCHPMJCHEIE": 100
-                },
-                {
-                  "offset": {
-                    "y": -5
-                  },
-                  "maxNum": 12,
-                  "FCCMFADENII": 10,
-                  "shapeName": "CircleR6H27",
-                  "dir": {
-                    "y": 1
-                  },
-                  "modifierName": "Tornado_Struggle",
-                  "strength": 10,
-                  "OCHPMJCHEIE": 100
-                },
-                {
-                  "offset": {
-                    "y": 10
-                  },
-                  "maxNum": 12,
-                  "FCCMFADENII": 10,
-                  "shapeName": "CircleR5H20",
-                  "duHPRation": 3,
-                  "strength": -10,
-                  "OCHPMJCHEIE": 100
-                }
-              ],
+              "$type": "TornadoMixin",
               "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornByTarget"
               },
+              "enviroWindRadius": 50.0,
+              "enviroWindStrength": 2.0,
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar",
                     "Monster"
                   ]
                 }
-              ]
+              ],
+              "stageZone": [
+                {
+                  "attenuation": 0.0,
+                  "innerRadius": 0.0,
+                  "modifierName": "",
+                  "offset": {
+                    "y": -5.0
+                  },
+                  "shapeName": "CircleR40H40",
+                  "strength": 2.0
+                },
+                {
+                  "attenuation": 0.0,
+                  "innerRadius": 0.0,
+                  "modifierName": "",
+                  "offset": {
+                    "y": -5.0
+                  },
+                  "shapeName": "CircleR10H30",
+                  "strength": 5.0
+                },
+                {
+                  "attenuation": 0.0,
+                  "dir": {
+                    "y": 1.0
+                  },
+                  "innerRadius": 0.0,
+                  "modifierName": "Tornado_Struggle",
+                  "offset": {
+                    "y": -5.0
+                  },
+                  "shapeName": "CircleR6H27",
+                  "strength": 10.0
+                },
+                {
+                  "attenuation": 0.0,
+                  "duration": 3.0,
+                  "innerRadius": 0.0,
+                  "modifierName": "",
+                  "offset": {
+                    "y": 10.0
+                  },
+                  "shapeName": "CircleR5H20",
+                  "strength": -10.0
+                }
+              ],
+              "targetType": "All"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WindZone"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Tornado_Monitor"
+        }
+      ]
     }
   },
   {
@@ -2919,543 +2828,365 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Stage0",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "Stage1Time": 0
-      },
       "abilityName": "SceneObj_Environment_WindField_StrongWindAbility",
+      "abilitySpecials": {
+        "Stage1Time": 0.0
+      },
       "modifiers": {
         "PlayEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornBySelf"
               },
               "effectPattern": "Eff_Stage_StrongWindPrepare",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "CurLocalAvatar"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Stage0": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetRandomOverrideMapValue",
-              "valueRangeMax": 25,
               "overrideMapKey": "Stage1Time",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "valueRangeMin": 20,
-              "canBeHandledOnRecover": true
+              "valueRangeMax": 25.0,
+              "valueRangeMin": 20.0
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Stage1",
-              "canBeHandledOnRecover": true
+              "modifierName": "Stage1"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Stage1": {
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "=========StrongWind CoolDown========",
-              "canBeHandledOnRecover": true
-            }
-          ],
+          "GIJKMFOJHFA": 0.0,
           "duration": "Stage1Time",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
+              "attenuation": 0.0,
+              "innerRadius": 0.0,
+              "maxNum": 0,
+              "modifierName": "",
               "shapeName": "CircleR10",
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "forceType": "WindZoneType",
-              "strength": -2,
-              "OCHPMJCHEIE": 100
+              "strength": -2.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "=========StrongWind CoolDown========"
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Stage2",
-              "canBeHandledOnRecover": true
+              "modifierName": "Stage2"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Stage2": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "WindZoneMixin",
+              "attenuation": 0.0,
+              "innerRadius": 0.0,
+              "maxNum": 0,
+              "modifierName": "",
+              "shapeName": "CircleR10",
+              "strength": -4.0
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "=========StrongWind Ready========",
-              "canBeHandledOnRecover": true
+              "content": "=========StrongWind Ready========"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "PlayEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "PlayEffect"
             }
           ],
           "onKill": [
             {
-              "$type": "JFLAAINLGPL",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.5,
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR10",
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "forceType": "WindZoneType",
-              "strength": -4,
-              "OCHPMJCHEIE": 100
+              "$type": "ShowScreenEffect"
             }
           ],
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
-              "key": "EffectCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "key": "EffectCount"
             },
             {
-              "$type": "JFLAAINLGPL",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ShowScreenEffect"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Stage3",
-              "canBeHandledOnRecover": true
+              "modifierName": "Stage3"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_IGNORE_STRONG_WIND",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 400,
-                  "logic": "LesserOrEqual"
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 60,
-                  "compareType": "Y",
-                  "logic": "LesserOrEqual"
-                }
-              ],
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "EffectCount",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
-                      "$type": "JFLAAINLGPL",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "$type": "ShowScreenEffect"
                     },
                     {
                       "$type": "AddGlobalValue",
                       "key": "EffectCount",
-                      "value": -1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": -1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Caster",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "EffectCount",
+                      "value": 1.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "EffectCount",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
-                      "$type": "JFLAAINLGPL",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "show": true,
-                      "canBeHandledOnRecover": true
+                      "$type": "ShowScreenEffect",
+                      "show": true
                     },
                     {
                       "$type": "AddGlobalValue",
                       "key": "EffectCount",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Caster",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "EffectCount",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_IGNORE_STRONG_WIND",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "LesserOrEqual",
+                  "value": 400.0
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "Y",
+                  "logic": "LesserOrEqual",
+                  "value": 60.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Stage3": {
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "=========StrongWind Trigger========",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Stage_StrongWindShot",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.5,
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
+              "attenuation": 0.0,
+              "innerRadius": 0.0,
+              "maxNum": 0,
+              "modifierName": "",
               "shapeName": "CircleR10",
+              "strength": -8.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "=========StrongWind Trigger========"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
               "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornBySelf"
               },
-              "forceType": "WindZoneType",
-              "strength": -8,
-              "OCHPMJCHEIE": 100
+              "effectPattern": "Eff_Stage_StrongWindShot",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "CurLocalAvatar"
             }
           ],
           "onRemoved": [
             {
               "$type": "ClearGlobalValue",
-              "key": "AttackCount",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "key": "AttackCount"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Stage0",
-              "canBeHandledOnRecover": true
+              "modifierName": "Stage0"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "PlayEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "PlayEffect"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "AttackCount",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_IGNORE_STRONG_WIND",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    },
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 400,
-                      "logic": "LesserOrEqual"
-                    },
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Target",
-                      "value": 60,
-                      "compareType": "Y",
-                      "logic": "LesserOrEqual"
-                    }
-                  ],
-                  "target": "CurLocalAvatar",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "SetGlobalPos",
-                      "key": "PlayerPos",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "born": {
-                        "$type": "ConfigBornByTarget",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2
+                        "$type": "ConfigBornByTarget"
                       },
-                      "canBeHandledOnRecover": true
+                      "key": "PlayerPos",
+                      "setTarget": false,
+                      "target": "CurLocalAvatar"
                     },
                     {
                       "$type": "TriggerAttackEvent",
-                      "targetType": "Enemy",
-                      "target": "Caster",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "attackEvent": {
                         "attackInfo": {
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
+                          "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "damagePercentage": 0.5,
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 100.0,
+                            "elementType": "Wind",
+                            "ignoreLevelDiff": true,
+                            "strikeType": "Pierce"
                           },
+                          "attackTag": "",
+                          "attenuationGroup": "default",
+                          "attenuationTag": "",
                           "hitPattern": {
+                            "FOGPDBKAEMP": "",
+                            "hitHaltTimeScale": 0.05,
                             "hitImpulseType": "LV4",
-                            "hitHaltTimeScale": 0.05000000074505806,
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
                             "onHitEffectName": "default",
                             "overrideHitImpulse": {
-                              "hitImpulseX": 2000,
-                              "hitLevel": "Heavy",
-                              "hitImpulseY": 300
+                              "hitImpulseX": 2000.0,
+                              "hitImpulseY": 300.0,
+                              "hitLevel": "Heavy"
                             }
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "cameraShake": {
-                            "shakeDistance": 20,
-                            "extension": {
-                              "rangeAttenuation": 0.5,
-                              "baseOnCamera": true,
-                              "baseCycle": 0.11999999731779099,
-                              "cycleDamping": 0.11999999731779099
-                            }
-                          },
-                          "attenuationGroup": "default",
-                          "attackProperty": {
-                            "elementType": "Wind",
-                            "BOJKGCKLMID": true,
-                            "elementDurability": 100,
-                            "enBreak": 30,
-                            "elementRank": 1,
-                            "attackType": "Default",
-                            "strikeType": "Pierce",
-                            "damagePercentage": 0.5
                           }
                         },
                         "attackPattern": {
                           "$type": "ConfigAttackSphere",
-                          "GDMJFBJCIJM": true,
                           "born": {
                             "$type": "ConfigBornByGlobalValue",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
+                            "directionKey": "",
                             "positionKey": "PlayerPos"
                           },
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "radius": 1,
-                          "massiveAttackRatio": 1
+                          "filterByFrame": true,
+                          "radius": 1.0,
+                          "triggerType": "TriggerNoRepeat"
                         }
                       },
-                      "canBeHandledOnRecover": true
+                      "target": "Caster",
+                      "targetType": "Enemy"
                     },
                     {
                       "$type": "AddGlobalValue",
                       "key": "AttackCount",
-                      "value": 1,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "CurLocalAvatar",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_IGNORE_STRONG_WIND",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "logic": "LesserOrEqual",
+                      "value": 400.0
+                    },
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "compareType": "Y",
+                      "logic": "LesserOrEqual",
+                      "value": 60.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "AttackCount",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Stage0"
+        }
+      ]
     }
   },
   {
@@ -4180,329 +3911,238 @@
   },
   {
     "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "Default_0"
+        },
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "GearStart"
+        }
+      ],
       "abilityName": "Element_WindSeed_Controller",
       "modifiers": {
         "Avartr_To_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_HAS_ELEMFORCE_WIND",
-              "useLimitRange": true,
+              "maxValue": 3.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Item_WindSeed_Pre",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_HAS_ELEMFORCE_WIND",
                   "target": "Team",
-                  "value": 2,
-                  "compareType": "LessAndEqual"
+                  "value": 2.0
                 }
               ],
-              "effectPattern": "Eff_Item_WindSeed_Pre",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_WindSeed",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_HAS_ELEMFORCE_WIND",
                   "target": "Team",
-                  "value": 1,
-                  "compareType": "LessAndEqual"
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "Team"
             },
             {
               "$type": "AddElementDurability",
-              "useLimitRange": true,
-              "target": "Team",
-              "value": 50,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 50.0,
+              "minValue": 0.0,
               "modifierName": "UNIQUE_WindSeed",
-              "canBeHandledOnRecover": true,
-              "maxValue": 50
+              "target": "Team",
+              "useLimitRange": true,
+              "value": 50.0
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Eff1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_WindSeed_Around_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Eff2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_WindSeed_Around_02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Eff3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_WindSeed_Around_03",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Collect_WindSeed": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "CGNIMDOFEJC",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "DoWidgetSystemAction",
+              "widgetEvent": "Collection_WindSeed"
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Default_0": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "bornPoint",
                 "offset": {
-                  "x": 0.5
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "bornPoint"
+                  "x": 0.0,
+                  "y": 0.5,
+                  "z": 0.0
+                }
               },
               "effectPattern": "Eff_Item_WindSeed",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GearStart": {
-          "thinkInterval": 18,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "ExecuteGadgetLua",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ExecuteGadgetLua"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 18.0
         },
         "Team_Avatar_Eff1": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Avatar_Eff1"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Team_Avatar_Eff2": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Avatar_Eff2"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_WindSeed": {
-          "stacking": "Unique",
-          "duration": 15,
-          "elementDurability": 50,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 50.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "WindForce_Avatar_Handler"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                0,
-                1.5,
-                2.5,
-                3.5
-              ],
-              "actorIceSubHurtDelta": -1,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_HAS_ELEMFORCE_WIND",
               "modifierNameSteps": [
                 "Team_Avatar_Eff1",
                 "Team_Avatar_Eff2",
                 "WindSeed_Explode"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_HAS_ELEMFORCE_WIND"
+              "valueSteps": [
+                0.0,
+                1.5,
+                2.5,
+                3.5
+              ]
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_HAS_ELEMFORCE_WIND",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "WindForce_Avatar_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "modifierMixins": [
             {
               "$type": "OnAvatarUseSkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "onTriggerUltimateSkill": [
-                {
-                  "$type": "SetGlobalValue",
-                  "key": "_HAS_ELEMFORCE_WIND",
-                  "target": "Team",
-                  "value": 3,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByAvatarElementType",
-                      "elementType": "Wind",
-                      "target": "CurLocalAvatar"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
               "onTriggerSkill": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_HAS_ELEMFORCE_WIND",
-                  "target": "Team",
-                  "value": 3,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "predicates": [
                     {
                       "$type": "ByAvatarElementType",
@@ -4510,162 +4150,113 @@
                       "target": "CurLocalAvatar"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Team",
+                  "value": 3.0
+                }
+              ],
+              "onTriggerUltimateSkill": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_HAS_ELEMFORCE_WIND",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "predicates": [
+                    {
+                      "$type": "ByAvatarElementType",
+                      "elementType": "Wind",
+                      "target": "CurLocalAvatar"
+                    }
+                  ],
+                  "target": "Team",
+                  "value": 3.0
                 }
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
+          "modifierName": "",
           "properties": {
-            "Actor_CostStaminaRatio": -0.30000001192092896
+            "Actor_CostStaminaRatio": -0.3
           }
         },
         "WindSeed_Explode": {
-          "onAdded": [
-            {
-              "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Item_WindSeed_Merge",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "fireEventWhenApply": true,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Avatar_Eff3"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Item_WindSeed_Merge",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "watcherId": 1031,
               "authorityOnly": true,
-              "canBeHandledOnRecover": true
+              "watcherId": 1031
             },
             {
               "$type": "DoWatcherSystemAction",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "watcherId": 1032,
               "authorityOnly": true,
-              "canBeHandledOnRecover": true
+              "watcherId": 1032
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "All",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
-                  "$type": "ConfigDirectionByWorld",
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                  "$type": "ConfigDirectionByWorld"
+                }
               },
               "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 70900321,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "campTargetType": "All",
+              "gadgetID": 70900321
             },
             {
               "$type": "RemoveUniqueModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_WindSeed",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "fireEventWhenApply": true,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Default_0"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "GearStart",
-          "gadgetState": 201
-        }
-      ],
       "onFieldEnter": [
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "Avartr_To_Team",
           "predicates": [
             {
-              "$type": "ByTargetGadgetState"
+              "$type": "ByTargetGadgetState",
+              "target": "Self"
             }
           ],
-          "canBeHandledOnRecover": true
+          "target": "Target"
         },
         {
           "$type": "ApplyModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "Collect_WindSeed",
           "predicates": [
             {
-              "$type": "ByTargetGadgetState"
+              "$type": "ByTargetGadgetState",
+              "target": "Self"
             }
           ],
-          "canBeHandledOnRecover": true
+          "target": "Target"
         },
         {
           "$type": "ExecuteGadgetLua",
-          "param1": 201,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "param1": 201
         }
       ]
     }
@@ -4861,455 +4452,285 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AddGlobalValue",
-          "key": "IS_ACTIVATING",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AddGlobalValue",
-          "key": "CHECK_ACTIVATING",
-          "useLimitRange": true,
-          "target": "Applier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "maxValue": 99
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Normal",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Element_WindCream",
+      "abilitySpecials": {
+        "level": 0.0
+      },
       "modifiers": {
         "Activated": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Item_WindSeed_Activated",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
-              "$type": "HDJEHGPAILL",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FBDOCJGGAID": "Caster",
-              "PBGDCKPLHAM": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              "$type": "PushPos",
+              "BEILIKAOKKE": {
+                "$type": "ConfigBornByTarget"
+              }
             },
             {
-              "$type": "MPOOABONECP",
-              "key": "CENTER_POS",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "GetPos",
+              "key": "CENTER_POS"
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "All",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "x": -90,
-                    "y": -15
-                  },
-                  "maxAngle": 180
+                    "x": -90.0,
+                    "y": -15.0
+                  }
                 },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "CENTER_POS"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "campTargetType": "All",
+              "gadgetID": 70900321,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "CHECK_ACTIVATING",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "gadgetID": 70900321,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              ]
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "All",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "x": -90,
-                    "y": -8
-                  },
-                  "maxAngle": 180
+                    "x": -90.0,
+                    "y": -8.0
+                  }
                 },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "CENTER_POS"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "campTargetType": "All",
+              "gadgetID": 70900321,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "CHECK_ACTIVATING",
-                  "target": "Target",
-                  "value": 2
+                  "value": 2.0
                 }
-              ],
-              "gadgetID": 70900321,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              ]
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "All",
               "born": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "x": -90
-                  },
-                  "maxAngle": 180
+                    "x": -90.0
+                  }
                 },
-                "onGroundRaycastUpDist": 2,
+                "directionKey": "",
                 "positionKey": "CENTER_POS"
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "campTargetType": "All",
+              "gadgetID": 70900321,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
                   "key": "CHECK_ACTIVATING",
-                  "target": "Target",
-                  "value": 2,
-                  "compareType": "MoreThan"
+                  "value": 2.0
                 }
-              ],
-              "gadgetID": 70900321,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              ]
             },
             {
-              "$type": "GCICPMKOFPI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ClearPos"
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Activating": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Item_WindSeed_Activating",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "CHECK_ACTIVATING",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "IS_ACTIVATING",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": 1.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "CheckActivating",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR20",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR20",
+                "sizeRatio": 1.0
               },
-              "modifierName": "CheckActivating",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "IS_ACTIVATING",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "CHECK_ACTIVATING",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Normal",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Normal"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Activated",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Activated"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "CHECK_ACTIVATING",
+                  "value": 0.0
+                }
+              ]
             },
             {
               "$type": "AddGlobalValue",
               "key": "IS_ACTIVATING",
+              "maxValue": 1.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 1
+              "value": -1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "CheckActivating": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "CHECK_ACTIVATING",
-              "useLimitRange": true,
+              "maxValue": 99.0,
+              "minValue": 0.0,
               "target": "Applier",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 99
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
-              "$type": "HDJEHGPAILL",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FBDOCJGGAID": "Caster",
-              "PBGDCKPLHAM": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "canBeHandledOnRecover": true
+              "$type": "PushPos",
+              "BEILIKAOKKE": {
+                "$type": "ConfigBornByTarget"
+              }
             },
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 70000000
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Item_WindSeed",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onBeingHit": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Activating",
               "predicates": [
                 {
                   "$type": "ByHitElement",
-                  "target": "Target",
                   "element": "Wind"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Normal",
               "predicates": [
                 {
                   "$type": "ByHitElement",
-                  "target": "Target",
                   "element": "Wind"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AddGlobalValue",
+          "key": "IS_ACTIVATING",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "useLimitRange": true,
+          "value": 0.0
+        },
+        {
+          "$type": "AddGlobalValue",
+          "key": "CHECK_ACTIVATING",
+          "maxValue": 99.0,
+          "minValue": 0.0,
+          "target": "Applier",
+          "useLimitRange": true,
+          "value": 0.0
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Normal"
+        }
+      ]
     },
     "abilitySpecials": {
       "onAdded": [

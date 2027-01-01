@@ -325,5 +325,6 @@ groups = {
 	{ id = 133107319, pos = { x = -500.137, y = 210.022, z = 350.806 }, dynamic_load = true },
 	{ id = 133107320, pos = { x = -657.620, y = 222.396, z = 243.934 } },
 	{ id = 133107305, pos = { x = -678.448, y = 219.692, z = 223.333 }, dynamic_load = true },
-	{ id = 133107306, pos = { x = -421.741, y = 214.030, z = 173.656 }, dynamic_load = true }
+	{ id = 133107306, pos = { x = -421.741, y = 214.030, z = 173.656 }, dynamic_load = true },
+	{ id = 997116501, pos = { x = -247.200, y = 264.900, z = 295.600 }, dynamic_load = true }
 }

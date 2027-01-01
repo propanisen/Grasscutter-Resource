@@ -404,96 +404,35 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_Progress",
         "SGV_TargetHalfProgress",
         "GV_TargetHalfProgress"
       ],
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_Progress"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "_ChargeMode"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": 0.699999988079071,
-          "key": "GV_TargetHalfProgress"
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "predicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "target": "Target",
-              "compareType": "MoreThan",
-              "key": "SGV_TargetHalfProgress"
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "value": "SGV_TargetHalfProgress",
-          "key": "GV_TargetHalfProgress"
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "AuraDetector",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "EffectProgressController",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "StaticEffect",
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_ChargeMode",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Discharge",
             "ChargeToHalf",
             "ChargeToFull"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ]
         },
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201,
+            301
+          ],
           "modifierNames": [
             [
               "Discharge_Already"
@@ -504,685 +443,634 @@
             [
               "ChargeToFull_Already"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201,
-            301
           ]
         },
         {
           "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueKey": "SGV_TargetHalfProgress",
           "actions": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_TargetHalfProgress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "MoreThan",
-                  "key": "SGV_TargetHalfProgress"
+                  "key": "SGV_TargetHalfProgress",
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": "SGV_TargetHalfProgress",
-              "key": "GV_TargetHalfProgress"
+              "value": "SGV_TargetHalfProgress"
             }
-          ]
+          ],
+          "globalValueKey": "SGV_TargetHalfProgress"
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_FairyPatternRune",
       "modifiers": {
         "AuraDetector": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_ChargeMode"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_HasCarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_HasStableFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasCrystalfly"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_ChargeMode"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasCarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasStableFaerieFire"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "_ChargeMode"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "gadgetState": 301
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "_ChargeMode"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGadgetState",
-                  "gadgetState": 301
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Progress"
-            }
-          ],
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "JEGMMGHBFCJ",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "actions": [
-                {
-                  "$type": "TriggerThinkInterval",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                }
-              ],
-              "HPFCGICMFMF": [
+              "$type": "DoActionOnGlobalValueListChangeMixin",
+              "AIIHGIPLJNE": true,
+              "HJPAEKAEFOL": [
                 "_HasCarryingFaerieFire",
                 "_HasStableFaerieFire",
                 "_HasCrystalfly"
+              ],
+              "actions": [
+                {
+                  "$type": "TriggerThinkInterval"
+                }
               ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onReconnect": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
             }
           ],
-          "isLimitedProperties": true
-        },
-        "ChargeToFull": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": 1,
-                      "key": "_Progress"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 0.10000000149011612,
-              "key": "_Progress"
+              "$type": "SetGlobalValueV2",
+              "key": "_ChargeMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThan",
-                  "value": 1,
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Progress"
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "value": 301,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": 1,
-                  "key": "_Progress"
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 301
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "value": 201,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": "GV_TargetHalfProgress",
-                  "key": "_Progress"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "value": 0.8999999761581421,
-                  "key": "_Progress"
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 201
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 301
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "GV_TargetHalfProgress",
-                      "key": "_Progress"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 301
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "ChargeToFull_Already": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
-              "globalValueKey": "SGV_CoreEffectEnabled",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
-              "modifierNameSteps": [
-                "CoreEffectEnabled"
-              ],
-              "PNELLOCFHCP": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "ChargeToHalf": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "GV_TargetHalfProgress",
-                      "key": "_Progress"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 0.10000000149011612,
-              "key": "_Progress"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThan",
-                  "value": "GV_TargetHalfProgress",
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -0.10000000149011612,
-              "key": "_Progress"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "_ChargeMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByAnd",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThan",
-                      "value": [
-                        "GV_TargetHalfProgress",
-                        0.05000000074505806,
-                        "SUB"
-                      ],
-                      "key": "_Progress"
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 0.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "LessAndEqual",
-                      "value": [
-                        "GV_TargetHalfProgress",
-                        0.05000000074505806,
-                        "ADD"
-                      ],
-                      "key": "_Progress"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": "GV_TargetHalfProgress",
-              "key": "_Progress"
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": "GV_TargetHalfProgress",
-                  "key": "_Progress"
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 201
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                0
-              ]
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasStableFaerieFire",
+                      "value": 0.0
+                    },
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "GV_TargetHalfProgress",
-                      "key": "_Progress"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 301
+                      "key": "_HasCrystalfly",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "ChargeToHalf_Already": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "CoreEffectEnabled": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_FairyPatternRune_01_Active",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_FairyPatternRune_01_Active",
-              "type": "Bool",
-              "canBeHandledOnRecover": true,
-              "parameter": "Appear",
-              "doOffStage": true,
-              "value": 1
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "Discharge": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThan",
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -0.10000000149011612,
-              "key": "_Progress"
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "_ChargeMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "key": "_Progress"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Progress"
-            },
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
+                  "$type": "ByAny",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThanAndEqual",
-                      "value": "GV_TargetHalfProgress",
-                      "key": "_Progress"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 1.0
+                    },
                     {
-                      "$type": "ByTargetGadgetState"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGadgetState",
-                      "gadgetState": 301
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_HasStableFaerieFire",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "value": 2.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ChargeMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 301,
+                  "target": "Self"
+                }
+              ],
+              "value": 2.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "gadgetState": 301,
+                  "target": "Self"
+                }
+              ],
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 0.1
+        },
+        "ChargeToFull": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Progress",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "value": 0.1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_Progress",
+                  "value": 1.0
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_Progress",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 301,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ],
+              "state": 301
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_Progress",
+                  "value": "GV_TargetHalfProgress"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_Progress",
+                  "value": 0.9
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 201,
+                      "target": "Self"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 301,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ],
+              "state": 201
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Progress",
+                      "value": "GV_TargetHalfProgress"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "target": "Self"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 301,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.1
+        },
+        "ChargeToFull_Already": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_CoreEffectEnabled",
+              "modifierNameSteps": [
+                "CoreEffectEnabled"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "ChargeToHalf": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Progress",
+                      "value": "GV_TargetHalfProgress"
+                    }
+                  ]
+                }
+              ],
+              "value": 0.1
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_Progress",
+                  "value": "GV_TargetHalfProgress"
+                }
+              ],
+              "value": -0.1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_Progress",
+                      "value": [
+                        "GV_TargetHalfProgress",
+                        0.05,
+                        "SUB"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "_Progress",
+                      "value": [
+                        "GV_TargetHalfProgress",
+                        0.05,
+                        "ADD"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "value": "GV_TargetHalfProgress"
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                0
+              ],
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_Progress",
+                  "value": "GV_TargetHalfProgress"
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 201,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ],
+              "state": 201
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Progress",
+                      "value": "GV_TargetHalfProgress"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "target": "Self"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 301,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 0.1
+        },
+        "ChargeToHalf_Already": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "CoreEffectEnabled": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_FairyPatternRune_01_Active",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_FairyPatternRune_01_Active",
+              "parameter": "Appear",
+              "type": "Bool",
+              "value": 1
+            }
+          ]
+        },
+        "Discharge": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_Progress",
+                  "value": 0.0
+                }
+              ],
+              "value": -0.1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Progress",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
+                  "key": "_Progress",
+                  "value": 0.0
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "ChangeGadgetState",
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Progress",
+                      "value": "GV_TargetHalfProgress"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "target": "Self"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGadgetState",
+                      "gadgetState": 301,
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 0.1
         },
         "Discharge_Already": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "EffectProgressController": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "PJFLOFFGDGF": true,
-              "NLOODPBGAPM": "_Progress",
-              "type": "Float",
-              "canBeHandledOnRecover": true,
-              "parameter": "Blend",
+              "DIBKGNLKJLL": 0.15,
+              "attachPoint": "",
               "doOffStage": true,
-              "FLEFMCEEGJD": 0.15000000596046448
+              "dynamicFloatValue": "_Progress",
+              "parameter": "Blend",
+              "type": "Float",
+              "useDynamicValue": true
             }
           ],
-          "thinkInterval": 0.15000000596046448,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.15
         },
         "StaticEffect": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_FairyPatternRune",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_Progress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_ChargeMode",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_TargetHalfProgress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.7
+        },
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_TargetHalfProgress",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_TargetHalfProgress",
+              "value": 0.0
+            }
+          ],
+          "value": "SGV_TargetHalfProgress"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AuraDetector"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "EffectProgressController"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StaticEffect"
+        }
+      ]
     }
   },
   {
@@ -1484,25 +1372,24 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_AnyAuraEnabled",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Normal",
             "Active"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201
+          ],
           "modifierNames": [
             [
               "State_Normal"
@@ -1510,187 +1397,121 @@
             [
               "State_Active"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201
           ]
         },
         {
           "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "enable": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_ABILITY_TPS_Avatar_IsScanEntity",
+          "modifierNameSteps": [
+            "ScanActive"
+          ],
           "valueSteps": [
             0.5,
             1.5
-          ],
-          "modifierNameSteps": [
-            "ScanActive"
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_TPSHook",
       "modifiers": {
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ScanActive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_TpsHooklock_Active",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "TPSHook",
-              "doOffStage": false
+              "modifierName": "TPSHook"
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "State_Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "TPSHook",
-              "doOffStage": false
+              "modifierName": "TPSHook"
             }
           ],
-          "stacking": "Unique",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "TPSHook": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "SubTagScanEntityMixin",
+              "DJLJACFGCKF": "TPSHookPoint",
+              "namedTransform": "",
+              "tag": "Snezhnaya"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_LightRevealedHook_01_Appear",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_LightRevealedHook_01_Disappear",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SubTagScanEntityMixin",
-              "actorIceSubHurtDelta": -1,
-              "HFLGBIALBIO": "TPSHookPoint",
-              "tag": "Snezhnaya"
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_TPSHook",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -1893,81 +1714,62 @@
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_AuraEnabledType",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Normal",
             "FaerieFireActive",
             "CrystalflyActive"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_TestTriggerBox",
       "modifiers": {
         "CrystalflyActive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 202,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 202
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "FaerieFireActive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "value": 201,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_TestTriggerBox",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },
@@ -2369,44 +2171,67 @@
   },
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_CrystalFlay_Tag"
       ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "_AnyAuraEnabled",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "Normal",
             "Active"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
           "succActions": [
             {
+              "$type": "SetGlobalValueV2",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_CurrentPickedCrystalfly"
+              },
+              "key": "_SpecialControlState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "TempTarget",
+              "value": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_CurrentPickedCrystalfly"
+              },
+              "modifierName": "RegisterSelfToCrystalfly",
+              "target": "TempTarget"
+            },
+            {
+              "$type": "AttachModifier",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_CurrentPickedCrystalfly"
+              },
+              "modifierName": "KillCrystalfly",
+              "target": "TempTarget"
+            },
+            {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "value": 301,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "state": 301
             }
           ]
         },
         {
           "$type": "AttachToGadgetStateMutexMixin",
-          "actorIceSubHurtDelta": -1,
+          "gadgetStates": [
+            0,
+            201,
+            301
+          ],
           "modifierNames": [
             [
               "State_0"
@@ -2417,337 +2242,248 @@
             [
               "State_301"
             ]
-          ],
-          "gadgetStates": [
-            0,
-            201,
-            301
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_InertCrystalFlower",
       "modifiers": {
         "Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "ChangeGadgetState",
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                201
+              ]
+            }
+          ],
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "otherTargets": {
-                "$type": "GENFIIMMOOJ",
-                "targetKey": "_CurrentOccupiedCrystalfly",
-                "OEGHBKOCAGD": {
-                  "$type": "GENFIIMMOOJ",
-                  "targetKey": "_HasCarryingFaerieFire_SourceEntity"
-                }
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "PredicatedBySelectTarget",
+              "EHPLPPELMLJ": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "key": "SGV_CrystalFlay_Tag",
                   "target": "Other",
-                  "value": "SGV_CrystalFlay_Tag",
-                  "key": "SGV_CrystalFlay_Tag"
+                  "value": "SGV_CrystalFlay_Tag"
+                }
+              ],
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "HNKGPPNPIBK": "WhiteList",
+                  "fromStates": [
+                    201
+                  ]
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "IJIALHOBAAE",
+                "ICKCHHOMGOC": {
+                  "$type": "IJIALHOBAAE",
+                  "targetKey": "_HasCarryingFaerieFire_SourceEntity"
+                },
+                "targetKey": "_CurrentOccupiedCrystalfly"
+              },
+              "failActions": [
+                {
+                  "$type": "ChangeGadgetState",
+                  "HNKGPPNPIBK": "WhiteList",
+                  "fromStates": [
+                    201
+                  ]
                 }
               ],
               "successActions": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "otherTargets": {
-                    "$type": "GENFIIMMOOJ",
-                    "targetKey": "_HasCarryingFaerieFire_SourceEntity"
-                  },
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_IsFollowedByCrystalfly"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "LessAndEqual",
-                      "value": 1,
-                      "key": "_OccupiedCrystalflyDistance"
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ChangeGadgetState",
-                      "actorIceSubHurtDelta": -1,
-                      "BOEADPKMKGC": "WhiteList",
-                      "value": 201,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "PLNNNJAHCBP": [
-                        0
-                      ]
-                    },
-                    {
-                      "$type": "SetTargetToTargetKey",
-                      "actorIceSubHurtDelta": -1,
-                      "targetKey": "_CurrentPickedCrystalfly",
-                      "otherTargets": {
-                        "$type": "GENFIIMMOOJ",
-                        "targetKey": "_CurrentOccupiedCrystalfly",
-                        "OEGHBKOCAGD": {
-                          "$type": "GENFIIMMOOJ",
-                          "targetKey": "_HasCarryingFaerieFire_SourceEntity"
-                        }
-                      },
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false
-                    }
-                  ],
+                  "$type": "Predicated",
                   "failActions": [
                     {
                       "$type": "ChangeGadgetState",
-                      "actorIceSubHurtDelta": -1,
-                      "BOEADPKMKGC": "WhiteList",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "PLNNNJAHCBP": [
+                      "HNKGPPNPIBK": "WhiteList",
+                      "fromStates": [
                         201
                       ]
+                    }
+                  ],
+                  "otherTargets": {
+                    "$type": "IJIALHOBAAE",
+                    "targetKey": "_HasCarryingFaerieFire_SourceEntity"
+                  },
+                  "successActions": [
+                    {
+                      "$type": "ChangeGadgetState",
+                      "HNKGPPNPIBK": "WhiteList",
+                      "fromStates": [
+                        0
+                      ],
+                      "state": 201
+                    },
+                    {
+                      "$type": "SetTargetToTargetKey",
+                      "otherTargets": {
+                        "$type": "IJIALHOBAAE",
+                        "ICKCHHOMGOC": {
+                          "$type": "IJIALHOBAAE",
+                          "targetKey": "_HasCarryingFaerieFire_SourceEntity"
+                        },
+                        "targetKey": "_CurrentOccupiedCrystalfly"
+                      },
+                      "predicates": [
+                        {
+                          "$type": "ByNot",
+                          "predicates": [
+                            {
+                              "$type": "ByTargetGadgetState",
+                              "gadgetState": 301,
+                              "target": "Self"
+                            }
+                          ]
+                        }
+                      ],
+                      "targetKey": "_CurrentPickedCrystalfly"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_IsFollowedByCrystalfly",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "_OccupiedCrystalflyDistance",
+                      "value": 1.0
                     }
                   ]
                 }
               ]
             }
           ],
-          "onRemoved": [
-            {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
-                201
-              ]
-            }
-          ],
-          "thinkInterval": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "KillCrystalfly": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalDir",
-              "actorIceSubHurtDelta": -1,
-              "BDHBNCEEPPK": "Applier",
-              "CKEFLFOBBBL": "Target",
-              "DLGIAFKDMKB": true,
-              "canBeHandledOnRecover": true,
-              "setTarget": true,
-              "doOffStage": false,
+              "AGMDJPOEKDD": true,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "direction": {
                   "$type": "ConfigDirectionByLookAtEntity",
-                  "namedTransform": "EffPoint",
-                  "maxAngle": 180
-                }
+                  "namedTransform": "EffPoint"
+                },
+                "useRotation": true
               },
-              "key": "_Dir"
+              "key": "_Dir",
+              "target": "Applier"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_Crystalfly_ColorfulWhite_Die",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
                 "direction": {
                   "$type": "ConfigDirectionByGlobalValue",
-                  "directionKey": "_Dir",
-                  "maxAngle": 180
-                }
-              }
+                  "directionKey": "_Dir"
+                },
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_Crystalfly_ColorfulWhite_Die",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
               "configIdArray": [
                 73154011
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Normal": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "BOEADPKMKGC": "WhiteList",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 201
               ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "RegisterSelfToCrystalfly": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetTargetToTargetKey",
-              "actorIceSubHurtDelta": -1,
-              "BDHBNCEEPPK": "Applier",
-              "targetKey": "_Ability_CrystalflyFollowTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "target": "Applier",
+              "targetKey": "_Ability_CrystalflyFollowTarget"
             }
-          ],
-          "duration": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1,
-              "DKHMELDDOOE": true
+              "IDOEIIEGEIP": "",
+              "IOBOPLCPNHB": true
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "State_201": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1,
-              "DKHMELDDOOE": true
+              "IDOEIIEGEIP": "",
+              "IOBOPLCPNHB": true
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "State_301": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_CurrentPickedCrystalfly"
-              },
-              "value": 1,
-              "key": "_SpecialControlState"
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
-              "modifierName": "RegisterSelfToCrystalfly",
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_CurrentPickedCrystalfly"
-              }
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "TempTarget",
-              "canBeHandledOnRecover": true,
-              "modifierName": "KillCrystalfly",
-              "doOffStage": false,
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_CurrentPickedCrystalfly"
-              }
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_InertCrystalFlower_01",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            }
-          ],
-          "stacking": "Unique",
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "BGOJEEJGDLD": 1,
-              "LPMBCOFEEFM": -1,
-              "value": 1,
-              "DKHMELDDOOE": true
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": "",
+              "IOBOPLCPNHB": true
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_InertCrystalFlower_01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "stacking": "Unique"
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_LightAura_InertCrystalFlower",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   }

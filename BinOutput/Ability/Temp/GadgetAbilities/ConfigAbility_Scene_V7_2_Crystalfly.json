@@ -1,995 +1,916 @@
 [
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_MaxFollowAuraSourceDistance",
         "_ReEnterFollowDistance",
         "_CurrentOccupiedCrystalfly_0",
         "_CurrentOccupiedCrystalfly_1"
       ],
-      "onAdded": [
-        {
-          "$type": "ChangeTag",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "isAdd": true,
-          "doOffStage": false,
-          "tag": "Crystalfly"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "enable": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
           "globalValueKey": "_InCrystalflyLockZone",
+          "modifierNameSteps": [
+            "Evaluator_Active",
+            "Evaluator_Inactive"
+          ],
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "modifierNameSteps": [
-            "Evaluator_Active",
-            "Evaluator_Inactive"
           ]
         },
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "enable": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
           "globalValueKey": "_FollowState",
+          "modifierNameSteps": [
+            "FollowState_Listener_NotifyLua_FollowIng"
+          ],
           "valueSteps": [
             1.5,
             2.5
-          ],
-          "modifierNameSteps": [
-            "FollowState_Listener_NotifyLua_FollowIng"
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalflyDecisionTree",
       "modifiers": {
         "DistanceUpdateTick": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "ADDIFLBEJCA",
-              "actorIceSubHurtDelta": -1,
-              "DMMFDOAHGHM": {
+              "$type": "SetPosDistanceToGlobalValue",
+              "BBPPMDPMNCF": "Self",
+              "MIBMLEAGOND": {
                 "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_CrystalflyBornPos",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
+                "directionKey": "",
+                "positionKey": "_CrystalflyBornPos"
               },
-              "CDFMGLMOEGE": {
+              "from": {
                 "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
+                "useRotation": true
               },
-              "canBeHandledOnRecover": true,
-              "globalValueKey": "_BornPosDistance",
-              "doOffStage": false
+              "globalValueKey": "_BornPosDistance"
             }
           ],
-          "thinkInterval": 0.20000000298023224,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.2
         },
         "Evaluator_Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Thread",
-              "doOffStage": false
+              "modifierName": "Thread"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "DistanceUpdateTick",
-              "doOffStage": false
+              "modifierName": "DistanceUpdateTick"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Evaluator_Inactive": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "Thread",
-              "doOffStage": false
+              "modifierName": "Thread"
             },
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "DistanceUpdateTick",
-              "doOffStage": false
+              "modifierName": "DistanceUpdateTick"
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FollowState"
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "FollowState_Listener_NotifyLua_FollowIng": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ServerLuaTriggerEvent",
-              "sourceName": "CrystalFly_Following",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "CrystalFly_Following"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Thread": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": "SGV_MaxFollowAuraSourceDistance",
-              "key": "_ReEnterFollowDistance"
-            },
-            {
-              "$type": "AddGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": -2,
-              "key": "_ReEnterFollowDistance"
-            },
-            {
-              "$type": "SetGlobalPos",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "setTarget": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "key": "_CrystalflyBornPos"
-            },
-            {
-              "$type": "ADDIFLBEJCA",
-              "actorIceSubHurtDelta": -1,
-              "DMMFDOAHGHM": {
-                "$type": "ConfigBornByGlobalValue",
-                "positionKey": "_CrystalflyBornPos",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "CDFMGLMOEGE": {
-                "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              },
-              "canBeHandledOnRecover": true,
-              "globalValueKey": "_BornPosDistance",
-              "doOffStage": false
-            },
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_StableLampAvailable"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_CarryingLampAvailable"
-            },
-            {
-              "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "FHADNGDMJND": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "value": "_CurrentOccupiedCrystalfly_0",
-                      "key": "_CurrentOccupiedCrystalfly_0"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_CurrentOccupiedCrystalfly_0"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "value": "_CurrentOccupiedCrystalfly_1",
-                      "key": "_CurrentOccupiedCrystalfly_1"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_CurrentOccupiedCrystalfly_1"
-                    }
-                  ]
-                },
-                {
-                  "$type": "HPANBNKJCMI",
-                  "target": "Target",
-                  "logic": "LesserOrEqual",
-                  "positionKey": "_CrystalflyBornPos",
-                  "compareType": "XYZ",
-                  "value": "SGV_MaxFollowAuraSourceDistance"
-                }
-              ],
-              "IPGCOPKAFFH": {
-                "$type": "GENFIIMMOOJ",
-                "targetKey": "_HasStableFaerieFire_SourceEntity"
-              },
-              "canBeHandledOnRecover": true,
-              "LAPMNDNLBLI": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "_StableLampAvailable"
-                }
-              ],
-              "doOffStage": false
-            },
-            {
-              "$type": "PredicatedBySelectTarget",
-              "actorIceSubHurtDelta": -1,
-              "FHADNGDMJND": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "value": "_CurrentOccupiedCrystalfly_0",
-                      "key": "_CurrentOccupiedCrystalfly_0"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_CurrentOccupiedCrystalfly_0"
-                    }
-                  ]
-                },
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "value": "_CurrentOccupiedCrystalfly_1",
-                      "key": "_CurrentOccupiedCrystalfly_1"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_CurrentOccupiedCrystalfly_1"
-                    }
-                  ]
-                },
-                {
-                  "$type": "HPANBNKJCMI",
-                  "target": "Target",
-                  "logic": "LesserOrEqual",
-                  "positionKey": "_CrystalflyBornPos",
-                  "compareType": "XYZ",
-                  "value": "SGV_MaxFollowAuraSourceDistance"
-                }
-              ],
-              "IPGCOPKAFFH": {
-                "$type": "GENFIIMMOOJ",
-                "targetKey": "_HasCarryingFaerieFire_SourceEntity"
-              },
-              "canBeHandledOnRecover": true,
-              "LAPMNDNLBLI": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "_CarryingLampAvailable"
-                }
-              ],
-              "doOffStage": false
-            },
-            {
-              "$type": "SightObstructDetect",
-              "actorIceSubHurtDelta": -1,
-              "index": 2,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "SightObstructDetect",
-              "actorIceSubHurtDelta": -1,
-              "index": 1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FS0_NoAura"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FS0_OverDistance"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FS0_AllOccupied"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FS0_InDeadZone"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FS0_NotVisible"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_HasCarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_HasStableFaerieFire"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FS0_NoAura"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "compareType": "MoreThanAndEqual",
-                  "value": "SGV_MaxFollowAuraSourceDistance",
-                  "key": "_BornPosDistance"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FS0_OverDistance"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_StableLampAvailable"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_CarryingLampAvailable"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FS0_AllOccupied"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "MoreThan",
-                      "value": "_ReEnterFollowDistance",
-                      "key": "_BornPosDistance"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "_FS0_OverDistance"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FS0_InDeadZone"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "key": "_FS0_NoAura"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_AuraStableSourceVisible"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_AuraCarryingSourceVisible"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FS0_NotVisible"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_FS0_NoAura"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_FS0_OverDistance"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_FS0_AllOccupied"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FollowState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasStableFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "_HasCarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "LessAndEqual",
-                      "value": "_ReEnterFollowDistance",
-                      "key": "_BornPosDistance"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_AuraStableSourceVisible"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_StableLampAvailable"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "SGV_DisableAttract"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_FollowState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByAnd",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasCarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "LessAndEqual",
-                      "value": "_ReEnterFollowDistance",
-                      "key": "_BornPosDistance"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_AuraCarryingSourceVisible"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_CarryingLampAvailable"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual",
-                      "key": "SGV_DisableAttract"
-                    }
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 2,
-              "key": "_FollowState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "_InCrystalflyBlockZone"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FollowState"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "SGV_DisableAttract"
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FollowState"
-            }
-          ],
-          "thinkInterval": 0.30000001192092896,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "JEGMMGHBFCJ",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "actions": [
-                {
-                  "$type": "TriggerThinkInterval",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                }
-              ],
-              "HPFCGICMFMF": [
+              "$type": "DoActionOnGlobalValueListChangeMixin",
+              "AIIHGIPLJNE": true,
+              "HJPAEKAEFOL": [
                 "_HasCarryingFaerieFire",
                 "_HasStableFaerieFire",
                 "_HasCarryingFaerieFire_SourceEntity_0",
                 "_HasCarryingFaerieFire_SourceEntity_1",
                 "_HasStableFaerieFire_SourceEntity_0",
                 "_HasStableFaerieFire_SourceEntity_1"
-              ]
-            },
-            {
-              "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "globalValueKey": "_InCrystalflyBlockZone",
+              ],
               "actions": [
                 {
-                  "$type": "TriggerThinkInterval",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "TriggerThinkInterval"
                 }
               ]
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueKey": "SGV_DisableAttract",
+              "AIIHGIPLJNE": true,
               "actions": [
                 {
-                  "$type": "TriggerThinkInterval",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
+                  "$type": "TriggerThinkInterval"
                 }
-              ]
+              ],
+              "globalValueKey": "_InCrystalflyBlockZone"
+            },
+            {
+              "$type": "DoActionOnGlobalValueChangeMixin",
+              "actions": [
+                {
+                  "$type": "TriggerThinkInterval"
+                }
+              ],
+              "globalValueKey": "SGV_DisableAttract"
             },
             {
               "$type": "SightObstructDetectMixin",
-              "actorIceSubHurtDelta": -1,
+              "DKAOBLFAIPO": "MoveHead",
+              "EKIPAACOCEI": "RootNode",
+              "FGAFLIFKAPC": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_AuraCarryingSourceVisible",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "GCCFNNFGGLM": true,
               "actionQueue": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
+                  "$type": "Predicated",
+                  "failActions": [
                     {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasCarryingFaerieFire"
+                      "$type": "SetGlobalValueV2",
+                      "key": "_AuraCarryingSourceVisible",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_AuraCarryingSourceVisible"
+                      "key": "_AuraCarryingSourceVisible",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     }
                   ],
-                  "failActions": [
+                  "targetPredicates": [
                     {
-                      "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "key": "_AuraCarryingSourceVisible"
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
               "index": 2,
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "_HasCarryingFaerieFire_SourceEntity"
-              },
-              "FGLEFHBNKHG": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "_AuraCarryingSourceVisible"
-                }
-              ],
-              "HPKPAGODBEJ": "RootNode",
-              "BGIFGLNHCAL": "MoveHead",
-              "LJJIMILNCKG": true
+              }
             },
             {
               "$type": "SightObstructDetectMixin",
-              "actorIceSubHurtDelta": -1,
+              "DKAOBLFAIPO": "LightNode",
+              "EKIPAACOCEI": "RootNode",
+              "FGAFLIFKAPC": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_AuraStableSourceVisible",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
               "actionQueue": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
+                  "$type": "Predicated",
+                  "failActions": [
                     {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Target",
-                      "value": 1,
-                      "key": "_HasStableFaerieFire"
+                      "$type": "SetGlobalValueV2",
+                      "key": "_AuraStableSourceVisible",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "value": 1,
-                      "key": "_AuraStableSourceVisible"
+                      "key": "_AuraStableSourceVisible",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 1.0
                     }
                   ],
-                  "failActions": [
+                  "targetPredicates": [
                     {
-                      "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "key": "_AuraStableSourceVisible"
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_HasStableFaerieFire",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
               "index": 1,
               "otherTargets": {
-                "$type": "GENFIIMMOOJ",
+                "$type": "IJIALHOBAAE",
                 "targetKey": "_HasStableFaerieFire_SourceEntity"
+              }
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_ReEnterFollowDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "SGV_MaxFollowAuraSourceDistance"
+            },
+            {
+              "$type": "AddGlobalValueV2",
+              "key": "_ReEnterFollowDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -2.0
+            },
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
               },
-              "FGLEFHBNKHG": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "_AuraStableSourceVisible"
-                }
-              ],
-              "HPKPAGODBEJ": "RootNode",
-              "BGIFGLNHCAL": "LightNode"
+              "key": "_CrystalflyBornPos"
+            },
+            {
+              "$type": "SetPosDistanceToGlobalValue",
+              "BBPPMDPMNCF": "Self",
+              "MIBMLEAGOND": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_CrystalflyBornPos"
+              },
+              "from": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "globalValueKey": "_BornPosDistance"
+            },
+            {
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_FollowState"
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasCarryingFaerieFire_SourceEntity_0"
+              "key": "_HasCarryingFaerieFire_SourceEntity_0",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasCarryingFaerieFire_SourceEntity_1"
+              "key": "_HasCarryingFaerieFire_SourceEntity_1",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasStableFaerieFire_SourceEntity_0"
+              "key": "_HasStableFaerieFire_SourceEntity_0",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasStableFaerieFire_SourceEntity_1"
+              "key": "_HasStableFaerieFire_SourceEntity_1",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Ability_CrystalflyFollowTarget_0"
+              "key": "_Ability_CrystalflyFollowTarget_0",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Ability_CrystalflyFollowTarget_1"
+              "key": "_Ability_CrystalflyFollowTarget_1",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_CurrentOccupiedCrystalfly_0"
+              "key": "_CurrentOccupiedCrystalfly_0",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_CurrentOccupiedCrystalfly_1"
+              "key": "_CurrentOccupiedCrystalfly_1",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasCarryingFaerieFire"
+              "key": "_HasCarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_HasStableFaerieFire"
+              "key": "_HasStableFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
             }
           ],
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_StableLampAvailable",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_CarryingLampAvailable",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "PredicatedBySelectTarget",
+              "EHPLPPELMLJ": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_0",
+                      "value": "_CurrentOccupiedCrystalfly_0"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_0",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_1",
+                      "value": "_CurrentOccupiedCrystalfly_1"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_1",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "compareType": "XYZ",
+                  "logic": "LesserOrEqual",
+                  "positionKey": "_CrystalflyBornPos",
+                  "value": "SGV_MaxFollowAuraSourceDistance"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_Flag_FairyLampBase_IsEmpty",
+                  "value": 0.0
+                }
+              ],
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_StableLampAvailable",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_HasStableFaerieFire_SourceEntity"
+              }
+            },
+            {
+              "$type": "PredicatedBySelectTarget",
+              "EHPLPPELMLJ": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_0",
+                      "value": "_CurrentOccupiedCrystalfly_0"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_0",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_1",
+                      "value": "_CurrentOccupiedCrystalfly_1"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CurrentOccupiedCrystalfly_1",
+                      "value": 0.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "compareType": "XYZ",
+                  "logic": "LesserOrEqual",
+                  "positionKey": "_CrystalflyBornPos",
+                  "value": "SGV_MaxFollowAuraSourceDistance"
+                }
+              ],
+              "KHNBKLMBLPM": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "_CarryingLampAvailable",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "LGHCGDIEKGC": {
+                "$type": "IJIALHOBAAE",
+                "targetKey": "_HasCarryingFaerieFire_SourceEntity"
+              }
+            },
+            {
+              "$type": "SightObstructDetect",
+              "index": 2
+            },
+            {
+              "$type": "SightObstructDetect",
+              "index": 1
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_NoAura",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_OverDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_AllOccupied",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_InDeadZone",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_NotVisible",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_NoAura",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasStableFaerieFire",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_OverDistance",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_BornPosDistance",
+                  "value": "SGV_MaxFollowAuraSourceDistance"
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_AllOccupied",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_StableLampAvailable",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CarryingLampAvailable",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_InDeadZone",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThan",
+                      "key": "_BornPosDistance",
+                      "value": "_ReEnterFollowDistance"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FS0_OverDistance",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FS0_NotVisible",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FS0_NoAura",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_AuraStableSourceVisible",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_AuraCarryingSourceVisible",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FS0_NoAura",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FS0_OverDistance",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FS0_AllOccupied",
+                      "value": 1.0
+                    }
+                  ]
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_HasStableFaerieFire",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByAny",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "_HasCarryingFaerieFire",
+                          "value": 0.0
+                        },
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "_CarryingLampAvailable",
+                          "value": 0.0
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "_BornPosDistance",
+                      "value": "_ReEnterFollowDistance"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_AuraStableSourceVisible",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_StableLampAvailable",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "SGV_DisableAttract",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "LessAndEqual",
+                      "key": "_BornPosDistance",
+                      "value": "_ReEnterFollowDistance"
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_AuraCarryingSourceVisible",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_CarryingLampAvailable",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "SGV_DisableAttract",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 2.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_InCrystalflyBlockZone",
+                  "value": 1.0
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_DisableAttract",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FollowState",
+                      "value": 1.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_StableLampAvailable",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasCarryingFaerieFire",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_FollowState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByAnd",
+                  "predicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_FollowState",
+                      "value": 2.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_CarryingLampAvailable",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_HasStableFaerieFire",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 0.3
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalflyDecisionTree",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ChangeTag",
+          "isAdd": true,
+          "tag": "Crystalfly"
+        }
+      ]
     }
   },
   {
@@ -1581,117 +1502,93 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Eff_Attach",
-          "doOffStage": false
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "Eff_Anim",
-          "doOffStage": false
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_CrystalflyEffectState",
+          "modifierNameSteps": [
+            "Eff_Attach"
+          ],
+          "valueSteps": [
+            -0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalflyComponent_EffectManager",
       "modifiers": {
         "Eff_Anim": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "enable": true,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
               "globalValueKey": "_CrystalflyEffectState",
+              "modifierNameSteps": [
+                "LoopMove",
+                "LoopIdle"
+              ],
               "valueSteps": [
                 -0.5,
                 0.5,
                 1.5
-              ],
-              "modifierNameSteps": [
-                "LoopMove",
-                "LoopIdle"
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Eff_Attach": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_Crystalfly_ColorfulWhite_Loop",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Eff_Anim"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoopIdle": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_Crystalfly_ColorfulWhite_Loop",
-              "type": "Int",
-              "canBeHandledOnRecover": true,
               "parameter": "State",
-              "doOffStage": false,
+              "type": "Int",
               "value": 201
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "LoopMove": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_Crystalfly_ColorfulWhite_Loop",
-              "type": "Int",
-              "canBeHandledOnRecover": true,
               "parameter": "State",
-              "doOffStage": false,
+              "type": "Int",
               "value": 200
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_CrystalflyComponent_EffectManager",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   },

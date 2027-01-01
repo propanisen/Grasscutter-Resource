@@ -1803,50 +1803,66 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "OnTrack_Team_ReconnectHandler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_Ability_Maglev_OnTrack_ShowSkill1_Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "GV_Magnetization"
       ],
-      "isDynamicAbility": true,
+      "abilityMixins": [
+        {
+          "$type": "LevelCurveMoveGVMixin",
+          "IAJANBLBOJC": "_Ability_Maglev_OnTrack_Team",
+          "JAJPJDFAFBP": "",
+          "LLBOAKBAHMP": true,
+          "speed": "_Ability_Maglev_Speed_Team",
+          "tag": "Maglev"
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_Ability_Maglev_OnTrack_Team",
+          "modifierNameSteps": [
+            "Maglev_Find"
+          ],
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_Ability_Maglev_OnTrack_Team",
+          "modifierNameSteps": [
+            "OffTrack_Team_GVHandler"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "$type": "ServerUpdateGlobalValueMixin",
+          "key": "_Ability_Maglev_CameraType",
+          "maxValue": 2.0,
+          "minValue": 0.0,
+          "useLimitRange": true
+        }
+      ],
       "abilityName": "DynamicAbility_MagLev_OnTrack_Team",
+      "isDynamicAbility": true,
       "modifiers": {
         "MaglevNotify_FromTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ILMHBGFOAJN",
-                  "target": "Target",
-                  "configIdArray": [
-                    73107003,
-                    73107004
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "KillSelf",
-                  "killSelfType": "Normal",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "configIdArray": [
                     70294071,
                     73045053,
@@ -1861,458 +1877,346 @@
                     73081003,
                     73081010,
                     73081004
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "ChangeGadgetState",
-                  "value": 401,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "configIdArray": [
                     73107003,
                     73107004
                   ],
-                  "canBeHandledOnRecover": true
+                  "state": 401
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "OLEJKJFOBPF",
+                  "configIdArray": [
+                    73107003,
+                    73107004
+                  ]
+                }
+              ]
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "MaglevNotify_FromTeam_02": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_MagLev_OnTrack_Touched",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
               "configIdArray": [
                 73045098,
                 73045099,
                 73081005
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "MaglevNotify_TeamToSpirit": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_WhiteMoonSpirit_01_Impact",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Maglev_Find": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_Magnetization_PushPullMode",
-              "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_NK_SingleMagnet_ThrowMaxDist",
-              "value": 40,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_NK_SingleMagnet_AbsorbMaxDist",
-              "value": 40,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_Ability_Maglev_OnTrack_ShowSkill1_Team",
               "modifierNameSteps": [
                 "_Ability_Maglev_OnTrack_ShowSkill1_Team_0",
                 "_Ability_Maglev_OnTrack_ShowSkill1_Team_1"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_Ability_Maglev_OnTrack_ShowSkill1_Team"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "LocalTeamTriggerMixin",
-              "BDJEECOBFCH": 25,
-              "CNOKKMALIAP": [
+              "GLNFNGPJMJN": {
+                "JCKPEEKPPGN": "BulletTrigger",
+                "campTargetType": "AllExceptSelf",
+                "prefabName": "",
+                "shapeName": "SphereR3",
+                "triggerCD": 0.1,
+                "triggerType": "TriggerNoRepeat"
+              },
+              "HIAKKDJNKLA": "RootNode",
+              "JKMJMNAEAEI": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "Maglev: find trigger action!!! before",
-                  "canBeHandledOnRecover": true
+                  "content": "Maglev: find trigger action!!! before"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_Ability_Maglev_Obstacle",
-                      "target": "Target",
-                      "value": 1,
-                      "compareType": "MoreThanAndEqual"
-                    }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "Maglev: find trigger action!!!",
-                      "canBeHandledOnRecover": true
+                      "content": "Maglev: find trigger action!!!"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "MaglevNotify_FromTeam",
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "key": "_Ability_Maglev_Obstacle",
-                          "target": "Target",
-                          "value": 1
+                          "value": 1.0
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "target": "Target"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "MaglevNotify_FromTeam_02",
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "key": "_Ability_Maglev_Obstacle",
-                          "target": "Target",
-                          "value": 2
+                          "value": 2.0
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "target": "Target"
                     },
                     {
                       "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "otherTargets": {
-                        "$type": "GENFIIMMOOJ",
-                        "targetKey": "Henshin_MoonSpirit_RuntimeId",
-                        "NHIIICIJKPD": "Team"
-                      },
                       "modifierName": "MaglevNotify_TeamToSpirit",
-                      "canBeHandledOnRecover": true
+                      "otherTargets": {
+                        "$type": "IJIALHOBAAE",
+                        "HJDLLKDKMGA": "Team",
+                        "targetKey": "Henshin_MoonSpirit_RuntimeId"
+                      }
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "SlowDown",
-                      "canBeHandledOnRecover": true
+                      "target": "CurLocalAvatar"
                     },
                     {
                       "$type": "LoseHP",
-                      "target": "CurLocalAvatar",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "amountByTargetMaxHPRatio": 0.05000000074505806,
-                      "canBeHandledOnRecover": true
+                      "OBLDOGGKKMI": "",
+                      "PKFEKIACDAG": "",
+                      "amountByTargetMaxHPRatio": 0.05,
+                      "lethal": false,
+                      "target": "CurLocalAvatar"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "MoreThanAndEqual",
+                      "key": "_Ability_Maglev_Obstacle",
+                      "value": 1.0
+                    }
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
-              "IHIMIAKHJFH": {
-                "GGIHLEMLIGN": "BulletTrigger",
-                "shapeName": "SphereR3",
-                "campTargetType": "AllExceptSelf",
-                "triggerCD": 0.10000000149011612,
-                "triggerType": "TriggerNoRepeat"
-              },
-              "triggerName": "Maglev",
-              "OFDNNHAMJIP": "RootNode"
+              "LGBCNMBFHJJ": "Maglev",
+              "PMDLFJKHGDL": 25.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_Magnetization_PushPullMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_NK_SingleMagnet_ThrowMaxDist",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 40.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_NK_SingleMagnet_AbsorbMaxDist",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 40.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_Magnetization_PushPullMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_NK_SingleMagnet_ThrowMaxDist",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_NK_SingleMagnet_AbsorbMaxDist",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OffTrack_Team_GVHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Ability_Maglev_OnTrack_Team_Delay",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_Ability_Maglev_OnTrack_Team_Delay",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_Ability_Maglev_MoonSpirit_Status",
                       "target": "Team",
-                      "value": 2
+                      "value": 2.0
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "content": "Maglev test",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
                       "key": "_Ability_Maglev_MoonSpirit_Status",
                       "target": "Team",
-                      "value": 2
+                      "value": 2.0
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "stacking": "Multiple",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "OnTrack_Team_ReconnectHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_Ability_Maglev_CameraType",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SlowDown": {
-          "onAdded": [
-            {
-              "$type": "ActCameraShake",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "cameraShake": {
-                "shakeDistance": 30,
-                "extension": {
-                  "rangeAttenuation": 0.5,
-                  "baseOnCamera": true,
-                  "baseCycle": 0.11999999731779099,
-                  "KDDPAEKEAPE": true,
-                  "cycleDamping": 0.11999999731779099
-                },
-                "shakeTime": 0.7200000286102295,
-                "shakeRange": 0.8999999761581421
-              },
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 1.2000000476837158,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "OverrideCurveSpeedMixin",
-              "AMGFHPIKHDB": 2,
-              "AMHOFDLHIFE": 0.11999999731779099,
-              "actorIceSubHurtDelta": -1,
-              "JKKIFHJPKGJ": 0.3199999928474426
+              "BGNJMALFCLF": 2.0,
+              "DHJGMOJJHAB": "",
+              "GGKBCCMOIJD": 0.12,
+              "HKHIDLBPLBO": 0.32
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ActCameraShake",
+              "cameraShake": {
+                "CPJLIDMLMCA": "",
+                "extension": {
+                  "baseOnCamera": true
+                },
+                "shakeDistance": 30.0,
+                "shakeRange": 0.9,
+                "shakeTime": 0.72
+              }
+            }
+          ]
         },
         "_Ability_Maglev_OnTrack_ShowSkill1_Team_0": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot1"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "_Ability_Maglev_OnTrack_ShowSkill1_Team_1": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "LevelCurveMoveGVMixin",
-          "isTeam": true,
-          "speed": "_Ability_Maglev_Speed_Team",
-          "actorIceSubHurtDelta": -1,
-          "KANDAGINNDK": "_Ability_Maglev_OnTrack_Team",
-          "tag": "Maglev"
+          "$type": "AttachModifier",
+          "modifierName": "OnTrack_Team_ReconnectHandler"
         },
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Maglev_Find"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_Ability_Maglev_OnTrack_Team"
-        },
-        {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "OffTrack_Team_GVHandler"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_Ability_Maglev_OnTrack_Team"
-        },
-        {
-          "$type": "ServerUpdateGlobalValueMixin",
-          "key": "_Ability_Maglev_CameraType",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "maxValue": 2
+          "$type": "SetGlobalValueV2",
+          "key": "_Ability_Maglev_OnTrack_ShowSkill1_Team",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }

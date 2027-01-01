@@ -13425,201 +13425,124 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "EffMaterial",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ShowReminder",
-          "id": 600042,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_LudiHarpastum_Proppepper",
       "modifiers": {
         "AddFever": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "IIAHDIPGLBA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "FireChargeBarEffect"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_CHARGEBAR_VALUE",
-                  "target": "Target",
-                  "value": 8
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "AddChargeBarValue",
-                  "value": 3,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "useMutiPlayerFixData": true,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 3.0
                 },
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "ADD FEVER VALUE",
-                  "canBeHandledOnRecover": true
+                  "content": "ADD FEVER VALUE"
                 }
               ],
               "successActions": [
                 {
                   "$type": "AddElementDurability",
-                  "useLimitRange": true,
-                  "value": 30,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "maxValue": 100.0,
                   "modifierName": "UNIQUE_InFever",
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 100
+                  "useLimitRange": true,
+                  "value": 30.0
                 },
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "ADD FEVER TIME",
-                  "canBeHandledOnRecover": true
+                  "content": "ADD FEVER TIME"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_CHARGEBAR_VALUE",
+                  "value": 8.0
+                }
+              ]
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffMaterial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_PropPepper_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "EffMaterial"
+        },
+        {
+          "$type": "ShowReminder",
+          "id": 600042
+        }
+      ],
       "onFieldEnter": [
         {
           "$type": "ServerLuaCall",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "luaCallType": "CurGalleryControlGroup",
-          "isTarget": true,
           "funcName": "PepperBuffCount",
-          "canBeHandledOnRecover": true
+          "isTarget": true,
+          "luaCallType": "CurGalleryControlGroup",
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "target": "Target"
         },
         {
           "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
+          "OGLGNHNJHHO": "",
           "effectPattern": "Eff_SceneObj_PropPepper_01_Disappear",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          "modifierName": "AddFever",
           "otherTargets": {
             "$type": "SelectTargetsByShape",
-            "sortType": "Nearest",
-            "topLimit": 1,
-            "shapeName": "CircleR50",
             "campTargetType": "All",
-            "sizeRatio": 1,
-            "NLNIBNNOOCK": {
-              "APKLAIJMEIL": {
-                "HHNLJKNBKPP": 180
-              },
-              "value": 10,
-              "direction": {
-                "maxAngle": 180
-              },
-              "onGroundRaycastUpDist": 2
-            }
+            "shapeName": "CircleR50",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 1
           },
-          "modifierName": "AddFever",
           "predicates": [
             {
               "$type": "ByTargetGlobalValue",
               "key": "Is_LudiHarpastum_Shooter",
-              "target": "Target",
-              "value": 1
+              "value": 1.0
             }
-          ],
-          "canBeHandledOnRecover": true
+          ]
         },
         {
           "$type": "ExecuteGadgetLua",
-          "target": "Owner",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "target": "Owner"
         },
         {
           "$type": "KillSelf",
-          "killSelfType": "Normal",
-          "DIGBGJJMCBD": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "duHPRation": 1,
-          "canBeHandledOnRecover": true
+          "duration": 1.0,
+          "hideEntity": true
         }
       ]
     }

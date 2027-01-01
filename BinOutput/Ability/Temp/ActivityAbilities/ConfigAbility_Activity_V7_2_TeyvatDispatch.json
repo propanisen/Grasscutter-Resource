@@ -1,113 +1,196 @@
 [
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "actorIceSubHurtDelta": -1,
-          "type": "ElementLevelCo",
-          "canBeHandledOnRecover": true,
-          "value": -1,
-          "doOffStage": false,
-          "key": "ElementLevelCo"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV1_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Mondstadt",
+      "abilitySpecials": {
+        "AttackRatio": 0.0,
+        "CD": 0.0,
+        "DamageRatio": 0.0,
+        "ElementLevelCo": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV1_AttackUp": {
-          "reApplyModifierOnStateChange": true,
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "modifierName": "",
           "properties": {
             "Actor_AttackRatio": "AttackRatio"
           },
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV1_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "SGV_HexenzirkelLevel",
-              "valueSteps": [
-                1.5,
-                6
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV1_AttackUp"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                1.5,
+                6.0
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "useRotation": true
+                  },
+                  "doOffStage": true,
+                  "key": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos",
+                  "setTarget": false,
+                  "target": "Target"
+                },
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "FireEffect",
+                      "OGLGNHNJHHO": "",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "KDDKHCDOGNI": "Caster",
+                        "directionKey": "",
+                        "onGround": true,
+                        "positionKey": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos"
+                      },
+                      "doOffStage": true,
+                      "effectPattern": "Eff_Stages_SwirlDoField_DoAttack_02",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
+                    },
+                    {
+                      "$type": "TriggerAttackEvent",
+                      "attackEvent": {
+                        "attackInfo": {
+                          "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "damageExtra": [
+                              "ElementLevelCo",
+                              "DamageRatio",
+                              "MUL"
+                            ],
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 0.0,
+                            "enBreak": 25.0,
+                            "ignoreAttackerProperty": true,
+                            "ignoreModifyDamage": true,
+                            "strikeType": "Default",
+                            "trueDamage": true
+                          },
+                          "attackTag": "",
+                          "attenuationGroup": "default",
+                          "attenuationTag": "",
+                          "hitPattern": {
+                            "FOGPDBKAEMP": "",
+                            "hitHaltTimeScale": 0.01,
+                            "hitImpulseType": "LV3",
+                            "onHitEffectName": "default"
+                          }
+                        },
+                        "attackPattern": {
+                          "$type": "ConfigAttackSphere",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "KDDKHCDOGNI": "Caster",
+                            "directionKey": "",
+                            "onGround": true,
+                            "positionKey": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos"
+                          },
+                          "radius": 8.5,
+                          "triggerType": "TriggerNoRepeat"
+                        }
+                      },
+                      "doOffStage": true,
+                      "targetType": "Enemy"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_CD",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "LILEOFHCOJG"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_CD",
+                          "target": "Team"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "Overdose",
                 "OverdoseElectric",
@@ -134,195 +217,28 @@
                 "MoonCrystallizeWater",
                 "StarSuperconductor",
                 "StarSwirlIce"
-              ],
-              "actions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos"
-                },
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "FCFFCIKEOKH",
-                      "target": "Target"
-                    },
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_CD"
-                        }
-                      ]
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "FireEffect",
-                      "actorIceSubHurtDelta": -1,
-                      "effectPattern": "Eff_Stages_SwirlDoField_DoAttack_02",
-                      "scale": 1,
-                      "canBeHandledOnRecover": true,
-                      "effectTempleteID": -1,
-                      "doOffStage": true,
-                      "born": {
-                        "$type": "ConfigBornByGlobalValue",
-                        "positionKey": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "KBOBCHGAMFB": "Caster",
-                        "onGround": true,
-                        "direction": {
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    {
-                      "$type": "TriggerAttackEvent",
-                      "actorIceSubHurtDelta": -1,
-                      "attackEvent": {
-                        "attackPattern": {
-                          "$type": "ConfigAttackSphere",
-                          "radius": 8.5,
-                          "massiveAttackRatio": 1,
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "positionKey": "V7_2_TeyvatDispatch_Mondstadt_LV2_Pos",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "onGroundRaycastUpDist": 2,
-                            "KBOBCHGAMFB": "Caster",
-                            "onGround": true,
-                            "direction": {
-                              "maxAngle": 180
-                            }
-                          }
-                        },
-                        "attackInfo": {
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "attackProperty": {
-                            "HJHPJLGAHHP": true,
-                            "damageExtra": [
-                              "ElementLevelCo",
-                              "DamageRatio",
-                              "MUL"
-                            ],
-                            "enBreak": 25,
-                            "JHLDBJEFNBP": true,
-                            "elementRank": 1,
-                            "EKBLGIOPKKA": true,
-                            "attackType": "Default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "attenuationGroup": "default",
-                          "cameraShake": {
-                            "extension": {
-                              "cycleDamping": 0.11999999731779099,
-                              "baseOnCamera": true,
-                              "rangeAttenuation": 0.5,
-                              "baseCycle": 0.11999999731779099
-                            },
-                            "shakeDistance": 20
-                          },
-                          "hitPattern": {
-                            "hitHaltTimeScale": 0.009999999776482582,
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default",
-                            "hitImpulseType": "LV3"
-                          }
-                        }
-                      },
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": true,
-                      "targetType": "Enemy"
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_CD",
-                      "doOffStage": true
-                    }
-                  ]
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Mondstadt_LV2_CD": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
           "duration": "CD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": ""
         }
       },
-      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Mondstadt",
-      "abilitySpecials": {
-        "AttackRatio": 0,
-        "CD": 0,
-        "DamageRatio": 0,
-        "ElementLevelCo": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "key": "ElementLevelCo",
+          "type": "ElementLevelCo"
+        }
+      ]
     }
   },
   {
@@ -677,258 +593,180 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "actorIceSubHurtDelta": -1,
-          "type": "ElementLevelCo",
-          "canBeHandledOnRecover": true,
-          "value": -1,
-          "doOffStage": true,
-          "key": "ElementLevelCo"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Inazuma",
+      "abilitySpecials": {
+        "AoeDamage": 0.0,
+        "AoeDamage2": 0.0,
+        "CD": 0.0,
+        "DefenceRatio": 0.0,
+        "Duration": 0.0,
+        "ElementLevelCo": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_OnTeam",
+                  "target": "Team"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "CrystallizeFire",
                 "CrystallizeWater",
                 "CrystallizeElectric",
                 "CrystallizeIce",
                 "MoonCrystallizeWater"
-              ],
-              "actions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_OnTeam",
-                  "doOffStage": true
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_OnAvatars": {
-          "reApplyModifierOnStateChange": true,
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "modifierName": "",
           "properties": {
             "Actor_DefenceRatio": "DefenceRatio"
           },
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_OnTeam": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "RefreshUniqueDurability",
+          "GIJKMFOJHFA": 0.0,
           "duration": "Duration",
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "AMPBGBFMKOB",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LocalAvatarsMixin",
               "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV1_Buff_OnAvatars"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "RefreshUniqueDurability"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Aoe_01": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Activity_Muqadas_Potion_Rock_Explode_Big",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "actorIceSubHurtDelta": -1,
               "attackEvent": {
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "radius": 12.5,
-                  "fanAngle": 360,
-                  "massiveAttackRatio": 1,
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "x": 0.20000000298023224
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "height": 2
-                },
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "default"
-                  },
                   "attackProperty": {
-                    "HJHPJLGAHHP": true,
+                    "DIEKDGNBHLH": 0.0,
                     "damageExtra": [
                       "AoeDamage",
                       "ElementLevelCo",
                       "MUL"
                     ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
                     "elementType": "Rock",
-                    "enBreak": 15,
-                    "JHLDBJEFNBP": true,
-                    "elementRank": 1,
-                    "EKBLGIOPKKA": true,
-                    "attackType": "Default"
+                    "enBreak": 15.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "strikeType": "Default",
+                    "trueDamage": true
                   },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
+                  "attackTag": "",
                   "attenuationGroup": "default",
-                  "cameraShake": {
-                    "extension": {
-                      "cycleDamping": 0.11999999731779099,
-                      "baseOnCamera": true,
-                      "rangeAttenuation": 0.5,
-                      "baseCycle": 0.11999999731779099
+                  "attenuationTag": ""
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "shakeDistance": 20
+                    "useRotation": true
                   },
-                  "hitPattern": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "default"
-                  }
+                  "height": 2.0,
+                  "radius": 12.5,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "targetType": "Enemy"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
+              "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Aoe_02",
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "topLimit": 2,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "onGroundRaycastUpDist": 2,
-                  "direction": {
-                    "maxAngle": 180
-                  }
-                },
                 "shapeName": "CircleR12_5H10",
-                "sortType": "Nearest"
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 2
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Gadget",
                     "Bullet",
@@ -937,188 +775,112 @@
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
-                  "value": 1,
-                  "key": "_COMMON_GADGET_ISSUMMON"
+                  "key": "_COMMON_GADGET_ISSUMMON",
+                  "value": 1.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Target",
                   "compareType": "NoneOrEqual",
-                  "key": "_COMMON_GADGET_ISSUMMON_NOT_ROCK"
+                  "key": "_COMMON_GADGET_ISSUMMON_NOT_ROCK",
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Aoe_02",
-              "doOffStage": false
+              ]
             }
-          ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Aoe_02": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Activity_Muqadas_Potion_Rock_Explode_Big",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "actorIceSubHurtDelta": -1,
               "attackEvent": {
-                "attackPattern": {
-                  "$type": "ConfigAttackCircle",
-                  "radius": 12.5,
-                  "fanAngle": 360,
-                  "massiveAttackRatio": 1,
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "x": 0.20000000298023224
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "height": 2
-                },
                 "attackInfo": {
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "default"
-                  },
                   "attackProperty": {
-                    "HJHPJLGAHHP": true,
+                    "DIEKDGNBHLH": 0.0,
                     "damageExtra": [
                       "AoeDamage2",
                       "ElementLevelCo",
                       "MUL"
                     ],
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 0.0,
                     "elementType": "Rock",
-                    "enBreak": 15,
-                    "JHLDBJEFNBP": true,
-                    "elementRank": 1,
-                    "EKBLGIOPKKA": true,
-                    "attackType": "Default"
+                    "enBreak": 15.0,
+                    "ignoreAttackerProperty": true,
+                    "ignoreModifyDamage": true,
+                    "strikeType": "Default",
+                    "trueDamage": true
                   },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
-                  },
+                  "attackTag": "",
                   "attenuationGroup": "default",
-                  "cameraShake": {
-                    "extension": {
-                      "cycleDamping": 0.11999999731779099,
-                      "baseOnCamera": true,
-                      "rangeAttenuation": 0.5,
-                      "baseCycle": 0.11999999731779099
+                  "attenuationTag": ""
+                },
+                "attackPattern": {
+                  "$type": "ConfigAttackCircle",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "shakeDistance": 20
+                    "useRotation": true
                   },
-                  "hitPattern": {
-                    "BPIJOAMNKIH": {
-                      "value": 1,
-                      "GGOHGMFHHEC": true
-                    },
-                    "onHitEffectName": "default"
-                  }
+                  "height": 2.0,
+                  "radius": 12.5,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "targetType": "Enemy"
             }
-          ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
-              "reactionTypes": [
-                "CrystallizeFire",
-                "CrystallizeWater",
-                "CrystallizeElectric",
-                "CrystallizeIce",
-                "MoonCrystallizeWater"
-              ],
               "actions": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
+                  "$type": "Predicated",
                   "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_CD"
-                        }
-                      ]
-                    }
-                  ],
                   "successActions": [
                     {
                       "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "CurLocalAvatar",
-                      "canBeHandledOnRecover": true,
+                      "doOffStage": true,
                       "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_Aoe_01",
-                      "doOffStage": true
+                      "target": "CurLocalAvatar"
                     },
                     {
                       "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
+                      "doOffStage": true,
                       "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_CD",
-                      "doOffStage": true
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_CD",
+                          "target": "Team"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1126,36 +888,36 @@
               "entityTypes": [
                 "Monster"
               ],
-              "range": 40
+              "range": 40.0,
+              "reactionTypes": [
+                "CrystallizeFire",
+                "CrystallizeWater",
+                "CrystallizeElectric",
+                "CrystallizeIce",
+                "MoonCrystallizeWater"
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Inazuma_LV2_CD": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
           "duration": "CD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": ""
         }
       },
-      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Inazuma",
-      "abilitySpecials": {
-        "AoeDamage": 0,
-        "AoeDamage2": 0,
-        "CD": 0,
-        "DefenceRatio": 0,
-        "Duration": 0,
-        "ElementLevelCo": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "doOffStage": true,
+          "key": "ElementLevelCo",
+          "type": "ElementLevelCo"
+        }
+      ]
     }
   },
   {
@@ -1657,477 +1419,335 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "actorIceSubHurtDelta": -1,
-          "type": "ElementLevelCo",
-          "canBeHandledOnRecover": true,
-          "value": -1,
-          "doOffStage": false,
-          "key": "ElementLevelCo"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV1_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Sumeru",
+      "abilitySpecials": {
+        "CD": 0.0,
+        "DamageRatio": 0.0,
+        "DamageUpRatioOvergrow": 0.0,
+        "DamageUpRatioOvergrowElectric": 0.0,
+        "DamageUpRatioOvergrowFire": 0.0,
+        "Duration": 0.0,
+        "ElemMasteryDelta": 0.0,
+        "ElementLevelCo": 0.0,
+        "SubHurtGrassDelta": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV1_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "properties": {
-            "Actor_ElemReactOvergrowDelta": "DamageUpRatioOvergrow",
-            "Actor_ElemReactOvergrowElectricDelta": "DamageUpRatioOvergrowElectric",
-            "Actor_ElemReactOvergrowFireDelta": "DamageUpRatioOvergrowFire"
-          },
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "DoActionByElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
+              "actions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV1_Buff_OnMonster",
+                  "target": "Other"
+                }
+              ],
+              "entityTypes": [
+                "Monster"
+              ],
+              "range": 40.0,
               "reactionTypes": [
                 "Overgrow",
                 "MoonOvergrow",
                 "Overdose",
                 "OverdoseElectric",
                 "OverdoseGrass"
-              ],
-              "actions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Other",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV1_Buff_OnMonster",
-                  "doOffStage": true
-                }
-              ],
-              "entityTypes": [
-                "Monster"
-              ],
-              "range": 40
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemReactOvergrowDelta": "DamageUpRatioOvergrow",
+            "Actor_ElemReactOvergrowElectricDelta": "DamageUpRatioOvergrowElectric",
+            "Actor_ElemReactOvergrowFireDelta": "DamageUpRatioOvergrowFire"
+          },
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV1_Buff_OnMonster": {
-          "reApplyModifierOnStateChange": true,
-          "state": "DefenseDown",
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Duration",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "RefreshUniqueDurability",
+          "modifierName": "",
           "properties": {
             "Actor_GrassSubHurtDelta": "SubHurtGrassDelta"
           },
-          "duration": "Duration",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "RefreshUniqueDurability",
+          "state": "DefenseDown"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "OnAvatarUseSkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "onTriggerUltimateSkill": [
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Caster",
-                  "canBeHandledOnRecover": true,
-                  "setTarget": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "offset": {
-                      "x": 0.20000000298023224
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
-                },
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD"
-                        }
-                      ]
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "FireEffect",
-                      "actorIceSubHurtDelta": -1,
-                      "effectPattern": "Eff_Avatar_ShockWave_BigSize_Electric",
-                      "scale": 1,
-                      "canBeHandledOnRecover": true,
-                      "effectTempleteID": -1,
-                      "doOffStage": true,
-                      "born": {
-                        "$type": "ConfigBornByGlobalValue",
-                        "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "KBOBCHGAMFB": "Caster",
-                        "direction": {
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    {
-                      "$type": "TriggerAttackEvent",
-                      "actorIceSubHurtDelta": -1,
-                      "attackEvent": {
-                        "attackPattern": {
-                          "$type": "ConfigAttackCircle",
-                          "radius": 6,
-                          "fanAngle": 360,
-                          "massiveAttackRatio": 1,
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "onGroundRaycastUpDist": 2,
-                            "KBOBCHGAMFB": "Caster",
-                            "direction": {
-                              "maxAngle": 180
-                            }
-                          },
-                          "height": 10
-                        },
-                        "attackInfo": {
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "attackProperty": {
-                            "HJHPJLGAHHP": true,
-                            "damageExtra": [
-                              "ElementLevelCo",
-                              "DamageRatio",
-                              "MUL"
-                            ],
-                            "elementType": "Electric",
-                            "enBreak": 25,
-                            "JHLDBJEFNBP": true,
-                            "elementRank": 1,
-                            "EKBLGIOPKKA": true,
-                            "attackType": "Default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "attenuationGroup": "default",
-                          "cameraShake": {
-                            "extension": {
-                              "cycleDamping": 0.11999999731779099,
-                              "baseOnCamera": true,
-                              "rangeAttenuation": 0.5,
-                              "baseCycle": 0.11999999731779099
-                            },
-                            "shakeDistance": 20
-                          },
-                          "hitPattern": {
-                            "hitHaltTimeScale": 0.009999999776482582,
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default",
-                            "hitImpulseType": "LV3"
-                          }
-                        }
-                      },
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": true,
-                      "targetType": "Enemy"
-                    },
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD",
-                      "doOffStage": true
-                    }
-                  ]
-                }
-              ],
+              "clearSkillIdDelay": 0.2,
               "onTriggerSkill": [
                 {
                   "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Caster",
-                  "canBeHandledOnRecover": true,
-                  "setTarget": true,
-                  "doOffStage": false,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
                     "offset": {
-                      "x": 0.20000000298023224
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
                     },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
+                    "useRotation": true
                   },
-                  "key": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
+                  "key": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
+                  "target": "Caster"
                 },
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
+                  "$type": "Predicated",
                   "doOffStage": true,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Team",
-                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD"
-                        }
-                      ]
-                    }
-                  ],
                   "successActions": [
                     {
                       "$type": "FireEffect",
-                      "actorIceSubHurtDelta": -1,
-                      "effectPattern": "Eff_Avatar_ShockWave_BigSize_Electric",
-                      "scale": 1,
-                      "canBeHandledOnRecover": true,
-                      "effectTempleteID": -1,
-                      "doOffStage": true,
+                      "OGLGNHNJHHO": "",
                       "born": {
                         "$type": "ConfigBornByGlobalValue",
-                        "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "KBOBCHGAMFB": "Caster",
-                        "direction": {
-                          "maxAngle": 180
-                        }
-                      }
+                        "KDDKHCDOGNI": "Caster",
+                        "directionKey": "",
+                        "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
+                      },
+                      "doOffStage": true,
+                      "effectPattern": "Eff_Avatar_ShockWave_BigSize_Electric",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
                     },
                     {
                       "$type": "TriggerAttackEvent",
-                      "actorIceSubHurtDelta": -1,
                       "attackEvent": {
-                        "attackPattern": {
-                          "$type": "ConfigAttackCircle",
-                          "radius": 6,
-                          "fanAngle": 360,
-                          "massiveAttackRatio": 1,
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "onGroundRaycastUpDist": 2,
-                            "KBOBCHGAMFB": "Caster",
-                            "direction": {
-                              "maxAngle": 180
-                            }
-                          },
-                          "height": 10
-                        },
                         "attackInfo": {
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default"
-                          },
                           "attackProperty": {
-                            "HJHPJLGAHHP": true,
+                            "DIEKDGNBHLH": 0.0,
                             "damageExtra": [
                               "ElementLevelCo",
                               "DamageRatio",
                               "MUL"
                             ],
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 0.0,
                             "elementType": "Electric",
-                            "enBreak": 25,
-                            "JHLDBJEFNBP": true,
-                            "elementRank": 1,
-                            "EKBLGIOPKKA": true,
-                            "attackType": "Default"
+                            "enBreak": 25.0,
+                            "ignoreAttackerProperty": true,
+                            "ignoreModifyDamage": true,
+                            "strikeType": "Default",
+                            "trueDamage": true
                           },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
+                          "attackTag": "",
                           "attenuationGroup": "default",
-                          "cameraShake": {
-                            "extension": {
-                              "cycleDamping": 0.11999999731779099,
-                              "baseOnCamera": true,
-                              "rangeAttenuation": 0.5,
-                              "baseCycle": 0.11999999731779099
-                            },
-                            "shakeDistance": 20
-                          },
+                          "attenuationTag": "",
                           "hitPattern": {
-                            "hitHaltTimeScale": 0.009999999776482582,
-                            "BPIJOAMNKIH": {
-                              "value": 1,
-                              "GGOHGMFHHEC": true
-                            },
-                            "onHitEffectName": "default",
-                            "hitImpulseType": "LV3"
+                            "FOGPDBKAEMP": "",
+                            "hitHaltTimeScale": 0.01,
+                            "hitImpulseType": "LV3",
+                            "onHitEffectName": "default"
                           }
+                        },
+                        "attackPattern": {
+                          "$type": "ConfigAttackCircle",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "KDDKHCDOGNI": "Caster",
+                            "directionKey": "",
+                            "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
+                          },
+                          "height": 10.0,
+                          "radius": 6.0,
+                          "triggerType": "TriggerNoRepeat"
                         }
                       },
-                      "canBeHandledOnRecover": true,
                       "doOffStage": true,
                       "targetType": "Enemy"
                     },
                     {
                       "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "target": "Team",
-                      "canBeHandledOnRecover": true,
+                      "doOffStage": true,
                       "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD",
-                      "doOffStage": true
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD",
+                          "target": "Team"
+                        }
+                      ]
                     }
                   ]
                 }
               ],
-              "clearSkillIdDelay": 0.20000000298023224
+              "onTriggerUltimateSkill": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornBySelf",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.2,
+                      "z": 0.0
+                    },
+                    "useRotation": true
+                  },
+                  "key": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos",
+                  "target": "Caster"
+                },
+                {
+                  "$type": "Predicated",
+                  "doOffStage": true,
+                  "successActions": [
+                    {
+                      "$type": "FireEffect",
+                      "OGLGNHNJHHO": "",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "KDDKHCDOGNI": "Caster",
+                        "directionKey": "",
+                        "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
+                      },
+                      "doOffStage": true,
+                      "effectPattern": "Eff_Avatar_ShockWave_BigSize_Electric",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
+                    },
+                    {
+                      "$type": "TriggerAttackEvent",
+                      "attackEvent": {
+                        "attackInfo": {
+                          "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "damageExtra": [
+                              "ElementLevelCo",
+                              "DamageRatio",
+                              "MUL"
+                            ],
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 0.0,
+                            "elementType": "Electric",
+                            "enBreak": 25.0,
+                            "ignoreAttackerProperty": true,
+                            "ignoreModifyDamage": true,
+                            "strikeType": "Default",
+                            "trueDamage": true
+                          },
+                          "attackTag": "",
+                          "attenuationGroup": "default",
+                          "attenuationTag": "",
+                          "hitPattern": {
+                            "FOGPDBKAEMP": "",
+                            "hitHaltTimeScale": 0.01,
+                            "hitImpulseType": "LV3",
+                            "onHitEffectName": "default"
+                          }
+                        },
+                        "attackPattern": {
+                          "$type": "ConfigAttackCircle",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "KDDKHCDOGNI": "Caster",
+                            "directionKey": "",
+                            "positionKey": "V7_2_TeyvatDispatch_Sumeru_LV2_Pos"
+                          },
+                          "height": 10.0,
+                          "radius": 6.0,
+                          "triggerType": "TriggerNoRepeat"
+                        }
+                      },
+                      "doOffStage": true,
+                      "targetType": "Enemy"
+                    },
+                    {
+                      "$type": "ApplyModifier",
+                      "doOffStage": true,
+                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD",
+                      "target": "Team"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD",
+                          "target": "Team"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Sumeru_LV2_CD": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
           "duration": "CD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": ""
         }
       },
-      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Sumeru",
-      "abilitySpecials": {
-        "CD": 0,
-        "DamageRatio": 0,
-        "DamageUpRatioOvergrow": 0,
-        "DamageUpRatioOvergrowElectric": 0,
-        "DamageUpRatioOvergrowFire": 0,
-        "Duration": 0,
-        "ElemMasteryDelta": 0,
-        "ElementLevelCo": 0,
-        "SubHurtGrassDelta": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAdded": [
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "key": "ElementLevelCo",
+          "type": "ElementLevelCo"
+        }
+      ]
     }
   },
   {
@@ -2978,193 +2598,247 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "V7_2_Natlan_InNyxState"
-        },
-        {
-          "$type": "SetSystemValueToOverrideMap",
-          "actorIceSubHurtDelta": -1,
-          "type": "ElementLevelCo",
-          "canBeHandledOnRecover": true,
-          "value": -1,
-          "doOffStage": false,
-          "key": "ElementLevelCo"
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV1_Buff_isUnlocked",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "globalValueTarget": "Team",
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
-          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
           "valueSteps": [
             -0.5,
             0.5,
             1.5
-          ],
-          "MAEJHFJIKDH": true,
+          ]
+        },
+        {
+          "$type": "AttachModifierToGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_V7_2_TeyvatDispatch_LV2_Buff_isUnlocked",
+          "globalValueTarget": "Team",
           "modifierNameSteps": [
             "Blank",
             "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_Buff_Handler"
           ],
-          "PNELLOCFHCP": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         }
       ],
+      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Natlan",
+      "abilitySpecials": {
+        "CD": 0.0,
+        "CriticalHurtDelta": 0.0,
+        "DamageRatio": 0.0,
+        "DebuffDuration": 0.0,
+        "Duration": 0.0,
+        "ElementLevelCo": 0.0,
+        "SubHurtDelta": 0.0
+      },
+      "isDynamicAbility": true,
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_V7_2_InNyxState_DelayClear": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "V7_2_Natlan_InNyxState"
+              "key": "V7_2_Natlan_InNyxState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "duration": 1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
           "modifierMixins": [
             {
               "$type": "NyxValueMonitorMixin",
-              "actorIceSubHurtDelta": -1,
-              "MLFIAAKKLPH": 1,
-              "ratio": 1,
-              "DPNLHBANFBN": "V7_2_Natlan_InNyxState",
-              "type": "Reduce",
-              "AACDBJJHBBO": true,
-              "maxValue": 999
+              "HGEKKODLBAG": true,
+              "IOPIGLDBFBN": "V7_2_Natlan_InNyxState",
+              "OOGIFOPNIJF": 1.0,
+              "maxValue": 999.0,
+              "minValue": 0.0,
+              "ratio": 1.0,
+              "type": "Reduce"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
+              "DMMGGANFIBI": true,
               "actionQueues": [
                 [
                   {
                     "$type": "ApplyModifier",
-                    "actorIceSubHurtDelta": -1,
-                    "target": "Team",
-                    "canBeHandledOnRecover": true,
+                    "doOffStage": true,
                     "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_OnTeam",
-                    "doOffStage": true
+                    "target": "Team"
                   },
                   {
                     "$type": "AttachModifier",
-                    "actorIceSubHurtDelta": -1,
-                    "canBeHandledOnRecover": true,
-                    "modifierName": "UNIQUE_V7_2_InNyxState_DelayClear",
-                    "doOffStage": true
+                    "doOffStage": true,
+                    "modifierName": "UNIQUE_V7_2_InNyxState_DelayClear"
                   }
                 ]
               ],
+              "defaultGlobalValueOnCreate": 0.0,
               "globalValueKey": "V7_2_Natlan_InNyxState",
-              "valueSteps": [
-                0.8999999761581421,
-                1000
-              ],
               "modifierNameSteps": [
                 "Blank"
+              ],
+              "removeAppliedModifier": false,
+              "valueSteps": [
+                0.9,
+                1000.0
               ]
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_OnAvatars": {
-          "reApplyModifierOnStateChange": true,
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "properties": {
             "Actor_CriticalHurtDelta": "CriticalHurtDelta"
-          },
-          "minus_one": -1,
-          "isLimitedProperties": true
+          }
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_OnTeam": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "RefreshUniqueDurability",
+          "GIJKMFOJHFA": 0.0,
           "duration": "Duration",
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "AMPBGBFMKOB",
-              "actorIceSubHurtDelta": -1,
+              "$type": "LocalAvatarsMixin",
               "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV1_Buff_OnAvatars"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "RefreshUniqueDurability"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_Buff_Handler": {
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "Unique",
-          "minus_one": -1,
+          "modifierName": "",
           "onAttackLanded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "born": {
+                    "$type": "ConfigBornByTarget",
+                    "useRotation": true
+                  },
+                  "key": "V7_2_TeyvatDispatch_Natlan_LV2_Pos",
+                  "setTarget": false,
+                  "target": "Target"
+                },
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "born": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "KDDKHCDOGNI": "Caster",
+                    "directionKey": "",
+                    "onGround": true,
+                    "positionKey": "V7_2_TeyvatDispatch_Natlan_LV2_Pos"
+                  },
+                  "doOffStage": true,
+                  "effectPattern": "Eff_RoleCombat_Superconductor_Physical_Impact",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
+                },
+                {
+                  "$type": "TriggerAttackEvent",
+                  "attackEvent": {
+                    "attackInfo": {
+                      "attackProperty": {
+                        "DIEKDGNBHLH": 0.0,
+                        "damageExtra": [
+                          "ElementLevelCo",
+                          "DamageRatio",
+                          "MUL"
+                        ],
+                        "damagePercentageRatio": 0.0,
+                        "elementDurability": 0.0,
+                        "enBreak": 25.0,
+                        "ignoreAttackerProperty": true,
+                        "ignoreModifyDamage": true,
+                        "strikeType": "Default",
+                        "trueDamage": true
+                      },
+                      "attackTag": "",
+                      "attenuationGroup": "default",
+                      "attenuationTag": "",
+                      "hitPattern": {
+                        "FOGPDBKAEMP": "",
+                        "hitHaltTimeScale": 0.01,
+                        "hitImpulseType": "LV3",
+                        "onHitEffectName": "default"
+                      }
+                    },
+                    "attackPattern": {
+                      "$type": "ConfigAttackSphere",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "KDDKHCDOGNI": "Caster",
+                        "directionKey": "",
+                        "onGround": true,
+                        "positionKey": "V7_2_TeyvatDispatch_Natlan_LV2_Pos"
+                      },
+                      "radius": 6.0,
+                      "triggerType": "TriggerNoRepeat"
+                    }
+                  },
+                  "doOffStage": true,
+                  "targetType": "Enemy"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_ReduceResistance",
+                  "target": "Target"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_CD",
+                  "target": "Team"
+                }
+              ],
               "target": "Other",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "ExtraAttack"
                   ]
@@ -3175,175 +2849,33 @@
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Team",
-                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_CD"
+                      "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_CD",
+                      "target": "Team"
                     }
                   ]
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTarget",
-                    "useRotation": true,
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  },
-                  "key": "V7_2_TeyvatDispatch_Natlan_LV2_Pos"
-                },
-                {
-                  "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "effectPattern": "Eff_RoleCombat_Superconductor_Physical_Impact",
-                  "scale": 1,
-                  "canBeHandledOnRecover": true,
-                  "effectTempleteID": -1,
-                  "doOffStage": true,
-                  "born": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "positionKey": "V7_2_TeyvatDispatch_Natlan_LV2_Pos",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "onGroundRaycastUpDist": 2,
-                    "KBOBCHGAMFB": "Caster",
-                    "onGround": true,
-                    "direction": {
-                      "maxAngle": 180
-                    }
-                  }
-                },
-                {
-                  "$type": "TriggerAttackEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "attackEvent": {
-                    "attackPattern": {
-                      "$type": "ConfigAttackSphere",
-                      "radius": 6,
-                      "massiveAttackRatio": 1,
-                      "MPNIJNGFBIH": {
-                        "INOCAOHPEBB": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        }
-                      },
-                      "triggerType": "TriggerNoRepeat",
-                      "born": {
-                        "$type": "ConfigBornByGlobalValue",
-                        "positionKey": "V7_2_TeyvatDispatch_Natlan_LV2_Pos",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "onGroundRaycastUpDist": 2,
-                        "KBOBCHGAMFB": "Caster",
-                        "onGround": true,
-                        "direction": {
-                          "maxAngle": 180
-                        }
-                      }
-                    },
-                    "attackInfo": {
-                      "HBOOKFMCODC": {
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default"
-                      },
-                      "attackProperty": {
-                        "HJHPJLGAHHP": true,
-                        "damageExtra": [
-                          "ElementLevelCo",
-                          "DamageRatio",
-                          "MUL"
-                        ],
-                        "enBreak": 25,
-                        "JHLDBJEFNBP": true,
-                        "elementRank": 1,
-                        "EKBLGIOPKKA": true,
-                        "attackType": "Default"
-                      },
-                      "INKGMIHAPMA": {
-                        "NDIBGPPKGJP": "Shake"
-                      },
-                      "attenuationGroup": "default",
-                      "cameraShake": {
-                        "extension": {
-                          "cycleDamping": 0.11999999731779099,
-                          "baseOnCamera": true,
-                          "rangeAttenuation": 0.5,
-                          "baseCycle": 0.11999999731779099
-                        },
-                        "shakeDistance": 20
-                      },
-                      "hitPattern": {
-                        "hitHaltTimeScale": 0.009999999776482582,
-                        "BPIJOAMNKIH": {
-                          "value": 1,
-                          "GGOHGMFHHEC": true
-                        },
-                        "onHitEffectName": "default",
-                        "hitImpulseType": "LV3"
-                      }
-                    }
-                  },
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "targetType": "Enemy"
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Target",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_ReduceResistance",
-                  "doOffStage": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_CD",
-                  "doOffStage": true
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_CD": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
           "duration": "CD",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": ""
         },
         "UNIQUE_V7_2_TeyvatDispatch_Natlan_LV2_ReduceResistance": {
-          "reApplyModifierOnStateChange": true,
-          "state": "DefenseDown",
-          "elementDurability": 100,
+          "GIJKMFOJHFA": 0.0,
+          "duration": "DebuffDuration",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
           "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "stacking": "RefreshUniqueDurability",
+          "modifierName": "",
           "properties": {
             "Actor_ElecSubHurtDelta": "SubHurtDelta",
             "Actor_FireSubHurtDelta": "SubHurtDelta",
@@ -3354,37 +2886,35 @@
             "Actor_WaterSubHurtDelta": "SubHurtDelta",
             "Actor_WindSubHurtDelta": "SubHurtDelta"
           },
-          "duration": "DebuffDuration",
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "stacking": "RefreshUniqueDurability",
+          "state": "DefenseDown"
         }
       },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "V7_2_Natlan_InNyxState",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetSystemValueToOverrideMap",
+          "KKFCNNHEPEL": -1.0,
+          "key": "ElementLevelCo",
+          "type": "ElementLevelCo"
+        }
+      ],
       "onRemoved": [
         {
           "$type": "SetGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
           "doOffStage": true,
-          "key": "V7_2_Natlan_InNyxState"
+          "key": "V7_2_Natlan_InNyxState",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
-      ],
-      "abilityName": "ActivityAbility_V7_2_TeyvatDispatch_Natlan",
-      "abilitySpecials": {
-        "CD": 0,
-        "CriticalHurtDelta": 0,
-        "DamageRatio": 0,
-        "DebuffDuration": 0,
-        "Duration": 0,
-        "ElementLevelCo": 0,
-        "SubHurtDelta": 0
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      ]
     }
   },
   {

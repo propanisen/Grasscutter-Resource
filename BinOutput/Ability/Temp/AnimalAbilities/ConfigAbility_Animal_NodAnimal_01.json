@@ -798,7 +798,7 @@
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "y": 0.0000009999999974752427
+                    "y": 9.999999974752427e-07
                   },
                   "useCorrectDir": true,
                   "maxAngle": 180
@@ -836,7 +836,7 @@
                 "direction": {
                   "$type": "ConfigDirectionByWorld",
                   "eularAngles": {
-                    "y": 0.0000009999999974752427
+                    "y": 9.999999974752427e-07
                   },
                   "useCorrectDir": true,
                   "maxAngle": 180
@@ -5332,424 +5332,311 @@
   },
   {
     "Default": {
-      "abilityName": "Animal_NodRhino_01_MagHitManager",
-      "modifiers": {
-        "UNIQUE_NodRhino_01_BeHitPull": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 2.5,
-                  "logic": "GreaterOrEqual"
-                }
-              ],
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_NodRhino_TempTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_NodRhino_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": 2,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FixedMonsterRushMove",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "toPos": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "positionKey": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
-                    "useRotation": true
-                  },
-                  "GKOFKDIFIMA": -1,
-                  "animatorStateIDs": [
-                    "HitPull"
-                  ],
-                  "maxRange": 2,
-                  "PGLJIHAEIAD": 0.800000011920929,
-                  "canBeHandledOnRecover": true,
-                  "timeRange": 0.4000000059604645
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_NodRhino_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": 5,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "FixedMonsterRushMove",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "toPos": {
-                    "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "positionKey": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
-                    "useRotation": true
-                  },
-                  "GKOFKDIFIMA": -1,
-                  "animatorStateIDs": [
-                    "HitPull"
-                  ],
-                  "maxRange": 5,
-                  "PGLJIHAEIAD": 0.800000011920929,
-                  "canBeHandledOnRecover": true,
-                  "timeRange": 0.4000000059604645
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_NodRhino_01_InCombat",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_NodRhino_01_FreeFleePos",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_NodRhino_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": -10,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Rhino_FleeTurnDir",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true,
-              "intID": "FleeState"
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ForceFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetNeuronEnable",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AEAGJDMBJFP",
-              "DFNFOFLHGGO": "FEAR",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKOELDMHJDA": true,
-              "range": 5,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_NodRhino_01_BeHitPush": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalPos",
-              "key": "_ANIMAL_NodRhino_01_BeHitPushTargetPosition",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_NodRhino_TempTarget"
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByTargetLinearPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "BADHEOCLPAH": true,
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "FGENBFBPMPJ": 50,
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "linearOffset": -6,
-                "alongGround": true
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "FixedMonsterRushMove",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_ANIMAL_NodRhino_01_BeHitPushTargetPosition",
-                "useRotation": true
-              },
-              "GKOFKDIFIMA": -1,
-              "animatorStateIDs": [
-                "HitPush"
-              ],
-              "maxRange": 6,
-              "PGLJIHAEIAD": 0.800000011920929,
-              "canBeHandledOnRecover": true,
-              "timeRange": 0.4000000059604645
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ANIMAL_NodRhino_01_InCombat",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetGlobalPos",
-                  "key": "_ANIMAL_NodRhino_01_FreeFleePos",
-                  "target": "TempTarget",
-                  "isOnStageFalseSwitchValue": {
-                    "__unk_Q16140806": "_NodRhino_TempTarget"
-                  },
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "born": {
-                    "$type": "ConfigBornByTargetLinearPoint",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "BADHEOCLPAH": true,
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "FGENBFBPMPJ": 50,
-                    "onGroundRaycastUpDist": 2,
-                    "useRotation": true,
-                    "linearOffset": -10,
-                    "alongGround": true
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Rhino_FleeTurnDir",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPoseInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true,
-              "intID": "FleeState"
-            },
-            {
-              "$type": "SetPoseBool",
-              "value": true,
-              "boolID": "ForceFlee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetNeuronEnable",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AEAGJDMBJFP",
-              "DFNFOFLHGGO": "FEAR",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKOELDMHJDA": true,
-              "range": 5,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Rhino_FleeTurnDir": {
-          "stacking": "Unique",
-          "duration": 0.8500000238418579,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SteerAttackTraceToPosMixin",
-              "AAPNADMFCNO": true,
-              "actorIceSubHurtDelta": -1,
-              "EJNPCEBIFCJ": "_ANIMAL_NodRhino_01_FreeFleePos",
-              "EMBOAOPDDKP": 180,
-              "value": -1,
-              "angularSpeed": 180,
-              "steerStateIDs": [
-                "NormalMove"
-              ],
-              "IBMKLKNGDEA": true,
-              "attackAngle": 120,
-              "endNormalizedTime": 1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_NodRhino_01_BeHitPull",
           "stateIDs": [
             "HitPull"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_NodRhino_01_BeHitPull",
-          "value": -1
+          ]
         },
         {
           "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_NodRhino_01_BeHitPush",
           "stateIDs": [
             "HitPush"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_NodRhino_01_BeHitPush",
-          "value": -1
+          ]
         }
-      ]
+      ],
+      "abilityName": "Animal_NodRhino_01_MagHitManager",
+      "modifiers": {
+        "UNIQUE_NodRhino_01_BeHitPull": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_NodRhino_TempTarget"
+              },
+              "failActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_NodRhino_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 2.0,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "FixedMonsterRushMove",
+                  "PLDMNLOJHDL": 0.8,
+                  "animatorStateIDs": [
+                    "HitPull"
+                  ],
+                  "maxRange": 2.0,
+                  "overrideMoveCollider": "",
+                  "timeRange": 0.4,
+                  "toPos": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "",
+                    "positionKey": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
+                    "useRotation": true
+                  }
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_NodRhino_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": 5.0,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "FixedMonsterRushMove",
+                  "PLDMNLOJHDL": 0.8,
+                  "animatorStateIDs": [
+                    "HitPull"
+                  ],
+                  "maxRange": 5.0,
+                  "overrideMoveCollider": "",
+                  "timeRange": 0.4,
+                  "toPos": {
+                    "$type": "ConfigBornByGlobalValue",
+                    "directionKey": "",
+                    "positionKey": "_ANIMAL_NodRhino_01_BeHitPullTargetPosition",
+                    "useRotation": true
+                  }
+                }
+              ],
+              "target": "TempTarget",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "logic": "GreaterOrEqual",
+                  "value": 2.5
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_NodRhino_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": -10.0,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_NodRhino_01_FreeFleePos",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_Rhino_FleeTurnDir"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_NodRhino_01_InCombat",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "FleeState",
+              "value": 1
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ForceFlee",
+              "value": true
+            },
+            {
+              "$type": "SetNeuronEnable",
+              "enable": true
+            },
+            {
+              "$type": "BroadcastNeuronStimulate",
+              "neuronName": "FEAR",
+              "range": 5.0,
+              "stimulate": true
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_NodRhino_01_BeHitPush": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalPos",
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_NodRhino_TempTarget"
+              },
+              "born": {
+                "$type": "ConfigBornByTargetLinearPoint",
+                "IBEKGADHOJN": "",
+                "LFINNIMIBKI": "",
+                "NCMBLIDBDEG": false,
+                "alongGround": true,
+                "linearMax": 50.0,
+                "linearMin": 0.0,
+                "linearOffset": -6.0,
+                "useRotation": true
+              },
+              "key": "_ANIMAL_NodRhino_01_BeHitPushTargetPosition",
+              "setTarget": false,
+              "target": "TempTarget"
+            },
+            {
+              "$type": "FixedMonsterRushMove",
+              "PLDMNLOJHDL": 0.8,
+              "animatorStateIDs": [
+                "HitPush"
+              ],
+              "maxRange": 6.0,
+              "overrideMoveCollider": "",
+              "timeRange": 0.4,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "positionKey": "_ANIMAL_NodRhino_01_BeHitPushTargetPosition",
+                "useRotation": true
+              }
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetGlobalPos",
+                  "NMDLCJGAMOI": {
+                    "LONLBMANHNO": "_NodRhino_TempTarget"
+                  },
+                  "born": {
+                    "$type": "ConfigBornByTargetLinearPoint",
+                    "IBEKGADHOJN": "",
+                    "LFINNIMIBKI": "",
+                    "NCMBLIDBDEG": false,
+                    "alongGround": true,
+                    "linearMax": 50.0,
+                    "linearMin": 0.0,
+                    "linearOffset": -10.0,
+                    "useRotation": true
+                  },
+                  "key": "_ANIMAL_NodRhino_01_FreeFleePos",
+                  "setTarget": false,
+                  "target": "TempTarget"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_Rhino_FleeTurnDir"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ANIMAL_NodRhino_01_InCombat",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ]
+            },
+            {
+              "$type": "SetPoseInt",
+              "intID": "FleeState",
+              "value": 1
+            },
+            {
+              "$type": "SetPoseBool",
+              "boolID": "ForceFlee",
+              "value": true
+            },
+            {
+              "$type": "SetNeuronEnable",
+              "enable": true
+            },
+            {
+              "$type": "BroadcastNeuronStimulate",
+              "neuronName": "FEAR",
+              "range": 5.0,
+              "stimulate": true
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Rhino_FleeTurnDir": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.85,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "SteerAttackTraceToPosMixin",
+              "GNHNDNPPPJN": 120.0,
+              "LPBKMDAAMFD": "",
+              "LPLPDGJHADJ": true,
+              "angularSpeed": 180.0,
+              "attackTrigger": "",
+              "globalPosKey": "_ANIMAL_NodRhino_01_FreeFleePos",
+              "steerStateIDs": [
+                "NormalMove"
+              ]
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        }
+      }
     }
   },
   {

@@ -1840,5 +1840,2479 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "PulseSignalerEffect",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerAttack_PulseSignaler_Loop"
+            },
+            {
+              "normalizeEnd": 0.174,
+              "stateID": "PowerAttack_PulseSignaler_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HitAbsorbEffect",
+          "stateIDs": [
+            "HitAbsorb"
+          ]
+        }
+      ],
+      "abilityName": "Monster_TPS_PulseSignaler_Ice_PowerAttack",
+      "modifiers": {
+        "HitAbsorbEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_WeaponInteract",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "PulseSignalerEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_Loop_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "UNIQUE_TPSMercenaries_IceShield_1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 50.0,
+          "elementType": "Frozen",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Frozen",
+              "onShieldBroken": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Soldier_ForceBreak",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Frozen",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_1",
+              "useLimitRange": true,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_TPSMercenaries_IceShield_1",
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "SelfCamp",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR15H10",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 10
+          },
+          "predicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
+          ],
+          "target": "Other"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_TPS_IcePowerBuff_Controller",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerBuff_PulseSignaler_Loop"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "PulseSignalerEffect",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerBuff_PulseSignaler_Loop"
+            },
+            {
+              "normalizeEnd": 0.174,
+              "stateID": "PowerBuff_PulseSignaler_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_TPS_IcePowerBuff_Pulse_Finale",
+          "normalizeStart": 0.23,
+          "stateID": "PowerBuff_PulseSignaler_AS"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HitAbsorbEffect",
+          "stateIDs": [
+            "HitAbsorb"
+          ]
+        }
+      ],
+      "abilityName": "Monster_TPS_PulseSignaler_Ice_PowerBuff",
+      "modifiers": {
+        "HitAbsorbEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "PulseSignalerEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_Loop_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "TPS_IcePowerBuff_Pulse_First": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Ice",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByIsTargetCamp",
+                      "campTargetType": "Self"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Soldier_ForceBreak",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Soldier_ForceBreak",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ]
+        },
+        "TPS_IcePowerBuff_Pulse_Next": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Ice",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Frozen",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByIsTargetCamp",
+                      "campTargetType": "Self"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Soldier_ForceBreak",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
+              "useLimitRange": true,
+              "value": 50.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByIsTargetCamp",
+                      "campTargetType": "Self"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Soldier_ForceBreak",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Soldier_ForceBreak",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ]
+        },
+        "TPS_IcePowerBuff_Pulse_Timer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 12.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "canBeHandledOnRecover": true,
+              "triggerID": "BuffEnd"
+            }
+          ],
+          "thinkInterval": 11.5
+        },
+        "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 50.0,
+          "elementType": "Frozen",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Frozen",
+              "onShieldBroken": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Soldier_ForceBreak",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Frozen",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "useLimitRange": true,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 1000.0,
+          "elementType": "Frozen",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Frozen",
+              "onShieldBroken": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Soldier_ForceBreak",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Frozen",
+              "maxValue": 1000.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield",
+              "useLimitRange": true,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_TPS_IcePowerBuff_Controller": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_IcePowerBuff_Pulse_First"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_IcePowerBuff_Pulse_Timer"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_IcePowerBuff_Pulse_Next"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 3.2
+        },
+        "UNIQUE_TPS_IcePowerBuff_Pulse_Finale": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Ice",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Frozen",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByIsTargetCamp",
+                      "campTargetType": "Self"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Soldier_ForceBreak",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
+              "useLimitRange": true,
+              "value": 50.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByIsTargetCamp",
+                      "campTargetType": "Self"
+                    },
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "key": "GV_Soldier_ForceBreak",
+                          "value": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Alliance",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Soldier_ForceBreak",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield",
+          "onlyRemovebyCaster": true,
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "Alliance",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR100H80",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 10
+          },
+          "predicates": [
+            {
+              "$type": "ByHasModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_IceShield_PulseSignalerPowerBuff_Overshield"
+            }
+          ],
+          "target": "Other"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_TPS_PulseSignaler_Ice_TPSMercenariesDebuff_Init",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_TPS_PulseSignaler_MagnetUsePowerBuff",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "CopyGlobalValue",
+          "dstKey": "GV_TPS_PulseSignaler_MagnetUsePowerBuff",
+          "dstTarget": "Self",
+          "srcKey": "SGV_TPSMercenaries_Debuff_SupportIceShiled",
+          "srcTarget": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Oprichnik_PulseSignaler_IceNormalAtk",
+      "onAbilityStart": [
+        {
+          "$type": "TriggerBullet",
+          "ADADIMJGCNE": true,
+          "born": {
+            "$type": "ConfigBornByAttachPoint",
+            "attachPointName": "WeaponR",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "maxAngle": 20.0,
+              "maxAngleType": "Vertical",
+              "startPoint": ""
+            },
+            "offset": {
+              "x": 1.078,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "useRotation": true
+          },
+          "bulletID": 42307032
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Oprichnik_PulseSignaler_IceAtk_BulletExplode",
+      "modifiers": {
+        "Attack01_Bullet_Ice": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_Bullet_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_BulletTrail_Ice",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "born": {
+            "$type": "ConfigBornByCollisionPoint"
+          },
+          "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_AS_Ice",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "TriggerAttackEvent",
+          "attackEvent": {
+            "attackInfo": {
+              "attackProperty": {
+                "DIEKDGNBHLH": 0.0,
+                "damagePercentage": 1.0,
+                "damagePercentageRatio": 0.0,
+                "elementDurability": 25.0,
+                "elementType": "Ice",
+                "enBreak": 200.0,
+                "strikeType": "Default"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attenuationTag": "",
+              "canBeModifiedBy": "OriginOwner",
+              "hitPattern": {
+                "FOGPDBKAEMP": "",
+                "hitImpulseType": "LV4",
+                "onHitEffectName": "default",
+                "retreatType": "ByHitDirection"
+              }
+            },
+            "attackPattern": {
+              "$type": "ConfigAttackSphere",
+              "born": {
+                "$type": "ConfigBornByCollisionPoint"
+              },
+              "radius": 0.4,
+              "triggerType": "TriggerNoRepeat"
+            }
+          },
+          "targetType": "Enemy"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Attack01_Bullet_Ice"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Attack01_Bullet_Ice"
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_BS_Ice",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "PulseSignalerEffect",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerAttack_PulseSignaler_Loop"
+            },
+            {
+              "normalizeEnd": 0.174,
+              "stateID": "PowerAttack_PulseSignaler_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HitAbsorbEffect",
+          "stateIDs": [
+            "HitAbsorb"
+          ]
+        }
+      ],
+      "abilityName": "Monster_TPS_PulseSignaler_Rock_PowerAttack",
+      "modifiers": {
+        "HitAbsorbEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_WeaponInteract",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "PulseSignalerEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_Loop_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "UNIQUE_TPSMercenaries_RockShield_1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 50.0,
+          "elementType": "Rock",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Rock",
+              "onShieldBroken": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Soldier_ForceBreak",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            },
+            {
+              "$type": "AttackCostElementMixin",
+              "PFCICIGFELF": 0.35,
+              "costElementType": "Rock",
+              "elementType": "Rock"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Rock",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_1",
+              "useLimitRange": true,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_TPSMercenaries_RockShield_1",
+          "otherTargets": {
+            "$type": "SelectTargetsByShape",
+            "campTargetType": "SelfCamp",
+            "entityTypePriority": [
+              "Monster"
+            ],
+            "shapeName": "CircleR15H10",
+            "sizeRatio": 1.0,
+            "sortType": "Nearest",
+            "topLimit": 10
+          },
+          "predicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Monster"
+              ]
+            }
+          ],
+          "target": "Other"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_TPS_RockPowerBuff_Controller",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerBuff_PulseSignaler_Loop"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "PulseSignalerEffect",
+          "normalizedStateIDList": [
+            {
+              "normalizeEnd": 100.0,
+              "stateID": "PowerBuff_PulseSignaler_Loop"
+            },
+            {
+              "normalizeEnd": 0.174,
+              "stateID": "PowerBuff_PulseSignaler_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "UNIQUE_TPS_RockPowerBuff_Pulse_Finale",
+          "normalizeStart": 0.23,
+          "stateID": "PowerBuff_PulseSignaler_AS"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "HitAbsorbEffect",
+          "stateIDs": [
+            "HitAbsorb"
+          ]
+        }
+      ],
+      "abilityName": "Monster_TPS_PulseSignaler_Rock_PowerBuff",
+      "modifiers": {
+        "HitAbsorbEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "PulseSignalerEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_Loop_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "TPS_RockPowerBuff_Pulse_First": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Rock",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ]
+        },
+        "TPS_RockPowerBuff_Pulse_Next": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Rock",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Rock",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
+              "useLimitRange": true,
+              "value": 50.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ]
+        },
+        "TPS_RockPowerBuff_Pulse_Timer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 12.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetAnimatorTrigger",
+              "canBeHandledOnRecover": true,
+              "triggerID": "BuffEnd"
+            }
+          ],
+          "thinkInterval": 11.5
+        },
+        "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 50.0,
+          "elementType": "Rock",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "damageRatio": 0.2,
+              "elementType": "Rock",
+              "onShieldBroken": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_Soldier_ForceBreak",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            },
+            {
+              "$type": "AttackCostElementMixin",
+              "PFCICIGFELF": 0.35,
+              "costElementType": "Rock",
+              "elementType": "Rock"
+            }
+          ],
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Rock",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "useLimitRange": true,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_TPS_RockPowerBuff_Controller": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_RockPowerBuff_Pulse_First"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_RockPowerBuff_Pulse_Timer"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "TPS_RockPowerBuff_Pulse_Next"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 3.2
+        },
+        "UNIQUE_TPS_RockPowerBuff_Pulse_Finale": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Summon",
+              "DCFJLNPKPCO": true,
+              "ODMJLJOHHCN": true,
+              "PJEGBFJJDOB": true,
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "bornRandom": {
+                  "$type": "BornRandomFromCenter",
+                  "JKLMIIAJEHP": 4,
+                  "maxRandomRange": 1.0,
+                  "minRandomRange": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "monsterID": 23070256,
+              "sightGroupWithOwner": true,
+              "summonTag": 23070256
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_HealCircle_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_PowerAtk_EnhanceCircle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_GeneralSkill_SelfHeal_HealEffect_Rock",
+              "effectTempleteID": -1.0,
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "scale": 1.0,
+              "target": "Other"
+            },
+            {
+              "$type": "AddElementDurability",
+              "elementType": "Rock",
+              "maxValue": 50.0,
+              "minValue": 0.0,
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff"
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other",
+              "useLimitRange": true,
+              "value": 50.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "SelfCamp",
+                "entityTypePriority": [
+                  "Monster"
+                ],
+                "shapeName": "CircleR15H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest",
+                "topLimit": 10
+              },
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_TPSMercenaries_RockShield_PulseSignalerPowerBuff"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Monster"
+                  ]
+                },
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        23070250,
+                        23070251,
+                        23070255,
+                        23070256,
+                        23070911,
+                        23070912,
+                        23070913,
+                        23070914
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "target": "Other"
+            }
+          ],
+          "stacking": "Unique"
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_TPS_PulseSignaler_Rock_TPSMercenariesDebuff_Init",
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_TPS_PulseSignaler_MagnetUsePowerBuff",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "CopyGlobalValue",
+          "dstKey": "GV_TPS_PulseSignaler_MagnetUsePowerBuff",
+          "dstTarget": "Self",
+          "srcKey": "SGV_TPSMercenaries_Debuff_SupportRockShiled",
+          "srcTarget": "Team"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Oprichnik_PulseSignaler_RockNormalAtk",
+      "onAbilityStart": [
+        {
+          "$type": "TriggerBullet",
+          "ADADIMJGCNE": true,
+          "born": {
+            "$type": "ConfigBornByAttachPoint",
+            "attachPointName": "WeaponR",
+            "direction": {
+              "$type": "ConfigDirectionByAttackTarget",
+              "maxAngle": 20.0,
+              "maxAngleType": "Vertical",
+              "startPoint": ""
+            },
+            "offset": {
+              "x": 1.078,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "useRotation": true
+          },
+          "bulletID": 42307033
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Oprichnik_PulseSignaler_RockAtk_BulletExplode",
+      "modifiers": {
+        "Attack01_Bullet_Rock": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_Bullet_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_BulletTrail_Rock",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "born": {
+            "$type": "ConfigBornByCollisionPoint"
+          },
+          "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_AS_Rock",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        },
+        {
+          "$type": "TriggerAttackEvent",
+          "attackEvent": {
+            "attackInfo": {
+              "attackProperty": {
+                "DIEKDGNBHLH": 0.0,
+                "damagePercentage": 1.0,
+                "damagePercentageRatio": 0.0,
+                "elementDurability": 25.0,
+                "elementType": "Rock",
+                "enBreak": 200.0,
+                "strikeType": "Default"
+              },
+              "attackTag": "",
+              "attenuationGroup": "default",
+              "attenuationTag": "",
+              "canBeModifiedBy": "OriginOwner",
+              "hitPattern": {
+                "FOGPDBKAEMP": "",
+                "hitImpulseType": "LV4",
+                "onHitEffectName": "default",
+                "retreatType": "ByHitDirection"
+              }
+            },
+            "attackPattern": {
+              "$type": "ConfigAttackSphere",
+              "born": {
+                "$type": "ConfigBornByCollisionPoint"
+              },
+              "radius": 0.4,
+              "triggerType": "TriggerNoRepeat"
+            }
+          },
+          "targetType": "Enemy"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Attack01_Bullet_Rock"
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Attack01_Bullet_Rock"
+        },
+        {
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_Monster_Human_Cudgel_PulseSignaler_NormalAttack01_BS_Rock",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Human_Oprichnik_EnergyShield_Breakable",
+      "modifiers": {
+        "ShieldBroken_Stagger": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DamageByAttackValue",
+              "attackInfo": {
+                "attackProperty": {
+                  "DIEKDGNBHLH": 0.0,
+                  "damagePercentage": 0.0,
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 100.0,
+                  "enBreak": 1000.0,
+                  "strikeType": "Default"
+                },
+                "attackTag": "",
+                "attenuationGroup": "default",
+                "attenuationTag": "",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV4",
+                  "onHitEffectName": "default"
+                }
+              }
+            }
+          ]
+        },
+        "UNIQUE_Oprichnik_EnergyShield_RockMaterial": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 75.0,
+          "elementType": "Rock",
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "damageRatio": 0.1,
+              "elementType": "Rock",
+              "onShieldFailed": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Monster_Brute_Rock_Shield_DefendSuccess",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Owner"
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": ""
+            },
+            {
+              "$type": "AttackCostElementMixin",
+              "PFCICIGFELF": 0.35,
+              "costElementType": "Rock",
+              "elementType": "Rock"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Monster_Human_MuscleMan_Shield_PowerAttack_Shield_V2_BS",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "PermanentLoseWeapon",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Owner",
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "PermanentHaveWeapon",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Owner",
+              "value": 0.0
+            },
+            {
+              "$type": "TriggerAbility",
+              "abilityName": "Monster_Human_Equip_HideWeapon",
+              "target": "Owner"
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "ShieldBroken_Stagger",
+              "target": "Owner"
+            },
+            {
+              "$type": "KillSelf",
+              "configIdArray": [
+                50004197
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "UNIQUE_Oprichnik_EnergyShield_RockMaterial"
+        }
+      ],
+      "onDetach": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "UNIQUE_Oprichnik_EnergyShield_RockMaterial"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "AIIHGIPLJNE": true,
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "PermanentLoseWeapon",
+          "modifierNameSteps": [
+            "WeaponExist_SetPose",
+            "WeaponLost_SetPose"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      ],
+      "abilityName": "Monster_Human_Oprichnik_EnergyShield_Breakable_PoseManager",
+      "modifiers": {
+        "WeaponExist_SetPose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist",
+              "canBeHandledOnRecover": true,
+              "value": true
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist",
+              "value": true
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist",
+              "value": true
+            }
+          ]
+        },
+        "WeaponLost_SetPose": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist",
+              "canBeHandledOnRecover": true
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onChangeAuthority": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetPoseBool",
+              "boolID": "isWeaponExist"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WEAPON_SHEATHED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachModifierToHPPercentMixin",
+          "modifierNameSteps": [
+            "_Empty",
+            "OprichnikShield_HPLow40_VO"
+          ],
+          "valueSteps": [
+            0.4
+          ]
+        }
+      ],
+      "abilityName": "Monster_Human_Oprichnik_TPS_Shield_VO_HPLow",
+      "modifiers": {
+        "OprichnikShield_HPLow40_VO": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerAudio",
+              "operation": {
+                "$type": "ConfigAudioEventOp",
+                "operation": {
+                  "text": "Play_vo_monster_muscleMan_shield_life_less40"
+                }
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Entity_In_TheGrey",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "_Empty": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      }
+    }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2,
+            3
+          ],
+          "modifierName": "OprichnikShield_EnterCombatTag"
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            0
+          ],
+          "modifierName": "OprichnikShield_LostTargetVO"
+        }
+      ],
+      "abilityName": "Monster_Human_Oprichnik_TPS_Shield_VO_LostTarget",
+      "modifiers": {
+        "OprichnikShield_EnterCombatTag": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WasCombat_OprichnikShield_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ]
+        },
+        "OprichnikShield_LostTargetVO": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerAudio",
+              "operation": {
+                "$type": "ConfigAudioEventOp",
+                "operation": {
+                  "text": "Play_vo_monster_muscleMan_shield_lost_target"
+                }
+              },
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_Entity_In_TheGrey",
+                  "target": "Self",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_WasCombat_OprichnikShield_",
+                  "target": "Self",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "_WasCombat_OprichnikShield_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        }
+      }
+    }
   }
 ]

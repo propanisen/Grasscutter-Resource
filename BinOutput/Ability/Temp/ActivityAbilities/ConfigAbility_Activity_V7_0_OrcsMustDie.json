@@ -2793,535 +2793,450 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Orcs_TeamLogic_Base",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "SGV_SlewSlain_Level",
         "GV_SlewSlain_Level",
         "SGV_TriggerOrcsMonsterSpawnID",
         "SGV_IsBuildMode"
       ],
-      "isDynamicAbility": true,
+      "abilityMixins": [
+        {
+          "$type": "ServerUpdateGlobalValueMixin",
+          "key": "GV_IsBuildMode",
+          "maxValue": 6.0,
+          "minValue": -1.0,
+          "useLimitRange": true
+        }
+      ],
       "abilityName": "DynamicAbility_Orcs_TeamLogic",
+      "isDynamicAbility": true,
       "modifiers": {
         "Orcs_AvatarLogic_Base": {
-          "onAdded": [
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20678,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20679,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20680,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20689,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Orcs_AvatarLogic_Extra",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
+              "AIIHGIPLJNE": true,
               "actions": [
                 {
                   "$type": "CopyGlobalValue",
-                  "dstTarget": "Team",
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "srcKey": "_TPS_Is_Aiming",
                   "dstKey": "_TPS_Is_Aiming",
-                  "canBeHandledOnRecover": true
+                  "dstTarget": "Team",
+                  "srcKey": "_TPS_Is_Aiming",
+                  "srcTarget": "Self"
                 }
               ],
-              "gvInTalk": true,
               "globalValueKey": "_TPS_Is_Aiming"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             },
             {
-              "$type": "MEPODOGKNLP",
-              "actorIceSubHurtDelta": -1
+              "$type": "TPSTrackingDataMixin"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_TPS_Is_Aiming",
               "modifierNameSteps": [
                 "Orcs_Trigger_SetBuildModeToZero"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_Is_Aiming",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20678
+            },
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20679
+            },
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20680
+            },
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20689
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Orcs_AvatarLogic_Extra"
+            }
+          ],
           "properties": {
-            "Actor_CostStaminaRatio": -2
+            "Actor_CostStaminaRatio": -2.0
           },
           "state": "Invincible"
         },
         "Orcs_AvatarLogic_Extra": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "DenyLockOn"
         },
         "Orcs_BuildMode": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Activity",
-              "PEONHILPDLC": 20226
+              "LEHNJIFHLOH": 20226,
+              "priority": "Activity"
             },
             {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "PHGMKDCPOJO": 20226
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "BABJNIGNIBC": false,
+                "NOKNNCAIFNI": false,
+                "PJFKGAILKAH": false,
+                "skillId": 20226
               }
             },
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Orcs_BuildMode_Avatar"
             },
             {
               "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "HKNMIFLOKGI": {
-                "$type": "KOPOJKGHLDH",
-                "priority": "SkillSpecial",
-                "JCBINFMOIHM": 0.30000001192092896,
-                "fov": 65,
-                "OIOHDNHEHPE": 0.4000000059604645,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "PGJBNAOBKHH": "EaseOutCubic"
+              "FMONGBEJFIO": {
+                "$type": "MGPHPBLNJJD",
+                "HEBMENGLFDG": "EaseOutCubic",
+                "MGINIAALMCE": 0.3,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PNCFECMKPBE": 0.4,
+                "fov": 65.0,
+                "priority": "SkillSpecial"
               },
-              "ODEKOPPBIDO": [
+              "KECJENOBCIK": [
                 "TPSNormal"
               ]
             },
             {
-              "$type": "PGFOMCCMBLA",
-              "actorIceSubHurtDelta": -1,
-              "FFIJGFGGNDA": "TPS_Defense"
+              "$type": "SwitchPlayModeMixin",
+              "JBPKBMNPEBA": "TPS_Defense"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Orcs_BuildMode_Avatar": {
-          "onAdded": [
-            {
-              "$type": "JCNNLEIBEPN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20678,
-              "priority": "PlaymodeExtra1"
+              "priority": "PlaymodeExtra1",
+              "skillID": 20678
             },
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "PlaymodeExtra3",
               "skillID": 20680,
-              "skillIndex": 3,
-              "priority": "PlaymodeExtra3"
+              "skillIndex": 3
             },
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "PlaymodeExtra1",
               "skillID": 20679,
-              "skillIndex": 1,
-              "priority": "PlaymodeExtra1"
+              "skillIndex": 1
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TPSToggleAimInput"
+            }
+          ]
         },
         "Orcs_PreBuildMode": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Activity",
-              "PEONHILPDLC": 20226
+              "LEHNJIFHLOH": 20226,
+              "priority": "Activity"
             },
             {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "PHGMKDCPOJO": 20226
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "BABJNIGNIBC": false,
+                "NOKNNCAIFNI": false,
+                "PJFKGAILKAH": false,
+                "skillId": 20226
               }
             },
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Orcs_PreBuildMode_Avatar"
             },
             {
               "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "HKNMIFLOKGI": {
-                "$type": "KOPOJKGHLDH",
-                "priority": "SkillSpecial",
-                "JCBINFMOIHM": 0.30000001192092896,
-                "fov": 65,
-                "OIOHDNHEHPE": 0.4000000059604645,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "PGJBNAOBKHH": "EaseOutCubic"
+              "FMONGBEJFIO": {
+                "$type": "MGPHPBLNJJD",
+                "HEBMENGLFDG": "EaseOutCubic",
+                "MGINIAALMCE": 0.3,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "PNCFECMKPBE": 0.4,
+                "fov": 65.0,
+                "priority": "SkillSpecial"
               },
-              "ODEKOPPBIDO": [
+              "KECJENOBCIK": [
                 "TPSNormal"
               ]
             },
             {
-              "$type": "PGFOMCCMBLA",
-              "actorIceSubHurtDelta": -1,
-              "FFIJGFGGNDA": "TPS_Defense"
+              "$type": "SwitchPlayModeMixin",
+              "JBPKBMNPEBA": "TPS_Defense"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Orcs_PreBuildMode_Avatar": {
-          "onAdded": [
-            {
-              "$type": "JCNNLEIBEPN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "HideActionSlotMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot2"
             },
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20689,
-              "priority": "PlaymodeExtra1"
+              "priority": "PlaymodeExtra1",
+              "skillID": 20689
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TPSToggleAimInput"
+            }
+          ]
         },
         "Orcs_SetTowerFever": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_TowerFever",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
-          "duration": 15,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_TowerFever",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Orcs_SlewSlain_Level": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValueV2",
               "key": "GV_SlewSlain_Level",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Orcs_SlewSlain_Timer",
-              "canBeHandledOnRecover": true
+              "modifierName": "Orcs_SlewSlain_Timer"
             },
             {
               "$type": "ServerLuaCall",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "funcName": "SLC_Player_SlewSlain",
               "luaCallType": "CurGalleryControlGroup",
               "param1": "GV_SlewSlain_Level",
-              "paramNum": 1,
-              "funcName": "SLC_Player_SlewSlain",
-              "canBeHandledOnRecover": true
+              "param2": 0.0,
+              "param3": 0.0,
+              "paramNum": 1
             }
           ],
-          "stacking": "Multiple",
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Orcs_SlewSlain_Timer": {
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_SlewSlain_Level",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Orcs_TeamLogic_Base": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_TowerFever",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_SlewSlain_Level",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_IsBuildMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_IsBuildMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Orcs_SlewSlain_Timer",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5,
-                2.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_IsBuildMode",
               "modifierNameSteps": [
                 "Orcs_PreBuildMode",
                 "Orcs_BuildMode"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_IsBuildMode",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5,
+                2.5
+              ]
             },
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Orcs_AvatarLogic_Base"
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Orcs_SlewSlain_Level",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Orcs_SlewSlain_Level"
                 }
               ],
               "globalValueKey": "SGV_SlewSlain_Level"
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "NotifyUI",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "message": "WaveReward",
-                  "uiContextName": "TpsDefenseInLevelDialog",
-                  "canBeHandledOnRecover": true
+                  "stringParam": "",
+                  "uiContextName": "TpsDefenseInLevelDialog"
                 }
               ],
               "globalValueKey": "SGV_TriggerWaveReward"
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
               "actions": [
                 {
                   "$type": "NotifyUI",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "FPNCPLCGENN": "SGV_TriggerOrcsMonsterSpawnID",
+                  "DAKKJOHCGEH": "SGV_TriggerOrcsMonsterSpawnID",
                   "message": "NextWave",
-                  "uiContextName": "TpsDefenseInLevelDialog",
-                  "canBeHandledOnRecover": true
+                  "stringParam": "",
+                  "uiContextName": "TpsDefenseInLevelDialog"
                 }
               ],
               "globalValueKey": "SGV_TriggerOrcsMonsterSpawn"
             },
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Auto",
-              "PEONHILPDLC": 20218
+              "LEHNJIFHLOH": 20218,
+              "priority": "Auto"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_TowerFever",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_SlewSlain_Level",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_IsBuildMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_IsBuildMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Orcs_SlewSlain_Timer"
+            }
+          ]
         },
         "Orcs_Trigger_SetBuildModeToZero": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_IsBuildMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
       "onAbilityStart": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Orcs_SetTowerFever",
-          "canBeHandledOnRecover": true
+          "modifierName": "Orcs_SetTowerFever"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "ServerUpdateGlobalValueMixin",
-          "key": "GV_IsBuildMode",
-          "useLimitRange": true,
-          "actorIceSubHurtDelta": -1,
-          "minValue": -1,
-          "maxValue": 6
+          "$type": "AttachModifier",
+          "modifierName": "Orcs_TeamLogic_Base"
         }
       ]
     }

@@ -1,1019 +1,721 @@
 [
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "ShooterEff",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "StateListener",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilityName": "SceneObj_SolnarisSpace_DefenseTower",
-      "modifiers": {
-        "AbyssBulletDelay": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "value": 1,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 2,
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "ActiveState": {
-          "onAdded": [
-            {
-              "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePartControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Erosion",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "DefenseBulletDelay",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Activtion",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetPartControlTarget",
-              "targetType": "ActionSetTarget",
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 1
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "FODOKCBNJJH",
-                "FJBNBOOHNBG": 1
-              },
-              "modifierName": "DestroyPollutionEff",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "FODOKCBNJJH"
-              },
-              "modifierName": "EnsurePollutionDie",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Aim_Eff": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "setSelfAsEffectPluginTarget": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Birth",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_UI_Aiming",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 3,
-          "duration": 3.200000047683716,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SendEffectTrigger",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Die",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "target": "Caster",
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Caster",
-                "attachPointName": "ShootControl"
-              },
-              "trackTarget": "Team",
-              "bulletID": 73093003,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            },
-            {
-              "$type": "FireEffect",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Caster",
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Attack02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "AttackPattern": {
-          "onAdded": [
-            {
-              "$type": "EnablePartControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "RaycastSelectTargetMixin",
-              "CGAMMHDOFOF": "AllTeams",
-              "CJFKFJLHMAK": "GV_TargetNum",
-              "CLCHEHLPFCM": [
-                {
-                  "$type": "LEJEMKKPPAB",
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Target",
-                  "value": 180,
-                  "compareType": "XYZ",
-                  "logic": "LesserOrEqual"
-                }
-              ],
-              "DGJJBBBLBMA": 1,
-              "actorIceSubHurtDelta": -1,
-              "EDACJDEKJDJ": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_CDTIMER",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "IFAGEOOENNG": "Scene",
-              "JOPNLKPDBOP": true,
-              "KOMHLAABLIP": true,
-              "NAANHKGDGKH": 1,
-              "OFEFKHGLIDK": [
-                {
-                  "$type": "SetPartControlTarget",
-                  "targetType": "ActionSetTarget",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "partRootNames": [
-                    "ShootControl"
-                  ],
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "SetSelfAttackTarget",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Aim_Eff",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "AbyssBulletDelay",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "SetCD",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "PPFOJDHFKAA": "ShootControl"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "BlockState": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Erosion",
-              "value": 2,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePartControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "DefenseBulletDelay": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "value": 1,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.800000011920929,
-          "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "DestroyPollutionEff": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "setSelfAsEffectPluginTarget": true,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Applier",
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Birth",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1.7999999523162842,
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SendEffectTrigger",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Die",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "TriggerBullet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "target": "Caster",
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Caster",
-                "attachPointName": "ShootControl"
-              },
-              "bulletID": 73093005,
-              "value": true,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
-            },
-            {
-              "$type": "FireEffect",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Applier",
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Attack",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Die",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "EnsurePollutionDie": {
-          "thinkInterval": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "POLLUTION_OK",
-              "target": "Target",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "NormalState": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Erosion",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Cleanse",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableGadgetIntee",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetUIInteractHint",
-              "AOPKFGGMNFI": "UI_EnergyCaster_Intee_01",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "iconName": "UI_Icon_Intee_Mechanism",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePartControl",
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ReadyState": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Erosion",
-              "value": 1,
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnableGadgetIntee",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ChangeGadgetUIInteractHint",
-              "AOPKFGGMNFI": "UI_TEMPLE03_QTE_TITLE",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "iconName": "UI_Icon_Intee_PickUp",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "EnablePartControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "partRootNames": [
-                "ShootControl"
-              ],
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": 1,
-              "LPMBCOFEEFM": -1
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "modifierNameSteps": [
-                "AttackPattern"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_ATTACK_PATTERN",
-              "PNELLOCFHCP": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "GV_ATTACK_TARGET_SELECTED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
-                  "entityTypes": [
-                    "Avatar"
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "offset": {
-                  "x": 0.0912017822265625,
-                  "z": 22.874679565429688,
-                  "y": -7.334129810333252
-                },
-                "shapeName": "CircleR20H40C",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_ATTACK_TARGET_SELECTED",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "GV_ATTACK_TARGET_SELECTED",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_ATTACK_PATTERN",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SetGlobalValueV2",
-                  "key": "GV_ATTACK_PATTERN",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "SetCD": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_CDTIMER",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_CDTIMER",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ShooterEff": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointTargetType": "Self",
-                "attachPointName": "ShootControl"
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Charge",
-              "type": "Int",
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "StateListener": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "NormalState"
-            },
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ActiveState",
-              "gadgetState": 201
-            },
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "BlockState",
-              "gadgetState": 202
-            },
-            {
-              "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ReadyState",
-              "gadgetState": 203
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
           "succActions": [
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 201
             },
             {
               "$type": "ChangeGadgetState",
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 202,
                 203
               ]
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "Widget Triggered",
-              "canBeHandledOnRecover": true
+              "content": "Widget Triggered"
+            }
+          ]
+        }
+      ],
+      "abilityName": "SceneObj_SolnarisSpace_DefenseTower",
+      "modifiers": {
+        "AbyssBulletDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
+              "parameter": "Charge",
+              "type": "Int",
+              "value": 1
             }
           ],
-          "actorIceSubHurtDelta": -1
+          "onRemoved": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
+              "parameter": "Charge",
+              "type": "Int"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
+              "parameter": "Charge",
+              "type": "Int"
+            }
+          ],
+          "thinkInterval": 2.0
+        },
+        "ActiveState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "IDOEIIEGEIP": ""
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableGadgetIntee"
+            },
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "ShootControl"
+              ]
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
+              "parameter": "Erosion",
+              "type": "Int"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "DefenseBulletDelay"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Activtion",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SetPartControlTarget",
+              "attachPoint": "",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 1.0
+              },
+              "partRootNames": [
+                "ShootControl"
+              ]
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "DestroyPollutionEff",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 1.0
+              }
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "EnsurePollutionDie",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              }
+            }
+          ]
+        },
+        "Aim_Eff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "setSelfAsEffectPluginTarget": true,
+              "target": "Applier"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
+              "parameter": "Birth",
+              "target": "Applier"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_UI_Aiming",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Team"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line01",
+              "parameter": "Die",
+              "target": "Applier"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "TriggerBullet",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Caster",
+                "useRotation": true
+              },
+              "bulletID": 73093003,
+              "ownerIs": "Caster",
+              "trackTarget": "Team"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Caster",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Attack02",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Caster"
+            }
+          ],
+          "thinkInterval": 3.0
+        },
+        "AttackPattern": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "RaycastSelectTargetMixin",
+              "CCOIAFLDBLB": true,
+              "EELPMIKLONO": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "GV_CDTIMER",
+                  "target": "Self",
+                  "value": 0.0
+                }
+              ],
+              "FCMECDJLLEE": [
+                {
+                  "$type": "SetPartControlTarget",
+                  "attachPoint": "",
+                  "partRootNames": [
+                    "ShootControl"
+                  ],
+                  "target": "Target"
+                },
+                {
+                  "$type": "SetSelfAttackTarget",
+                  "target": "Target"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "Aim_Eff",
+                  "target": "Target"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "AbyssBulletDelay"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "SetCD"
+                }
+              ],
+              "HELLFHGDJCO": "AllTeams",
+              "JDCGKJFMKMD": "",
+              "JNAHHFEINJD": "ShootControl",
+              "LNKCLMAJFMC": [
+                {
+                  "$type": "MNJEOOIIIAP"
+                },
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "logic": "LesserOrEqual",
+                  "value": 180.0
+                }
+              ],
+              "MHDFOMMHELM": "GV_TargetNum"
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "ShootControl"
+              ]
+            }
+          ]
+        },
+        "BlockState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "GBNJGIDPFPK": 2,
+              "IDOEIIEGEIP": ""
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
+              "parameter": "Erosion",
+              "type": "Int",
+              "value": 2
+            },
+            {
+              "$type": "EnableGadgetIntee"
+            },
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "ShootControl"
+              ]
+            }
+          ]
+        },
+        "DefenseBulletDelay": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
+              "parameter": "Charge",
+              "type": "Int",
+              "value": 1
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
+              "parameter": "Charge",
+              "type": "Int"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
+              "parameter": "Charge",
+              "type": "Int"
+            }
+          ],
+          "thinkInterval": 0.8
+        },
+        "DestroyPollutionEff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Applier",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "setSelfAsEffectPluginTarget": true,
+              "target": "Applier"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
+              "parameter": "Birth",
+              "target": "Applier"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
+              "parameter": "Die",
+              "target": "Applier"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "TriggerBullet",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Caster",
+                "useRotation": true
+              },
+              "bulletID": 73093005,
+              "ownerIs": "Caster",
+              "trackTarget": "Self"
+            },
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Applier",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Attack",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Applier"
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Line",
+              "parameter": "Die",
+              "target": "Applier"
+            }
+          ],
+          "thinkInterval": 1.8
+        },
+        "EnsurePollutionDie": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "POLLUTION_OK",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Target",
+              "value": -1.0
+            }
+          ],
+          "thinkInterval": 3.0
+        },
+        "NormalState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "GBNJGIDPFPK": 1,
+              "IDOEIIEGEIP": ""
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
+              "parameter": "Erosion",
+              "type": "Int"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Cleanse",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "EnableGadgetIntee",
+              "enable": true
+            },
+            {
+              "$type": "ChangeGadgetUIInteractHint",
+              "canBeHandledOnRecover": true,
+              "hintTextMapId": "UI_EnergyCaster_Intee_01",
+              "iconName": "UI_Icon_Intee_Mechanism"
+            },
+            {
+              "$type": "EnablePartControl",
+              "partRootNames": [
+                "ShootControl"
+              ]
+            }
+          ]
+        },
+        "ReadyState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ShaderStateMachineSwitchMixin",
+              "GBNJGIDPFPK": 2,
+              "IDOEIIEGEIP": ""
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "globalValueKey": "GV_ATTACK_PATTERN",
+              "modifierNameSteps": [
+                "AttackPattern"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
+              "parameter": "Erosion",
+              "type": "Int",
+              "value": 1
+            },
+            {
+              "$type": "EnableGadgetIntee",
+              "enable": true
+            },
+            {
+              "$type": "ChangeGadgetUIInteractHint",
+              "canBeHandledOnRecover": true,
+              "hintTextMapId": "UI_TEMPLE03_QTE_TITLE",
+              "iconName": "UI_Icon_Intee_PickUp"
+            },
+            {
+              "$type": "EnablePartControl",
+              "enable": true,
+              "partRootNames": [
+                "ShootControl"
+              ]
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ATTACK_TARGET_SELECTED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "offset": {
+                  "x": 22.87468,
+                  "y": 0.09120178,
+                  "z": -7.33413
+                },
+                "shapeName": "CircleR20H40C",
+                "sizeRatio": 1.0
+              },
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_ATTACK_TARGET_SELECTED",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByEntityTypes",
+                  "entityTypes": [
+                    "Avatar"
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_ATTACK_PATTERN",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_ATTACK_PATTERN",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_ATTACK_TARGET_SELECTED",
+                  "value": 1.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 0.5
+        },
+        "SetCD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 5.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_CDTIMER",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_CDTIMER",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "ShooterEff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Self",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging",
+              "parameter": "Charge",
+              "type": "Int"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "ShootControl",
+                "attachPointTargetType": "Self",
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            },
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Charging02",
+              "parameter": "Charge",
+              "type": "Int"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SolnarisSpace_DefenseTower_01_Erode",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "StateListener": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "modifierName": "NormalState"
+            },
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "gadgetState": 201,
+              "modifierName": "ActiveState"
+            },
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "gadgetState": 202,
+              "modifierName": "BlockState"
+            },
+            {
+              "$type": "AttachToGadgetStateMixin",
+              "gadgetState": 203,
+              "modifierName": "ReadyState"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ShooterEff"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StateListener"
         }
       ]
     }

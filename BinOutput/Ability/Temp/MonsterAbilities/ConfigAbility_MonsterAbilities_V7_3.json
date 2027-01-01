@@ -1,0 +1,140 @@
+[
+  {
+    "Default": {
+      "abilityName": "Monster_Metatron_03_AvatarShield",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monster_Metatron_03_AvatarShield_CreateShield": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "CreateGadget",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "onGround": true,
+                "useRotation": true
+              },
+              "campID": 1001,
+              "gadgetID": 42917220
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_MONSTER_METATRON_S03_COMBAT_END_",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_TEMP_FLAG02_",
+                  "target": "Team",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "SGV_DungeonDifficulty",
+                  "target": "Team",
+                  "value": 0.0
+                }
+              ],
+              "target": "Team",
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "MONSTER_METATRON_S03_AVATARSHIELD_CHARGE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
+        }
+      },
+      "onAbilityStart": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Monster_Metatron_03_AvatarShield_CreateShield"
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Metatron_ReviveDialog_Override",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Dialog_Override": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "ReviveDialogOverrideMixin",
+              "NIICIOMFMBM": {
+                "$type": "PGIIGPEKHJL"
+              }
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Dialog_Override",
+          "predicates": [
+            {
+              "$type": "ByCurrentSceneId",
+              "sceneIds": [
+                20384
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "Monster_Metatron_S01_AvatarNoFallDamage",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Monster_Metatron_NoFallDamage_Avatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "properties": {
+            "Actor_FallingDamageRatio": -1.0
+          }
+        },
+        "Monster_Metatron_NoFallDamage_Team": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "AMKEMFIPBDC": true,
+              "modifierName": "Monster_Metatron_NoFallDamage_Avatar"
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Monster_Metatron_NoFallDamage_Team"
+        }
+      ]
+    }
+  }
+]

@@ -2737,49 +2737,35 @@
   },
   {
     "Default": {
-      "abilityName": "SceneObj_Area_Bhyl_AbyssInvasion_NeurEventBroadcaster",
-      "modifiers": {
-        "NeurEvtBroadcaster": {
-          "onAdded": [
-            {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "AEAGJDMBJFP",
-              "DFNFOFLHGGO": "ABYSS_APPEAR",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKOELDMHJDA": true,
-              "range": 20,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "NeurEvtBroadcaster",
-          "gadgetState": 201
+          "gadgetState": 201,
+          "modifierName": "NeurEvtBroadcaster"
         }
-      ]
+      ],
+      "abilityName": "SceneObj_Area_Bhyl_AbyssInvasion_NeurEventBroadcaster",
+      "modifiers": {
+        "NeurEvtBroadcaster": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "TriggerThinkInterval"
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "BroadcastNeuronStimulate",
+              "neuronName": "ABYSS_APPEAR",
+              "range": 20.0,
+              "stimulate": true
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      }
     }
   },
   {
@@ -4733,254 +4719,197 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValueV2",
-          "key": "_GV_Force_AtkSkill_Availability",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ChangePlayModeV2",
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "FFIJGFGGNDA": "InstitudeExplore",
-          "authorityOnly": true,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_AvatarSkillHandler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "BanWidgetHandler",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "Switch to PlayMode - InstitudeExplore",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_GV_Force_AtkSkill_Availability"
       ],
-      "isDynamicAbility": true,
       "abilityName": "V6_3_Pohjola_Institude_PlayMode_Explore",
+      "isDynamicAbility": true,
       "modifiers": {
         "BanWidgetHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             },
             {
               "$type": "WidgetDisableMixin",
+              "ICOECEJNPOA": true,
               "uiDisableIDs": [
                 220005
-              ],
-              "actorIceSubHurtDelta": -1,
-              "GMPGCOJICLI": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "DoNotHideActionSlot5": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ForbidAtkSkillHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 30201,
-              "IINDKNBKEFO": true,
-              "priority": "Playmode"
+              "LOICKPHGNCK": true,
+              "priority": "Playmode",
+              "skillID": 30201
             },
             {
               "$type": "ForbidSkillByIDMixin",
-              "actorIceSubHurtDelta": -1,
               "skillID": 30201
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ForbidOtherSkillHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot2"
             },
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                1.5,
-                2.5,
-                999
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_GV_CODE_AbsorbThrow_Phase",
               "modifierNameSteps": [
                 "HideActionSlot5Handler",
                 "DoNotHideActionSlot5",
                 "HideActionSlot5Handler"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_GV_CODE_AbsorbThrow_Phase",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                1.5,
+                2.5,
+                999.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ForceAvailabilityListener": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "_GV_Force_AtkSkill_Availability",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "ForbidAtkSkillHandler"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_GV_Force_AtkSkill_Availability",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "HideActionSlot5Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "SkillAvailabilityHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
               "skillID": 30201,
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "ForceAvailabilityListener",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForceAvailabilityListener"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "ForbidOtherSkillHandler",
-              "canBeHandledOnRecover": true
+              "modifierName": "ForbidOtherSkillHandler"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "AddAvatarSkillInfo",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
+              "$type": "RemoveAvatarSkillInfo",
               "doOffStage": true,
               "skillID": 30201,
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
+              "$type": "RemoveAvatarSkillInfo",
               "doOffStage": true,
               "skillID": 30202,
-              "canBeHandledOnRecover": true
+              "target": "CurLocalAvatar"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_AvatarSkillHandler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "SkillAvailabilityHandler"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
-      "onRemoved": [
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_GV_Force_AtkSkill_Availability",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
         {
           "$type": "ChangePlayModeV2",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "FFIJGFGGNDA": "InstitudeExplore",
-          "authorityOnly": true,
-          "canBeHandledOnRecover": true
+          "JBPKBMNPEBA": "InstitudeExplore"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_AvatarSkillHandler"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "BanWidgetHandler"
         },
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "Switch out from PlayMode - InstitudeExplore",
-          "canBeHandledOnRecover": true
+          "content": "Switch to PlayMode - InstitudeExplore"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onRemoved": [
+        {
+          "$type": "ChangePlayModeV2",
+          "AFDEBMCEMEI": false,
+          "JBPKBMNPEBA": "InstitudeExplore"
+        },
+        {
+          "$type": "DebugLog",
+          "content": "Switch out from PlayMode - InstitudeExplore"
+        }
+      ]
     }
   },
   {

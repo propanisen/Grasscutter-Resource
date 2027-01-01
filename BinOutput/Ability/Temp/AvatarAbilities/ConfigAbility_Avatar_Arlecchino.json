@@ -2136,72 +2136,168 @@
   },
   {
     "Default": {
-      "abilitySpecials": {
-        "Arlecchino_Constellation_6_CurAtk": 0,
-        "AttackDistanceWhenNoTarget": 5.5,
-        "Constellation_6_Buff_Ratio": 0,
-        "Constellation_6_CD": 0,
-        "Constellation_6_CriticalDelta": 0,
-        "Constellation_6_CriticalHurtDelta": 0,
-        "Constellation_6_Duration": 0,
-        "Cur_HPDebts_Ratio": 0,
-        "Elemental_Art_EndAttack_Ratio": 0,
-        "Elemental_Art_LoopAttack_Ratio": 0,
-        "HealHpRatio": 0,
-        "HpDebtsLimit_Duration": 35,
-        "LoopAttackInterval": 0.07999999821186066,
-        "LoopAttackMaxTickCount": 5,
-        "Max_Mark_HpDebts_Ratio": 1.4500000476837158,
-        "HPDebts": 0,
-        "RandomAngle_y": 0
-      },
+      "abilityMixins": [
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_Initialize",
+          "stateID": "ElementalArt_BS"
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_LoopAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_Invincible",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_BS"
+            },
+            {
+              "stateID": "ElementalArt_LoopAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_Hide",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_BS"
+            },
+            {
+              "stateID": "ElementalArt_LoopAttack"
+            },
+            {
+              "normalizeEnd": 0.256,
+              "stateID": "ElementalArt_EndAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_Endure",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_BS"
+            },
+            {
+              "stateID": "ElementalArt_LoopAttack"
+            },
+            {
+              "normalizeEnd": 0.6,
+              "stateID": "ElementalArt_EndAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_CameraControl",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_BS"
+            },
+            {
+              "stateID": "ElementalArt_LoopAttack"
+            },
+            {
+              "normalizeEnd": 0.56,
+              "stateID": "ElementalArt_EndAttack"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_CameraControl",
+          "normalizedStateIDList": [
+            {
+              "stateID": "ElementalArt_EndAttack"
+            },
+            {
+              "stateID": "ElementalArt_AS"
+            }
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_RushMove",
+          "stateID": "ElementalArt_EndAttack"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_Strike",
+          "normalizeStart": 0.32,
+          "stateID": "ElementalArt_EndAttack"
+        },
+        {
+          "$type": "OnAvatarUseSkillMixin",
+          "clearSkillIdDelay": 0.2,
+          "onTriggerSkill": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Avatar_Arlecchino_Constellation_6_Handler",
+              "predicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Arlecchino_Constellation_6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Arlecchino_Constellation_6_Start",
+          "normalizeStart": 0.8,
+          "stateID": "ElementalBurst"
+        }
+      ],
       "abilityName": "Avatar_Arlecchino_ElementalArt",
+      "abilitySpecials": {
+        "Arlecchino_Constellation_6_CurAtk": 0.0,
+        "AttackDistanceWhenNoTarget": 5.5,
+        "Constellation_6_Buff_Ratio": 0.0,
+        "Constellation_6_CD": 0.0,
+        "Constellation_6_CriticalDelta": 0.0,
+        "Constellation_6_CriticalHurtDelta": 0.0,
+        "Constellation_6_Duration": 0.0,
+        "Cur_HPDebts_Ratio": 0.0,
+        "Elemental_Art_EndAttack_Ratio": 0.0,
+        "Elemental_Art_LoopAttack_Ratio": 0.0,
+        "HealHpRatio": 0.0,
+        "HpDebtsLimit_Duration": 35.0,
+        "LoopAttackInterval": 0.08,
+        "LoopAttackMaxTickCount": 5.0,
+        "Max_Mark_HpDebts_Ratio": 1.45,
+        "_HPDebts": 0.0,
+        "_RandomAngle_y": 0.0
+      },
       "modifiers": {
         "Avatar_Arlecchino_Constellation_6_BurstDamageUp": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Arlecchino_Constellation_6_CurAtk",
-              "value": "FIGHT_PROP_CUR_ATTACK",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "Arlecchino_Constellation_6_CurAtk",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "globalValueKey": "_ABILITY_Arlecchino_Constellation_6_CurAtk",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "overrideMapKey": "Cur_HPDebts_Ratio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": [
-                "FIGHT_PROP_CUR_HP_DEBTS",
-                "FIGHT_PROP_MAX_HP",
-                "DIV"
-              ],
-              "overrideMapKey": "Cur_HPDebts_Ratio",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
+              "attackTags": [
+                "Elemental_Burst"
+              ],
               "damageExtra": [
                 "Arlecchino_Constellation_6_CurAtk",
                 "Cur_HPDebts_Ratio",
@@ -2209,196 +2305,172 @@
                 "Constellation_6_Buff_Ratio",
                 "MUL"
               ],
-              "attackTags": [
-                "Elemental_Burst"
-              ]
+              "damagePercentageRatio": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Arlecchino_Constellation_6_CurAtk",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "FIGHT_PROP_CUR_ATTACK"
+            },
+            {
+              "$type": "SetGlobalValueToOverrideMap",
+              "abilityName": "",
+              "doOffStage": true,
+              "globalValueKey": "_ABILITY_Arlecchino_Constellation_6_CurAtk",
+              "overrideMapKey": "Arlecchino_Constellation_6_CurAtk"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "doOffStage": true,
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Cur_HPDebts_Ratio",
+              "value": 0.0
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "doOffStage": true,
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Cur_HPDebts_Ratio",
+              "value": [
+                "FIGHT_PROP_CUR_HP_DEBTS",
+                "FIGHT_PROP_MAX_HP",
+                "DIV"
+              ]
+            }
+          ]
         },
         "Avatar_Arlecchino_Constellation_6_Fx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
               "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_Constellation_6",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_Constellation_6_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Constellation_6_CD",
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_Arlecchino_Constellation_6",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Arlecchino_Constellation_6"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_Arlecchino_Constellation_6",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_Arlecchino_Constellation_6"
             }
           ],
-          "stacking": "Unique",
-          "duration": "Constellation_6_CD",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Avatar_Arlecchino_Constellation_6_Start": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Avatar_Arlecchino_Constellation_6_BurstDamageUp",
               "predicates": [
                 {
                   "$type": "ByUnlockTalentParam",
-                  "talentParam": "Arlecchino_Constellation_6",
-                  "target": "Target"
+                  "talentParam": "Arlecchino_Constellation_6"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_ElementalArt_CameraControl": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Avatar_Arlecchino_ElementalArt_Constellation_6_AddHurt": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Avatar_Arlecchino_ElementalArt_EndAttack_CameraControl": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "CameraModifierMixin",
-              "actorIceSubHurtDelta": -1,
-              "HKNMIFLOKGI": {
-                "$type": "MJMJJHBAPOK",
-                "EBKDPDBDHKC": 6,
-                "EIFDPLGLJIO": 7,
-                "HOAHEELCEAB": 7,
-                "priority": "SkillSpecial",
-                "JCBINFMOIHM": 0.30000001192092896,
-                "JJPPJLNBBBB": true,
-                "PCBFMHNEGKM": "EaseOutCubic",
-                "PGJBNAOBKHH": "EaseOutCubic"
+              "FMONGBEJFIO": {
+                "$type": "OHIMLIBEACB",
+                "CFNDJJKEKFN": 7.0,
+                "HEBMENGLFDG": "EaseOutCubic",
+                "HMGJFMNHHIO": 7.0,
+                "MGINIAALMCE": 0.3,
+                "PFBFNNGKEAO": "EaseOutCubic",
+                "priority": "SkillSpecial"
               },
-              "ODEKOPPBIDO": [
+              "KECJENOBCIK": [
                 "Normal",
                 "Locking"
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Arlecchino_ElementalArt_EndAttack_RushMove": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalPos",
-              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornByTarget"
               },
+              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
               "predicates": [
                 {
-                  "$type": "ByHasAttackTarget",
-                  "target": "Target"
+                  "$type": "ByHasAttackTarget"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "setTarget": false,
+              "target": "TempTarget"
             },
             {
               "$type": "TurnDirectionToPos",
-              "maxAngle": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "toPos": {
                 "$type": "ConfigBornByGlobalValue",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "directionKey": "",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "positionKey": "_Arlecchino_ElementalArt_EndAttack_AttackPos"
-              },
-              "GLPJJCIDOFA": -1,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "FixedAvatarRushMove",
-              "DMAHANNMCAH": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "toPos": {
-                "$type": "ConfigBornByGlobalValue",
-                "offset": {
-                  "z": -2
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "positionKey": "_Arlecchino_ElementalArt_EndAttack_AttackPos"
-              },
               "animatorStateIDs": [
                 "ElementalArt_LoopAttack",
                 "ElementalArt_EndAttack",
@@ -2406,988 +2478,764 @@
                 "ElementalArt_AS",
                 "ElementalArt_BS"
               ],
-              "maxRange": 12,
-              "canBeHandledOnRecover": true,
-              "timeRange": 0.10000000149011612
+              "maxRange": 12.0,
+              "overrideMoveCollider": "",
+              "timeRange": 0.1,
+              "toPos": {
+                "$type": "ConfigBornByGlobalValue",
+                "directionKey": "",
+                "offset": {
+                  "x": -2.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "positionKey": "_Arlecchino_ElementalArt_EndAttack_AttackPos"
+              }
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_ElementalArt_EndAttack_Strike": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "z": 4.5
+                  "x": 4.5,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "onGround": true
+                "onGround": true,
+                "useRotation": true
               },
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Attack",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "z": 4.5
+                  "x": 4.5,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "onGround": true
+                "onGround": true,
+                "useRotation": true
               },
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Attack_R",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Melee",
+                    "damagePercentage": "Elemental_Art_EndAttack_Ratio",
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Fire",
+                    "enBreak": 120.0,
+                    "strikeType": "Spear"
+                  },
                   "attackTag": "Elemental_Art",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                  "attenuationGroup": "default",
+                  "attenuationTag": "",
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": -1.0
                     },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV4",
-                    "hitHaltTimeScale": 0.009999999776482582,
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default",
-                    "canBeDefenceHalt": true
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
+                    "shakeDistance": 30.0,
+                    "shakeRange": 0.36,
+                    "shakeTime": 0.12,
+                    "shakeType": "CustomVector"
                   },
                   "canBeModifiedBy": "OriginOwner",
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 30,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.11999999731779099,
-                    "shakeRange": 0.36000001430511475,
-                    "shakeDir": {
-                      "y": -1
-                    }
-                  },
-                  "attenuationGroup": "default",
-                  "attackProperty": {
-                    "elementType": "Fire",
-                    "elementDurability": 25,
-                    "enBreak": 120,
-                    "elementRank": 1,
-                    "attackType": "Melee",
-                    "strikeType": "Spear",
-                    "damagePercentage": "Elemental_Art_EndAttack_Ratio"
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "canBeDefenceHalt": true,
+                    "hitHaltTimeScale": 0.01,
+                    "hitImpulseType": "LV4",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 3.5,
                   "born": {
                     "$type": "ConfigBornBySelf",
                     "offset": {
-                      "z": 4.5
+                      "x": 4.5,
+                      "y": 0.0,
+                      "z": 0.0
                     },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
                     "useRotation": true
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
-                  "radius": 6,
-                  "massiveAttackRatio": 1
+                  "height": 3.5,
+                  "radius": 6.0,
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "targetType": "Enemy"
             },
             {
               "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "overrideMapKey": "_HPDebts",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_ElementalArt_Endure": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "properties": {
-            "Actor_EndureDelta": 0
+            "Actor_EndureDelta": 0.0
           }
         },
         "Avatar_Arlecchino_ElementalArt_Hide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_HideSpark",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "TriggerSetVisible",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "visible": true,
-              "canBeHandledOnRecover": true
+              "visible": true
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "ArtSkin",
               "mpTriggerOnRemote": true,
-              "canBeHandledOnRecover": true
+              "triggerID": "ArtSkin"
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_ShowSpark",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "KillGadget",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 41096001
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "KillGadget",
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 41096002
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "properties": {
-            "Actor_FallingDamageRatio": -1
+            "Actor_FallingDamageRatio": -1.0
           }
         },
         "Avatar_Arlecchino_ElementalArt_HpDebtsLimit_Handler": {
+          "GIJKMFOJHFA": 0.0,
           "duration": "HpDebtsLimit_Duration",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "MCOOHHCNJFP",
-              "maxHpDebtRatio": "Max_Mark_HpDebts_Ratio",
+              "$type": "LimitHpDebtsByTagMixin",
               "hpDebtTags": [
                 "Arlecchino_HpDebtsMark"
               ],
-              "actorIceSubHurtDelta": -1
+              "maxHpDebtRatio": "Max_Mark_HpDebts_Ratio"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Arlecchino_ElementalArt_Initialize": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_ElementalArt_HpDebtsLimit_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Arlecchino_ElementalArt_HpDebtsLimit_Handler"
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_ElementalArt_HpDebtsLimit_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Arlecchino_ElementalArt_HpDebtsLimit_Handler"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_ElementalArt_SelectTarget_Handler",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Arlecchino_ElementalArt_SelectTarget_Handler"
             },
             {
-              "$type": "ClearEndura",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 1,
-              "canBeHandledOnRecover": true
+              "$type": "ClearEndura"
             }
-          ],
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_ElementalArt_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableHitBoxByName",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "hitBoxNames": [
                 "HitBox"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "EnableHitBoxByName",
-              "setEnable": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "hitBoxNames": [
                 "HitBox"
               ],
-              "canBeHandledOnRecover": true
+              "setEnable": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "doOffStage": true,
-              "skillID": 10962,
-              "canBeHandledOnRecover": true
+              "skillID": 10962
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_NoTarget",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "ByHasAttackTarget",
+                      "$type": "ByHasAttackTarget"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_HasTarget",
+              "predicates": [
+                {
+                  "$type": "ByHasAttackTarget"
+                }
+              ]
+            }
+          ]
+        },
+        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_HasTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByTargetsCountMixin",
+              "FELBPOPGHEJ": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "triggerID": "EndAttack"
+                }
+              ],
+              "OEOKMJPIMJJ": 10.0,
+              "actionQueues": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "SetGlobalPos",
+                      "born": {
+                        "$type": "ConfigBornBySelectedPoint",
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 0.0
+                        }
+                      },
+                      "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                      "setTarget": false,
                       "target": "Target"
+                    },
+                    {
+                      "$type": "FireEffect",
+                      "OGLGNHNJHHO": "",
+                      "born": {
+                        "$type": "ConfigBornByGlobalValue",
+                        "direction": {
+                          "$type": "ConfigDirectionByEntity",
+                          "angleOffset": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                          }
+                        },
+                        "directionKey": "",
+                        "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                        "useRotation": true
+                      },
+                      "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Air",
+                      "effectTempleteID": -1.0,
+                      "scale": 1.0
+                    },
+                    {
+                      "$type": "TriggerAttackEvent",
+                      "attackEvent": {
+                        "attackInfo": {
+                          "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "attackType": "Range",
+                            "damagePercentage": "Elemental_Art_LoopAttack_Ratio",
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 25.0,
+                            "elementType": "Fire",
+                            "enBreak": 25.0,
+                            "strikeType": "Default"
+                          },
+                          "attackTag": "Elemental_Art",
+                          "attenuationGroup": "Arlecchino_ElementalArt",
+                          "attenuationTag": "Elemental_Art",
+                          "cameraShake": {
+                            "CPJLIDMLMCA": "",
+                            "shakeDir": {
+                              "y": -1.0
+                            },
+                            "shakeDistance": 15.0,
+                            "shakeRange": 0.1,
+                            "shakeTime": 0.05,
+                            "shakeType": "CustomVector"
+                          },
+                          "canBeModifiedBy": "OriginOwner",
+                          "hitPattern": {
+                            "FOGPDBKAEMP": "",
+                            "hitImpulseType": "LV3",
+                            "onHitEffectName": "default"
+                          }
+                        },
+                        "attackPattern": {
+                          "$type": "ConfigAttackCircle",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "direction": {
+                              "$type": "ConfigDirectionByEntity",
+                              "angleOffset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                              }
+                            },
+                            "directionKey": "",
+                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                            "useRotation": true
+                          },
+                          "height": 2.2,
+                          "radius": 0.5,
+                          "triggerType": "TriggerNoRepeat"
+                        }
+                      },
+                      "target": "Caster",
+                      "targetType": "Enemy"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "SetGlobalPos",
+                      "born": {
+                        "$type": "ConfigBornBySelectedPoint",
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 0.0
+                        },
+                        "onGround": true,
+                        "useRotation": true
+                      },
+                      "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                      "setTarget": false,
+                      "target": "Target"
+                    },
+                    {
+                      "$type": "Randomed",
+                      "chance": 0.5,
+                      "failActions": [
+                        {
+                          "$type": "FireEffect",
+                          "OGLGNHNJHHO": "",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "direction": {
+                              "$type": "ConfigDirectionByEntity",
+                              "angleOffset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                              }
+                            },
+                            "directionKey": "",
+                            "onGround": true,
+                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                            "useRotation": true
+                          },
+                          "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Small",
+                          "effectTempleteID": -1.0,
+                          "scale": 1.0
+                        }
+                      ],
+                      "successActions": [
+                        {
+                          "$type": "FireEffect",
+                          "OGLGNHNJHHO": "",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "direction": {
+                              "$type": "ConfigDirectionByEntity",
+                              "angleOffset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                              }
+                            },
+                            "directionKey": "",
+                            "onGround": true,
+                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                            "useRotation": true
+                          },
+                          "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Big",
+                          "effectTempleteID": -1.0,
+                          "scale": 1.0
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "TriggerAttackEvent",
+                      "attackEvent": {
+                        "attackInfo": {
+                          "attackProperty": {
+                            "DIEKDGNBHLH": 0.0,
+                            "attackType": "Range",
+                            "damagePercentage": "Elemental_Art_LoopAttack_Ratio",
+                            "damagePercentageRatio": 0.0,
+                            "elementDurability": 25.0,
+                            "elementType": "Fire",
+                            "enBreak": 25.0,
+                            "strikeType": "Default"
+                          },
+                          "attackTag": "Elemental_Art",
+                          "attenuationGroup": "Arlecchino_ElementalArt",
+                          "attenuationTag": "Elemental_Art",
+                          "cameraShake": {
+                            "CPJLIDMLMCA": "",
+                            "shakeDir": {
+                              "y": -1.0
+                            },
+                            "shakeDistance": 15.0,
+                            "shakeRange": 0.1,
+                            "shakeTime": 0.05,
+                            "shakeType": "CustomVector"
+                          },
+                          "canBeModifiedBy": "OriginOwner",
+                          "hitPattern": {
+                            "FOGPDBKAEMP": "",
+                            "hitImpulseType": "LV3",
+                            "onHitEffectName": "default"
+                          }
+                        },
+                        "attackPattern": {
+                          "$type": "ConfigAttackCircle",
+                          "born": {
+                            "$type": "ConfigBornByGlobalValue",
+                            "direction": {
+                              "$type": "ConfigDirectionByEntity",
+                              "angleOffset": {
+                                "x": 0.0,
+                                "y": 0.0,
+                                "z": 0.0
+                              }
+                            },
+                            "directionKey": "",
+                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
+                            "useRotation": true
+                          },
+                          "height": 2.2,
+                          "radius": 0.5,
+                          "triggerType": "TriggerNoRepeat"
+                        }
+                      },
+                      "target": "Caster",
+                      "targetType": "Enemy"
+                    }
+                  ],
+                  "target": "Target",
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetAltitude",
+                      "logic": "Lesser",
+                      "value": 2.2
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_HasTarget",
-              "predicates": [
-                {
-                  "$type": "ByHasAttackTarget",
-                  "target": "Target"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_HasTarget": {
-          "onAdded": [
-            {
-              "$type": "ClearGlobalValue",
-              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "GHOBCNADNMJ",
-              "thinkInterval": 0.07999999821186066,
-              "DNKHMPAAJML": 10,
-              "actorIceSubHurtDelta": -1,
+              "count": 4.0,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "offset": {
-                  "z": 2.5
-                },
-                "sortType": "Random",
-                "topLimit": 10,
-                "shapeName": "CircleR12_H14",
                 "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "offset": {
+                  "x": 2.5,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "shapeName": "CircleR12_H14",
+                "sizeRatio": 1.0,
+                "sortType": "Random",
+                "topLimit": 10
               },
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster",
                     "Gadget"
                   ]
                 }
               ],
-              "NBGFDNFMLDP": [
-                {
-                  "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "triggerID": "EndAttack",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "actionQueues": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetAltitude",
-                      "target": "Target",
-                      "value": 2.200000047683716,
-                      "logic": "Lesser",
-                      "TargetAltitudeType": "Both"
-                    }
-                  ],
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "failActions": [
-                    {
-                      "$type": "SetGlobalPos",
-                      "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "born": {
-                        "$type": "ConfigBornBySelectedPoint",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2
-                      },
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "FireEffect",
-                      "actorIceSubHurtDelta": -1,
-                      "scale": 1,
-                      "doOffStage": false,
-                      "born": {
-                        "$type": "ConfigBornByGlobalValue",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "$type": "ConfigDirectionByEntity",
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                        "useRotation": true
-                      },
-                      "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Air",
-                      "effectTempleteID": -1,
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "TriggerAttackEvent",
-                      "targetType": "Enemy",
-                      "target": "Caster",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "attackEvent": {
-                        "attackInfo": {
-                          "attackTag": "Elemental_Art",
-                          "attenuationTag": "Elemental_Art",
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "hitPattern": {
-                            "hitImpulseType": "LV3",
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "canBeModifiedBy": "OriginOwner",
-                          "cameraShake": {
-                            "shakeType": "CustomVector",
-                            "shakeDistance": 15,
-                            "extension": {
-                              "rangeAttenuation": 0.5,
-                              "baseOnCamera": true,
-                              "baseCycle": 0.11999999731779099,
-                              "cycleDamping": 0.11999999731779099
-                            },
-                            "shakeTime": 0.05000000074505806,
-                            "shakeRange": 0.10000000149011612,
-                            "shakeDir": {
-                              "y": -1
-                            }
-                          },
-                          "attenuationGroup": "Arlecchino_ElementalArt",
-                          "attackProperty": {
-                            "elementType": "Fire",
-                            "elementDurability": 25,
-                            "enBreak": 25,
-                            "elementRank": 1,
-                            "attackType": "Range",
-                            "damagePercentage": "Elemental_Art_LoopAttack_Ratio"
-                          }
-                        },
-                        "attackPattern": {
-                          "$type": "ConfigAttackCircle",
-                          "fanAngle": 360,
-                          "height": 2.200000047683716,
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "$type": "ConfigDirectionByEntity",
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                            "useRotation": true
-                          },
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "radius": 0.5,
-                          "massiveAttackRatio": 1
-                        }
-                      },
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "SetGlobalPos",
-                      "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "born": {
-                        "$type": "ConfigBornBySelectedPoint",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
-                        "direction": {
-                          "maxAngle": 180
-                        },
-                        "onGroundRaycastUpDist": 2,
-                        "useRotation": true,
-                        "onGround": true
-                      },
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "Randomed",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "chance": 0.5,
-                      "failActions": [
-                        {
-                          "$type": "FireEffect",
-                          "actorIceSubHurtDelta": -1,
-                          "scale": 1,
-                          "doOffStage": false,
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "$type": "ConfigDirectionByEntity",
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                            "useRotation": true,
-                            "onGround": true
-                          },
-                          "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Small",
-                          "effectTempleteID": -1,
-                          "canBeHandledOnRecover": true
-                        }
-                      ],
-                      "successActions": [
-                        {
-                          "$type": "FireEffect",
-                          "actorIceSubHurtDelta": -1,
-                          "scale": 1,
-                          "doOffStage": false,
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "$type": "ConfigDirectionByEntity",
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                            "useRotation": true,
-                            "onGround": true
-                          },
-                          "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Big",
-                          "effectTempleteID": -1,
-                          "canBeHandledOnRecover": true
-                        }
-                      ],
-                      "canBeHandledOnRecover": true
-                    },
-                    {
-                      "$type": "TriggerAttackEvent",
-                      "targetType": "Enemy",
-                      "target": "Caster",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "attackEvent": {
-                        "attackInfo": {
-                          "attackTag": "Elemental_Art",
-                          "attenuationTag": "Elemental_Art",
-                          "HBOOKFMCODC": {
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "hitPattern": {
-                            "hitImpulseType": "LV3",
-                            "BPIJOAMNKIH": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            },
-                            "onHitEffectName": "default"
-                          },
-                          "INKGMIHAPMA": {
-                            "NDIBGPPKGJP": "Shake"
-                          },
-                          "canBeModifiedBy": "OriginOwner",
-                          "cameraShake": {
-                            "shakeType": "CustomVector",
-                            "shakeDistance": 15,
-                            "extension": {
-                              "rangeAttenuation": 0.5,
-                              "baseOnCamera": true,
-                              "baseCycle": 0.11999999731779099,
-                              "cycleDamping": 0.11999999731779099
-                            },
-                            "shakeTime": 0.05000000074505806,
-                            "shakeRange": 0.10000000149011612,
-                            "shakeDir": {
-                              "y": -1
-                            }
-                          },
-                          "attenuationGroup": "Arlecchino_ElementalArt",
-                          "attackProperty": {
-                            "elementType": "Fire",
-                            "elementDurability": 25,
-                            "enBreak": 25,
-                            "elementRank": 1,
-                            "attackType": "Range",
-                            "damagePercentage": "Elemental_Art_LoopAttack_Ratio"
-                          }
-                        },
-                        "attackPattern": {
-                          "$type": "ConfigAttackCircle",
-                          "fanAngle": 360,
-                          "height": 2.200000047683716,
-                          "born": {
-                            "$type": "ConfigBornByGlobalValue",
-                            "APKLAIJMEIL": {
-                              "HHNLJKNBKPP": 180
-                            },
-                            "value": 10,
-                            "direction": {
-                              "$type": "ConfigDirectionByEntity",
-                              "maxAngle": 180
-                            },
-                            "onGroundRaycastUpDist": 2,
-                            "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                            "useRotation": true
-                          },
-                          "MPNIJNGFBIH": {
-                            "INOCAOHPEBB": {
-                              "GGOHGMFHHEC": true,
-                              "value": 1
-                            }
-                          },
-                          "triggerType": "TriggerNoRepeat",
-                          "radius": 0.5,
-                          "massiveAttackRatio": 1
-                        }
-                      },
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "count": 4
+              "thinkInterval": 0.08
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_NoTarget": {
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ClearGlobalValue",
-              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos"
+            }
+          ]
+        },
+        "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler_NoTarget": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.35,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ClearGlobalValue",
+              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos"
             }
           ],
-          "thinkInterval": "LoopAttackInterval",
-          "duration": 0.3499999940395355,
-          "elementDurability": 100,
-          "onThinkIntervalIsFixedUpdate": true,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "EndAttack",
-              "canBeHandledOnRecover": true
+              "triggerID": "EndAttack"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetGlobalPos",
-              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
-                "offset": {
-                  "z": 5.5
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 5,
-                  "minRandomRange": 1
+                  "maxRandomRange": 5.0,
+                  "minRandomRange": 1.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
+                "offset": {
+                  "x": 5.5,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "onGround": true
+                "onGround": true,
+                "useRotation": true
               },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos"
             },
             {
               "$type": "Randomed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "chance": 0.5,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByEntity",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
+                    "onGround": true,
                     "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                    "useRotation": true,
-                    "onGround": true
+                    "useRotation": true
                   },
                   "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Small",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByEntity",
-                      "maxAngle": 180
+                      "angleOffset": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                      }
                     },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
+                    "onGround": true,
                     "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
-                    "useRotation": true,
-                    "onGround": true
+                    "useRotation": true
                   },
                   "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_ElementalArt_Shadow_Big",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "TriggerAttackEvent",
-              "targetType": "Enemy",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "attackEvent": {
                 "attackInfo": {
+                  "attackProperty": {
+                    "DIEKDGNBHLH": 0.0,
+                    "attackType": "Range",
+                    "damagePercentage": "Elemental_Art_LoopAttack_Ratio",
+                    "damagePercentageRatio": 0.0,
+                    "elementDurability": 25.0,
+                    "elementType": "Fire",
+                    "enBreak": 25.0,
+                    "strikeType": "Default"
+                  },
                   "attackTag": "Elemental_Art",
+                  "attenuationGroup": "Arlecchino_ElementalArt",
                   "attenuationTag": "Elemental_Art",
-                  "HBOOKFMCODC": {
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
+                  "cameraShake": {
+                    "CPJLIDMLMCA": "",
+                    "shakeDir": {
+                      "y": -1.0
                     },
-                    "onHitEffectName": "default"
-                  },
-                  "hitPattern": {
-                    "hitImpulseType": "LV3",
-                    "BPIJOAMNKIH": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    },
-                    "onHitEffectName": "default"
-                  },
-                  "INKGMIHAPMA": {
-                    "NDIBGPPKGJP": "Shake"
+                    "shakeDistance": 15.0,
+                    "shakeRange": 0.1,
+                    "shakeTime": 0.05,
+                    "shakeType": "CustomVector"
                   },
                   "canBeModifiedBy": "OriginOwner",
-                  "cameraShake": {
-                    "shakeType": "CustomVector",
-                    "shakeDistance": 15,
-                    "extension": {
-                      "rangeAttenuation": 0.5,
-                      "baseOnCamera": true,
-                      "baseCycle": 0.11999999731779099,
-                      "cycleDamping": 0.11999999731779099
-                    },
-                    "shakeTime": 0.05000000074505806,
-                    "shakeRange": 0.10000000149011612,
-                    "shakeDir": {
-                      "y": -1
-                    }
-                  },
-                  "attenuationGroup": "Arlecchino_ElementalArt",
-                  "attackProperty": {
-                    "elementType": "Fire",
-                    "elementDurability": 25,
-                    "enBreak": 25,
-                    "elementRank": 1,
-                    "attackType": "Range",
-                    "damagePercentage": "Elemental_Art_LoopAttack_Ratio"
+                  "hitPattern": {
+                    "FOGPDBKAEMP": "",
+                    "hitImpulseType": "LV3",
+                    "onHitEffectName": "default"
                   }
                 },
                 "attackPattern": {
                   "$type": "ConfigAttackCircle",
-                  "fanAngle": 360,
-                  "height": 2.200000047683716,
                   "born": {
                     "$type": "ConfigBornByGlobalValue",
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
+                    "directionKey": "",
                     "positionKey": "_ABILITY_Arlecchino_ElementalArt_NoTarget_RandomPos",
                     "useRotation": true
                   },
-                  "MPNIJNGFBIH": {
-                    "INOCAOHPEBB": {
-                      "GGOHGMFHHEC": true,
-                      "value": 1
-                    }
-                  },
-                  "triggerType": "TriggerNoRepeat",
+                  "height": 2.2,
                   "radius": 0.5,
-                  "massiveAttackRatio": 1
+                  "triggerType": "TriggerNoRepeat"
                 }
               },
-              "canBeHandledOnRecover": true
+              "target": "Caster",
+              "targetType": "Enemy"
             }
           ],
-          "isLimitedProperties": true
+          "onThinkIntervalIsFixedUpdate": true,
+          "thinkInterval": "LoopAttackInterval"
         },
         "Avatar_Arlecchino_ElementalArt_SelectTarget_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
+              "otherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "offset": {
+                  "x": 3.0,
+                  "y": 0.0,
+                  "z": 0.0
+                },
+                "scoreParams": {
+                  "$type": "EDGIMCDNDKP",
+                  "LOBCCBJKLGC": 1.5,
+                  "MFMOAONIOJM": 0.4,
+                  "radius": 6.5
+                },
+                "shapeName": "CircleR12_H14",
+                "sizeRatio": 1.0,
+                "sortType": "NumScore",
+                "topLimit": 1
+              },
+              "successActions": [
+                {
+                  "$type": "SetSelfAttackTarget",
+                  "predicates": [
+                    {
+                      "$type": "ByEntityTypes",
+                      "entityTypes": [
+                        "Monster",
+                        "Gadget"
+                      ]
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_ANIMAL_ENTITY_TYPE",
+                      "value": 0.0
+                    }
+                  ],
+                  "target": "Other",
+                  "turnToTargetImmediately": true
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasAttackTarget",
@@ -3395,99 +3243,16 @@
                     }
                   ]
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "otherTargets": {
-                "$type": "SelectTargetsByShape",
-                "offset": {
-                  "z": 3
-                },
-                "sortType": "NumScore",
-                "topLimit": 1,
-                "shapeName": "CircleR12_H14",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "scoreParams": {
-                  "$type": "HOEJDCIPACA",
-                  "FEIINEJAAJA": 1.5,
-                  "GPPKAANHLMG": 0.4000000059604645,
-                  "HOKEMINMGLG": 1,
-                  "MKFCKFFDPHH": 1,
-                  "sceneID": 6.5,
-                  "OFIMGCIFCGO": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  }
-                },
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "successActions": [
-                {
-                  "$type": "SetSelfAttackTarget",
-                  "turnToTargetImmediately": true,
-                  "target": "Other",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "predicates": [
-                    {
-                      "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
-                      "entityTypes": [
-                        "Monster",
-                        "Gadget"
-                      ]
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_ANIMAL_ENTITY_TYPE",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByHasAttackTarget",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "SetTargetToTargetKey",
-                  "target": "SelfAttackTarget",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "targetKey": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache",
                   "predicates": [
                     {
                       "$type": "ByEntityTypes",
-                      "target": "Target",
-                      "value": -1,
                       "entityTypes": [
                         "Monster",
                         "Gadget"
@@ -3495,105 +3260,71 @@
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
                       "key": "_ANIMAL_ENTITY_TYPE",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "target": "SelfAttackTarget",
+                  "targetKey": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByHasAttackTarget"
+                }
+              ]
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "z": "AttackDistanceWhenNoTarget"
+                  "x": "AttackDistanceWhenNoTarget",
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "useRotation": true
               },
-              "setTarget": true,
+              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "ByHasAttackTarget",
-                      "target": "Target"
+                      "$type": "ByHasAttackTarget"
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetGlobalPos",
-              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
-              "target": "TempTarget",
-              "isOnStageFalseSwitchValue": {
-                "__unk_Q16140806": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache"
+              "NMDLCJGAMOI": {
+                "LONLBMANHNO": "_ABILITY_Arlecchino_ElementalArt_MainTargetCache"
               },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "born": {
-                "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "$type": "ConfigBornByTarget"
               },
+              "key": "_Arlecchino_ElementalArt_EndAttack_AttackPos",
               "predicates": [
                 {
-                  "$type": "ByHasAttackTarget",
-                  "target": "Target"
+                  "$type": "ByHasAttackTarget"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "setTarget": false,
+              "target": "TempTarget"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Avatar_Arlecchino_Constellation_6": {
-          "onAdded": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.800000011920929,
+          "GIJKMFOJHFA": 0.0,
           "duration": "Constellation_6_Duration",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "ModifyDamageMixin",
-              "bonusCriticalHurt": "Constellation_6_CriticalHurtDelta",
-              "actorIceSubHurtDelta": -1,
-              "bonusCritical": "Constellation_6_CriticalDelta",
               "attackTags": [
                 "NormalAttack_01",
                 "NormalAttack_02",
@@ -3602,230 +3333,53 @@
                 "NormalAttack_05",
                 "NormalAttack_06",
                 "Elemental_Burst"
-              ]
+              ],
+              "bonusCritical": "Constellation_6_CriticalDelta",
+              "bonusCriticalHurt": "Constellation_6_CriticalHurtDelta",
+              "damagePercentageRatio": 0.0
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": false,
+              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx"
+            }
+          ],
+          "onAvatarIn": [
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx"
+            }
+          ],
+          "onAvatarOut": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx"
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Lady_Pole_Arlecchino_Constellation_Disappear",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx"
             }
           ],
-          "isUnique": true,
-          "onAvatarIn": [
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true,
-          "onAvatarOut": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Avatar_Arlecchino_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "state": "AttackUp"
+          "state": "AttackUp",
+          "thinkInterval": 0.8
         }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "ElementalArt_BS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_Initialize",
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_LoopAttack",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_LoopAttack_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_LoopAttack",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_Invincible",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_LoopAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_EndAttack",
-              "normalizeEnd": 0.25600001215934753
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_Hide",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_LoopAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_EndAttack",
-              "normalizeEnd": 0.6000000238418579
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_Endure",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_BS",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_LoopAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_EndAttack",
-              "normalizeEnd": 0.5600000023841858
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_CameraControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "ElementalArt_EndAttack",
-              "normalizeEnd": 1
-            },
-            {
-              "stateID": "ElementalArt_AS",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_CameraControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "ElementalArt_EndAttack",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_RushMove",
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "ElementalArt_EndAttack",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_ElementalArt_EndAttack_Strike",
-          "normalizeStart": 0.3199999928474426,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "OnAvatarUseSkillMixin",
-          "actorIceSubHurtDelta": -1,
-          "clearSkillIdDelay": 0.20000000298023224,
-          "onTriggerSkill": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Arlecchino_Constellation_6_Handler",
-              "predicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Arlecchino_Constellation_6",
-                  "target": "Target"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ]
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Arlecchino_Constellation_6_Start",
-          "normalizeStart": 0.800000011920929,
-          "normalizeEnd": 1,
-          "value": -1
-        }
-      ]
+      }
     }
   },
   {

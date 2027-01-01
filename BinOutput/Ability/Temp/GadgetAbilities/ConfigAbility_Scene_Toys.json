@@ -260,57 +260,38 @@
       "abilityName": "SceneObj_Toys_PortableTeleport",
       "modifiers": {
         "RefreshBuff": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "DADHOAFAMGD",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKFFJBPEJMN": true,
+              "$type": "RemoveServerBuff",
+              "isTeamBuff": true,
               "sBuffId": 500101,
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             },
             {
-              "$type": "DADHOAFAMGD",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "FKFFJBPEJMN": true,
+              "$type": "RemoveServerBuff",
+              "isTeamBuff": true,
               "sBuffId": 500102,
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "onFieldExit": [
-        {
-          "$type": "ApplyModifier",
-          "target": "TargetTeam",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "RefreshBuff",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "onFieldEnter": [
         {
           "$type": "ApplyModifier",
-          "target": "TargetTeam",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "RefreshBuff",
-          "canBeHandledOnRecover": true
+          "target": "TargetTeam"
+        }
+      ],
+      "onFieldExit": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "RefreshBuff",
+          "target": "TargetTeam"
         }
       ]
     }
@@ -2194,881 +2175,648 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TickAttach",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "EffectMaterial",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Toys_SeekerWindCrystal_SeekerSeelie",
       "modifiers": {
         "Blend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectMaterial": {
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TickAttach",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "effectTempleteID": 103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToTargetDistanceMixin",
-              "valueSteps": [
-                0,
-                12,
-                60,
-                90,
-                120
-              ],
               "blendDistance": [
-                12,
-                50
+                12.0,
+                50.0
               ],
-              "actorIceSubHurtDelta": -1,
-              "targetIDs": [
-                70220042
-              ],
+              "blendParam": "Blend",
+              "distanceGvKey": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
               "modifierNameSteps": [
                 "Shine",
                 "Blend",
                 "Warn",
                 "Kill"
               ],
-              "removeAppliedModifier": true,
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "blendParam": "Blend"
+              "targetIDs": [
+                70220042
+              ],
+              "valueSteps": [
+                0.0,
+                12.0,
+                60.0,
+                90.0,
+                120.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "TickAttach",
+              "target": "Caster"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+              "effectTempleteID": 103.0,
+              "scale": 1.0
+            },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 2.0
         },
         "Kill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Enable",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "Enable",
+              "type": "Int"
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "KillFather",
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             },
             {
               "$type": "RemoveModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "KillFather": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBAKLLPBHOJ",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillPlayEntity"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shine": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TickAttach": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Warn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "value": 1,
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int",
+              "value": 1
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
-    }
-  },
-  {
-    "Default": {
       "onAdded": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TickAttach",
-          "canBeHandledOnRecover": true
+          "modifierName": "TickAttach"
         }
       ],
       "onKill": [
         {
           "$type": "RemoveModifier",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "EffectMaterial",
-          "canBeHandledOnRecover": true
+          "target": "Team"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
       "abilityName": "SceneObj_Toys_SeekerWindCrystal_SeekerSeelie_LV2",
       "modifiers": {
         "Blend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectMaterial": {
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TickAttach",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "effectTempleteID": 103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToTargetDistanceMixin",
-              "valueSteps": [
-                0,
-                10,
-                40,
-                100,
-                120
-              ],
               "blendDistance": [
-                10,
-                30
+                10.0,
+                30.0
               ],
-              "actorIceSubHurtDelta": -1,
-              "targetIDs": [
-                70220042
-              ],
+              "blendParam": "Blend",
+              "distanceGvKey": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
               "modifierNameSteps": [
                 "Shine",
                 "Blend",
                 "Warn",
                 "Kill"
               ],
-              "removeAppliedModifier": true,
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "blendParam": "Blend"
+              "targetIDs": [
+                70220042
+              ],
+              "valueSteps": [
+                0.0,
+                10.0,
+                40.0,
+                100.0,
+                120.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "TickAttach",
+              "target": "Caster"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+              "effectTempleteID": 103.0,
+              "scale": 1.0
+            },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 2.0
         },
         "Kill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "KillFather",
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             },
             {
               "$type": "RemoveModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "KillFather": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBAKLLPBHOJ",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillPlayEntity"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shine": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01_DualShine",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TickAttach": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Warn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "value": 1,
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int",
+              "value": 1
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
-    }
-  },
-  {
-    "Default": {
       "onAdded": [
         {
           "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TickAttach",
-          "canBeHandledOnRecover": true
+          "modifierName": "TickAttach"
         }
       ],
       "onKill": [
         {
           "$type": "RemoveModifier",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "EffectMaterial",
-          "canBeHandledOnRecover": true
+          "target": "Team"
         }
-      ],
+      ]
+    }
+  },
+  {
+    "Default": {
       "abilityName": "SceneObj_Toys_SeekerWindCrystal_SeekerSeelie_LV3",
       "modifiers": {
         "Blend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectMaterial": {
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TickAttach",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "effectTempleteID": 103,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "failActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
-                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToTargetDistanceMixin",
-              "valueSteps": [
-                0,
-                10,
-                40,
-                100,
-                120
-              ],
               "blendDistance": [
-                10,
-                30
+                10.0,
+                30.0
               ],
-              "actorIceSubHurtDelta": -1,
-              "targetIDs": [
-                70220042
-              ],
+              "blendParam": "Blend",
+              "byserver": true,
+              "distanceGvKey": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
               "modifierNameSteps": [
                 "Shine",
                 "Blend",
                 "Warn",
                 "Kill"
               ],
-              "removeAppliedModifier": true,
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "blendParam": "Blend",
-              "OHDNELICFOC": true
+              "targetIDs": [
+                70220042
+              ],
+              "valueSteps": [
+                0.0,
+                10.0,
+                40.0,
+                100.0,
+                120.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "TickAttach",
+              "target": "Caster"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+              "effectTempleteID": 103.0,
+              "scale": 1.0
+            },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SendEffectTrigger",
+                  "attachPoint": "",
+                  "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+                  "parameter": "Enable",
+                  "type": "Int"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 2.0
         },
         "Kill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "KillFather",
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             },
             {
               "$type": "RemoveModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "KillFather": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBAKLLPBHOJ",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillPlayEntity"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shine": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01_DualShine",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TickAttach": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Warn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "value": 1,
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int",
+              "value": 1
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TickAttach"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "EffectMaterial",
+          "target": "Team"
+        }
+      ]
     }
   },
   {
@@ -4983,231 +4731,123 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "TickAttach",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "OnReconnect",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "SEELIE_STATE",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "SEELIE_BACK",
-          "target": "Team",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onKill": [
-        {
-          "$type": "RemoveModifier",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "EffectMaterial",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Toys_SeekerWindCrystal_SeekerSeelieV2",
       "modifiers": {
         "Blend": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int"
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "SEELIE: 20~60m",
-              "canBeHandledOnRecover": true
+              "content": "SEELIE: 20~60m"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Target"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "value": 1,
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int",
+                      "value": 1
                     },
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "value": 1,
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int",
+                      "value": 1
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "CountdownShowSeelie": {
-          "duration": 1.2999999523162842,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "SEELIE: HOLE TIME OUT, SHOW SEELIE",
-              "canBeHandledOnRecover": true
+              "content": "SEELIE: HOLE TIME OUT, SHOW SEELIE"
             },
             {
               "$type": "ExecuteGadgetLua",
-              "param1": 201,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "param1": 201
             },
             {
               "$type": "SetGlobalValue",
               "key": "SEELIE_STATE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EffectMaterial": {
-          "onAdded": [
-            {
-              "$type": "RemoveModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "TickAttach",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "effectTempleteID": 103,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "thinkInterval": 0.25,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToTargetDistanceMixin",
-              "valueSteps": [
-                0,
-                9,
-                15,
-                60,
-                91,
-                120
-              ],
               "blendDistance": [
-                10,
-                50
+                10.0,
+                50.0
               ],
-              "actorIceSubHurtDelta": -1,
-              "targetIDs": [
-                70220069
-              ],
+              "blendParam": "Blend",
+              "byserver": true,
+              "distanceGvKey": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
               "modifierNameSteps": [
                 "Found",
                 "Show",
@@ -5215,159 +4855,123 @@
                 "Warn",
                 "Kill"
               ],
-              "removeAppliedModifier": true,
-              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "blendParam": "Blend",
-              "OHDNELICFOC": true
+              "targetIDs": [
+                70220069
+              ],
+              "valueSteps": [
+                0.0,
+                9.0,
+                15.0,
+                60.0,
+                91.0,
+                120.0
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "TickAttach",
+              "target": "Caster"
+            },
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
+              "effectTempleteID": 103.0,
+              "scale": 1.0
+            }
+          ],
+          "thinkInterval": 0.25
         },
         "Found": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "SEELIE: IN 10m AND NOT IN BATTLE",
-                  "canBeHandledOnRecover": true
+                  "content": "SEELIE: IN 10m AND NOT IN BATTLE"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Team"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_BACK",
-                      "target": "Team",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "value": 2,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "value": 2.0
                     },
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "SEELIE: SHOOTING BULLET",
-                      "canBeHandledOnRecover": true
+                      "content": "SEELIE: SHOOTING BULLET"
                     },
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int"
                     },
                     {
                       "$type": "SetSelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "otherTargets": {
                         "$type": "SelectTargetsByShape",
-                        "sortType": "Nearest",
-                        "topLimit": 1,
-                        "shapeName": "CircleR20",
-                        "campTargetType": "All",
-                        "sizeRatio": 1,
                         "campBasedOn": "CurLocalAvatar",
-                        "NLNIBNNOOCK": {
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
-                          "direction": {
-                            "maxAngle": 180
-                          },
-                          "onGroundRaycastUpDist": 2
-                        }
+                        "campTargetType": "All",
+                        "shapeName": "CircleR20",
+                        "sizeRatio": 1.0,
+                        "sortType": "Nearest",
+                        "topLimit": 1
                       },
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "key": "IS_DIG_POINT",
-                          "target": "Target",
-                          "value": 1
+                          "value": 1.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "TriggerBullet",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "offset": {
-                          "x": 1
-                        },
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
                         "direction": {
                           "$type": "ConfigDirectionByAttackTarget",
-                          "maxAngle": 180
+                          "startPoint": ""
                         },
-                        "onGroundRaycastUpDist": 2
+                        "offset": {
+                          "x": 0.0,
+                          "y": 1.0,
+                          "z": 0.0
+                        }
                       },
-                      "trackTarget": "SelfAttackTarget",
+                      "bulletID": 70500027,
                       "predicates": [
                         {
                           "$type": "ByEntityIsAlive",
                           "target": "SelfAttackTarget"
                         }
                       ],
-                      "bulletID": 70500027,
-                      "value": true,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "target": "Target"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "SelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "CountdownShowSeelie",
                       "predicates": [
                         {
@@ -5375,500 +4979,429 @@
                           "target": "SelfAttackTarget"
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "target": "SelfAttackTarget"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_BACK",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "SEELIE: IN 10m AND IS IN COMBAT",
-                  "canBeHandledOnRecover": true
+                  "content": "SEELIE: IN 10m AND IS IN COMBAT"
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "value": 2.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "SEELIE: IN 10m AND NOT IN BATTLE",
-                  "canBeHandledOnRecover": true
+                  "content": "SEELIE: IN 10m AND NOT IN BATTLE"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Team"
-                    },
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_BACK",
-                      "target": "Team",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "value": 2,
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "value": 2.0
                     },
                     {
                       "$type": "DebugLog",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "content": "SEELIE: SHOOTING BULLET",
-                      "canBeHandledOnRecover": true
+                      "content": "SEELIE: SHOOTING BULLET"
                     },
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int"
                     },
                     {
                       "$type": "SetSelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "otherTargets": {
                         "$type": "SelectTargetsByShape",
-                        "sortType": "Nearest",
-                        "topLimit": 1,
-                        "shapeName": "CircleR20",
-                        "campTargetType": "All",
-                        "sizeRatio": 1,
                         "campBasedOn": "CurLocalAvatar",
-                        "NLNIBNNOOCK": {
-                          "APKLAIJMEIL": {
-                            "HHNLJKNBKPP": 180
-                          },
-                          "value": 10,
-                          "direction": {
-                            "maxAngle": 180
-                          },
-                          "onGroundRaycastUpDist": 2
-                        }
+                        "campTargetType": "All",
+                        "shapeName": "CircleR20",
+                        "sizeRatio": 1.0,
+                        "sortType": "Nearest",
+                        "topLimit": 1
                       },
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
                           "key": "IS_DIG_POINT",
-                          "target": "Target",
-                          "value": 1
+                          "value": 1.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
                     },
                     {
                       "$type": "TriggerBullet",
-                      "target": "Target",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "born": {
                         "$type": "ConfigBornBySelf",
-                        "APKLAIJMEIL": {
-                          "HHNLJKNBKPP": 180
-                        },
-                        "value": 10,
                         "direction": {
                           "$type": "ConfigDirectionByAttackTarget",
-                          "maxAngle": 180
+                          "startPoint": ""
                         },
-                        "onGroundRaycastUpDist": 2
+                        "offset": {
+                          "x": 0.0,
+                          "y": 0.0,
+                          "z": 0.0
+                        }
                       },
-                      "trackTarget": "SelfAttackTarget",
                       "bulletID": 70500027,
-                      "value": true,
-                      "canBeHandledOnRecover": true,
-                      "lifeByOwnerV2": true
+                      "target": "Target"
                     },
                     {
                       "$type": "AttachModifier",
-                      "target": "SelfAttackTarget",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "modifierName": "CountdownShowSeelie",
-                      "canBeHandledOnRecover": true
+                      "target": "SelfAttackTarget"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "target": "Team",
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_BACK",
+                      "target": "Team",
+                      "value": 1.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "SEELIE: IN 10m AND IS IN COMBAT",
-                  "canBeHandledOnRecover": true
+                  "content": "SEELIE: IN 10m AND IS IN COMBAT"
                 },
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "value": 2.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Kill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Enable",
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "Enable",
+              "type": "Int"
             }
           ],
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Caster",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "KillFather",
-              "canBeHandledOnRecover": true
+              "target": "Caster"
             },
             {
               "$type": "RemoveModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "KillFather": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBAKLLPBHOJ",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillPlayEntity"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "OnReconnect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "!!!!!!!!SEELIE RECONNECT!!!!!!!!",
-              "canBeHandledOnRecover": true
+              "content": "!!!!!!!!SEELIE RECONNECT!!!!!!!!"
             },
             {
               "$type": "SetGlobalValue",
               "key": "SEELIE_STATE",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Show": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "SEELIE: 10~20m",
-              "canBeHandledOnRecover": true
+              "content": "SEELIE: 10~20m"
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Target"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int"
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SendEffectTrigger",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Enable",
-                      "value": 1,
-                      "type": "Int",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                      "canBeHandledOnRecover": true
+                      "parameter": "Enable",
+                      "type": "Int",
+                      "value": 1
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "SEELIE_STATE",
-                      "target": "Target",
-                      "value": 2
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "successActions": [
                     {
                       "$type": "SetGlobalValue",
                       "key": "SEELIE_STATE",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
+                      "value": 0.0
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "SEELIE_STATE",
+                      "value": 2.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "TickAttach": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "ApplyModifier",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "EffectMaterial",
-              "canBeHandledOnRecover": true
+              "target": "Team"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Warn": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "DistanceOut",
-              "value": 1,
-              "type": "Int",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-              "canBeHandledOnRecover": true
+              "parameter": "DistanceOut",
+              "type": "Int",
+              "value": 1
             }
           ],
-          "thinkInterval": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "value": 1,
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int",
+                  "value": 1
                 }
               ],
               "successActions": [
                 {
                   "$type": "SendEffectTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Enable",
-                  "type": "Int",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_SeekerSeelie_01",
-                  "canBeHandledOnRecover": true
+                  "parameter": "Enable",
+                  "type": "Int"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.5
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "TickAttach"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "OnReconnect"
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "SEELIE_STATE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "SEELIE_BACK",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 1.0
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "EffectMaterial",
+          "target": "Team"
+        }
+      ]
     }
   },
   {
@@ -7170,173 +6703,9 @@
   },
   {
     "Default": {
-      "abilityName": "ActivityAbility_Gacha_Furniture_Sync",
-      "modifiers": {
-        "ActivityGacha_ElemSync_Guide": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Fire"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_ActivityGacha_ElemSyncRegion",
-                  "target": "Team",
-                  "value": 1
-                }
-              ],
-              "element": "Fire",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Water"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_ActivityGacha_ElemSyncRegion",
-                  "target": "Team",
-                  "value": 2
-                }
-              ],
-              "element": "Water",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Ice"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_ActivityGacha_ElemSyncRegion",
-                  "target": "Team",
-                  "value": 3
-                }
-              ],
-              "element": "Ice",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Electric"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "SGV_ActivityGacha_ElemSyncRegion",
-                  "target": "Team",
-                  "value": 4
-                }
-              ],
-              "element": "Electric",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "ActivityGacha_ElemSync_Normal": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Fire"
-                }
-              ],
-              "element": "Fire",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Water"
-                }
-              ],
-              "element": "Water",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Ice"
-                }
-              ],
-              "element": "Ice",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "MNKJJLGBCGA",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByHasElement",
-                  "target": "CurLocalAvatar",
-                  "element": "Electric"
-                }
-              ],
-              "element": "Electric",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
-          "$type": "OGMMBCHBADG",
-          "actorIceSubHurtDelta": -1,
+          "$type": "AttachModifierByActivityGachaStageMixin",
           "modifierNameSteps": [
             "ActivityGacha_ElemSync_Guide",
             "ActivityGacha_ElemSync_Normal"
@@ -7346,7 +6715,138 @@
             5
           ]
         }
-      ]
+      ],
+      "abilityName": "ActivityAbility_Gacha_Furniture_Sync",
+      "modifiers": {
+        "ActivityGacha_ElemSync_Guide": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Fire",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Fire",
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_ActivityGacha_ElemSyncRegion",
+                  "target": "Team",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Water",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Water",
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_ActivityGacha_ElemSyncRegion",
+                  "target": "Team",
+                  "value": 2.0
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Ice",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Ice",
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_ActivityGacha_ElemSyncRegion",
+                  "target": "Team",
+                  "value": 3.0
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Electric",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric",
+                  "target": "CurLocalAvatar"
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "SGV_ActivityGacha_ElemSyncRegion",
+                  "target": "Team",
+                  "value": 4.0
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1.0
+        },
+        "ActivityGacha_ElemSync_Normal": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Fire",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Fire",
+                  "target": "CurLocalAvatar"
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Water",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Water",
+                  "target": "CurLocalAvatar"
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Ice",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Ice",
+                  "target": "CurLocalAvatar"
+                }
+              ]
+            },
+            {
+              "$type": "ElementAttachForActivityGacha",
+              "element": "Electric",
+              "predicates": [
+                {
+                  "$type": "ByHasElement",
+                  "element": "Electric",
+                  "target": "CurLocalAvatar"
+                }
+              ]
+            }
+          ],
+          "thinkInterval": 1.0
+        }
+      }
     }
   },
   {

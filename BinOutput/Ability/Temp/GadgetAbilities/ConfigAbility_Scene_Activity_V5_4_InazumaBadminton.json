@@ -5848,344 +5848,269 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "GadgetState_Controller",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "SceneObj_Level_Hf_Property_Ani_Prop_InazumaBadmintonBuffShooter_01",
       "modifiers": {
         "Buff_Create": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ChangeGadgetState",
-              "value": 201,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                1
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Is_InazumaBadminton_BuffBullet_Type",
-                  "value": 1
+                  "target": "Self",
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                1
-              ]
+              "state": 201
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                1
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Is_InazumaBadminton_BuffBullet_Type",
-                  "value": 2
+                  "target": "Self",
+                  "value": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                1
-              ]
+              "state": 202
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 203,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
+                1
+              ],
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_Is_InazumaBadminton_BuffBullet_Type",
-                  "value": 3
+                  "target": "Self",
+                  "value": 3.0
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
-                1
-              ]
+              "state": 203
             }
-          ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "GadgetState_Controller": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
               "modifierName": "Normal"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Shoot_SpeedBuffBullet",
-              "gadgetState": 201
+              "gadgetState": 201,
+              "modifierName": "Shoot_SpeedBuffBullet"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Shoot_AutoBuffBullet",
-              "gadgetState": 202
+              "gadgetState": 202,
+              "modifierName": "Shoot_AutoBuffBullet"
             },
             {
               "$type": "AttachToGadgetStateMixin",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "Shoot_ReviveBuffBullet",
-              "gadgetState": 203
+              "gadgetState": 203,
+              "modifierName": "Shoot_ReviveBuffBullet"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Normal": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Shoot": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
-                "$type": "DBPHPMIHBCO",
+                "$type": "SelectTargetsByTag",
                 "sortType": "Random",
-                "topLimit": 1,
-                "tag": "Is_Buff_Creator"
+                "tag": "Is_Buff_Creator",
+                "topLimit": 1
               },
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "delay3",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 },
                 {
                   "$type": "SetSelfAttackTarget",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 },
                 {
                   "$type": "TriggerBullet",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
                   "born": {
                     "$type": "ConfigBornBySelf",
-                    "offset": {
-                      "x": 0.5
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
                     "direction": {
                       "$type": "ConfigDirectionByAttackTarget",
-                      "useCorrectDir": true,
-                      "maxAngle": 180,
                       "angleOffset": {
-                        "y": -45
-                      }
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -45.0
+                      },
+                      "startPoint": "",
+                      "useCorrectDir": true
                     },
-                    "onGroundRaycastUpDist": 2,
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.5,
+                      "z": 0.0
+                    },
                     "useRotation": true
                   },
-                  "trackTarget": "SelfAttackTarget",
+                  "bulletID": 73025014,
+                  "doOffStage": true,
                   "predicates": [
                     {
-                      "$type": "ByHasAttackTarget",
-                      "target": "Target"
+                      "$type": "ByHasAttackTarget"
                     }
-                  ],
-                  "bulletID": 73025014,
-                  "value": true,
-                  "canBeHandledOnRecover": true,
-                  "lifeByOwnerV2": true
+                  ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shoot_AutoBuffBullet": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Is_InazumaBadminton_BuffBullet_Type",
-              "useLimitRange": true,
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "key": "_Is_InazumaBadminton_BuffBullet_Type",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 2.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Shoot",
-              "canBeHandledOnRecover": true
+              "modifierName": "Shoot"
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeGadgetState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shoot_ReviveBuffBullet": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Is_InazumaBadminton_BuffBullet_Type",
-              "useLimitRange": true,
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "key": "_Is_InazumaBadminton_BuffBullet_Type",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 3.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Shoot",
-              "canBeHandledOnRecover": true
+              "modifierName": "Shoot"
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeGadgetState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Shoot_SpeedBuffBullet": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "key": "_Is_InazumaBadminton_BuffBullet_Type",
-              "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "maxValue": 3
+              "key": "_Is_InazumaBadminton_BuffBullet_Type",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Shoot",
-              "canBeHandledOnRecover": true
+              "modifierName": "Shoot"
             }
           ],
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ChangeGadgetState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "ChangeGadgetState"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "delay3": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "srcTarget": "Applier",
-              "srcKey": "_Is_InazumaBadminton_BuffBullet_Type",
               "dstKey": "_Is_InazumaBadminton_BuffBullet_Type",
-              "canBeHandledOnRecover": true
+              "dstTarget": "Self",
+              "srcKey": "_Is_InazumaBadminton_BuffBullet_Type",
+              "srcTarget": "Applier"
             },
             {
               "$type": "ChangeGadgetState",
-              "value": 1,
-              "BOEADPKMKGC": "WhiteList",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PLNNNJAHCBP": [
+              "HNKGPPNPIBK": "WhiteList",
+              "fromStates": [
                 0
-              ]
+              ],
+              "state": 1
             },
             {
               "$type": "ChangeTag",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
               "tag": "Is_Buff_Creator"
             }
           ],
-          "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Buff_Create",
-              "canBeHandledOnRecover": true
+              "modifierName": "Buff_Create"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "GadgetState_Controller"
+        }
+      ]
     }
   },
   {

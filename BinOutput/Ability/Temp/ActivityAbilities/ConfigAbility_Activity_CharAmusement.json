@@ -2596,229 +2596,182 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "WindFlowerV3_HighJump_RecoverHandle",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "target": "Team",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Raycast_Handler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "ANNJHJODHLH": [
+      "DGNIPGMHECP": [
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "Activity_WindFlowerV3_HighJump_AvatarAbility --> onTriggerAvatarRay",
-          "canBeHandledOnRecover": true
+          "content": "Activity_WindFlowerV3_HighJump_AvatarAbility --> onTriggerAvatarRay"
         },
         {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "CharAmusement_Floor_Type",
-              "target": "Target",
-              "value": 1
-            },
-            {
-              "$type": "ByTargetGadgetState",
-              "target": "Target",
-              "gadgetState": 201
-            }
-          ],
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "successActions": [
             {
               "$type": "ChangeGadgetState",
-              "value": 202,
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 70320111,
                 70320127
               ],
-              "canBeHandledOnRecover": true
+              "state": 202,
+              "target": "Target"
             }
           ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "Predicated",
+          "target": "Target",
           "targetPredicates": [
             {
               "$type": "ByTargetGlobalValue",
               "key": "CharAmusement_Floor_Type",
-              "target": "Target",
-              "value": 1
+              "value": 1.0
+            },
+            {
+              "$type": "ByTargetGadgetState",
+              "gadgetState": 201
             }
-          ],
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
+          ]
+        },
+        {
+          "$type": "Predicated",
           "successActions": [
             {
               "$type": "ApplyModifier",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "PressingFloor",
-              "canBeHandledOnRecover": true
+              "target": "Target"
             }
           ],
-          "canBeHandledOnRecover": true
+          "target": "Target",
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "key": "CharAmusement_Floor_Type",
+              "value": 1.0
+            }
+          ]
         }
       ],
-      "isDynamicAbility": true,
-      "abilityName": "Activity_WindFlowerV3_HighJump_AvatarAbility",
-      "modifiers": {
-        "CloseCameraCollision": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CameraCollisionMixin",
-              "actorIceSubHurtDelta": -1
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "FloorDisappear_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "PressingFloor": {
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "PressingFloor --> onadded",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "IsPressed"
-            }
-          ],
-          "stacking": "MultipleRefreshNoRemove",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "IsPressed"
-            }
-          ],
-          "stackingOption": {
-            "maxModifierNumForMultipleType": 1
-          },
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Raycast_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "DoActionByRayTagMixin",
-              "ALLNBFJENEN": 0.20000000298023224,
-              "BNLJKMMANDI": [
-                "FloorDisappear_Handler"
-              ],
-              "DIPKPGJMAPD": [
-                "Down"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "KFNLODGEDHH": [
-                1
-              ]
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "WindFlowerV3_HighJump_RecoverHandle": {
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_WindFlowerV3_HighJump_AvatarRouteMove",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            0.5,
-            1.5
-          ],
-          "actorIceSubHurtDelta": -1,
+          "globalValueKey": "_WindFlowerV3_HighJump_AvatarRouteMove",
           "modifierNameSteps": [
             "CloseCameraCollision"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_WindFlowerV3_HighJump_AvatarRouteMove"
+          "valueSteps": [
+            0.5,
+            1.5
+          ]
         },
         {
           "$type": "AvatarFollowRouteStateChangeMixin",
-          "onExit": [
-            {
-              "$type": "SetGlobalValueV2",
-              "key": "_WindFlowerV3_HighJump_AvatarRouteMove",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
           "onEnter": [
             {
               "$type": "SetGlobalValueV2",
               "key": "_WindFlowerV3_HighJump_AvatarRouteMove",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            }
+          ],
+          "onExit": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_WindFlowerV3_HighJump_AvatarRouteMove",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ]
+        }
+      ],
+      "abilityName": "Activity_WindFlowerV3_HighJump_AvatarAbility",
+      "isDynamicAbility": true,
+      "modifiers": {
+        "CloseCameraCollision": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CameraCollisionMixin"
+            }
+          ],
+          "modifierName": ""
+        },
+        "FloorDisappear_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        },
+        "PressingFloor": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "PressingFloor --> onadded"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "IsPressed",
+              "value": 1.0
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "IsPressed",
+              "value": 0.0
+            }
+          ],
+          "stacking": "MultipleRefreshNoRemove",
+          "stackingOption": {
+            "abilitySpecialName": "",
+            "maxModifierNumForMultipleType": 1.0
+          }
+        },
+        "Raycast_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "DoActionByRayTagMixin",
+              "GPNFDBCFLPC": 0.2,
+              "JIPPDNDKJDG": [
+                1
+              ],
+              "modifierToTags": [
+                "FloorDisappear_Handler"
+              ],
+              "ugcRayTriggerDirections": [
+                "Down"
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "WindFlowerV3_HighJump_RecoverHandle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValueV2",
+              "doOffStage": true,
+              "key": "_WindFlowerV3_HighJump_AvatarRouteMove",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "WindFlowerV3_HighJump_RecoverHandle"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Raycast_Handler",
+          "target": "Team"
         }
       ]
     }

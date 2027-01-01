@@ -1995,176 +1995,95 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Gastrobot_NeverCombat",
-          "predicates": [
-            {
-              "$type": "ByAnd",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Gastrobot_Abyss_",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Gastrobot_ArchonQuest_",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "LeyLineChallenge_MonsterLevelHigh",
-                  "target": "Team",
-                  "value": -1,
-                  "compareType": "NoneOrEqual"
-                }
-              ]
-            }
+          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
+          "DMMGGANFIBI": true,
+          "globalValueKey": "SGV_Gastrobot_MonsterBattle",
+          "modifierNameSteps": [
+            "Blank",
+            "Gastrobot_CanCombat"
           ],
-          "canBeHandledOnRecover": true
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
+        },
+        {
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            2,
+            3
+          ],
+          "modifierName": "Gastrobot_NeverCombat_Protect"
         }
       ],
       "abilityName": "Monster_Gastrobot_Carousel",
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "Gastrobot_CanCombat": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Gastrobot_NeverCombat",
-              "canBeHandledOnRecover": true
+              "modifierName": "Gastrobot_NeverCombat"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Gastrobot_FreeTag_",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "CreateGadget",
-              "sightGroupWithOwner": true,
-              "value": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "ADADIMJGCNE": true,
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
+                "attachPointName": "DestroyBulletPoint",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "DestroyBulletPoint"
+                "useRotation": true
               },
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
+              "byServer": true,
               "gadgetID": 42410002,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "sightGroupWithOwner": true
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "KillServerGadget",
               "gadgetInfo": {
                 "configID": 42410002
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              }
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Gastrobot_NeverCombat": {
-          "onAdded": [
-            {
-              "$type": "ResetAIThreatBroadcastRange",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAIHitFeeling",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_DenyLockOn",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_Invincible",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_MuteTaunt",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "State_IsGhostToEnemy",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "RigidBodyFreezeMixin",
-              "actorIceSubHurtDelta": -1,
-              "value": true
+              "$type": "RigidBodyFreezeMixin"
             },
             {
               "$type": "VelocityForceMixin",
-              "actorIceSubHurtDelta": -1,
               "excludeForces": [
                 "WindZoneType"
               ]
             },
             {
               "$type": "RejectAttackMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "type": "RejectAll",
               "attackTags": [
                 "Qin_VortexSmash",
                 "Sucrose_WindBlackHole",
@@ -2176,119 +2095,150 @@
               "onAdded": [
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_BeforeBattle",
                     "PushCollider_Extra_BeforeBattle",
                     "PushCollider_Occluder_BeforeBattle"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Extra",
                     "PushCollider_Occluder"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "actorIceSubHurtDelta": -1,
               "onRemoved": [
                 {
                   "$type": "EnablePushColliderName",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider_BeforeBattle",
                     "PushCollider_Extra_BeforeBattle",
                     "PushCollider_Occluder_BeforeBattle"
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "EnablePushColliderName",
-                  "setEnable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "pushColliderNames": [
                     "PushCollider",
                     "PushCollider_Extra",
                     "PushCollider_Occluder"
                   ],
-                  "canBeHandledOnRecover": true
+                  "setEnable": true
                 }
               ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ResetAIThreatBroadcastRange",
+              "canBeHandledOnRecover": true,
+              "range": 0.0
+            },
+            {
+              "$type": "SetAIHitFeeling"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_DenyLockOn"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_Invincible"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_MuteTaunt"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "State_IsGhostToEnemy"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAIHitFeeling",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "enable": true
+            }
+          ]
+        },
+        "Gastrobot_NeverCombat_Protect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Gastrobot_NeverCombat"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "onThinkInterval": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "Gastrobot_NeverCombat"
+            }
+          ],
+          "thinkInterval": 2.0
         },
         "State_DenyLockOn": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "DenyLockOn"
         },
         "State_Invincible": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "Invincible"
         },
         "State_IsGhostToEnemy": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "IsGhostToEnemy"
         },
         "State_MuteTaunt": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "state": "MuteTaunt"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueNoInitMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Blank",
-            "Gastrobot_CanCombat"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "SGV_Gastrobot_MonsterBattle"
+          "$type": "ApplyModifier",
+          "modifierName": "Gastrobot_NeverCombat",
+          "predicates": [
+            {
+              "$type": "ByAnd",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Gastrobot_Abyss_",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_ABILITY_Gastrobot_ArchonQuest_",
+                  "value": 0.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "LeyLineChallenge_MonsterLevelHigh",
+                  "target": "Team",
+                  "value": -1.0
+                }
+              ]
+            }
+          ]
         }
       ]
     }

@@ -1245,727 +1245,562 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_MONSTER_Hermit_WQ_Tag",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            }
+          "$type": "AttachToAIAlertnessMixin",
+          "alertness": [
+            0,
+            1
           ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "failActions": [
-            {
-              "$type": "SetGlobalPos",
-              "key": "_MONSTER_Hermit_CenterPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
-                "selectType": {
-                  "$type": "SelectActionPointByID",
-                  "actionPointID": 1
-                },
-                "actionPointType": "OceanidMovePoint",
-                "onGround": true
-              },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
-            }
+          "modifierName": "MoveState_Reset"
+        },
+        {
+          "$type": "AttachToAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "",
+          "stateIDs": [
+            "Standby"
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Hermit_StateManager_MoveState_Surround",
+          "poseIDs": [
+            202
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Hermit_StateManager_PointMid_CountDown",
+          "poseIDs": [
+            201,
+            202
+          ]
+        },
+        {
+          "$type": "AttachToPoseIDMixin",
+          "modifierName": "Monster_Hermit_StateManager_MoveState_PointMid",
+          "poseIDs": [
+            203
+          ]
+        },
+        {
+          "$type": "AttachModifierToHPPercentMixinV2",
+          "modifierNameSteps": [
+            "Reset",
+            "Hermit_UltTrigger1",
+            "Hermit_UltTrigger2"
           ],
-          "successActions": [
-            {
-              "$type": "SetGlobalPos",
-              "key": "_MONSTER_Hermit_CenterPos",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornByActionPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 5,
-                "selectType": {
-                  "$type": "SelectActionPointByID",
-                  "actionPointID": 311600001
-                },
-                "actionPointType": "OceanidMovePoint",
-                "onGround": true
-              },
-              "setTarget": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "canBeHandledOnRecover": true
+          "valueSteps": [
+            0.7,
+            0.4
+          ]
         }
       ],
       "abilityName": "Monster_Hermit_StateManager_MoveState",
       "modifiers": {
         "Hermit_UltTrigger1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Hermit_Ult_Times",
+              "maxValue": 2.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 2
+              "value": 1.0
             },
             {
               "$type": "SetAISkillCDAvailableNow",
               "skillIDs": [
                 202
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "PointMid",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_PointMid_FirstRound",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_PointMid_FirstRound"
             },
             {
               "$type": "SetAISkillCDAvailableNow",
-              "skillIDs": [
-                271
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
-                  "$type": "HPANBNKJCMI",
-                  "value": 6,
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "logic": "GreaterOrEqual",
                   "positionKey": "_MONSTER_Hermit_CenterPos",
-                  "logic": "GreaterOrEqual"
+                  "target": "Self",
+                  "value": 6.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillIDs": [
+                271
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Hermit_UltTrigger2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "_MONSTER_Hermit_Ult_Times",
+              "maxValue": 2.0,
+              "minValue": 0.0,
               "useLimitRange": true,
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "maxValue": 2
+              "value": 1.0
             },
             {
               "$type": "SetAISkillCDAvailableNow",
               "skillIDs": [
                 212
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "PointMid",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_PointMid_FirstRound",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_PointMid_FirstRound"
             },
             {
               "$type": "SetAISkillCDAvailableNow",
-              "skillIDs": [
-                271
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
-                  "$type": "HPANBNKJCMI",
-                  "value": 6,
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "logic": "GreaterOrEqual",
                   "positionKey": "_MONSTER_Hermit_CenterPos",
-                  "logic": "GreaterOrEqual"
+                  "target": "Self",
+                  "value": 6.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillIDs": [
+                271
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Hermit_StateManager_MoveState_PointMid": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "defaultGlobalValueOnCreate": 3.0,
+              "globalValueKey": "_MONSTER_Hermit_UltStage",
+              "modifierNameSteps": [
+                "Monster_Hermit_UltStage1",
+                "Monster_Hermit_UltStage2"
+              ],
+              "valueSteps": [
+                0.5,
+                1.5,
+                2.5
+              ]
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_RushMode",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetAISkillCDAvailableNow",
-              "skillIDs": [
-                271
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
-                  "$type": "HPANBNKJCMI",
-                  "value": 6,
+                  "$type": "ByTargetPosToGlobalPosDistance",
+                  "logic": "GreaterOrEqual",
                   "positionKey": "_MONSTER_Hermit_CenterPos",
-                  "logic": "GreaterOrEqual"
+                  "target": "Self",
+                  "value": 6.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillIDs": [
+                271
+              ]
             }
           ],
           "onReconnect": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "WindAreaBase_WindArea_Base_Kill",
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 42619016
-              },
-              "modifierName": "WindAreaBase_WindArea_Base_Kill",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5,
-                2.5
-              ],
-              "defaultGlobalValueOnCreate": 3,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "Monster_Hermit_UltStage1",
-                "Monster_Hermit_UltStage2"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_MONSTER_Hermit_UltStage"
+              }
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_RushMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Hermit_StateManager_MoveState_Surround": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 10.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Hermit_WQ_Tag",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
-                  "$type": "OFJJHKLIIBM",
+                  "$type": "SetSurroundAnchor",
                   "actionPointID": 1,
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "actionPointType": "OceanidMovePoint",
-                  "canBeHandledOnRecover": true
+                  "actionPointType": "OceanidMovePoint"
                 }
               ],
               "successActions": [
                 {
-                  "$type": "OFJJHKLIIBM",
+                  "$type": "SetSurroundAnchor",
                   "actionPointID": 311600001,
-                  "enable": true,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "actionPointType": "OceanidMovePoint",
-                  "canBeHandledOnRecover": true
+                  "actionPointType": "OceanidMovePoint"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Hermit_WQ_Tag",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "duration": 10,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Hermit_StateManager_PointMid_CountDown": {
-          "thinkInterval": 30,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "PointMid",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 30.0
         },
         "Monster_Hermit_UltStage1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAISkillCDAvailableNow",
+              "canBeHandledOnRecover": true,
               "skillIDs": [
                 201
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "SetAISkillCDAvailableNow",
-              "skillIDs": [
-                201
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
+              "canBeHandledOnRecover": true,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_MONSTER_Hermit_AbyssTag",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillIDs": [
+                201
+              ]
             },
             {
               "$type": "ReTriggerAISkillInitialCD",
+              "canBeHandledOnRecover": true,
               "skillIDs": [
                 211
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "UseSkillEliteSet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillEliteSetID": 1,
-              "canBeHandledOnRecover": true
+              "skillEliteSetID": 1
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Monster_Hermit_UltStage2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAISkillCDAvailableNow",
+              "canBeHandledOnRecover": true,
               "skillIDs": [
                 211
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "ReTriggerAISkillInitialCD",
+              "canBeHandledOnRecover": true,
               "skillIDs": [
                 201
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              ]
             },
             {
               "$type": "UseSkillEliteSet",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillEliteSetID": 2,
-              "canBeHandledOnRecover": true
+              "skillEliteSetID": 2
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "MoveState_Reset": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ResetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "Shader_FrozenEnd",
-              "canBeHandledOnRecover": true
+              "triggerID": "Shader_FrozenEnd"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "Shader_Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "SetPoseBool",
-              "boolID": "PointMid",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "PointMid"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_Ult_Times",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_PointMid_FirstRound",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_PointMid_FirstRound"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_UltStage",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Monster_Hermit_WeakStart",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Monster_Hermit_WeakStart"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_Watcher_Phase1",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_Watcher_Phase2",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_MONSTER_Hermit_UltStage",
-              "value": 3,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 3.0
             },
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_PointMid_FirstRound",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_PointMid_FirstRound"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Reset": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_MONSTER_Hermit_AbyssTag",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_MONSTER_Hermit_Ult_Times",
-                  "value": 2,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 2.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_MONSTER_Hermit_Ult_Times",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_MONSTER_Hermit_AbyssTag",
+                  "value": 0.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_PointMid_FirstRound": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetPoseBool",
-              "value": true,
               "boolID": "PointMid",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             }
           ],
-          "duration": 15,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 200,
-                  "parameter": "SkillID",
-                  "logic": "GreaterOrEqual"
-                },
-                {
-                  "$type": "ByAnimatorInt",
-                  "target": "Target",
-                  "value": 220,
-                  "parameter": "SkillID",
-                  "logic": "Lesser"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "_MONSTER_Hermit_UltStage",
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
                 },
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_MONSTER_Hermit_AbyssTag",
-                      "target": "Target",
-                      "compareType": "NoneOrEqual"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "SetAISkillCDAvailableNow",
+                      "canBeHandledOnRecover": true,
                       "skillIDs": [
                         201
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "enable": true,
-                      "canBeHandledOnRecover": true
+                      ]
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "SetPoseBool",
                       "boolID": "PointMid",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "predicates": [
                         {
                           "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
                           "key": "_MONSTER_Hermit_Ult_Times",
-                          "target": "Target",
-                          "compareType": "NoneOrEqual"
+                          "value": 0.0
                         }
-                      ],
-                      "canBeHandledOnRecover": true
+                      ]
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_MONSTER_Hermit_AbyssTag",
+                      "value": 0.0
+                    }
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAnimatorInt",
+                  "logic": "GreaterOrEqual",
+                  "parameter": "SkillID",
+                  "value": 200
+                },
+                {
+                  "$type": "ByAnimatorInt",
+                  "logic": "Lesser",
+                  "parameter": "SkillID",
+                  "value": 220
+                }
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "WindAreaBase_WindArea_Base_Kill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "configIdArray": [
                 42619016
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToAIAlertnessMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "MoveState_Reset",
-          "alertness": [
-            0,
-            1
+          "$type": "Predicated",
+          "failActions": [
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornByActionPoint",
+                "actionPointType": "OceanidMovePoint",
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
+                "selectType": {
+                  "$type": "SelectActionPointByID",
+                  "actionPointID": 1
+                }
+              },
+              "key": "_MONSTER_Hermit_CenterPos"
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornByActionPoint",
+                "actionPointType": "OceanidMovePoint",
+                "onGround": true,
+                "onGroundRaycastUpDist": 5.0,
+                "selectType": {
+                  "$type": "SelectActionPointByID",
+                  "actionPointID": 311600001
+                }
+              },
+              "key": "_MONSTER_Hermit_CenterPos"
+            }
+          ],
+          "targetPredicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "NoneOrEqual",
+              "key": "_MONSTER_Hermit_WQ_Tag",
+              "value": 0.0
+            }
           ]
-        },
-        {
-          "$type": "AttachToAnimatorStateIDMixin",
-          "stateIDs": [
-            "Standby"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            202
-          ],
-          "modifierName": "Monster_Hermit_StateManager_MoveState_Surround"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            201,
-            202
-          ],
-          "modifierName": "Monster_Hermit_StateManager_PointMid_CountDown"
-        },
-        {
-          "$type": "AttachToPoseIDMixin",
-          "actorIceSubHurtDelta": -1,
-          "poseIDs": [
-            203
-          ],
-          "modifierName": "Monster_Hermit_StateManager_MoveState_PointMid"
-        },
-        {
-          "$type": "AttachModifierToHPPercentMixinV2",
-          "valueSteps": [
-            0.699999988079071,
-            0.4000000059604645
-          ],
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Reset",
-            "Hermit_UltTrigger1",
-            "Hermit_UltTrigger2"
-          ],
-          "MAAICOLCCAI": true
         }
       ]
     }

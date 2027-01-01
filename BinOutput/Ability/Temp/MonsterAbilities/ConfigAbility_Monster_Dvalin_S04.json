@@ -10872,55 +10872,36 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "CalcDvalinS04RebornPoint",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Dvalin_S04_DeadRegion",
       "modifiers": {
         "CalcDvalinS04RebornPoint": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "COCKDCLKGJD",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "CalcDvalinS04RebornPoint",
+              "enable": true
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         }
       },
       "onAbilityStart": [
         {
-          "$type": "COCKDCLKGJD",
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "CalcDvalinS04RebornPoint",
+          "enable": true
         },
         {
-          "$type": "KDAPJMLGDDB",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "TriggerPlayerDie"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "CalcDvalinS04RebornPoint"
+        }
+      ]
     }
   },
   {
@@ -10989,56 +10970,39 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Intact",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "LEMCJCHMMNA",
-          "alias": "S04_PLATFORM",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "enable": true,
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Dvalin_S04_Platform",
       "modifiers": {
         "Intact": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddGlobalValue",
               "key": "DVALIN_PLATFORM_STATE",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "HKOBHNPFNMJ",
+              "$type": "SyncToStageScript",
               "alias": "S04_PLATFORM",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "enable": true,
               "canBeHandledOnRecover": true
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Intact"
+        },
+        {
+          "$type": "RegistToStageScript",
+          "alias": "S04_PLATFORM",
+          "canBeHandledOnRecover": true
+        }
+      ]
     }
   },
   {

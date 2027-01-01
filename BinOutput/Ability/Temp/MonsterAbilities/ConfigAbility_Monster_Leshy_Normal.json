@@ -2167,5 +2167,176 @@
         }
       ]
     }
+  },
+  {
+    "Default": {
+      "abilityMixins": [
+        {
+          "$type": "SteerAttackTraceToPosMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 100.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.195,
+          "globalPosKey": "ENTRY_TARGET_POS",
+          "startNormalizedTime": 0.049,
+          "steerStateIDs": [
+            "ChargeHeavyAtk_Entry"
+          ]
+        },
+        {
+          "$type": "SteerAttackTraceToPosMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 80.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.315,
+          "globalPosKey": "ENTRY_TARGET_POS",
+          "startNormalizedTime": 0.195,
+          "steerStateIDs": [
+            "ChargeHeavyAtk_Entry"
+          ]
+        },
+        {
+          "$type": "SteerAttackTraceToPosMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 170.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.558,
+          "globalPosKey": "ENTRY_TARGET_POS",
+          "startNormalizedTime": 0.315,
+          "steerStateIDs": [
+            "ChargeHeavyAtk_Entry"
+          ]
+        },
+        {
+          "$type": "SteerAttackMixin",
+          "LPBKMDAAMFD": "",
+          "LPLPDGJHADJ": true,
+          "angularSpeed": 60.0,
+          "attackTrigger": "",
+          "endNormalizedTime": 0.857,
+          "startNormalizedTime": 0.782,
+          "steerStateIDs": [
+            "ChargeHeavyAtk_Entry"
+          ]
+        },
+        {
+          "$type": "DoActionByAnimatorStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "enterActions": [
+            {
+              "$type": "SetGlobalPos",
+              "born": {
+                "$type": "ConfigBornByTarget",
+                "alongGround": true,
+                "onGround": true
+              },
+              "key": "ENTRY_TARGET_POS",
+              "otherTargets": {
+                "$type": "MFHEBHIIHDH",
+                "CBPMEOPFKEB": 0.0
+              },
+              "setTarget": false
+            }
+          ],
+          "stateIDs": [
+            "ChargeHeavyAtk_Entry"
+          ]
+        }
+      ],
+      "abilityName": "MonsterAffix_Leshy_Normal_WQ_TowerDefense",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "_LESHY_IS_IN_RANGE",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "Default": {
+      "abilityName": "MonsterAffix_Leshy_Normal_RockShield",
+      "abilitySpecials": {
+        "ShieldValue": 25.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "LeshyNormal_Death_Report_ToOwner": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValueV2",
+              "doOffStage": true,
+              "key": "_LESHY_NORMAL_ALIVE_COUNT",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "useLimitRange": true,
+              "value": -1.0
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "RockShield_Logic": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": "ShieldValue",
+          "elementType": "Rock",
+          "modifierMixins": [
+            {
+              "$type": "ElementShieldMixin",
+              "ABJGLMLPODJ": "",
+              "CMCJMGAHLJE": true,
+              "JKHMDNJHBEK": true,
+              "damageRatio": 0.05,
+              "elementType": "Rock",
+              "onShieldBroken": [
+                {
+                  "$type": "SetAnimatorTrigger",
+                  "mpTriggerOnRemote": true,
+                  "triggerID": "Interrupt"
+                }
+              ],
+              "shieldAngle": 360.0,
+              "shieldHPRatio": 1.0,
+              "showDamageText": "",
+              "updateShieldByMaxHp": true,
+              "useMutiPlayerFixData": true
+            }
+          ],
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "RockShield_Logic"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "ApplyModifier",
+          "doOffStage": true,
+          "modifierName": "LeshyNormal_Death_Report_ToOwner",
+          "predicates": [
+            {
+              "$type": "ByTargetGlobalValue",
+              "compareType": "MoreThan",
+              "key": "SGV_LESHY_MATURE_CHILD_INDEX",
+              "target": "Self",
+              "value": 0.0
+            }
+          ],
+          "target": "Owner"
+        }
+      ]
+    }
   }
 ]

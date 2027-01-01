@@ -763,1153 +763,893 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "RemoveUniqueModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-          "canBeHandledOnRecover": true
+          "$type": "TPSAttachModifierToCurWeaponMixin",
+          "PILGPLIKDMO": 50016001,
+          "modifierName": "UNIQUE_TPS_Current_Equip_IceGun_PressShoot_Controller"
+        },
+        {
+          "$type": "AttachToMultiNormalizedTimeMixin",
+          "AHFDAOCMIHF": 2,
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_TPS_CleanFireSkillClick",
+          "normalizedStateIDList": [
+            {
+              "stateID": "Overlay0_AimingBS"
+            }
+          ]
         }
       ],
-      "abilitySpecials": {
-        "Ammo_cost_per_shot": 1,
-        "Shoot_Interval": 0.15000000596046448,
-        "Shoot_SpeedMultiplier": 1
-      },
       "abilityName": "Avatar_TPS_IceGun_PressShoot",
+      "abilitySpecials": {
+        "Ammo_cost_per_shot": 1.0,
+        "Shoot_Interval": 0.15,
+        "Shoot_SpeedMultiplier": 1.0
+      },
       "modifiers": {
         "Avatar_TPS_CleanFireSkillClick": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "FireClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "FireClick"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "SkillClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "SkillClick"
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ResetFire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ResetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "MontageEnterTrigger",
-              "canBeHandledOnRecover": true
+              "triggerID": "MontageEnterTrigger"
             },
             {
-              "$type": "JCNNLEIBEPN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TPSToggleAimInput"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_TPS_Aim_Button_Pressed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAny",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "value": 101,
-                      "parameter": "MontageID",
-                      "logic": "Equal"
-                    },
-                    {
-                      "$type": "ByAnimatorInt",
-                      "target": "Target",
-                      "value": 102,
-                      "parameter": "MontageID",
-                      "logic": "Equal"
-                    }
-                  ]
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "SetAnimatorTrigger",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "triggerID": "MontageExitTrigger",
-                  "canBeHandledOnRecover": true
+                  "triggerID": "MontageExitTrigger"
                 }
               ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "MontageID"
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "BanOverlayAiming",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "BanOverlayAiming",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "ResetStrafe": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
               "targetPredicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "ByHasModifier",
-                      "target": "Target",
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "MontageID",
+                      "value": 101
                     },
                     {
-                      "$type": "ByHasModifier",
-                      "target": "Target",
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
+                      "$type": "ByAnimatorInt",
+                      "logic": "Equal",
+                      "parameter": "MontageID",
+                      "value": 102
                     }
                   ]
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              ]
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "MontageID",
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "BanOverlayAiming",
+              "value": true
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "BanOverlayAiming"
+            }
+          ]
+        },
+        "ResetStrafe": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.01,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
               "failActions": [
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp"
                 },
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
                 }
               ],
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAny",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
+                    },
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
+                    }
+                  ]
+                }
+              ]
             }
-          ],
-          "duration": 0.009999999776482582,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ResetStrafe_SprintBS_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "FireClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "FireClick"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "SkillClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "SkillClick"
             },
             {
               "$type": "SetGlobalValue",
+              "doOffStage": true,
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "GV_CHARGE_TIER_2_SPEED",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "GV_CHARGE_TIER_2_SPEED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_TPS_IceGun_LaserChargeTier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
                     },
                     {
                       "$type": "ByAnimatorBool",
-                      "target": "Target",
-                      "value": true,
+                      "logic": "Equal",
                       "parameter": "FireClick",
-                      "logic": "Equal"
+                      "value": true
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SprintKeep_FireRelease_Check": {
-          "duration": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.2,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "SetAnimatorInt",
+                  "intID": "MotionFlag",
+                  "value": 5.0
+                }
+              ],
               "targetPredicates": [
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "SprintKeep_InSprint_Marker"
                 },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
                     }
                   ]
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "SetAnimatorInt",
-                  "value": 5,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "intID": "MotionFlag"
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SprintKeep_InSprint_Marker": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "TPS_IceGun_Fire_Trigger_Inner": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "OCPOPDJOCEA",
-              "actorIceSubHurtDelta": -1,
-              "FDEMCPFAFOC": 101,
+              "$type": "TPSFireTriggerMixin",
+              "NIFFAAILLOC": 101,
               "skillID": 11341
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TPS_IceGun_Fire_Trigger_Inner_Is_Freezed": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_Is_Ban_Fire_Is_Freezed",
               "modifierNameSteps": [
                 "TPS_IceGun_Fire_Trigger_Inner",
                 "Blank"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_Is_Ban_Fire_Is_Freezed"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "UNIQUE_Avatar_TPS_IceGun_End_Strafe": {
-          "stacking": "Unique",
-          "thinkInterval": 0.8999999761581421,
+          "GIJKMFOJHFA": 0.0,
           "duration": 1.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.9
         },
         "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late": {
-          "stacking": "Unique",
-          "thinkInterval": 2.299999952316284,
+          "GIJKMFOJHFA": 0.0,
           "duration": 2.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 2.3
         },
         "UNIQUE_Avatar_TPS_IceGun_Hold_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerThinkInterval"
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "IsFiring",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "CPMDFDDNEFM",
-                  "target": "Target",
-                  "FMJPAFFEMOP": "Skill1"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "successActions": [
                 {
                   "$type": "NotifyUI",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "message": "TpsStartFire",
-                  "uiContextName": "InLevelMainPage",
-                  "canBeHandledOnRecover": true
+                  "stringParam": "",
+                  "uiContextName": "InLevelMainPage"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "IIBLGBPFELD",
+                  "BGDBGADCHAD": "Skill1"
+                }
+              ]
             }
           ],
-          "stacking": "Unique",
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "IsFiring",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "IsFiring"
             },
             {
               "$type": "NotifyUI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "message": "TpsStopFire",
-              "uiContextName": "InLevelMainPage",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_InCoverAnimStates",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "stringParam": "",
+              "uiContextName": "InLevelMainPage"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_ThinkInterval",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "HMIIONACOCG",
-                      "BDEGMLABDBG": 101,
-                      "target": "Target"
+                      "$type": "ALPEPLHMMNI",
+                      "JBOOCOGCFEM": 101
                     }
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_Is_Reloading_NoCancel",
-                  "target": "Target"
+                  "value": 0.0
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 1.0
         },
         "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_ThinkInterval": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.8,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "NotifyUI",
-              "BPLBFBPDDAH": 224001,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "intParam": 224001,
               "message": "LackAmmo",
-              "uiContextName": "InLevelMainPage",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_IceGun_Ammo",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "stringParam": "",
+              "uiContextName": "InLevelMainPage"
             }
           ],
-          "stacking": "Unique",
-          "duration": 1.7999999523162842,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_Release_Fire": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.95,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
             }
           ],
-          "stacking": "Unique",
-          "thinkInterval": 0.699999988079071,
-          "duration": 0.949999988079071,
-          "elementDurability": 100,
-          "onThinkIntervalIsFixedUpdate": true,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "onThinkIntervalIsFixedUpdate": true,
+          "stacking": "Unique",
+          "thinkInterval": 0.7
         },
         "UNIQUE_Avatar_TPS_IceGun_Strafe": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "KKNIILEHCBJ": true,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 2
+              "$type": "AvatarSwitchStrafe",
+              "DLFJEMNOCMB": true,
+              "MLOLJAOIIGE": 2
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 2
+              "$type": "AvatarSwitchStrafe",
+              "MLOLJAOIIGE": 2
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_Strafe_temp": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.6,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "KKNIILEHCBJ": true,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 9
+              "$type": "AvatarSwitchStrafe",
+              "DLFJEMNOCMB": true,
+              "MLOLJAOIIGE": 9
             }
           ],
-          "stacking": "Unique",
-          "duration": 0.6000000238418579,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 9
+              "$type": "AvatarSwitchStrafe",
+              "MLOLJAOIIGE": 9
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_TPS_Current_Equip_IceGun_PressShoot_Controller": {
-          "onAdded": [
-            {
-              "$type": "SetAnimatorInt",
-              "enable": true,
-              "value": 224001,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "OverlayID"
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "floatID": "Var_TPSRifleReload",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "FireClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "boolID": "IsFiring",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "triggerID": "MontageEnterTrigger",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorInt",
-              "value": 104,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "intID": "MontageID"
-            },
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 11341,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_TPS_IceGun_NormalFire_UI_Button",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Multiple",
-          "onReconnect": [
-            {
-              "$type": "SetAnimatorFloat",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "floatID": "Var_TPSRifleReload",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "isCheckOnAttach": true,
+              "modifierName": "UNIQUE_TPS_IceGun_RealInput_Handler",
               "stateIDs": [
                 "UpAimShoot_0",
                 "UpAimShoot_1",
                 "Overlay0_Aiming"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_TPS_IceGun_RealInput_Handler",
-              "value": 2,
-              "isCheckOnAttach": true
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "modifierName": "UNIQUE_TPS_IceGun_Fire_Trigger",
               "normalizedStateIDList": [
                 {
-                  "stateID": "Overlay0_Aiming",
-                  "normalizeEnd": 1
+                  "stateID": "Overlay0_Aiming"
                 },
                 {
-                  "stateID": "UpAimShoot_0",
-                  "normalizeEnd": 1
+                  "stateID": "UpAimShoot_0"
                 },
                 {
-                  "stateID": "UpAimShoot_1",
-                  "normalizeEnd": 1
+                  "stateID": "UpAimShoot_1"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_TPS_IceGun_Fire_Trigger",
-              "value": 2
+              ]
             },
             {
               "$type": "ButtonHoldChargeMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 11341,
-              "OnReleaseCharged": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_TPS_InCoverAnimStates",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "JCFJMKFKBHF",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true,
-                      "PJOHHONPCBP": 2
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "target": "Target",
-                      "modifierName": "SprintKeep_InSprint_Marker"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "failActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "JHHBAHAPMMD": true,
-              "secondChargeTime": 999999,
-              "onCancelCharged": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_TPS_InCoverAnimStates",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "JCFJMKFKBHF",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "canBeHandledOnRecover": true,
-                      "PJOHHONPCBP": 2
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByHasModifier",
-                      "target": "Target",
-                      "modifierName": "SprintKeep_InSprint_Marker"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "failActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "OnBeginCharged": [
-                {
-                  "$type": "SetAnimatorBool",
-                  "value": true,
-                  "boolID": "FireClick",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-                  "predicates": [
-                    {
-                      "$type": "ByNot",
-                      "target": "Target",
-                      "predicates": [
-                        {
-                          "$type": "ByHasModifier",
-                          "target": "Target",
-                          "modifierName": "ResetStrafe_SprintBS_Fire"
-                        }
-                      ]
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                }
-              ],
+              "NOGCKNNIAFH": true,
               "chargeStateIDs": [
                 "ShootBS",
                 "Shoot",
                 "FastAim",
                 "FastAimShoot"
+              ],
+              "onBeginCharged": [
+                {
+                  "$type": "SetAnimatorBool",
+                  "boolID": "FireClick",
+                  "value": true
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
+                  "predicates": [
+                    {
+                      "$type": "ByNot",
+                      "predicates": [
+                        {
+                          "$type": "ByHasModifier",
+                          "modifierName": "ResetStrafe_SprintBS_Fire"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "onCancelCharged": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AvatarSwitchStrafe",
+                      "MLOLJAOIIGE": 2
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_TPS_InCoverAnimStates",
+                      "value": 1.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "SprintKeep_InSprint_Marker"
+                    }
+                  ]
+                }
+              ],
+              "onReleaseCharged": [
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire"
+                },
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AvatarSwitchStrafe",
+                      "MLOLJAOIIGE": 2
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_TPS_InCoverAnimStates",
+                      "value": 1.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe"
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "SprintKeep_InSprint_Marker"
+                    }
+                  ]
+                }
+              ],
+              "secondChargeTime": 999999.0,
+              "skillID": 11341
+            },
+            {
+              "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ResetStrafe",
+              "stateIDs": [
+                "Sprint"
+              ]
+            },
+            {
+              "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ResetStrafe_SprintBS_Fire",
+              "normalizedStateIDList": [
+                {
+                  "normalizeEnd": 0.3,
+                  "stateID": "SprintBS"
+                },
+                {
+                  "normalizeStart": 0.25,
+                  "stateID": "SprintRightBS"
+                },
+                {
+                  "normalizeStart": 0.25,
+                  "stateID": "SprintLeftBS"
+                },
+                {
+                  "normalizeStart": 0.3,
+                  "stateID": "SprintBackBS"
+                }
               ]
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
-              "stateIDs": [
-                "Sprint"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ResetStrafe",
-              "value": -1
-            },
-            {
-              "$type": "AttachToMultiNormalizedTimeMixin",
-              "normalizedStateIDList": [
-                {
-                  "stateID": "SprintBS",
-                  "normalizeEnd": 0.30000001192092896
-                },
-                {
-                  "stateID": "SprintRightBS",
-                  "normalizeStart": 0.25,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "SprintLeftBS",
-                  "normalizeStart": 0.25,
-                  "normalizeEnd": 1
-                },
-                {
-                  "stateID": "SprintBackBS",
-                  "normalizeStart": 0.30000001192092896,
-                  "normalizeEnd": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ResetStrafe_SprintBS_Fire",
-              "value": -1
-            },
-            {
-              "$type": "AttachToAnimatorStateIDMixin",
-              "stateIDs": [
-                "SprintBS",
-                "SprintRightBS",
-                "SprintLeftBS",
-                "SprintBackBS"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "modifierName": "ResetFire",
-              "value": -1
-            },
-            {
-              "$type": "AttachToAnimatorStateIDMixin",
               "stateIDs": [
                 "SprintBS",
                 "SprintRightBS",
                 "SprintLeftBS",
                 "SprintBackBS"
-              ],
-              "actorIceSubHurtDelta": -1,
+              ]
+            },
+            {
+              "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
               "modifierName": "SprintKeep_InSprint_Marker",
-              "value": -1
+              "stateIDs": [
+                "SprintBS",
+                "SprintRightBS",
+                "SprintLeftBS",
+                "SprintBackBS"
+              ]
             },
             {
               "$type": "DoActionByAnimatorStateIDMixin",
-              "AJAPIFCKFHP": [
-                {
-                  "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "SprintKeep_FireRelease_Check",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "stateIDs": [
-                "SprintBS",
-                "SprintRightBS",
-                "SprintLeftBS",
-                "SprintBackBS"
-              ],
-              "actorIceSubHurtDelta": -1,
+              "LPBKMDAAMFD": "",
               "enterActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "SprintKeep_FireRelease_Check",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 }
               ],
-              "value": -1
+              "exitActions": [
+                {
+                  "$type": "RemoveModifier",
+                  "modifierName": "SprintKeep_FireRelease_Check"
+                }
+              ],
+              "stateIDs": [
+                "SprintBS",
+                "SprintRightBS",
+                "SprintLeftBS",
+                "SprintBackBS"
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "OverlayID",
+              "persistent": true,
+              "value": 224001.0
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "doOffStage": true,
+              "floatID": "Var_TPSRifleReload",
+              "persistent": true,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "FireClick",
+              "doOffStage": true
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsFiring",
+              "doOffStage": true
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "doOffStage": true,
+              "triggerID": "MontageEnterTrigger"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "doOffStage": true,
+              "intID": "MontageID",
+              "value": 104.0
+            },
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 11341
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_TPS_IceGun_NormalFire_UI_Button"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetAnimatorFloat",
+              "doOffStage": true,
+              "floatID": "Var_TPSRifleReload",
+              "persistent": true,
+              "value": 0.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "EffectMesh",
+                "useRotation": true
+              },
               "doOffStage": true,
+              "effectPattern": "Eff_Avatar_TPS_Switch_Weapon_Common_01",
+              "effectTempleteID": -1.0,
               "otherTargets": {
                 "$type": "SelectTargetsByChildren",
                 "configID": 50016001
               },
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "useRotation": true,
-                "attachPointName": "EffectMesh"
-              },
-              "effectPattern": "Eff_Avatar_TPS_Switch_Weapon_Common_01",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "UNIQUE_TPS_IceGun_Fire_Trigger": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_Is_Ban_Fire",
               "modifierNameSteps": [
                 "TPS_IceGun_Fire_Trigger_Inner_Is_Freezed",
                 "Blank"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_Is_Ban_Fire"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_TPS_IceGun_NormalFire_UI_Button": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 11341,
+              "NHICONLENFN": true,
               "priority": "Playmode",
-              "LMKJCHKJKOH": true,
+              "skillID": 11341,
               "useInAir": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_TPS_IceGun_RealInput_Handler": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "ADOKKOLOPOB",
-              "DGIPEMIFMDL": 0.30000001192092896,
-              "actorIceSubHurtDelta": -1,
-              "FDEMCPFAFOC": 101,
+              "$type": "TPSFireInputMixin",
+              "JFCDJPJNNII": 0.3,
+              "NIFFAAILLOC": 101,
               "skillID": 11341
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "LDBAFGLHMOJ",
-          "CACAIKIGGDA": 50016001,
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_TPS_Current_Equip_IceGun_PressShoot_Controller"
-        },
-        {
-          "$type": "AttachToMultiNormalizedTimeMixin",
-          "normalizedStateIDList": [
-            {
-              "stateID": "Overlay0_AimingBS",
-              "normalizeEnd": 1
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_TPS_CleanFireSkillClick",
-          "value": 2
+          "$type": "RemoveUniqueModifier",
+          "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
         }
       ]
     }
@@ -2388,667 +2128,466 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "SetGlobalValue",
-          "key": "_TPS_IceGun_FireMode",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "TPSAttachModifierToCurWeaponMixin",
+          "PILGPLIKDMO": 50016001,
+          "modifierName": "UNIQUE_TPS_Current_Equip_IceGun_Switch_FireMode_Controller"
         }
       ],
       "abilityName": "Avatar_TPS_IceGun_Switch_FireMode",
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_TPS_Current_Equip_IceGun_Switch_FireMode_Controller": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 11343,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_TPS_IceGun_Switch_FireMode_UI_Button",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_IceGun_FireMode",
               "modifierNameSteps": [
                 "Blank",
                 "UNIQUE_TPS_IceGun_Switch_FireMode_Laser_UI_Button"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_IceGun_FireMode"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_TPS_IceGun_FireMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 11343
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_TPS_IceGun_Switch_FireMode_UI_Button"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_IceGun_FireMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
         },
         "UNIQUE_TPS_IceGun_Switch_FireMode_Laser_UI_Button": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "PGFOMCCMBLA",
-              "actorIceSubHurtDelta": -1,
-              "FFIJGFGGNDA": "TPS_IceGun"
+              "$type": "SwitchPlayModeMixin",
+              "JBPKBMNPEBA": "TPS_IceGun"
             },
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 11344,
+              "NHICONLENFN": true,
               "priority": "PlaymodeExtra1",
-              "LMKJCHKJKOH": true,
+              "skillID": 11344,
               "useInAir": true
             },
             {
-              "$type": "KIIILLLBLPL",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SwitchSkillIconMixin",
               "skillID": 11343,
               "skillIcon": "Skill_TPS_Shoot_E_Switch_Bullet"
             }
           ],
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "TriggerAudioV2",
-              "pattern": "v7_0_TPS_Gun_Glacia_Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "enable": true,
-              "canBeHandledOnRecover": true
+              "AACNIJNDHPI": "v7_0_TPS_Gun_Glacia_Normal",
+              "canBeHandledOnRecover": true,
+              "doOffStage": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_TPS_IceGun_Switch_FireMode_UI_Button": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "NHICONLENFN": true,
+              "priority": "Playmode",
               "skillID": 11343,
               "skillIndex": 1,
-              "priority": "Playmode",
-              "LMKJCHKJKOH": true,
               "useInAir": true
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
       "onAbilityStart": [
         {
-          "$type": "TriggerAudioV2",
-          "pattern": "V7_0_VO_battle_switchWeapon",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
           "$type": "Predicated",
-          "targetPredicates": [
-            {
-              "$type": "ByTargetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "target": "Target",
-              "compareType": "NoneOrEqual"
-            }
-          ],
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "failActions": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
           "successActions": [
             {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "TriggerAudioV2",
+              "AACNIJNDHPI": "V7_0_VO_battle_switchWeapon"
             },
             {
-              "$type": "TriggerAudioV2",
-              "pattern": "v7_0_TPS_Gun_Glacia_SwitchtoEnhance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_TPS_IceGun_FireMode",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "SetGlobalValue",
+                  "key": "_TPS_IceGun_FireMode",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 1.0
+                },
+                {
+                  "$type": "TriggerAudioV2",
+                  "AACNIJNDHPI": "v7_0_TPS_Gun_Glacia_SwitchtoEnhance",
+                  "doOffStage": true
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "_TPS_IceGun_FireMode",
+                  "value": 0.0
+                }
+              ]
             }
           ],
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByAnimatorInt",
+              "logic": "Equal",
+              "parameter": "OverlayID",
+              "value": 224001
+            },
+            {
+              "$type": "ByAnimatorFloat",
+              "logic": "Equal",
+              "parameter": "Var_TPSRifleReload",
+              "value": 0.0
+            }
+          ]
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "LDBAFGLHMOJ",
-          "CACAIKIGGDA": 50016001,
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "UNIQUE_TPS_Current_Equip_IceGun_Switch_FireMode_Controller"
+          "$type": "SetGlobalValue",
+          "key": "_TPS_IceGun_FireMode",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "IceGun_Laser_maxMagazineAmmo",
-          "value": 30,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "IceGun_Laser_oneShotAmmo",
-          "value": 30,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_CHARGE_TIER_2_SPEED",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValue",
-          "key": "GV_CHARGE_TIER_1_SPEED",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "NotifyUI",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "message": "ActionPanelRefresh",
-          "uiContextName": "InLevelMainPage",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "IceGun_Laser_maxMagazineAmmo",
         "IceGun_Laser_oneShotAmmo"
+      ],
+      "abilityMixins": [
+        {
+          "$type": "TPSAttachModifierToCurWeaponMixin",
+          "PILGPLIKDMO": 50016001,
+          "modifierName": "TPS_Current_Equip_IceGun_SkillShot_Fire_Controller"
+        }
       ],
       "abilityName": "Avatar_TPS_IceGun_SkillShot_Fire",
       "modifiers": {
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "ForbidSkill_Laser": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "ForbidSkillByIDMixin",
-              "actorIceSubHurtDelta": -1,
               "skillID": 11343
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "ResetStrafe_SprintBS_Skill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe"
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "target": "Target",
                       "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
                     },
                     {
                       "$type": "ByAnimatorBool",
-                      "target": "Target",
-                      "value": true,
+                      "logic": "Equal",
                       "parameter": "SkillClick",
-                      "logic": "Equal"
+                      "value": true
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SkillFire_Trigger_Inner": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
-              "$type": "OCPOPDJOCEA",
-              "actorIceSubHurtDelta": -1,
-              "FDEMCPFAFOC": 102,
+              "$type": "TPSFireTriggerMixin",
+              "NIFFAAILLOC": 102,
               "skillID": 11344
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "TPS_Current_Equip_IceGun_SkillShot_Fire_Controller": {
-          "onAdded": [
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 11344,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Multiple",
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "IceGun_Laser_oneShotAmmo",
-              "value": 30,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_Has_SkillButton",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_Has_SkillButton",
-              "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_LaserChargeTier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_CHARGE_TIER_2_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 5
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "ResetStrafe_SprintBS_Skill",
               "normalizedStateIDList": [
                 {
-                  "stateID": "SprintBS",
-                  "normalizeEnd": 0.30000001192092896
+                  "normalizeEnd": 0.3,
+                  "stateID": "SprintBS"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "ResetStrafe_SprintBS_Skill",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToMultiNormalizedTimeMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "modifierName": "UNIQUE_SkillFire_Trigger",
               "normalizedStateIDList": [
                 {
-                  "stateID": "UpSpShootA",
-                  "normalizeEnd": 1
+                  "stateID": "UpSpShootA"
                 },
                 {
-                  "stateID": "Overlay0_Aiming",
-                  "normalizeEnd": 1
+                  "stateID": "Overlay0_Aiming"
                 },
                 {
-                  "stateID": "UpAimShoot_0",
-                  "normalizeEnd": 1
+                  "stateID": "UpAimShoot_0"
                 },
                 {
-                  "stateID": "UpAimShoot_1",
-                  "normalizeEnd": 1
+                  "stateID": "UpAimShoot_1"
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_SkillFire_Trigger",
-              "value": 2
+              ]
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "modifierName": "UNIQUE_SkillFire_Input",
               "stateIDs": [
                 "Overlay0_Aiming",
                 "UpSpShootA",
                 "UpSpShootB",
                 "UpAimShoot_0",
                 "UpAimShoot_1"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_SkillFire_Input",
-              "value": 2
+              ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -1.5,
-                29.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_IceGun_LaserAmmo",
               "modifierNameSteps": [
                 "UNIQUE_Avatar_TPS_Forbid_SkillButton"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_IceGun_LaserAmmo"
+              "valueSteps": [
+                -1.5,
+                29.5
+              ]
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "UNIQUE_Avatar_SpreadRatio_Run_Punishment",
               "stateIDs": [
                 "Run",
                 "StrafeRunFront",
                 "StrafeRunBack"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Avatar_SpreadRatio_Run_Punishment",
-              "value": -1
+              ]
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "LPBKMDAAMFD": "",
+              "modifierName": "UNIQUE_Avatar_SpreadRatio_Sprint_Punishment",
               "stateIDs": [
                 "SprintBS",
                 "SprintRightBS",
                 "SprintLeftBS",
                 "SprintBackBS",
                 "Sprint"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Avatar_SpreadRatio_Sprint_Punishment",
-              "value": -1
+              ]
             },
             {
               "$type": "ButtonHoldChargeMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 11344,
-              "OnReleaseCharged": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_TPS_InCoverAnimStates",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe_CoverOff_Delay",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "JHHBAHAPMMD": true,
-              "secondChargeTime": 999999,
-              "onCancelCharged": [
-                {
-                  "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "key": "_TPS_InCoverAnimStates",
-                      "target": "Target",
-                      "value": 1
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "successActions": [
-                    {
-                      "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe_CoverOff_Delay",
-                      "canBeHandledOnRecover": true
-                    }
-                  ],
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "OnBeginCharged": [
+              "NOGCKNNIAFH": true,
+              "onBeginCharged": [
                 {
                   "$type": "SetGlobalValue",
                   "key": "GV_CHARGE_TIER_1_SPEED",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 },
                 {
                   "$type": "SetGlobalValue",
                   "key": "GV_CHARGE_TIER_2_SPEED",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "value": 0.0
                 },
                 {
                   "$type": "SetAnimatorBool",
-                  "value": true,
                   "boolID": "SkillClick",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true
+                  "value": true
                 },
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe"
                 },
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_OnStopFire_SkillStrafe_Delay",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_OnStopFire_SkillStrafe_Delay"
                 },
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe"
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
                   "predicates": [
                     {
                       "$type": "ByNot",
-                      "target": "Target",
                       "predicates": [
                         {
                           "$type": "ByHasModifier",
-                          "target": "Target",
                           "modifierName": "ResetStrafe_SprintBS_Skill"
                         }
                       ]
                     }
-                  ],
-                  "canBeHandledOnRecover": true
+                  ]
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
                 }
-              ]
+              ],
+              "onCancelCharged": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe_CoverOff_Delay"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_TPS_InCoverAnimStates",
+                      "value": 1.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
+                }
+              ],
+              "onReleaseCharged": [
+                {
+                  "$type": "Predicated",
+                  "successActions": [
+                    {
+                      "$type": "AttachModifier",
+                      "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe_CoverOff_Delay"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "_TPS_InCoverAnimStates",
+                      "value": 1.0
+                    }
+                  ]
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe"
+                },
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
+                }
+              ],
+              "secondChargeTime": 999999.0,
+              "skillID": 11344
             },
             {
               "$type": "AttachToAbilityStateMixin",
-              "actorIceSubHurtDelta": -1,
               "abilityStates": [
                 "ElementFreeze",
                 "ElementPetrifaction"
@@ -3056,901 +2595,803 @@
               "modifierName": "UNIQUE_Avatar_TPS_IceGun_StopCharge_OnControlDebuff"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Avatar_FireMode_Cut": {
-          "thinkInterval": 0.032999999821186066,
-          "duration": 0.05000000074505806,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Avatar_SpreadRatio_Run_Punishment": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_TPSSpreadRatio": 1.149999976158142
-          }
-        },
-        "UNIQUE_Avatar_SpreadRatio_Sprint_Punishment": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_TPSSpreadRatio": 1.25
-          }
-        },
-        "UNIQUE_Avatar_TPS_End_SkillStrafe": {
-          "stacking": "Unique",
-          "thinkInterval": 1,
-          "duration": 1.2000000476837158,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Avatar_TPS_Forbid_SkillButton": {
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "modifierName": "UNIQUE_Avatar_FireMode_Cut",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "onReconnect": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_FireMode",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
-              "modifierNameSteps": [
-                "ForbidSkill_Laser"
-              ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_IceGun_FireMode"
-            },
-            {
-              "$type": "ForbidSkillByIDMixin",
-              "actorIceSubHurtDelta": -1,
               "skillID": 11344
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "IceGun_Laser_oneShotAmmo",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 30.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_Has_SkillButton",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_Has_SkillButton",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_IceGun_LaserChargeTier",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "GV_CHARGE_TIER_1_SPEED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "GV_CHARGE_TIER_2_SPEED",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "AvatarSwitchStrafe",
+              "MLOLJAOIIGE": 5,
+              "doOffStage": true
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier"
+            }
+          ],
+          "stacking": "Multiple"
+        },
+        "UNIQUE_Avatar_FireMode_Cut": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.05,
+          "elementDurability": 100.0,
           "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_IceGun_FireMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_IceGun_FireMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "thinkInterval": 0.033
+        },
+        "UNIQUE_Avatar_SpreadRatio_Run_Punishment": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_TPSSpreadRatio": 1.15
+          },
+          "stacking": "Unique"
+        },
+        "UNIQUE_Avatar_SpreadRatio_Sprint_Punishment": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_TPSSpreadRatio": 1.25
+          },
+          "stacking": "Unique"
+        },
+        "UNIQUE_Avatar_TPS_End_SkillStrafe": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.2,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe"
+            }
+          ],
+          "stacking": "Unique",
+          "thinkInterval": 1.0
+        },
+        "UNIQUE_Avatar_TPS_Forbid_SkillButton": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToSelfGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_IceGun_FireMode",
+              "modifierNameSteps": [
+                "ForbidSkill_Laser"
+              ],
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
+            },
+            {
+              "$type": "ForbidSkillByIDMixin",
+              "skillID": 11344
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Avatar_FireMode_Cut"
+            }
+          ],
+          "onReconnect": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_TPS_IceGun_FireMode",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_TPS_IceGun_LaserAmmo",
-                  "target": "Target",
-                  "value": 90,
-                  "compareType": "MoreThanAndEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_01",
+                  "effectTempleteID": -1.0,
                   "otherTargets": {
                     "$type": "SelectTargetsByChildren",
                     "configID": 50016001
                   },
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_01",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_02",
+                  "effectTempleteID": -1.0,
                   "otherTargets": {
                     "$type": "SelectTargetsByChildren",
                     "configID": 50016001
                   },
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_02",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX": {
-          "onAdded": [
-            {
-              "$type": "Predicated",
               "targetPredicates": [
                 {
                   "$type": "ByTargetGlobalValue",
-                  "key": "_TPS_IceGun_Has_Accessory_Full",
-                  "target": "Target",
-                  "value": 1
+                  "compareType": "MoreThanAndEqual",
+                  "key": "_TPS_IceGun_LaserAmmo",
+                  "value": 90.0
                 }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              ]
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
               "failActions": [
                 {
                   "$type": "AttachEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
+                  "OGLGNHNJHHO": "",
+                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_01",
+                  "effectTempleteID": -1.0,
                   "otherTargets": {
                     "$type": "SelectTargetsByChildren",
                     "configID": 50016001
                   },
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_TPS_AssualtRifle_Glacia_IceCharge_Glow_Loop_01",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_TPS_IceGun_Has_Accessory_Full",
+                  "value": 1.0
+                }
+              ]
             },
             {
               "$type": "TriggerAudioV2",
-              "pattern": "V7_0_VO_battle_charge_fire",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "AACNIJNDHPI": "V7_0_VO_battle_charge_fire",
+              "doOffStage": true
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_ChargeGlow_ByTier"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_TPS_IceGun_LaserChargeTier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorBool",
-              "value": true,
-              "boolID": "IsSpShoot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetAnimatorFloat",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "floatID": "Var_TPSAiming_SP",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "CPMDFDDNEFM",
-                  "target": "Target",
-                  "FMJPAFFEMOP": "Skill1"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "NotifyUI",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "message": "TpsStartFire",
-                  "uiContextName": "InLevelMainPage",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "HEHPFHFJNNI",
-              "actorIceSubHurtDelta": -1
+              "$type": "TpsActivateCrosshairMixin"
             },
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "isCheckOnAttach": true,
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX",
               "stateIDs": [
                 "Overlay0_Aiming"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX",
-              "value": 2,
-              "isCheckOnAttach": true
+              ]
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_Is_Reloading_IceGun",
               "modifierNameSteps": [
                 "Blank",
                 "UNIQUE_IceGun_Reloading_Halt_Skill"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_Is_Reloading_IceGun"
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_TPS_IceGun_LaserChargeTier",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetAnimatorBool",
+              "boolID": "IsSpShoot",
+              "value": true
+            },
+            {
+              "$type": "SetAnimatorFloat",
+              "floatID": "Var_TPSAiming_SP",
+              "value": 1.0
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "NotifyUI",
+                  "message": "TpsStartFire",
+                  "stringParam": "",
+                  "uiContextName": "InLevelMainPage"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "IIBLGBPFELD",
+                  "BGDBGADCHAD": "Skill1"
+                }
+              ]
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetAnimatorBool",
-              "boolID": "IsSpShoot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "IsSpShoot"
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "Var_TPSAiming_SP",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "NotifyUI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "message": "TpsStopFire",
-              "uiContextName": "InLevelMainPage",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_InCoverAnimStates",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "stringParam": "",
+              "uiContextName": "InLevelMainPage"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer"
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_2_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachToAnimatorStateIDMixin",
+              "AHFDAOCMIHF": 2,
+              "LPBKMDAAMFD": "",
+              "isCheckOnAttach": true,
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer",
               "stateIDs": [
                 "Overlay0_AimingBS",
                 "Overlay0_Aiming"
-              ],
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer",
-              "value": 2,
-              "isCheckOnAttach": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 2.0
             }
           ],
-          "stacking": "Unique",
-          "thinkInterval": 0.4000000059604645,
-          "elementDurability": 100,
-          "onThinkIntervalIsFixedUpdate": true,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_2_SPEED",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_IceGun_Has_Accessory_Full",
-                  "target": "Target",
-                  "value": 1
+                  "value": 1.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThanAndEqual",
                   "key": "_TPS_IceGun_LaserAmmo",
-                  "target": "Target",
-                  "value": 90,
-                  "compareType": "MoreThanAndEqual"
+                  "value": 90.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "AddGlobalValue",
               "key": "_TPS_IceGun_LaserChargeTier",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_TPS_IceGun_LaserChargeTier",
-                  "target": "Target",
-                  "value": 2,
-                  "compareType": "LessAndEqual"
+                  "value": 2.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "onThinkIntervalIsFixedUpdate": true,
+          "stacking": "Unique",
+          "thinkInterval": 0.4
         },
         "UNIQUE_Avatar_TPS_IceGun_StopCharge_OnControlDebuff": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_TPS_Is_Ban_Fire_Is_Freezed",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_ThinkInterval",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_ThinkInterval"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_ChargeTimer"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_Loop_VFX"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Release_Fire"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Strafe_temp"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_End_Strafe_Late"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_SkillStrafe"
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_End_SkillStrafe"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "FireClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "FireClick"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "SkillClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "SkillClick"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "IsFiring",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "IsFiring"
             },
             {
               "$type": "SetAnimatorBool",
-              "boolID": "IsSpShoot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "boolID": "IsSpShoot"
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "Var_TPSAiming_SP",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorBool",
-              "value": true,
               "boolID": "BanOverlayAiming",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": true
             },
             {
               "$type": "NotifyUI",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "message": "TpsStopFire",
-              "uiContextName": "InLevelMainPage",
-              "canBeHandledOnRecover": true
+              "stringParam": "",
+              "uiContextName": "InLevelMainPage"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_TPS_IceGun_LaserChargeTier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_2_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_TPS_Is_Ban_Fire_Is_Freezed",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "BanOverlayAiming",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "FireClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "SkillClick",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "IsFiring",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorBool",
               "boolID": "IsSpShoot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "SetAnimatorTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "triggerID": "MontageExitTrigger",
-              "canBeHandledOnRecover": true
+              "triggerID": "MontageExitTrigger"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_SkillStrafe": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "KKNIILEHCBJ": true,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 5
+              "$type": "AvatarSwitchStrafe",
+              "DLFJEMNOCMB": true,
+              "MLOLJAOIIGE": 5
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 5
+              "$type": "AvatarSwitchStrafe",
+              "MLOLJAOIIGE": 5
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_TPS_SkillStrafe_CoverOff_Delay": {
-          "stacking": "Unique",
-          "thinkInterval": 0.20000000298023224,
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onThinkInterval": [
             {
-              "$type": "JCFJMKFKBHF",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "PJOHHONPCBP": 5
+              "$type": "AvatarSwitchStrafe",
+              "MLOLJAOIIGE": 5
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.2
         },
         "UNIQUE_IceGun_Reloading_Halt_Skill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_2_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_CHARGE_TIER_1_SPEED",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "RemoveUniqueModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge",
-              "canBeHandledOnRecover": true
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge"
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP_Bridge",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_TPS_Is_Reloading_IceGun",
-                  "target": "Target"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByHasModifier",
-                  "target": "Target",
                   "modifierName": "UNIQUE_Avatar_TPS_IceGun_Hold_Fire_SP"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_SkillFire_Input": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "ADOKKOLOPOB",
-              "DGIPEMIFMDL": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "FDEMCPFAFOC": 102,
+              "$type": "TPSFireInputMixin",
+              "JFCDJPJNNII": 0.1,
+              "NIFFAAILLOC": 102,
               "skillID": 11344
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_SkillFire_Trigger": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "valueSteps": [
-                -0.5,
-                0.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
+              "globalValueKey": "_TPS_Is_Ban_Fire",
               "modifierNameSteps": [
                 "SkillFire_Trigger_Inner"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "_TPS_Is_Ban_Fire"
+              "valueSteps": [
+                -0.5,
+                0.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "LDBAFGLHMOJ",
-          "CACAIKIGGDA": 50016001,
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "TPS_Current_Equip_IceGun_SkillShot_Fire_Controller"
+          "$type": "SetGlobalValue",
+          "key": "IceGun_Laser_maxMagazineAmmo",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 30.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "IceGun_Laser_oneShotAmmo",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 30.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "GV_CHARGE_TIER_2_SPEED",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "SetGlobalValue",
+          "key": "GV_CHARGE_TIER_1_SPEED",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "NotifyUI",
+          "message": "ActionPanelRefresh",
+          "stringParam": "",
+          "uiContextName": "InLevelMainPage"
         }
       ]
     }
@@ -6137,64 +5578,87 @@
   {
     "Default": {
       "abilityName": "Avatar_TPS_IceGun_Normal_WeaponAdd_OnFire_IceLaser",
+      "modifiers": {
+        "UNIQUE_TPS_IceGun_HardLevel_UseSkill_Trigger_CD": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 12.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "stacking": "Unique"
+        }
+      },
       "onAbilityStart": [
         {
-          "$type": "FireAISoundEvent",
-          "BNHCOBCHOGF": 50,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetAnimatorTrigger",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "triggerID": "MontageEnterTrigger",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetAnimatorInt",
-          "value": 102,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true,
-          "intID": "MontageID"
-        },
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "#######  IceeeeeeeeeeLaser!  ###",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "RemoveUniqueModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Avatar_TPS_IceGun_Reloading",
-          "predicates": [
+          "$type": "Predicated",
+          "successActions": [
             {
-              "$type": "ByHasModifier",
-              "target": "Target",
-              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Reloading"
+              "$type": "Predicated",
+              "failActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "UNIQUE_TPS_IceGun_HardLevel_UseSkill_Trigger_CD"
+                },
+                {
+                  "$type": "TriggerAbility",
+                  "KLPNDIHCGKA": true,
+                  "abilityName": "Avatar_TPS_HardLevel_UseSkill_Trigger"
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_TPS_IceGun_HardLevel_UseSkill_Trigger_CD"
+                }
+              ]
+            },
+            {
+              "$type": "FireAISoundEvent"
+            },
+            {
+              "$type": "SetAnimatorTrigger",
+              "triggerID": "MontageEnterTrigger"
+            },
+            {
+              "$type": "SetAnimatorInt",
+              "intID": "MontageID",
+              "value": 102.0
+            },
+            {
+              "$type": "DebugLog",
+              "content": "#######  IceeeeeeeeeeLaser!  ###"
+            },
+            {
+              "$type": "RemoveUniqueModifier",
+              "modifierName": "UNIQUE_Avatar_TPS_IceGun_Reloading",
+              "predicates": [
+                {
+                  "$type": "ByHasModifier",
+                  "modifierName": "UNIQUE_Avatar_TPS_IceGun_Reloading"
+                }
+              ]
+            },
+            {
+              "$type": "TriggerAudioV2",
+              "AACNIJNDHPI": "v7_0_TPS_Gun_Glacia_Enhance"
             }
           ],
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "TriggerAudioV2",
-          "pattern": "v7_0_TPS_Gun_Glacia_Enhance",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "targetPredicates": [
+            {
+              "$type": "ByAnimatorInt",
+              "logic": "Equal",
+              "parameter": "OverlayID",
+              "value": 224001
+            },
+            {
+              "$type": "ByAnimatorFloat",
+              "logic": "Equal",
+              "parameter": "Var_TPSRifleReload",
+              "value": 0.0
+            }
+          ]
         }
-      ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {

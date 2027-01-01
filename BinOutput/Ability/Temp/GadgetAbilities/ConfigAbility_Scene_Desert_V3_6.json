@@ -22475,458 +22475,315 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
-          "effectPattern": "Eff_SceneObj_PariGhost_Born",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "onKill": [
+          "$type": "PlatformMoveMixin",
+          "isUnique": true,
+          "moveModifiers": [
+            "Sorush_MoveState"
+          ]
+        },
         {
-          "$type": "FireEffect",
-          "actorIceSubHurtDelta": -1,
-          "scale": 1,
-          "doOffStage": false,
-          "born": {
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "direction": {
-              "maxAngle": 180
-            },
-            "onGroundRaycastUpDist": 2
-          },
-          "effectPattern": "Eff_SceneObj_PariGhost_Die",
-          "effectTempleteID": -1,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToGadgetStateMixin",
+          "modifierName": "PariGhost_Default"
+        },
+        {
+          "$type": "AttachToGadgetStateMixin",
+          "gadgetState": 201,
+          "modifierName": "PariGhost_LineConnect"
         }
       ],
       "abilityName": "SceneObj_Area_Xm_Property_Ani_Prop_PariGhost_01",
       "modifiers": {
         "PariGhost_Default": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Sorush_isHost_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR40",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR40",
+                "sizeRatio": 1.0
               },
               "successActions": [
                 {
                   "$type": "RemoveModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "UNIQUE_Pari_LineLink_Effect",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Sorush_isHost_Mark",
+                  "value": 1.0
+                }
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "PariGhost_LineConnect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Sorush_isHost_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR40",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR40",
+                "sizeRatio": 1.0
               },
               "successActions": [
                 {
                   "$type": "RemoveModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "UNIQUE_Pari_LineLink_Effect",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Sorush_isHost_Mark",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Sorush_isHost_Mark",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "otherTargets": {
                 "$type": "SelectTargetsByShape",
-                "shapeName": "CircleR40",
                 "campTargetType": "AllExceptSelf",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
+                "shapeName": "CircleR40",
+                "sizeRatio": 1.0
               },
               "successActions": [
                 {
                   "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "modifierName": "UNIQUE_Pari_LineLink_Effect",
-                  "canBeHandledOnRecover": true
+                  "target": "Target"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Sorush_isHost_Mark",
+                  "value": 1.0
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "Sorush_MoveState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetAnimatorInt",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "MotionFlag"
+              "intID": "MotionFlag",
+              "value": 2.0
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 0.4000000059604645,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "VSpeedRatio",
-              "canBeHandledOnRecover": true
+              "value": 0.4
             },
             {
               "$type": "SetAnimatorFloat",
-              "value": 0.10000000149011612,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "HSpeedRatio",
-              "canBeHandledOnRecover": true
+              "value": 0.1
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetAnimatorInt",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true,
-              "intID": "MotionFlag"
+              "intID": "MotionFlag",
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "VSpeedRatio",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetAnimatorFloat",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "floatID": "HSpeedRatio",
-              "canBeHandledOnRecover": true
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Pari_LineLink_Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_PariGhost_Line_B",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "target": "Applier",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_PariGhost_Line_A",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Applier"
             },
             {
-              "$type": "BGFDEAEDGLB",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Blend",
-              "type": "Float",
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_PariGhost_Line",
-              "floatValue": 1,
-              "canBeHandledOnRecover": true
+              "floatValue": 1.0,
+              "parameter": "Blend",
+              "type": "Float"
             }
           ],
-          "stacking": "Unique",
-          "thinkInterval": 0.20000000298023224,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByTargetPositionToSelfPosition",
-                  "target": "Applier",
-                  "value": 6,
-                  "compareType": "XYZ",
-                  "logic": "LesserOrEqual"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "Predicated",
-                  "targetPredicates": [
-                    {
-                      "$type": "ByTargetPositionToSelfPosition",
-                      "target": "Applier",
-                      "value": 12,
-                      "compareType": "XYZ",
-                      "logic": "LesserOrEqual"
-                    }
-                  ],
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
                   "failActions": [
                     {
                       "$type": "Predicated",
-                      "targetPredicates": [
-                        {
-                          "$type": "ByTargetPositionToSelfPosition",
-                          "target": "Applier",
-                          "value": 18,
-                          "compareType": "XYZ",
-                          "logic": "LesserOrEqual"
-                        }
-                      ],
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
                       "failActions": [
                         {
                           "$type": "Predicated",
-                          "targetPredicates": [
-                            {
-                              "$type": "ByTargetPositionToSelfPosition",
-                              "target": "Applier",
-                              "value": 24,
-                              "compareType": "XYZ",
-                              "logic": "LesserOrEqual"
-                            }
-                          ],
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
                           "failActions": [
                             {
-                              "$type": "BGFDEAEDGLB",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
-                              "parameter": "Blend",
-                              "type": "Float",
+                              "$type": "SendEffectTriggerToLineEffect",
+                              "attachPoint": "",
                               "effectPattern": "Eff_SceneObj_PariGhost_Line",
-                              "floatValue": 0.20000000298023224,
-                              "canBeHandledOnRecover": true
+                              "floatValue": 0.2,
+                              "parameter": "Blend",
+                              "type": "Float"
                             }
                           ],
                           "successActions": [
                             {
-                              "$type": "BGFDEAEDGLB",
-                              "actorIceSubHurtDelta": -1,
-                              "doOffStage": false,
-                              "parameter": "Blend",
-                              "type": "Float",
+                              "$type": "SendEffectTriggerToLineEffect",
+                              "attachPoint": "",
                               "effectPattern": "Eff_SceneObj_PariGhost_Line",
-                              "floatValue": 0.4000000059604645,
-                              "canBeHandledOnRecover": true
+                              "floatValue": 0.4,
+                              "parameter": "Blend",
+                              "type": "Float"
                             }
                           ],
-                          "canBeHandledOnRecover": true
+                          "targetPredicates": [
+                            {
+                              "$type": "ByTargetPositionToSelfPosition",
+                              "CIHKOBPDEJF": "",
+                              "LMEABIEHPJG": "",
+                              "compareType": "XYZ",
+                              "logic": "LesserOrEqual",
+                              "target": "Applier",
+                              "value": 24.0
+                            }
+                          ]
                         }
                       ],
                       "successActions": [
                         {
-                          "$type": "BGFDEAEDGLB",
-                          "actorIceSubHurtDelta": -1,
-                          "doOffStage": false,
-                          "parameter": "Blend",
-                          "type": "Float",
+                          "$type": "SendEffectTriggerToLineEffect",
+                          "attachPoint": "",
                           "effectPattern": "Eff_SceneObj_PariGhost_Line",
-                          "floatValue": 0.6000000238418579,
-                          "canBeHandledOnRecover": true
+                          "floatValue": 0.6,
+                          "parameter": "Blend",
+                          "type": "Float"
                         }
                       ],
-                      "canBeHandledOnRecover": true
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetPositionToSelfPosition",
+                          "CIHKOBPDEJF": "",
+                          "LMEABIEHPJG": "",
+                          "compareType": "XYZ",
+                          "logic": "LesserOrEqual",
+                          "target": "Applier",
+                          "value": 18.0
+                        }
+                      ]
                     }
                   ],
                   "successActions": [
                     {
-                      "$type": "BGFDEAEDGLB",
-                      "actorIceSubHurtDelta": -1,
-                      "doOffStage": false,
-                      "parameter": "Blend",
-                      "type": "Float",
+                      "$type": "SendEffectTriggerToLineEffect",
+                      "attachPoint": "",
                       "effectPattern": "Eff_SceneObj_PariGhost_Line",
-                      "floatValue": 0.800000011920929,
-                      "canBeHandledOnRecover": true
+                      "floatValue": 0.8,
+                      "parameter": "Blend",
+                      "type": "Float"
                     }
                   ],
-                  "canBeHandledOnRecover": true
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetPositionToSelfPosition",
+                      "CIHKOBPDEJF": "",
+                      "LMEABIEHPJG": "",
+                      "compareType": "XYZ",
+                      "logic": "LesserOrEqual",
+                      "target": "Applier",
+                      "value": 12.0
+                    }
+                  ]
                 }
               ],
               "successActions": [
                 {
-                  "$type": "BGFDEAEDGLB",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "parameter": "Blend",
-                  "type": "Float",
+                  "$type": "SendEffectTriggerToLineEffect",
+                  "attachPoint": "",
                   "effectPattern": "Eff_SceneObj_PariGhost_Line",
-                  "floatValue": 1,
-                  "canBeHandledOnRecover": true
+                  "floatValue": 1.0,
+                  "parameter": "Blend",
+                  "type": "Float"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
+                  "logic": "LesserOrEqual",
+                  "target": "Applier",
+                  "value": 6.0
+                }
+              ]
             }
           ],
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique",
+          "thinkInterval": 0.2
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "PlatformMoveMixin",
-          "moveModifiers": [
-            "Sorush_MoveState"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "isUnique": true
-        },
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_SceneObj_PariGhost_Born",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
+        }
+      ],
+      "onKill": [
         {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "PariGhost_Default"
-        },
-        {
-          "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "PariGhost_LineConnect",
-          "gadgetState": 201
+          "$type": "FireEffect",
+          "OGLGNHNJHHO": "",
+          "effectPattern": "Eff_SceneObj_PariGhost_Die",
+          "effectTempleteID": -1.0,
+          "scale": 1.0
         }
       ]
     }

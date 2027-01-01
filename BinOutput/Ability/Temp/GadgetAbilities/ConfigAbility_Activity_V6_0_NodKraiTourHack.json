@@ -5454,214 +5454,165 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "AddSkillInfo",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_MakeoverNightwatLantern_CloseSlot",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "DynamicAbility_MakeoverNightwatLantern_A",
+      "isDynamicAbility": true,
       "modifiers": {
         "AddSkillInfo": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "挂载AddSkillInfo",
-              "canBeHandledOnRecover": true
+              "content": "挂载AddSkillInfo"
             },
             {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AddAvatarSkillInfo",
               "doOffStage": true,
-              "skillID": 20616,
-              "canBeHandledOnRecover": true
+              "skillID": 20616
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "ShowSkillInfo",
-              "canBeHandledOnRecover": true
+              "modifierName": "ShowSkillInfo"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ShowSkillInfo": {
-          "onAdded": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "挂载ShowSkillInfo",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
+              "priority": "Playmode",
               "skillID": 20616,
-              "skillIndex": 1,
-              "priority": "Playmode"
+              "skillIndex": 1
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "DebugLog",
+              "content": "挂载ShowSkillInfo"
+            }
+          ]
         },
         "UNIQUE_Ability_MakeoverNightwatLantern_Sight_A": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "doOffStage": true,
-              "skillID": 20616,
-              "canBeHandledOnRecover": true
+              "skillID": 20616
             },
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_OpneLight",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
           ],
-          "stacking": "Unique",
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
               "key": "GV_OpneLight",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "测试 改造的守夜人提灯 尝试解锁锁玩家移动",
-              "canBeHandledOnRecover": true
+              "content": "测试 改造的守夜人提灯 尝试解锁锁玩家移动"
             },
             {
               "$type": "ServerLuaCall",
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "luaCallType": "CurGalleryControlGroup",
               "funcName": "SLC_UnLockPlayerInteract",
-              "canBeHandledOnRecover": true
+              "luaCallType": "CurGalleryControlGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "target": "Team"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "UNIQUE_MakeoverNightwatLantern_CloseSlot": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1
+              "$type": "HideActionSlotMixin"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot1"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot3"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot4"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "Slot5"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotLeft"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotCharge"
             },
             {
               "$type": "HideActionSlotMixin",
-              "actorIceSubHurtDelta": -1,
               "slotType": "SlotQuickUse"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
-      "onRemoved": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "测试 改造的守夜人提灯 onRemoved",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "onAbilityStart": [
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "测试 DynamicAbility_MakeoverNightwatLantern_A onAbilityStart",
-          "canBeHandledOnRecover": true
+          "content": "测试 DynamicAbility_MakeoverNightwatLantern_A onAbilityStart"
         },
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "UNIQUE_Ability_MakeoverNightwatLantern_Sight_A",
-          "canBeHandledOnRecover": true
+          "modifierName": "UNIQUE_Ability_MakeoverNightwatLantern_Sight_A"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "AddSkillInfo"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "UNIQUE_MakeoverNightwatLantern_CloseSlot"
+        }
+      ],
+      "onRemoved": [
+        {
+          "$type": "DebugLog",
+          "content": "测试 改造的守夜人提灯 onRemoved"
+        }
+      ]
     }
   },
   {

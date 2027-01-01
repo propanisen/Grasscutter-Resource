@@ -3277,5 +3277,211 @@
         "isLimitedProperties": true
       }
     }
+  },
+  {
+    "Default": {
+      "abilityName": "ActivityAbility_CharMaster_Yae_01",
+      "abilitySpecials": {
+        "Buff_Dura": 0.0,
+        "CriticalHurt_Delta_C": 0.0,
+        "Critical_Delta_A": 0.0,
+        "Critical_Delta_B": 0.0,
+        "Critical_Delta_C": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "CharMaster_Yae_01_Buff_A": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Buff_Dura",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_CriticalExtraDelta": "Critical_Delta_A"
+          }
+        },
+        "CharMaster_Yae_01_Buff_B": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Buff_Dura",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_CriticalExtraDelta": "Critical_Delta_B"
+          }
+        },
+        "CharMaster_Yae_01_Buff_C": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": "Buff_Dura",
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_CriticalExtraDelta": "Critical_Delta_C",
+            "Actor_CriticalHurtExtraDelta": "CriticalHurt_Delta_C"
+          }
+        },
+        "CharMaster_Yae_01_Buff_Handle": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_A"
+            },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_B"
+            },
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_C"
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_A",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "Count_Yae",
+                  "target": "Team",
+                  "value": 1.0
+                }
+              ]
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_B",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "Count_Yae",
+                  "target": "Team",
+                  "value": 2.0
+                }
+              ]
+            },
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "CharMaster_Yae_01_Buff_C",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "Count_Yae",
+                  "target": "Team",
+                  "value": 3.0
+                }
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "Count_Yae",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
+        },
+        "CharMaster_Yae_01_Handle_OnAvatar": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "OnAvatarUseSkillMixin",
+              "clearSkillIdDelay": 0.2,
+              "onTriggerSkill": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Elemental_Art_Yae_AddCount",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        10000058
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "onTriggerUltimateSkill": [
+                {
+                  "$type": "RemoveModifier",
+                  "doOffStage": true,
+                  "modifierName": "CharMaster_Yae_01_Buff_Handle"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "CharMaster_Yae_01_Buff_Handle",
+                  "predicates": [
+                    {
+                      "$type": "OLEJKJFOBPF",
+                      "configIdArray": [
+                        10000058
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "CharMaster_Yae_01_Handle_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "LocalAvatarsMixin",
+              "modifierName": "CharMaster_Yae_01_Handle_OnAvatar"
+            }
+          ],
+          "modifierName": ""
+        },
+        "Elemental_Art_Yae_AddCount": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "Count_Yae",
+              "maxValue": 3.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "useLimitRange": true,
+              "value": 1.0
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "Count_Yae",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "doOffStage": true,
+          "modifierName": "CharMaster_Yae_01_Handle_OnTeam",
+          "target": "Team"
+        }
+      ]
+    }
   }
 ]

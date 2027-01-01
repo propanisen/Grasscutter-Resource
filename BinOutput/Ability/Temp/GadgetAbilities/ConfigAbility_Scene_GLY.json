@@ -4394,96 +4394,75 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "CarpJump",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
-      "abilityName": "ActivityAbility_CarpJump_Quit",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "ButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "OnBeginUncharged": [
+          "chargeTime": 0.5,
+          "onBeginCharged": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "value": 0.5,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "skillID": 20529,
-          "OnReleaseCharged": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "secondChargeTime": 999999,
-          "OnBeginCharged": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "CarpJump_Start",
-              "canBeHandledOnRecover": true
+              "content": "CarpJump_Start"
             },
             {
               "$type": "SetGlobalValue",
               "key": "_FishJumpQuit",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20527,
-              "canBeHandledOnRecover": true
+              "$type": "RemoveAvatarSkillInfo",
+              "skillID": 20527
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20529,
-              "canBeHandledOnRecover": true
+              "$type": "RemoveAvatarSkillInfo",
+              "skillID": 20529
             }
           ],
-          "chargeTime": 0.5,
-          "OnReleaseUncharged": [
+          "onBeginUncharged": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.5
             }
-          ]
+          ],
+          "onReleaseCharged": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_AvatarAbility_HoldOnUI_Index03",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onReleaseUncharged": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_AvatarAbility_HoldOnUI_Index03",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "secondChargeTime": 999999.0,
+          "skillID": 20529
+        }
+      ],
+      "abilityName": "ActivityAbility_CarpJump_Quit",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "DebugLog",
+          "content": "CarpJump"
         }
       ]
     }
@@ -9055,259 +9034,210 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "RemoveAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": true,
-          "skillID": 20528,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "LevelBankSgvHandler",
-          "canBeHandledOnRecover": true
+          "$type": "SkillDepotIdChangedMixin",
+          "actionList": [
+            {
+              "$type": "AddAvatarSkillInfo",
+              "doOffStage": true,
+              "skillID": 20528
+            }
+          ]
         }
       ],
-      "isDynamicAbility": true,
       "abilityName": "ActivityAbility_4_4_EHandler",
+      "isDynamicAbility": true,
       "modifiers": {
         "LevelBankSgvHandler": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "valueSteps": [
-                0.5,
-                1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_4_4_Build",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_4_4_ReplaceE"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_4_4_Build",
-              "PNELLOCFHCP": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_4_4_ReplaceE": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              ]
+            }
+          ],
+          "modifierName": ""
+        },
+        "UNIQUE_4_4_ReplaceE": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "GV_4_4_StuffGet_ShowEffect",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_TryApply_4_4_E_Skill"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "GV_4_4_StuffGet_ShowEffect",
-              "PNELLOCFHCP": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_4_4_ReplaceE_SkillMixin": {
-          "onAdded": [
-            {
-              "$type": "AttachUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20528,
-              "skillIndex": 1,
-              "priority": "Playmode"
-            },
-            {
-              "$type": "WidgetDisableMixin",
-              "actorIceSubHurtDelta": -1,
-              "GMPGCOJICLI": true,
-              "ICHIPOOLHCA": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_4_4_ReplaceE_SkillMixin2": {
-          "onAdded": [
-            {
-              "$type": "AttachUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20528,
-              "skillIndex": 1,
-              "priority": "Playmode"
-            },
-            {
-              "$type": "WidgetDisableMixin",
-              "actorIceSubHurtDelta": -1,
-              "GMPGCOJICLI": true,
-              "ICHIPOOLHCA": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_4_4_ReplaceE_SkillMixin3": {
-          "onAdded": [
-            {
-              "$type": "AttachUIEffect",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "SwitchSkillIDMixin",
-              "actorIceSubHurtDelta": -1,
-              "skillID": 20528,
-              "skillIndex": 1,
-              "priority": "Playmode"
-            },
-            {
-              "$type": "WidgetDisableMixin",
-              "actorIceSubHurtDelta": -1,
-              "GMPGCOJICLI": true,
-              "ICHIPOOLHCA": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_TryApply_4_4_E_Skill": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              ]
+            }
+          ],
+          "modifierName": "",
+          "stacking": "Unique"
+        },
+        "UNIQUE_4_4_ReplaceE_SkillMixin": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20528,
+              "skillIndex": 1
+            },
+            {
+              "$type": "WidgetDisableMixin",
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachUIEffect",
+              "doOffStage": true,
+              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07"
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_4_4_ReplaceE_SkillMixin2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20528,
+              "skillIndex": 1
+            },
+            {
+              "$type": "WidgetDisableMixin",
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachUIEffect",
+              "doOffStage": true,
+              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07"
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_4_4_ReplaceE_SkillMixin3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "SwitchSkillIDMixin",
+              "priority": "Playmode",
+              "skillID": 20528,
+              "skillIndex": 1
+            },
+            {
+              "$type": "WidgetDisableMixin",
+              "ICOECEJNPOA": true,
+              "MPIGFKIFCMH": true
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachUIEffect",
+              "doOffStage": true,
+              "effectPattern": "Eff_UI_ActionBtn_Skill_Notice_07"
+            }
+          ],
+          "stacking": "Unique"
+        },
+        "UNIQUE_TryApply_4_4_E_Skill": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_SpectacleBuild",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_4_4_ReplaceE_SkillMixin"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_SpectacleBuild",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_Lotus",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_4_4_ReplaceE_SkillMixin2"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_Lotus",
-              "PNELLOCFHCP": true
-            },
-            {
-              "$type": "AttachModifierToGlobalValueMixin",
               "valueSteps": [
                 0.5,
                 1.5
-              ],
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
+              ]
+            },
+            {
+              "$type": "AttachModifierToGlobalValueMixin",
+              "DMMGGANFIBI": true,
+              "globalValueKey": "SGV_TalkStatue",
               "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "UNIQUE_4_4_ReplaceE_SkillMixin3"
               ],
-              "removeAppliedModifier": true,
-              "globalValueKey": "SGV_TalkStatue",
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                0.5,
+                1.5
+              ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         }
       },
-      "onRemoved": [
+      "onAdded": [
         {
           "$type": "AddAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
           "doOffStage": true,
-          "skillID": 20528,
-          "IOEKFKNMBMH": true,
-          "canBeHandledOnRecover": true
+          "skillID": 20528
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "LevelBankSgvHandler"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onRemoved": [
         {
-          "$type": "CKNCCCFAELD",
-          "actionList": [
-            {
-              "$type": "RemoveAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "skillID": 20528,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "actorIceSubHurtDelta": -1
+          "$type": "RemoveAvatarSkillInfo",
+          "doOffStage": true,
+          "refreshAfterRemove": true,
+          "skillID": 20528
         }
       ]
     }
@@ -15046,157 +14976,117 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "HornlessDragon",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
-      "abilityName": "ActivityAbility_HornlessDragon_Quit",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "ButtonHoldChargeMixin",
-          "actorIceSubHurtDelta": -1,
-          "OnBeginUncharged": [
+          "chargeTime": 0.5,
+          "onBeginCharged": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "value": 0.5,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "skillID": 20531,
-          "OnReleaseCharged": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "secondChargeTime": 999999,
-          "OnBeginCharged": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "content": "HornlessDragons",
-              "canBeHandledOnRecover": true
+              "content": "HornlessDragons"
             },
             {
               "$type": "SetGlobalValue",
               "key": "GV_LeaveStatue",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20530,
-              "canBeHandledOnRecover": true
+              "$type": "RemoveAvatarSkillInfo",
+              "skillID": 20530
             },
             {
-              "$type": "AddAvatarSkillInfo",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 20531,
-              "canBeHandledOnRecover": true
+              "$type": "RemoveAvatarSkillInfo",
+              "skillID": 20531
             }
           ],
-          "chargeTime": 0.5,
-          "OnReleaseUncharged": [
+          "onBeginUncharged": [
             {
               "$type": "SetGlobalValue",
               "key": "GV_AvatarAbility_HoldOnUI_Index03",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.5
             }
-          ]
+          ],
+          "onReleaseCharged": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_AvatarAbility_HoldOnUI_Index03",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "onReleaseUncharged": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_AvatarAbility_HoldOnUI_Index03",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "secondChargeTime": 999999.0,
+          "skillID": 20531
+        }
+      ],
+      "abilityName": "ActivityAbility_HornlessDragon_Quit",
+      "isDynamicAbility": true,
+      "onAdded": [
+        {
+          "$type": "DebugLog",
+          "content": "HornlessDragon"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "HornlessDragon",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "isDynamicAbility": true,
       "abilityName": "ActivityAbility_HornlessDragon_ForceQuit",
+      "isDynamicAbility": true,
       "onAbilityStart": [
         {
           "$type": "SetGlobalValue",
           "key": "GV_AvatarAbility_HoldOnUI_Index03",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         },
         {
           "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "content": "HornlessDragons",
-          "canBeHandledOnRecover": true
+          "content": "HornlessDragons"
         },
         {
           "$type": "SetGlobalValue",
           "key": "GV_LeaveStatue",
-          "value": 1,
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 1.0
         },
         {
-          "$type": "AddAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20530,
-          "canBeHandledOnRecover": true
+          "$type": "RemoveAvatarSkillInfo",
+          "skillID": 20530
         },
         {
-          "$type": "AddAvatarSkillInfo",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "skillID": 20531,
-          "canBeHandledOnRecover": true
+          "$type": "RemoveAvatarSkillInfo",
+          "skillID": 20531
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "DebugLog",
+          "content": "HornlessDragon"
+        }
+      ]
     }
   },
   {

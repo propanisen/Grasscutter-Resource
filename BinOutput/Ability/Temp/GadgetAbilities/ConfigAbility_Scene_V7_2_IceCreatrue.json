@@ -1,462 +1,364 @@
 [
   {
     "Default": {
-      "__unk_Q2982101340": [
+      "BMHLNEGPMCM": [
         "_Flag_FairyLampBase_IsEmpty",
         "SGV_Init_NoLamp"
-      ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "StateMachineHandler",
-          "doOffStage": false
-        },
-        {
-          "$type": "CopyGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "srcKey": "_Flag_FairyLampBase_IsEmpty",
-          "dstKey": "GV_ForceDisableState",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false
-        }
       ],
       "abilityMixins": [
         {
           "$type": "AttachModifierToGlobalValueMixin",
-          "actorIceSubHurtDelta": -1,
-          "removeAppliedModifier": true,
-          "EECIIMBIDGB": true,
+          "DMMGGANFIBI": true,
           "globalValueKey": "SGV_HideBase",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "MAEJHFJIKDH": true,
           "modifierNameSteps": [
             "SGV_HideBase_0",
             "SGV_HideBase_1"
           ],
-          "PNELLOCFHCP": true
-        },
-        {
-          "$type": "DoActionOnGlobalValueChangeMixin",
-          "actorIceSubHurtDelta": -1,
-          "gvInTalk": true,
-          "globalValueKey": "_Flag_FairyLampBase_IsEmpty",
-          "actions": [
-            {
-              "$type": "CopyGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "srcKey": "_Flag_FairyLampBase_IsEmpty",
-              "dstKey": "GV_ForceDisableState",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
           ]
         },
         {
+          "$type": "DoActionOnGlobalValueChangeMixin",
+          "AIIHGIPLJNE": true,
+          "actions": [
+            {
+              "$type": "CopyGlobalValue",
+              "dstKey": "GV_ForceDisableState",
+              "dstTarget": "Self",
+              "srcKey": "_Flag_FairyLampBase_IsEmpty",
+              "srcTarget": "Self"
+            }
+          ],
+          "globalValueKey": "_Flag_FairyLampBase_IsEmpty"
+        },
+        {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
           "succActions": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByTargetGlobalValue",
-                  "value": 1,
-                  "key": "_Flag_FairyLampBase_IsEmpty"
+                  "$type": "ApplyModifier",
+                  "modifierName": "Avatar_TryGetFairyLampGadget",
+                  "target": "Other"
                 }
               ],
               "successActions": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Team",
-                      "value": 1,
-                      "key": "GV_CarryingFaerieFire"
-                    }
-                  ],
+                  "$type": "Predicated",
                   "successActions": [
                     {
                       "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
+                      "key": "GV_CarryingFaerieFire",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "key": "GV_CarryingFaerieFire"
+                      "value": 0.0
                     },
                     {
                       "$type": "AttachModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TrySetLightGadget",
-                      "doOffStage": false
+                      "modifierName": "TrySetLightGadget"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "key": "GV_CarryingFaerieFire",
+                      "target": "Team",
+                      "value": 1.0
                     }
                   ]
                 }
               ],
-              "failActions": [
+              "targetPredicates": [
                 {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Other",
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "Avatar_TryGetFairyLampGadget",
-                  "doOffStage": false
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_Flag_FairyLampBase_IsEmpty",
+                  "target": "Self",
+                  "value": 1.0
                 }
               ]
             }
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_Fairy_Lamp_Base",
       "modifiers": {
         "Avatar_TryGetFairyLampGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "TriggerSkillEvent",
-              "actorIceSubHurtDelta": -1,
-              "radius": 20,
-              "canBeHandledOnRecover": true,
-              "LABOIMCPHOD": "IceCreatureEquipment_TriggerDrop",
-              "doOffStage": false
+              "MKEIAFCFLMM": "IceCreatureEquipment_TriggerDrop",
+              "radius": 20.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_CarryingFaerieFire"
+              "value": 1.0
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Caster",
-              "canBeHandledOnRecover": true,
               "modifierName": "TryGetLightGadget",
-              "doOffStage": false
+              "target": "Caster"
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "DisableWidgetMpSupport": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "EnableGadgetInteeMp",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "EnableGadgetInteeMp"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "EnableWidgetMpSupport": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableGadgetInteeMp",
-              "actorIceSubHurtDelta": -1,
-              "GKJHPJKDANC": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "enable": true
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_HideBase_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
               "setEnable": true,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Base"
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "SGV_HideBase_1": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "transformNames": [
                 "Base"
-              ],
-              "doOffStage": false
+              ]
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "StateMachineHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": "SGV_Init_NoLamp",
-              "key": "_Flag_FairyLampBase_IsEmpty"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "_Flag_FairyLampBase_IsEmpty",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "State_0_HasLight",
                 "State_1_NoLight"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_Flag_FairyLampBase_IsEmpty",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "SGV_Init_NoLamp"
             }
           ],
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": "SGV_Init_NoLamp",
-              "key": "_Flag_FairyLampBase_IsEmpty"
+              "key": "_Flag_FairyLampBase_IsEmpty",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "SGV_Init_NoLamp"
             }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "State_0_HasLight": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableGadgetInteeMp",
-              "actorIceSubHurtDelta": -1,
-              "GKJHPJKDANC": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "enable": true
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "LightNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_IceCraftedFairyLamp_01_Glow",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_IceCraftedFairyLamp_01_Glow",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "LightNode"
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "Lamp"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ForceDisableState"
+              "key": "GV_ForceDisableState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "ServerLuaTriggerEvent",
-              "sourceName": "FairyLampBase_HasLight",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "FairyLampBase_HasLight"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_1_NoLight": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "LightNode"
-              ],
-              "doOffStage": false
-            },
-            {
-              "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "Lamp"
-              ],
-              "doOffStage": false
-            },
-            {
-              "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_ForceDisableState"
-            },
-            {
-              "$type": "ServerLuaTriggerEvent",
-              "sourceName": "FairyLampBase_NoLight",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "luaCallType": "FromGroup"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_CarryingFaerieFire",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "DisableWidgetMpSupport",
                 "EnableWidgetMpSupport"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "GadgetUIInteractHintTextMixin",
-              "actorIceSubHurtDelta": -1,
-              "AOPKFGGMNFI": "UI_ICECREATURE_CREATURE_RETURNLAMP"
+              "extraId": 0,
+              "hintTextMapId": "UI_ICECREATURE_CREATURE_RETURNLAMP"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableSceneTransformByName",
+              "canBeHandledOnRecover": true,
+              "transformNames": [
+                "LightNode"
+              ]
+            },
+            {
+              "$type": "EnableSceneTransformByName",
+              "canBeHandledOnRecover": true,
+              "transformNames": [
+                "Lamp"
+              ]
+            },
+            {
+              "$type": "SetGlobalValue",
+              "key": "GV_ForceDisableState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "ServerLuaTriggerEvent",
+              "luaCallType": "FromGroup",
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sourceName": "FairyLampBase_NoLight"
+            }
+          ]
         },
         "TryGetLightGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "_Flag_FairyLampBase_IsEmpty"
+              "key": "_Flag_FairyLampBase_IsEmpty",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
-          ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TrySetLightGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_Flag_FairyLampBase_IsEmpty"
+              "key": "_Flag_FairyLampBase_IsEmpty",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_Fairy_Lamp_Base",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StateMachineHandler"
+        },
+        {
+          "$type": "CopyGlobalValue",
+          "dstKey": "GV_ForceDisableState",
+          "dstTarget": "Self",
+          "srcKey": "_Flag_FairyLampBase_IsEmpty",
+          "srcTarget": "Self"
+        }
+      ]
     }
   },
   {
@@ -535,315 +437,294 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "StateMachineHandler",
-          "doOffStage": false
-        }
-      ],
       "abilityMixins": [
         {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
           "succActions": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "canBeHandledOnRecover": true,
               "modifierName": "TriggerWidgetMp",
-              "doOffStage": false
+              "target": "Other"
             }
           ]
         },
         {
           "$type": "AvatarCombatMixin",
-          "actorIceSubHurtDelta": -1,
-          "onExitCombat": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat",
-              "doOffStage": true
-            }
-          ],
           "onEnterCombat": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat",
-              "doOffStage": true
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat"
             }
           ],
-          "NEMFMKPFDLO": true
+          "onExitCombat": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat"
+            }
+          ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_IceCraftedPickaxe_Base_01",
       "modifiers": {
         "ReturnHint_Off": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "canBeHandledOnRecover": true
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ReturnHint_On": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "GKJHPJKDANC": true,
+              "canBeHandledOnRecover": true,
+              "enable": true,
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasModifier",
-                      "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat"
+                      "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat",
+                      "target": "Self"
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "StateMachineHandler": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_State"
-            },
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "enable": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat",
-                  "doOffStage": true
-                }
               ]
             }
-          ],
-          "minus_one": -1,
+          ]
+        },
+        "StateMachineHandler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "_State",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
               "modifierNameSteps": [
                 "State_0_HasIceCraftedPickaxe",
                 "State_1_NoIceCraftedPickaxe"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "ShaderStateMachineSwitchMixin",
-              "actorIceSubHurtDelta": -1,
-              "LPMBCOFEEFM": -1,
-              "value": 1
+              "IDOEIIEGEIP": ""
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_State",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "Predicated",
+              "canBeHandledOnRecover": true,
+              "successActions": [
+                {
+                  "$type": "AttachModifier",
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat"
+                }
+              ],
+              "target": "Team",
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
+                }
+              ]
             }
           ],
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_State"
+              "key": "_State",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "State_0_HasIceCraftedPickaxe": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "StarSuperconductorCheckFieldMixin",
+              "FLHNNEFAJMF": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
+            },
+            {
+              "$type": "GadgetUIInteractHintTextMixin",
+              "extraId": 0,
+              "hintTextMapId": "UI_ICECREATURE_CREATURE_TAKEPICKAXE"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "GKJHPJKDANC": true,
               "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "enable": true
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "PickaxeNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IceCraftedPickaxe_01_Idle",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "RootNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IceCraftedPickaxe_01_Idle",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "effectPattern": "Eff_SceneObj_IceCraftedPickaxe_01_BlinkIn",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
+              "OGLGNHNJHHO": "",
               "born": {
                 "$type": "ConfigBornByAttachPoint",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "attachPointName": "PickaxeNode",
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+                "useRotation": true
+              },
+              "effectPattern": "Eff_SceneObj_IceCraftedPickaxe_01_BlinkIn",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "LGIPNLHMLNM",
-              "actorIceSubHurtDelta": -1,
-              "LCLFNBNKDAN": "_IS_IN_STARSUPERCONDUCTOR_FIELD"
-            },
-            {
-              "$type": "GadgetUIInteractHintTextMixin",
-              "actorIceSubHurtDelta": -1,
-              "AOPKFGGMNFI": "UI_ICECREATURE_CREATURE_TAKEPICKAXE"
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "State_1_NoIceCraftedPickaxe": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "canBeHandledOnRecover": true,
-              "transformNames": [
-                "PickaxeNode"
-              ],
-              "doOffStage": false
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "EECIIMBIDGB": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_CarryingIceCraftedPickaxe",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "ReturnHint_Off",
                 "ReturnHint_On"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "GadgetUIInteractHintTextMixin",
-              "actorIceSubHurtDelta": -1,
-              "AOPKFGGMNFI": "UI_ICECREATURE_CREATURE_RETURNPICKAXE"
+              "extraId": 0,
+              "hintTextMapId": "UI_ICECREATURE_CREATURE_RETURNPICKAXE"
             }
           ],
-          "isLimitedProperties": true
-        },
-        "TriggerWidgetMp": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "EnableSceneTransformByName",
               "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "transformNames": [
+                "PickaxeNode"
+              ]
+            }
+          ]
+        },
+        "TriggerWidgetMp": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.01,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "FODKMMKKJFM",
-                  "target": "CurLocalAvatar",
-                  "KKGICJMCBGN": true,
-                  "IFKACJEBAKF": [
+                  "$type": "ShowReminder",
+                  "doOffStage": true,
+                  "id": 1004550040,
+                  "muteRemoteAction": true
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "Predicated",
+                  "failActions": [
+                    {
+                      "$type": "Predicated",
+                      "failActions": [
+                        {
+                          "$type": "SetGlobalValueV2",
+                          "key": "GV_CarryingIceCraftedPickaxe",
+                          "maxValue": 0.0,
+                          "minValue": 0.0,
+                          "target": "Team",
+                          "value": 0.0
+                        },
+                        {
+                          "$type": "ApplyModifier",
+                          "modifierName": "TrySetIceCraftedPickaxeGadget",
+                          "target": "Caster"
+                        }
+                      ],
+                      "targetPredicates": [
+                        {
+                          "$type": "ByTargetGlobalValue",
+                          "compareType": "NoneOrEqual",
+                          "key": "GV_CarryingIceCraftedPickaxe",
+                          "target": "Team",
+                          "value": 0.0
+                        }
+                      ]
+                    }
+                  ],
+                  "successActions": [
+                    {
+                      "$type": "ApplyModifier",
+                      "modifierName": "TryGetIceCraftedPickaxeGadget"
+                    }
+                  ],
+                  "targetPredicates": [
+                    {
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "_State",
+                      "target": "Caster",
+                      "value": 0.0
+                    }
+                  ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "OIHDPEEJLDB",
+                  "AGCAHOECIHM": [
                     "Standby",
                     "RunToIdle",
                     "WalkToIdle",
@@ -858,528 +739,376 @@
                     "FallToGroundRunHard",
                     "Sprint",
                     "SprintBS"
-                  ]
+                  ],
+                  "IBEFFFOLEEA": "",
+                  "target": "CurLocalAvatar"
                 },
                 {
                   "$type": "ByTargetGlobalValue",
-                  "target": "Team",
                   "compareType": "NoneOrEqual",
-                  "key": "IceCreature_Preparing"
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
-                    {
-                      "$type": "ByTargetGlobalValue",
-                      "target": "Caster",
-                      "compareType": "NoneOrEqual",
-                      "key": "_State"
-                    }
-                  ],
-                  "successActions": [
-                    {
-                      "$type": "ApplyModifier",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "modifierName": "TryGetIceCraftedPickaxeGadget",
-                      "doOffStage": false
-                    }
-                  ],
-                  "failActions": [
-                    {
-                      "$type": "PBIOEEHFHFD",
-                      "actorIceSubHurtDelta": -1,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "MJKPCGCAPLK": [
-                        {
-                          "$type": "ByTargetGlobalValue",
-                          "target": "Team",
-                          "compareType": "NoneOrEqual",
-                          "key": "GV_CarryingIceCraftedPickaxe"
-                        }
-                      ],
-                      "failActions": [
-                        {
-                          "$type": "SetGlobalValueV2",
-                          "actorIceSubHurtDelta": -1,
-                          "target": "Team",
-                          "canBeHandledOnRecover": true,
-                          "doOffStage": false,
-                          "key": "GV_CarryingIceCraftedPickaxe"
-                        },
-                        {
-                          "$type": "ApplyModifier",
-                          "actorIceSubHurtDelta": -1,
-                          "target": "Caster",
-                          "canBeHandledOnRecover": true,
-                          "modifierName": "TrySetIceCraftedPickaxeGadget",
-                          "doOffStage": false
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "failActions": [
-                {
-                  "$type": "ShowReminder",
-                  "actorIceSubHurtDelta": -1,
-                  "muteRemoteAction": true,
-                  "canBeHandledOnRecover": true,
-                  "id": 1004550040,
-                  "doOffStage": true
+                  "key": "IceCreature_Preparing",
+                  "target": "Team",
+                  "value": 0.0
                 }
               ]
             }
-          ],
-          "duration": 0.009999999776482582,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TryGetIceCraftedPickaxeGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "$type": "Predicated",
+              "failActions": [
                 {
-                  "$type": "ByNot",
-                  "target": "Target",
-                  "predicates": [
-                    {
-                      "$type": "ByHasFeatureTag",
-                      "target": "CurLocalAvatar",
-                      "featureTagIDs": [
-                        2106
-                      ]
-                    }
-                  ]
+                  "$type": "ShowReminder",
+                  "doOffStage": true,
+                  "id": 1004550040,
+                  "muteRemoteAction": true
                 }
               ],
               "successActions": [
                 {
                   "$type": "TriggerSkillEvent",
-                  "actorIceSubHurtDelta": -1,
-                  "radius": 20,
-                  "canBeHandledOnRecover": true,
-                  "LABOIMCPHOD": "IceCreatureEquipment_TriggerDrop",
-                  "doOffStage": false
+                  "MKEIAFCFLMM": "IceCreatureEquipment_TriggerDrop",
+                  "radius": 20.0
                 }
               ],
-              "failActions": [
-                {
-                  "$type": "ShowReminder",
-                  "actorIceSubHurtDelta": -1,
-                  "muteRemoteAction": true,
-                  "canBeHandledOnRecover": true,
-                  "id": 1004550040,
-                  "doOffStage": true
-                }
-              ]
-            }
-          ],
-          "onRemoved": [
-            {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "compareType": "NoneOrEqual",
-                  "key": "GV_CarryingIceCraftedPickaxe"
-                },
+              "targetPredicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByHasFeatureTag",
-                      "target": "CurLocalAvatar",
                       "featureTagIDs": [
                         2106
-                      ]
+                      ],
+                      "target": "CurLocalAvatar"
                     }
                   ]
                 }
-              ],
+              ]
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_CarryingIceCraftedPickaxe",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "GV_CarryingIceCraftedPickaxe"
+                  "value": 1.0
                 },
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "_State",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Caster",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "value": 1,
-                  "key": "_State"
+                  "value": 1.0
                 }
-              ]
-            }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "TrySetIceCraftedPickaxeGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "_State"
-            }
-          ],
-          "duration": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat": {
-          "elementDurability": 100,
-          "isUnique": true,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
-          ],
-          "stacking": "Unique",
-          "onRemoved": [
-            {
-              "$type": "EnableGadgetIntee",
-              "actorIceSubHurtDelta": -1,
-              "EHACCNBHAPM": true,
-              "GKJHPJKDANC": true,
-              "predicates": [
+              ],
+              "target": "Team",
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
+                  "key": "GV_CarryingIceCraftedPickaxe",
+                  "target": "Team",
+                  "value": 0.0
+                },
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "ByHasModifier",
-                      "modifierName": "ReturnHint_Off"
+                      "$type": "ByHasFeatureTag",
+                      "featureTagIDs": [
+                        2106
+                      ],
+                      "target": "CurLocalAvatar"
                     }
                   ]
                 }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              ]
+            }
+          ]
+        },
+        "TrySetIceCraftedPickaxeGadget": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "_State",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "EnableGadgetIntee",
+              "canBeHandledOnRecover": true
             }
           ],
-          "minus_one": -1,
           "onReconnect": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "enable": true,
+              "$type": "Predicated",
               "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByIsCombat",
-                  "target": "Target"
-                }
-              ],
               "failActions": [
                 {
                   "$type": "RemoveModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat",
-                  "doOffStage": true
+                  "doOffStage": true,
+                  "modifierName": "UNIQUE_Disable_IceCraftedPickaxeBaseBtn_EnterCombat"
+                }
+              ],
+              "target": "Team",
+              "targetPredicates": [
+                {
+                  "$type": "ByIsCombat"
                 }
               ]
             }
           ],
-          "isLimitedProperties": true
+          "onRemoved": [
+            {
+              "$type": "EnableGadgetIntee",
+              "canBeHandledOnRecover": true,
+              "enable": true,
+              "predicates": [
+                {
+                  "$type": "ByNot",
+                  "predicates": [
+                    {
+                      "$type": "ByHasModifier",
+                      "modifierName": "ReturnHint_Off",
+                      "target": "Self"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "stacking": "Unique"
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_IceCraftedPickaxe_Base_01",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "StateMachineHandler"
+        }
+      ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "ClearAreaTick",
-          "doOffStage": false
-        }
-      ],
-      "onFieldEnter": [
-        {
-          "$type": "DebugLog",
-          "actorIceSubHurtDelta": -1,
-          "content": "【测试】进入冰造物清除器范围",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false
-        },
-        {
-          "$type": "PBIOEEHFHFD",
-          "actorIceSubHurtDelta": -1,
-          "target": "Other",
-          "predicates": [
-            {
-              "$type": "ILMHBGFOAJN",
-              "target": "Other",
-              "configIdArray": [
-                73151003,
-                73154003
-              ]
-            }
-          ],
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "successActions": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "【测试】清除范围内地上的臻冰十字镐/妖精灯",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "KillSelf",
-              "actorIceSubHurtDelta": -1,
-              "target": "Other",
-              "FEFHBHCKEPE": true,
-              "killSelfType": "Normal",
-              "canBeHandledOnRecover": true,
-              "configIdArray": [
-                73151003,
-                73154003
-              ],
-              "doOffStage": false
-            }
-          ]
-        },
-        {
-          "$type": "PBIOEEHFHFD",
-          "actorIceSubHurtDelta": -1,
-          "target": "Other",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "MJKPCGCAPLK": [
-            {
-              "$type": "ByEntityTypes",
-              "target": "Other",
-              "value": -1,
-              "entityTypes": [
-                "Avatar"
-              ]
-            },
-            {
-              "$type": "ByAny",
-              "target": "Target",
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "TargetTeam",
-                  "value": 1,
-                  "key": "GV_CarryingIceCraftedPickaxe"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "TargetTeam",
-                  "value": 1,
-                  "key": "GV_CarryingFaerieFire"
-                }
-              ]
-            }
-          ],
-          "successActions": [
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "【测试】清除范围内玩家携带的臻冰十字镐/妖精灯",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "TargetTeam",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_CarryingIceCraftedPickaxe"
-            },
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "TargetTeam",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_CarryingFaerieFire"
-            }
-          ]
-        }
-      ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_IceCreatureEquipmentCleaner_01",
       "modifiers": {
         "ClearAreaTick": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "TriggerThinkInterval",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "TriggerThinkInterval"
             }
           ],
           "onThinkInterval": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
               "predicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
-                  "target": "Other",
-                  "configIdArray": [
-                    73151003,
-                    73154003
-                  ]
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "【测试】Tick检测清除范围内地上的臻冰十字镐/妖精灯",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                },
-                {
-                  "$type": "KillSelf",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "Other",
-                  "FEFHBHCKEPE": true,
-                  "killSelfType": "Normal",
-                  "canBeHandledOnRecover": true,
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     73151003,
                     73154003
                   ],
-                  "doOffStage": false
+                  "target": "Other"
+                }
+              ],
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "【测试】Tick检测清除范围内地上的臻冰十字镐/妖精灯"
+                },
+                {
+                  "$type": "KillSelf",
+                  "FEFHBHCKEPE": true,
+                  "configIdArray": [
+                    73151003,
+                    73154003
+                  ],
+                  "target": "Other"
                 }
               ]
             },
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
+              "$type": "Predicated",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
               },
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "【测试】Tick检测清除范围内玩家携带的臻冰十字镐/妖精灯"
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_CarryingIceCraftedPickaxe",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "TargetTeam",
+                  "value": 0.0
+                },
+                {
+                  "$type": "SetGlobalValueV2",
+                  "key": "GV_CarryingFaerieFire",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
+                  "target": "TargetTeam",
+                  "value": 0.0
+                }
+              ],
+              "targetPredicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Avatar"
                   ]
                 },
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
+                      "key": "GV_CarryingIceCraftedPickaxe",
                       "target": "TargetTeam",
-                      "value": 1,
-                      "key": "GV_CarryingIceCraftedPickaxe"
+                      "value": 1.0
                     },
                     {
                       "$type": "ByTargetGlobalValue",
+                      "key": "GV_CarryingFaerieFire",
                       "target": "TargetTeam",
-                      "value": 1,
-                      "key": "GV_CarryingFaerieFire"
+                      "value": 1.0
                     }
                   ]
-                }
-              ],
-              "successActions": [
-                {
-                  "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "content": "【测试】Tick检测清除范围内玩家携带的臻冰十字镐/妖精灯",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "TargetTeam",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_CarryingIceCraftedPickaxe"
-                },
-                {
-                  "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
-                  "target": "TargetTeam",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_CarryingFaerieFire"
                 }
               ]
             }
           ],
-          "thinkInterval": 0.5,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         }
       },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_IceCreatureEquipmentCleaner_01",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "ClearAreaTick"
+        }
+      ],
+      "onFieldEnter": [
+        {
+          "$type": "DebugLog",
+          "content": "【测试】进入冰造物清除器范围"
+        },
+        {
+          "$type": "Predicated",
+          "predicates": [
+            {
+              "$type": "OLEJKJFOBPF",
+              "configIdArray": [
+                73151003,
+                73154003
+              ],
+              "target": "Other"
+            }
+          ],
+          "successActions": [
+            {
+              "$type": "DebugLog",
+              "content": "【测试】清除范围内地上的臻冰十字镐/妖精灯"
+            },
+            {
+              "$type": "KillSelf",
+              "FEFHBHCKEPE": true,
+              "configIdArray": [
+                73151003,
+                73154003
+              ],
+              "target": "Other"
+            }
+          ],
+          "target": "Other"
+        },
+        {
+          "$type": "Predicated",
+          "successActions": [
+            {
+              "$type": "DebugLog",
+              "content": "【测试】清除范围内玩家携带的臻冰十字镐/妖精灯"
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_CarryingIceCraftedPickaxe",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "TargetTeam",
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "TargetTeam",
+              "value": 0.0
+            }
+          ],
+          "target": "Other",
+          "targetPredicates": [
+            {
+              "$type": "ByEntityTypes",
+              "entityTypes": [
+                "Avatar"
+              ],
+              "target": "Other"
+            },
+            {
+              "$type": "ByAny",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_CarryingIceCraftedPickaxe",
+                  "target": "TargetTeam",
+                  "value": 1.0
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_CarryingFaerieFire",
+                  "target": "TargetTeam",
+                  "value": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   {

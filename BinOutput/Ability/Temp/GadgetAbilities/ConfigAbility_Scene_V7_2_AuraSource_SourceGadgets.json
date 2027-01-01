@@ -1,468 +1,396 @@
 [
   {
     "Default": {
-      "onAbilityStart": [
-        {
-          "$type": "SetGlobalValueV2",
-          "actorIceSubHurtDelta": -1,
-          "target": "Team",
-          "canBeHandledOnRecover": true,
-          "doOffStage": false,
-          "key": "GV_CarryingFaerieFire"
-        },
-        {
-          "$type": "CreateGadget",
-          "actorIceSubHurtDelta": -1,
-          "gadgetID": 73154003,
-          "KLGHKKGGHEA": {
-            "DBOLJFPPFGI": 0.5,
-            "CGDBBHHIINM": true,
-            "JOCOGLBCMEJ": 0.5,
-            "JAILLBHLHNO": true
-          },
-          "canBeHandledOnRecover": true,
-          "lifeByOwnerV2": true,
-          "doOffStage": false,
-          "born": {
-            "$type": "ConfigBornBySelf",
-            "bornRandom": {
-              "$type": "BornRandomFromCenter",
-              "maxRandomRange": 1,
-              "minRandomRange": 1
-            },
-            "useRotation": true,
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "value": 10,
-            "onGroundRaycastUpDist": 2,
-            "onGround": true,
-            "direction": {
-              "maxAngle": 180
-            }
-          }
-        }
-      ],
-      "onAdded": [
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "canBeHandledOnRecover": true,
-          "modifierName": "DynamicAbility_Fairy_LampAbilityManager_Team",
-          "doOffStage": false
-        }
-      ],
+      "abilityName": "DynamicAbility_Fairy_LampAbilityManager_Team",
+      "isDynamicAbility": true,
       "modifiers": {
         "CarryingFaerieFire_Active": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "FairyLampCreateOnAvatar"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "modifierName": "_Team_Clear_LocalGadget",
-              "doOffStage": false
+              "target": "Team"
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "gadgetID": 73154078,
-              "KLGHKKGGHEA": {
-                "DBOLJFPPFGI": 0.5,
-                "CGDBBHHIINM": true,
-                "JOCOGLBCMEJ": 0.5,
-                "JAILLBHLHNO": true
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "DEACDPPOCBI": true,
+                "attachPointName": "MoveCollider",
+                "offset": {
+                  "x": 0.0,
+                  "y": 1.2,
+                  "z": -0.6
+                },
+                "useRotation": true
               },
+              "campID": 5001,
+              "gadgetID": 73154078,
+              "ownerIs": "Caster",
               "predicates": [
                 {
                   "$type": "ByNot",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "INDLMKKFAEP",
-                      "target": "Target",
-                      "GOMCOCMHDIJ": [
+                      "$type": "ByAvatarInVehicleType",
+                      "vehicleTypes": [
                         "Natsaurus"
                       ]
                     }
                   ]
                 }
               ],
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true,
-              "target": "Caster",
-              "doOffStage": false,
-              "campID": 5001,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "target": "CurLocalAvatar"
             }
-          ],
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "FairyLampCreateOnAvatar"
-            }
-          ],
-          "isLimitedProperties": true
+          ]
         },
         "CarryingFaerieFire_Forbidden": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "value": 1,
-              "key": "GV_CarryingFaerieFire_Forbidden"
+              "key": "GV_CarryingFaerieFire_Forbidden",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_CarryingFaerieFire_Forbidden"
+              "key": "GV_CarryingFaerieFire_Forbidden",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "ClearFollowPet": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "DynamicAbility_Fairy_LampAbilityManager_Team": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onAdded": [
-            {
-              "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ThrowFaerieFire"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "AttachModifierToGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "Team",
-              "removeAppliedModifier": true,
-              "gvInTalk": true,
-              "EECIIMBIDGB": true,
+              "AIIHGIPLJNE": true,
+              "DMMGGANFIBI": true,
               "globalValueKey": "GV_CarryingFaerieFire",
-              "valueSteps": [
-                -0.5,
-                0.5,
-                1.5
-              ],
-              "MAEJHFJIKDH": true,
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 "TeamNoFaerieFire",
                 "TeamHasFaerieFire"
               ],
-              "PNELLOCFHCP": true
+              "valueSteps": [
+                -0.5,
+                0.5,
+                1.5
+              ]
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "useLimitRange": true,
-              "maxValue": 1,
-              "key": "GV_CarryingFaerieFire"
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 1.0,
+              "minValue": 0.0,
+              "useLimitRange": true
             },
             {
               "$type": "ServerUpdateGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "useLimitRange": true,
-              "maxValue": 1,
-              "key": "GV_ThrowFaerieFire"
+              "key": "GV_ThrowFaerieFire",
+              "maxValue": 1.0,
+              "minValue": 0.0,
+              "useLimitRange": true
             },
             {
               "$type": "DoActionOnGlobalValueChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "gvInTalk": true,
-              "globalValueKey": "GV_ThrowFaerieFire",
+              "AIIHGIPLJNE": true,
               "actions": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
+                  "modifierName": "ThrowFaerieFire",
                   "predicates": [
                     {
                       "$type": "ByTargetGlobalValue",
-                      "target": "Target",
                       "compareType": "MoreThanAndEqual",
-                      "value": 1,
-                      "key": "GV_ThrowFaerieFire"
+                      "key": "GV_ThrowFaerieFire",
+                      "value": 1.0
                     }
-                  ],
-                  "canBeHandledOnRecover": true,
-                  "modifierName": "ThrowFaerieFire",
-                  "doOffStage": false
+                  ]
                 }
-              ]
+              ],
+              "globalValueKey": "GV_ThrowFaerieFire"
             }
           ],
-          "isLimitedProperties": true
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValueV2",
+              "key": "GV_ThrowFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "target": "Team",
+              "value": 0.0
+            }
+          ]
         },
         "FairyLampCreateOnAvatar": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "value": 1,
-              "key": "GV_CarryingFaerieFire"
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "target": "Team",
-              "canBeHandledOnRecover": true,
               "modifierName": "_Team_Clear_LocalGadget",
-              "doOffStage": false
+              "target": "Team"
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
               "doOffStage": true,
-              "key": "GV_CarryingFaerieFire"
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "TeamHasFaerieFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "onRemoved": [
-            {
-              "$type": "KillGadgetV2",
-              "actorIceSubHurtDelta": -1,
-              "gadgetInfo": {
-                "configID": 73154078
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "key": "GV_CarryingFaerieFire"
-            }
-          ],
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "StageReadyMixin",
-              "actorIceSubHurtDelta": -1,
               "onStageReady": [
                 {
                   "$type": "SetGlobalValueV2",
-                  "actorIceSubHurtDelta": -1,
+                  "key": "GV_CarryingFaerieFire",
+                  "maxValue": 0.0,
+                  "minValue": 0.0,
                   "target": "Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "key": "GV_CarryingFaerieFire"
+                  "value": 0.0
                 }
               ]
             },
             {
               "$type": "FollowAttachPointEffectMixin",
-              "actorIceSubHurtDelta": -1,
+              "attachPriority": "ThemePlay",
               "modifierName": "ClearFollowPet"
             },
             {
               "$type": "ActivitySkillMixin",
-              "actorIceSubHurtDelta": -1,
-              "priority": "Activity",
-              "PEONHILPDLC": 20211
+              "LEHNJIFHLOH": 20211,
+              "priority": "Activity"
             },
             {
-              "$type": "OEGEKDLKONE",
-              "actorIceSubHurtDelta": -1,
-              "GOEOCLKDLOC": {
-                "PHGMKDCPOJO": 20211
+              "$type": "ActionPanelControllerMixin",
+              "BHFCLIIAKJO": {
+                "BABJNIGNIBC": false,
+                "NOKNNCAIFNI": false,
+                "PJFKGAILKAH": false,
+                "skillId": 20211
               }
             },
             {
               "$type": "DoActionBySkillEventMixin",
-              "actorIceSubHurtDelta": -1,
+              "MKEIAFCFLMM": "IceCreatureEquipment_TriggerDrop",
               "onEvent": [
                 {
                   "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
-                  "abilityName": "DynamicAbility_Fairy_LampAbilityManager_Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "LPFPKHHKGIB": "Other"
+                  "abilityName": "DynamicAbility_Fairy_LampAbilityManager_Team"
                 }
-              ],
-              "LABOIMCPHOD": "IceCreatureEquipment_TriggerDrop"
+              ]
             },
             {
-              "$type": "GHELHGMGNHP",
-              "actorIceSubHurtDelta": -1,
-              "globalValueTarget": "CurLocalAvatar",
-              "BPGPEGLFMPJ": "RegisterAlways",
-              "HPFCGICMFMF": [
+              "$type": "AttachModifierToGVListMixin",
+              "HJPAEKAEFOL": [
                 "GV_Using_SpotlightPlatform"
               ],
+              "globalValueTarget": "Team",
               "modifierNameSteps": [
                 {
-                  "OKBHOLPKEEJ": [
+                  "BKJBNCBNFAN": [
                     [
                       0.5,
                       1.5
                     ]
                   ],
-                  "MPHKAKNKCGC": "CarryingFaerieFire_Forbidden",
+                  "JONMJAJGOGL": "CarryingFaerieFire_Forbidden",
                   "conditionType": "OR"
                 }
-              ]
+              ],
+              "targetRegisterType": "RegisterAlways"
             },
             {
               "$type": "AttachModifierToSelfGlobalValueMixin",
-              "actorIceSubHurtDelta": -1,
-              "removeAppliedModifier": true,
-              "enable": true,
+              "DMMGGANFIBI": true,
+              "defaultGlobalValueOnCreate": 0.0,
               "globalValueKey": "GV_CarryingFaerieFire_Forbidden",
+              "modifierNameSteps": [
+                "CarryingFaerieFire_Active"
+              ],
               "valueSteps": [
                 -0.5,
                 0.5
-              ],
-              "modifierNameSteps": [
-                "CarryingFaerieFire_Active"
               ]
             }
           ],
+          "modifierName": "",
           "onReconnect": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_CarryingFaerieFire"
+              "value": 0.0
             }
           ],
-          "isLimitedProperties": true
+          "onRemoved": [
+            {
+              "$type": "KillGadgetV2",
+              "doOffStage": true,
+              "gadgetInfo": {
+                "configID": 73154078
+              }
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "GV_CarryingFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
         },
         "TeamNoFaerieFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
-          "minus_one": -1,
-          "isLimitedProperties": true
-        },
-        "ThrowFaerieFire": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "target": "Team",
-                  "value": 1,
-                  "key": "GV_CarryingFaerieFire"
-                }
-              ],
+              "$type": "RemoveModifier",
+              "modifierName": "ClearFollowPet"
+            }
+          ]
+        },
+        "ThrowFaerieFire": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "Predicated",
               "successActions": [
                 {
                   "$type": "TriggerAbility",
-                  "actorIceSubHurtDelta": -1,
                   "abilityName": "DynamicAbility_Fairy_LampAbilityManager_Team",
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": true,
-                  "LPFPKHHKGIB": "Other"
+                  "doOffStage": true
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "GV_CarryingFaerieFire",
+                  "target": "Team",
+                  "value": 1.0
                 }
               ]
             },
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_ThrowFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ThrowFaerieFire"
+              "value": 0.0
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValueV2",
-              "actorIceSubHurtDelta": -1,
+              "key": "GV_ThrowFaerieFire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "target": "Team",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ThrowFaerieFire"
+              "value": 0.0
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "_Team_Clear_LocalGadget": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "KillGadgetV2",
-              "actorIceSubHurtDelta": -1,
+              "doOffStage": true,
               "gadgetInfo": {
                 "configID": 73154078
-              },
-              "canBeHandledOnRecover": true,
-              "doOffStage": true,
-              "value": true
+              }
             }
-          ],
-          "duration": 0.10000000149011612,
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
       },
-      "abilityName": "DynamicAbility_Fairy_LampAbilityManager_Team",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      },
-      "isDynamicAbility": true
+      "onAbilityStart": [
+        {
+          "$type": "SetGlobalValueV2",
+          "key": "GV_CarryingFaerieFire",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "target": "Team",
+          "value": 0.0
+        },
+        {
+          "$type": "CreateGadget",
+          "born": {
+            "$type": "ConfigBornBySelf",
+            "bornRandom": {
+              "$type": "BornRandomFromCenter",
+              "maxRandomRange": 1.0,
+              "minRandomRange": 1.0
+            },
+            "onGround": true,
+            "useRotation": true
+          },
+          "gadgetID": 73154003
+        }
+      ],
+      "onAdded": [
+        {
+          "$type": "AttachModifier",
+          "modifierName": "DynamicAbility_Fairy_LampAbilityManager_Team"
+        }
+      ]
     }
   },
   {
@@ -1001,106 +929,90 @@
   },
   {
     "Default": {
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLamp_FollowPlatform",
       "onAdded": [
         {
           "$type": "DoActionByRayCastTarget",
-          "actorIceSubHurtDelta": -1,
-          "LANEADNAMOA": {
+          "MIKFGOLKPAH": "Scene",
+          "OCMBFIFLJEA": 1.5,
+          "PCFEADFJDLB": [
+            {
+              "$type": "SetGlobalValueByTargetConfigID",
+              "BBPPMDPMNCF": "Self",
+              "globalValueName": "GV_FairyLamp_HitDebug",
+              "target": "Target"
+            },
+            {
+              "$type": "DebugLog",
+              "content": "[FairyLampFollow] ray hit platform entity"
+            },
+            {
+              "$type": "SetGlobalPosByOffsetToTarget",
+              "BLJEBDMOBMF": "",
+              "ENJHFNFNHBK": "GV_FairyLamp_FollowMoveOffset",
+              "LDENODDBACM": "Self",
+              "born": {
+                "$type": "ConfigBornBySelf",
+                "useRotation": true
+              },
+              "target": "Target"
+            },
+            {
+              "$type": "SetTargetToTargetKey",
+              "target": "Target",
+              "targetKey": "GV_FairyLamp_FollowMoveTarget"
+            },
+            {
+              "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "DebugLog",
+                  "content": "[FairyLampFollow] target is SnezhnayaTrain"
+                },
+                {
+                  "$type": "KillSelf",
+                  "target": "Caster"
+                }
+              ],
+              "target": "Target",
+              "targetPredicates": [
+                {
+                  "$type": "ByHasTag",
+                  "tag": "SnezhnayaTrain"
+                }
+              ]
+            }
+          ],
+          "PEHPCOLJPHF": "",
+          "origin": {
             "$type": "ConfigBornBySelf",
-            "useRotation": true,
-            "APKLAIJMEIL": {
-              "HHNLJKNBKPP": 180
-            },
-            "offset": {
-              "x": 0.30000001192092896
-            },
-            "value": 10,
-            "onGroundRaycastUpDist": 2,
             "direction": {
               "$type": "ConfigDirectionByEntity",
-              "useCorrectDir": true,
               "angleOffsetCorrect": {
-                "y": 90
+                "z": 90.0
               },
-              "maxAngle": 180
-            }
+              "useCorrectDir": true
+            },
+            "offset": {
+              "y": 0.3
+            },
+            "useRotation": true
           },
-          "EBPKJFIJAHG": 1.5,
-          "canBeHandledOnRecover": true,
-          "JMMDCBJBMEG": -1,
-          "KGNBFGFCPOF": -1,
-          "doOffStage": false,
-          "IFAGEOOENNG": "Scene",
           "targetPredicates": [
             {
               "$type": "ByNot",
-              "target": "Target",
               "predicates": [
                 {
-                  "$type": "ILMHBGFOAJN",
-                  "target": "Target",
+                  "$type": "OLEJKJFOBPF",
                   "configIdArray": [
                     73154003
                   ]
                 }
               ]
             }
-          ],
-          "PIPMOICDFNF": [
-            {
-              "$type": "SetGlobalValueByTargetConfigID",
-              "actorIceSubHurtDelta": -1,
-              "target": "Target",
-              "MDOCLJFGCMP": "GV_FairyLamp_HitDebug",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "DebugLog",
-              "actorIceSubHurtDelta": -1,
-              "content": "[FairyLampFollow] ray hit platform entity",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            },
-            {
-              "$type": "BMFHBAHPHCG",
-              "actorIceSubHurtDelta": -1,
-              "target": "Target",
-              "BFNNDCPOFOJ": true,
-              "HJIFOEOFEGG": "GV_FairyLamp_FollowMoveOffset",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "born": {
-                "$type": "ConfigBornBySelf",
-                "useRotation": true,
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
-            },
-            {
-              "$type": "SetTargetToTargetKey",
-              "actorIceSubHurtDelta": -1,
-              "BDHBNCEEPPK": "Target",
-              "targetKey": "GV_FairyLamp_FollowMoveTarget",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
-            }
           ]
         }
-      ],
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLamp_FollowPlatform",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
-      }
+      ]
     }
   },
   {
@@ -1333,203 +1245,149 @@
       "abilityMixins": [
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
           "modifierName": "State_0"
         },
         {
           "$type": "AttachToGadgetStateMixin",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "State_201",
-          "gadgetState": 201
+          "gadgetState": 201,
+          "modifierName": "State_201"
         },
         {
           "$type": "WidgetMpSupportMixin",
-          "actorIceSubHurtDelta": -1,
           "succActions": [
             {
-              "$type": "PBIOEEHFHFD",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "MJKPCGCAPLK": [
-                {
-                  "$type": "ByTargetGadgetState"
-                }
-              ],
+              "$type": "Predicated",
               "successActions": [
                 {
-                  "$type": "PBIOEEHFHFD",
-                  "actorIceSubHurtDelta": -1,
-                  "canBeHandledOnRecover": true,
-                  "doOffStage": false,
-                  "MJKPCGCAPLK": [
+                  "$type": "Predicated",
+                  "failActions": [
                     {
-                      "$type": "ByTargetGlobalValue",
+                      "$type": "SetGlobalValueV2",
+                      "key": "GV_CarryingFaerieFire",
+                      "maxValue": 0.0,
+                      "minValue": 0.0,
                       "target": "Team",
-                      "compareType": "NoneOrEqual",
-                      "key": "GV_CarryingFaerieFire"
+                      "value": 0.0
+                    },
+                    {
+                      "$type": "ChangeGadgetState",
+                      "HNKGPPNPIBK": "WhiteList",
+                      "fromStates": [
+                        0
+                      ],
+                      "state": 201
                     }
                   ],
                   "successActions": [
                     {
                       "$type": "ShowReminder",
-                      "actorIceSubHurtDelta": -1,
-                      "muteRemoteAction": true,
-                      "canBeHandledOnRecover": true,
                       "id": 1004390048,
-                      "doOffStage": false
+                      "muteRemoteAction": true
                     }
                   ],
-                  "failActions": [
+                  "targetPredicates": [
                     {
-                      "$type": "SetGlobalValueV2",
-                      "actorIceSubHurtDelta": -1,
+                      "$type": "ByTargetGlobalValue",
+                      "compareType": "NoneOrEqual",
+                      "key": "GV_CarryingFaerieFire",
                       "target": "Team",
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "key": "GV_CarryingFaerieFire"
-                    },
-                    {
-                      "$type": "ChangeGadgetState",
-                      "actorIceSubHurtDelta": -1,
-                      "BOEADPKMKGC": "WhiteList",
-                      "value": 201,
-                      "canBeHandledOnRecover": true,
-                      "doOffStage": false,
-                      "PLNNNJAHCBP": [
-                        0
-                      ]
+                      "value": 0.0
                     }
                   ]
+                }
+              ],
+              "targetPredicates": [
+                {
+                  "$type": "ByTargetGadgetState",
+                  "target": "Self"
                 }
               ]
             }
           ]
         }
       ],
+      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLamp_HangingPoint_01",
       "modifiers": {
         "State_0": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
               "canBeHandledOnRecover": true,
               "transformNames": [
                 "LightNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
               "canBeHandledOnRecover": true,
               "transformNames": [
                 "Lamp"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "value": 1,
-              "key": "GV_ForceDisableState"
+              "key": "GV_ForceDisableState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "ChangeGadgetUIInteractHint",
-              "actorIceSubHurtDelta": -1,
-              "AOPKFGGMNFI": "UI_LEVEL_HangFairyLamp",
-              "enable": true,
-              "iconName": "UI_Icon_Intee_PickUp",
               "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "hintTextMapId": "UI_LEVEL_HangFairyLamp",
+              "iconName": "UI_Icon_Intee_PickUp"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         },
         "State_201": {
-          "elementDurability": 100,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "LightNode"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_SceneObj_IceCraftedFairyLamp_01_Glow",
-              "scale": 1,
-              "canBeHandledOnRecover": true,
-              "effectTempleteID": -1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "onGroundRaycastUpDist": 2,
-                "direction": {
-                  "maxAngle": 180
-                }
-              }
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "SetEffectFollowPath",
-              "actorIceSubHurtDelta": -1,
+              "attachPoint": "",
               "effectPattern": "Eff_SceneObj_IceCraftedFairyLamp_01_Glow",
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
               "followPath": "LightNode"
             },
             {
               "$type": "EnableSceneTransformByName",
-              "actorIceSubHurtDelta": -1,
-              "enable": true,
-              "setEnable": true,
               "canBeHandledOnRecover": true,
+              "setEnable": true,
               "transformNames": [
                 "Lamp"
-              ],
-              "doOffStage": false
+              ]
             },
             {
               "$type": "SetGlobalValue",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false,
-              "key": "GV_ForceDisableState"
+              "key": "GV_ForceDisableState",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
-              "$type": "EnableGadgetInteeMp",
-              "actorIceSubHurtDelta": -1,
-              "canBeHandledOnRecover": true,
-              "doOffStage": false
+              "$type": "EnableGadgetInteeMp"
             }
-          ],
-          "minus_one": -1,
-          "isLimitedProperties": true
+          ]
         }
-      },
-      "abilityName": "SceneObj_Area_Zd_Property_Ani_Prop_FairyLamp_HangingPoint_01",
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "IAKPBCLBNKF": -1,
-        "minus_one": -1,
-        "isLimitedProperties": true
       }
     }
   }

@@ -1326,376 +1326,397 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalArt_Tag_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttachModifierToSelfGlobalValueMixin",
+          "DMMGGANFIBI": true,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_Nahida_IsInBossRush",
+          "modifierNameSteps": [
+            "Avatar_Nahida_ElementalArt_HoldButton",
+            "Blank"
+          ],
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalArt_ChainCD_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttackChainReceiverMixin",
+          "actionQueue": [
+            {
+              "$type": "FireEffect",
+              "OGLGNHNJHHO": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Ray_Hit",
+              "effectTempleteID": -1.0,
+              "scale": 1.0,
+              "target": "Target"
+            },
+            {
+              "$type": "DamageByAttackValue",
+              "attackInfo": {
+                "attackProperty": {
+                  "DIEKDGNBHLH": 0.0,
+                  "attackType": "Range",
+                  "damageExtra": [
+                    "Chain_Damage_PerMastery",
+                    "FIGHT_PROP_ELEMENT_MASTERY",
+                    "MUL"
+                  ],
+                  "damagePercentage": "Chain_Damage_PerAtk",
+                  "damagePercentageRatio": 0.0,
+                  "elementDurability": 25.0,
+                  "elementType": "Grass",
+                  "strikeType": "Default"
+                },
+                "attackTag": "Elemental_Art",
+                "attenuationGroup": "Nahida_Chain_Normal",
+                "attenuationTag": "Nahida_Chain_Normal",
+                "hitPattern": {
+                  "FOGPDBKAEMP": "",
+                  "hitHaltTimeScale": 0.05,
+                  "hitImpulseType": "LV2",
+                  "onHitEffectName": "default"
+                }
+              },
+              "born": {
+                "$type": "ConfigBornByAttachPoint",
+                "attachPointName": "RootNode",
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.3,
+                  "z": 0.0
+                }
+              },
+              "doOffStage": true,
+              "target": "Target"
+            },
+            {
+              "$type": "SendEffectTriggerToLineEffect",
+              "attachPoint": "",
+              "doOffStage": true,
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Line",
+              "parameter": "Attack",
+              "target": "Target"
+            }
+          ],
+          "attackChainReceiverKey": "Nahida_Normal",
+          "cd": [
+            "Chain_CD",
+            "WitChain_CD_Reduce",
+            "SUB"
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalArt_DropBall_Handler",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission",
+          "stateIDs": [
+            "Nahida_ElementalArt_BS",
+            "Nahida_ElementalArt_Click",
+            "Nahida_ElementalArt_Click_AS",
+            "Nahida_ElementalArt_Move",
+            "Nahida_ElementalArt_Loop",
+            "Nahida_ElementalArt_Hold",
+            "Nahida_ElementalArt_Hold_AS",
+            "Nahida_ElementalBurst",
+            "Nahida_ElementalBurst_AS"
+          ]
         },
         {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Nahida_ElementalArt_TagNum",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission_Remover",
+          "normalizeStart": 0.6,
+          "stateID": "Nahida_ElementalArt_Click_AS"
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission_Remover",
+          "normalizeStart": 0.6,
+          "stateID": "Nahida_ElementalArt_Hold_AS"
         }
       ],
-      "abilitySpecials": {
-        "Chain_CD": 0,
-        "Chain_Damage_PerAtk": 0,
-        "Chain_Damage_PerMastery": 0,
-        "Chain_Duration": 0,
-        "DefenseDown_Dura": 0,
-        "DefenseDown_Ratio": 0,
-        "MoonOvergrow_CritHurt_Ratio": 0,
-        "MoonOvergrow_Crit_Ratio": 0,
-        "Reaction_Crit_Ratio": 0,
-        "WitChain_CD_Reduce": 0
-      },
       "abilityName": "Avatar_Nahida_ElementalArt",
+      "abilitySpecials": {
+        "Chain_CD": 0.0,
+        "Chain_Damage_PerAtk": 0.0,
+        "Chain_Damage_PerMastery": 0.0,
+        "Chain_Duration": 0.0,
+        "DefenseDown_Dura": 0.0,
+        "DefenseDown_Ratio": 0.0,
+        "MoonOvergrow_CritHurt_Ratio": 0.0,
+        "MoonOvergrow_Crit_Ratio": 0.0,
+        "Reaction_Crit_Ratio": 0.0,
+        "WitChain_CD_Reduce": 0.0
+      },
       "modifiers": {
         "Avatar_Nahida_ElementalArt_ChainCD_Handler": {
-          "thinkInterval": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValueToOverrideMap",
-              "overrideMapKey": "WitChain_CD_Reduce",
-              "actorIceSubHurtDelta": -1,
+              "abilityName": "",
               "doOffStage": true,
               "globalValueKey": "_ABILITY_Nahida_ReduceChainCD",
-              "canBeHandledOnRecover": true
+              "overrideMapKey": "WitChain_CD_Reduce"
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 1.0
         },
         "Avatar_Nahida_ElementalArt_DropBall": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 7.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "GenerateElemBall",
-              "target": "CurLocalAvatar",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "configID": 2019,
+              "baseEnergy": 9.0,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "offset": {
-                  "z": 1
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
                 "bornRandom": {
                   "$type": "BornRandomFromCenter",
-                  "maxRandomRange": 1
+                  "maxRandomRange": 1.0,
+                  "minRandomRange": 0.0
                 },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "baseEnergy": 9,
-              "ratio": 1,
-              "canBeHandledOnRecover": true
+              "configID": 2019,
+              "doOffStage": true,
+              "ratio": 1.0,
+              "target": "CurLocalAvatar"
             }
           ],
-          "stacking": "Unique",
-          "duration": 7,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         },
         "Avatar_Nahida_ElementalArt_DropBall_Handler": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onHittingOther": [
             {
               "$type": "Predicated",
+              "doOffStage": true,
+              "successActions": [
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Avatar_Nahida_ElementalArt_DropBall"
+                }
+              ],
+              "target": "Target",
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Elemental_Art"
                   ]
                 },
                 {
-                  "$type": "PPKMHGEGLHG",
-                  "target": "Target",
+                  "$type": "ByAttackType",
                   "attackType": "Range"
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "successActions": [
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "Avatar_Nahida_ElementalArt_DropBall",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ]
         },
         "Avatar_Nahida_ElementalArt_HairEmission": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "value": 20,
+              "$type": "SetEmissionScaler",
+              "duration": 5.0,
               "materialType": "Hair",
-              "duHPRation": 5,
-              "canBeHandledOnRecover": true
+              "value": 20.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 1,
               "materialType": "Hair",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Nahida_IsInHollow",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
+              "OGLGNHNJHHO": "",
               "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
                   "key": "_ABILITY_Nahida_IsInHollow",
-                  "target": "Target"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalArt_HairEmission_Remover": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_ElementalArt_HairEmission",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Nahida_ElementalArt_HairEmission"
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalArt_HoldButton": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "SkillButtonHoldChargeMixin",
-              "actorIceSubHurtDelta": -1,
-              "nextLoopTriggerID": "NextLoopTrigger",
-              "skillID": 10732,
               "beforeStateIDs": [
                 "Nahida_ElementalArt_BS",
                 "Nahida_ElementalArt_Move"
               ],
-              "beforeHoldDuration": -1,
+              "chargeLoopDurations": [
+                5.0
+              ],
               "chargeLoopStateIDs": [
                 "Nahida_ElementalArt_Loop"
               ],
-              "chargeLoopDurations": [
-                5
-              ],
-              "endHoldTrigger": "EndHoldTrigger"
+              "endHoldTrigger": "EndHoldTrigger",
+              "nextLoopTriggerID": "NextLoopTrigger",
+              "skillID": 10732
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Nahida_ElementalArt_Tag_ClearTimer": {
-          "duration": 0.30000001192092896,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.3,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_ElementalArt_TagNum",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Nahida_ElementalArt_TagNum",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalArt_Tag_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAttackLanded": [
             {
               "$type": "Predicated",
+              "successActions": [
+                {
+                  "$type": "RemoveUniqueModifier",
+                  "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster",
+                  "target": "Target"
+                },
+                {
+                  "$type": "AttachModifier",
+                  "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster",
+                  "target": "Target"
+                },
+                {
+                  "$type": "AddGlobalValue",
+                  "key": "_ABILITY_Nahida_ElementalArt_TagNum",
+                  "maxValue": 8.0,
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": 1.0
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "modifierName": "Avatar_Nahida_ElementalArt_Tag_ClearTimer"
+                }
+              ],
+              "target": "Target",
               "targetPredicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "Elemental_Art"
                   ]
                 },
                 {
-                  "$type": "PPKMHGEGLHG",
-                  "target": "Target",
+                  "$type": "ByAttackType",
                   "attackType": "Default"
                 },
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster"
                   ]
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ANIMAL_ENTITY_TYPE",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 },
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "LessAndEqual",
                   "key": "_ABILITY_Nahida_ElementalArt_TagNum",
-                  "value": 7,
-                  "compareType": "LessAndEqual"
+                  "target": "Self",
+                  "value": 7.0
                 }
-              ],
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "successActions": [
-                {
-                  "$type": "RemoveUniqueModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AttachModifier",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "AddGlobalValue",
-                  "key": "_ABILITY_Nahida_ElementalArt_TagNum",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 8
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Avatar_Nahida_ElementalArt_Tag_ClearTimer",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
         },
         "UNIQUE_Avatar_Nahida_Constellation_2_DefenseDown": {
+          "GIJKMFOJHFA": 0.0,
           "duration": "DefenseDown_Dura",
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
+          "elementDurability": 100.0,
           "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
           "properties": {
             "Actor_DefenceRatio": [
-              0,
-              1,
+              0.0,
+              1.0,
               "DefenseDown_Ratio",
               "MUL",
               "SUB"
@@ -1704,20 +1725,16 @@
           "state": "DefenseDown"
         },
         "UNIQUE_Avatar_Nahida_Constellation_2_OnMonster": {
-          "stacking": "Unique",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
               "$type": "DoActionBySelfElementReactionMixin",
-              "actorIceSubHurtDelta": -1,
               "actionQueue": [
                 {
                   "$type": "ApplyModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "UNIQUE_Avatar_Nahida_Constellation_2_DefenseDown",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "UNIQUE_Avatar_Nahida_Constellation_2_DefenseDown"
                 }
               ],
               "reactionTypes": [
@@ -1728,33 +1745,28 @@
             },
             {
               "$type": "ModifyBeHitDamageMixin",
-              "AOONAPCFEKD": "Reaction_Crit_Ratio",
+              "actorElementReactionCriticalDelta": "Reaction_Crit_Ratio",
+              "damagePercentageRatio": 0.0,
               "ignoreEventInfo": true,
-              "actorIceSubHurtDelta": -1,
               "predicates": [
                 {
                   "$type": "ByAny",
-                  "target": "Target",
                   "predicates": [
                     {
-                      "$type": "NEBPDJJINNM",
-                      "target": "Target",
-                      "GNFHFKBPNBJ": "Burning"
+                      "$type": "ByElementReactionType",
+                      "reactionType": "Burning"
                     },
                     {
-                      "$type": "NEBPDJJINNM",
-                      "target": "Target",
-                      "GNFHFKBPNBJ": "Overgrow"
+                      "$type": "ByElementReactionType",
+                      "reactionType": "Overgrow"
                     },
                     {
-                      "$type": "NEBPDJJINNM",
-                      "target": "Target",
-                      "GNFHFKBPNBJ": "OvergrowMushroomFire"
+                      "$type": "ByElementReactionType",
+                      "reactionType": "OvergrowMushroomFire"
                     },
                     {
-                      "$type": "NEBPDJJINNM",
-                      "target": "Target",
-                      "GNFHFKBPNBJ": "OvergrowMushroomElectric"
+                      "$type": "ByElementReactionType",
+                      "reactionType": "OvergrowMushroomElectric"
                     }
                   ]
                 }
@@ -1762,14 +1774,13 @@
             },
             {
               "$type": "ModifyBeHitDamageMixin",
-              "ignoreEventInfo": true,
-              "bonusCriticalHurt": "MoonOvergrow_CritHurt_Ratio",
-              "actorIceSubHurtDelta": -1,
               "bonusCritical": "MoonOvergrow_Crit_Ratio",
+              "bonusCriticalHurt": "MoonOvergrow_CritHurt_Ratio",
+              "damagePercentageRatio": 0.0,
+              "ignoreEventInfo": true,
               "predicates": [
                 {
                   "$type": "ByAttackTags",
-                  "target": "Target",
                   "attackTags": [
                     "MoonOvergrowDamage"
                   ]
@@ -1777,53 +1788,28 @@
               ]
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "modifierName": "",
+          "stacking": "Unique"
         },
         "UNIQUE_Avatar_Nahida_RayTag_OnMonster": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_RayTag",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Nahida_Constellation_2_OnMonster",
-              "predicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Nahida_Constellation_2",
-                  "target": "Caster"
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "onKill": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "Unique",
+          "GIJKMFOJHFA": 0.0,
           "duration": "Chain_Duration",
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "isUnique": true,
           "modifierMixins": [
             {
-              "$type": "ENOOGFPMAGF",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AttackChainMixin",
+              "attackChainReceiverKey": "Nahida_Normal",
+              "attackTags": [
+                "OverGrowDamage",
+                "OverGrow_Alter_Damage",
+                "OverGrow_Fire_Damage",
+                "OverGrow_Electric_Damage"
+              ],
+              "cd": 10.0,
+              "effectAttachPoint": "Fx_ChestNode",
               "effectName": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Tag",
+              "lineRange": 30.0,
               "reactionTypes": [
                 "Overdose",
                 "OverdoseElectric",
@@ -1852,229 +1838,97 @@
                 "CrystallizeIce",
                 "MoonCrystallizeWater",
                 "StarSwirlIce"
-              ],
-              "attackChainReceiverKey": "Nahida_Normal",
-              "lineRange": 30,
-              "effectAttachPoint": "Fx_ChestNode",
-              "OJEGOBPOFPC": 10,
-              "attackTags": [
-                "OverGrowDamage",
-                "OverGrow_Alter_Damage",
-                "OverGrow_Fire_Damage",
-                "OverGrow_Electric_Damage"
               ]
             },
             {
-              "$type": "ENOOGFPMAGF",
-              "actorIceSubHurtDelta": -1,
+              "$type": "AttackChainMixin",
               "attackChainReceiverKey": "Nahida_Constellation",
-              "predicates": [
-                {
-                  "$type": "ByHasFeatureTag",
-                  "featureTagIDs": [
-                    10073
-                  ],
-                  "target": "Target"
-                },
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_Constellation_6_Num",
-                  "target": "Target",
-                  "compareType": "MoreThan"
-                }
-              ],
-              "lineRange": 30,
-              "effectAttachPoint": "Fx_ChestNode",
-              "OJEGOBPOFPC": 10,
               "attackTags": [
                 "NormalAttack_01",
                 "NormalAttack_02",
                 "NormalAttack_03",
                 "NormalAttack_04",
                 "ExtraAttack"
+              ],
+              "cd": 10.0,
+              "effectAttachPoint": "Fx_ChestNode",
+              "effectName": "",
+              "lineRange": 30.0,
+              "predicates": [
+                {
+                  "$type": "ByHasFeatureTag",
+                  "featureTagIDs": [
+                    10073
+                  ]
+                },
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "compareType": "MoreThan",
+                  "key": "_ABILITY_Nahida_Constellation_6_Num",
+                  "value": 0.0
+                }
               ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Nahida_RayTag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "UNIQUE_Avatar_Nahida_Constellation_2_OnMonster",
+              "predicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Nahida_Constellation_2",
+                  "target": "Caster"
+                }
+              ]
+            }
+          ],
+          "onKill": [
+            {
+              "$type": "RemoveModifier",
+              "modifierName": "UNIQUE_Avatar_Nahida_RayTag_OnMonster"
             }
           ],
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_RayTag",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Nahida_RayTag",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "stacking": "Unique"
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5
-          ],
-          "enable": true,
-          "actorIceSubHurtDelta": -1,
-          "modifierNameSteps": [
-            "Avatar_Nahida_ElementalArt_HoldButton",
-            "Blank"
-          ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_Nahida_IsInBossRush"
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalArt_Tag_Handler"
         },
         {
-          "$type": "OMEMFBMGDJF",
-          "actorIceSubHurtDelta": -1,
-          "actionQueue": [
-            {
-              "$type": "FireEffect",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": true,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Ray_Hit",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "DamageByAttackValue",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "attackInfo": {
-                "attackTag": "Elemental_Art",
-                "attenuationTag": "Nahida_Chain_Normal",
-                "HBOOKFMCODC": {
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "hitPattern": {
-                  "hitImpulseType": "LV2",
-                  "hitHaltTimeScale": 0.05000000074505806,
-                  "BPIJOAMNKIH": {
-                    "GGOHGMFHHEC": true,
-                    "value": 1
-                  },
-                  "onHitEffectName": "default"
-                },
-                "INKGMIHAPMA": {
-                  "NDIBGPPKGJP": "Shake"
-                },
-                "cameraShake": {
-                  "shakeDistance": 20,
-                  "extension": {
-                    "rangeAttenuation": 0.5,
-                    "baseOnCamera": true,
-                    "baseCycle": 0.11999999731779099,
-                    "cycleDamping": 0.11999999731779099
-                  }
-                },
-                "attenuationGroup": "Nahida_Chain_Normal",
-                "attackProperty": {
-                  "elementType": "Grass",
-                  "elementDurability": 25,
-                  "enBreak": 30,
-                  "elementRank": 1,
-                  "attackType": "Range",
-                  "damagePercentage": "Chain_Damage_PerAtk",
-                  "damageExtra": [
-                    "Chain_Damage_PerMastery",
-                    "FIGHT_PROP_ELEMENT_MASTERY",
-                    "MUL"
-                  ]
-                }
-              },
-              "born": {
-                "$type": "ConfigBornByAttachPoint",
-                "offset": {
-                  "x": 0.30000001192092896
-                },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
-                "attachPointName": "RootNode"
-              },
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "BGFDEAEDGLB",
-              "target": "Target",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "parameter": "Attack",
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Line",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "attackChainReceiverKey": "Nahida_Normal",
-          "OJEGOBPOFPC": [
-            "Chain_CD",
-            "WitChain_CD_Reduce",
-            "SUB"
-          ]
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalArt_ChainCD_Handler"
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalArt_BS",
-            "Nahida_ElementalArt_Click",
-            "Nahida_ElementalArt_Click_AS",
-            "Nahida_ElementalArt_Move",
-            "Nahida_ElementalArt_Loop",
-            "Nahida_ElementalArt_Hold",
-            "Nahida_ElementalArt_Hold_AS",
-            "Nahida_ElementalBurst",
-            "Nahida_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission",
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalArt_DropBall_Handler"
         },
         {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Nahida_ElementalArt_Click_AS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission_Remover",
-          "normalizeStart": 0.6000000238418579,
-          "normalizeEnd": 1,
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Nahida_ElementalArt_Hold_AS",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalArt_HairEmission_Remover",
-          "normalizeStart": 0.6000000238418579,
-          "normalizeEnd": 1,
-          "value": -1
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Nahida_ElementalArt_TagNum",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
@@ -2913,344 +2767,263 @@
   },
   {
     "Default": {
-      "onAdded": [
+      "abilityMixins": [
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_CheckAvatarElement",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Initialize",
+          "stateIDs": [
+            "Nahida_ElementalBurst"
+          ]
         },
         {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_GVinitialize",
-          "canBeHandledOnRecover": true
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_EmotionControl",
+          "stateIDs": [
+            "Nahida_ElementalBurst",
+            "Nahida_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_Effect",
+          "stateIDs": [
+            "Nahida_ElementalBurst"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_Handler",
+          "stateIDs": [
+            "Nahida_ElementalBurst",
+            "Nahida_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToNormalizedTimeMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_PushTarget",
+          "normalizeEnd": 0.7,
+          "stateID": "Nahida_ElementalBurst"
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Invincible",
+          "stateIDs": [
+            "Nahida_ElementalBurst",
+            "Nahida_ElementalBurst_AS"
+          ]
+        },
+        {
+          "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_ElementalBurst_WeatherChange",
+          "stateIDs": [
+            "Nahida_ElementalBurst",
+            "Nahida_ElementalBurst_AS"
+          ]
         }
       ],
       "abilityName": "Avatar_Nahida_ElementalBurst",
       "modifiers": {
         "Avatar_Nahida_ElementalBurst_Camera_DungeonEffect": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 3.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "DungeonFogEffects",
+              "cameraFogEffectName": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Fog",
               "enable": true,
               "muteRemoteAction": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "cameraFogEffectName": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Fog",
-              "canBeHandledOnRecover": true
+              "playerFogEffectName": ""
             }
           ],
-          "duration": 3,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "DungeonFogEffects",
-              "muteRemoteAction": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "cameraFogEffectName": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Fog",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "onAvatarOut": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "modifierName": "Avatar_Nahida_ElementalBurst_Camera_DungeonEffect",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Nahida_ElementalBurst_Camera_DungeonEffect"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "DungeonFogEffects",
+              "cameraFogEffectName": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Fog",
+              "doOffStage": true,
+              "muteRemoteAction": true,
+              "playerFogEffectName": ""
             }
           ]
         },
         "Avatar_Nahida_ElementalBurst_Camera_Effect": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "EffectChangeAlphaMixin",
+              "KEDFAOKPCHM": "GV_EffectChangeAlphaMixin_Team",
+              "MBPEADFPIGK": true,
+              "endDuration": 0.3,
+              "startDuration": 0.2,
+              "syncToRemote": 0.0,
+              "target": "Team"
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_EyeL",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             },
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_EyeR",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "GV_EffectChangeAlphaMixin_Team",
-              "startDuration": 0.20000000298023224,
-              "target": "Team",
-              "actorIceSubHurtDelta": -1,
-              "EPJMODHHJFD": true,
-              "endDuration": 0.30000001192092896
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
           ],
           "onRemoved": [
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Camera_Transition",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Camera_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByAttackNotHitScene",
-                  "target": "Target",
-                  "attackPattern": {
-                    "$type": "ConfigAttackCircle",
-                    "fanAngle": 360,
-                    "height": 0.5,
-                    "born": {
-                      "$type": "ConfigBornBySelf",
-                      "offset": {
-                        "x": 1
-                      },
-                      "APKLAIJMEIL": {
-                        "HHNLJKNBKPP": 180
-                      },
-                      "value": 10,
-                      "direction": {
-                        "maxAngle": 180
-                      },
-                      "onGroundRaycastUpDist": 2
-                    },
-                    "MPNIJNGFBIH": {
-                      "INOCAOHPEBB": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      }
-                    },
-                    "triggerType": "TriggerNoRepeat",
-                    "radius": 1.5,
-                    "massiveAttackRatio": 1
-                  },
-                  "checkWaterLayer": true
-                },
-                {
-                  "$type": "ByAvatarInWaterDepth",
-                  "target": "Target",
-                  "compareType": "LessAndEqual",
-                  "depth": 0.5
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "failActions": [
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Camera_Thirdparty",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
               "successActions": [
                 {
                   "$type": "AvatarEnterCameraShot",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "cameraMoveCfgPath": "Camera_Nahida_ElementalBurst",
-                  "enable": true,
-                  "canBeHandledOnRecover": true
+                  "cameraMoveCfgPath": "Camera_Nahida_ElementalBurst"
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "modifierName": "Avatar_Nahida_ElementalBurst_Camera_DungeonEffect",
-                  "canBeHandledOnRecover": true
+                  "modifierName": "Avatar_Nahida_ElementalBurst_Camera_DungeonEffect"
                 },
                 {
                   "$type": "FireEffect",
-                  "muteRemoteAction": true,
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Camera_Palace",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "muteRemoteAction": true,
+                  "scale": 1.0
                 },
                 {
                   "$type": "FireEffect",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": false,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
+                  "OGLGNHNJHHO": "",
                   "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Camera_Cloak",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByAttackNotHitScene",
+                  "attackPattern": {
+                    "$type": "ConfigAttackCircle",
+                    "born": {
+                      "$type": "ConfigBornBySelf",
+                      "offset": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 0.0
+                      }
+                    },
+                    "height": 0.5,
+                    "radius": 1.5,
+                    "triggerType": "TriggerNoRepeat"
+                  },
+                  "checkWaterLayer": true
+                },
+                {
+                  "$type": "ByAvatarInWaterDepth",
+                  "compareType": "LessAndEqual",
+                  "depth": 0.5
+                }
+              ]
             },
             {
               "$type": "EnableHeadControl",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "blend": false
             },
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "sheathPoint"
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "AvatarExitCameraShot",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             },
             {
               "$type": "EnableHeadControl",
-              "enable": true,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "enable": true
             },
             {
               "$type": "TriggerHideWeapon",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "visible": true,
-              "PIHLOKJAPKO": [
+              "partNames": [
                 "equip01",
                 "equip02",
                 "sheathPoint"
               ],
-              "canBeHandledOnRecover": true
+              "visible": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Camera_PushTarget": {
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "WindZoneMixin",
-              "value": 0.10000000149011612,
-              "targetType": "Enemy",
-              "maxNum": 12,
-              "actorIceSubHurtDelta": -1,
-              "FCCMFADENII": 10,
-              "shapeName": "CircleR3",
-              "attenuation": 2,
+              "attenuation": 2.0,
               "born": {
                 "$type": "ConfigBornByTarget",
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
+                "offset": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0
+                }
               },
-              "forceType": "WindZoneType",
+              "innerRadius": 0.0,
+              "modifierName": "",
               "predicates": [
                 {
                   "$type": "ByEntityTypes",
-                  "target": "Target",
-                  "value": -1,
                   "entityTypes": [
                     "Monster",
                     "Grass"
@@ -3258,1029 +3031,797 @@
                 },
                 {
                   "$type": "ByTargetWeight",
-                  "target": "Target",
                   "logic": "LesserOrEqual",
-                  "weight": 250
+                  "weight": 250.0
                 }
               ],
-              "strength": -3,
-              "OCHPMJCHEIE": 100
+              "shapeName": "CircleR3",
+              "strength": -3.0,
+              "targetType": "Enemy"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         },
         "Avatar_Nahida_ElementalBurst_CheckAvatarElement": {
-          "thinkInterval": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Fire",
-                  "target": "Target",
                   "logic": "Equal"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Fire",
-                  "number": 1,
-                  "target": "Target",
-                  "logic": "Equal"
+                  "logic": "Equal",
+                  "number": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Fire",
-                  "number": 2,
-                  "target": "Target",
-                  "logic": "GreaterOrEqual"
+                  "logic": "GreaterOrEqual",
+                  "number": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Water",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Water",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Water",
-                  "target": "Target",
                   "logic": "Equal"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Water",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Water",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Water",
-                  "number": 1,
-                  "target": "Target",
-                  "logic": "Equal"
+                  "logic": "Equal",
+                  "number": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Water",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Water",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Water",
-                  "number": 2,
-                  "target": "Target",
-                  "logic": "GreaterOrEqual"
+                  "logic": "GreaterOrEqual",
+                  "number": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 2.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Electric",
-                  "target": "Target",
                   "logic": "Equal"
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Electric",
-                  "number": 1,
-                  "target": "Target",
-                  "logic": "Equal"
+                  "logic": "Equal",
+                  "number": 1
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-              "value": 2,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+              "maxValue": 0.0,
+              "minValue": 0.0,
               "predicates": [
                 {
                   "$type": "ByBigTeamHasElementType",
                   "elementType": "Electric",
-                  "number": 2,
-                  "target": "Target",
-                  "logic": "GreaterOrEqual"
+                  "logic": "GreaterOrEqual",
+                  "number": 2
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 2.0
             },
             {
               "$type": "Predicated",
-              "targetPredicates": [
-                {
-                  "$type": "ByUnlockTalentParam",
-                  "talentParam": "Nahida_Constellation_1",
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "successActions": [
                 {
                   "$type": "AddGlobalValue",
+                  "doOffStage": true,
                   "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+                  "maxValue": 2.0,
+                  "minValue": 0.0,
                   "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 2
+                  "value": 1.0
                 },
                 {
                   "$type": "AddGlobalValue",
+                  "doOffStage": true,
                   "key": "_ABILITY_Nahida_CheckElemNum_Water",
+                  "maxValue": 2.0,
+                  "minValue": 0.0,
                   "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 2
+                  "value": 1.0
                 },
                 {
                   "$type": "AddGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-                  "useLimitRange": true,
-                  "value": 1,
-                  "actorIceSubHurtDelta": -1,
                   "doOffStage": true,
-                  "canBeHandledOnRecover": true,
-                  "maxValue": 2
+                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+                  "maxValue": 2.0,
+                  "minValue": 0.0,
+                  "useLimitRange": true,
+                  "value": 1.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "targetPredicates": [
+                {
+                  "$type": "ByUnlockTalentParam",
+                  "talentParam": "Nahida_Constellation_1"
+                }
+              ]
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 2.0
         },
         "Avatar_Nahida_ElementalBurst_CreateHollow": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_ElementalBurst_WeatherChange",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Nahida_ElementalBurst_WeatherChange"
             },
             {
               "$type": "CreateGadget",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "campTargetType": "Enemy",
               "born": {
                 "$type": "ConfigBornBySelf",
                 "offset": {
-                  "z": 1
+                  "x": 1.0,
+                  "y": 0.0,
+                  "z": 0.0
                 },
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2,
                 "onGround": true
               },
               "campID": 1001,
-              "KLGHKKGGHEA": {
-                "CBLLACNAMON": true,
-                "DBOLJFPPFGI": 0.5,
-                "JOCOGLBCMEJ": 0.5,
-                "LKEBJHCDOHB": true
-              },
-              "gadgetID": 41073002,
-              "canBeHandledOnRecover": true,
-              "lifeByOwnerV2": true
+              "campTargetType": "Enemy",
+              "gadgetID": 41073002
             }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_EmotionControl": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "AKNINJCGDAM": false,
+              "BLEELLNGFAI": false,
+              "IHKCGJDBDCO": false
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "ControlEmotion",
-              "toggleEyeKey": true,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "LIIHBLNMGAF": true,
-              "toggleBlink": true,
-              "toggleEmoSync": true,
-              "canBeHandledOnRecover": true
+              "doOffStage": true
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_GVinitialize": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Nahida_IsInHollow",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Nahida_ReduceChainCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             },
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Nahida_IsInBurstState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
           ],
           "onReconnect": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 1,
               "materialType": "Hair",
-              "canBeHandledOnRecover": true
+              "value": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Initialize": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Nahida_IsInBurstState",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "KillGadget",
               "gadgetInfo": {
                 "configID": 41073002
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "AvatarSkillStart",
-              "cdRatio": 1,
-              "costStaminaRatio": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "skillID": 10735,
+              "NKOFINBNOOK": 1.0,
+              "cdRatio": 1.0,
+              "costStaminaRatio": 1.0,
               "predicates": [
                 {
                   "$type": "BySkillReady",
-                  "target": "Target",
                   "skillID": 10735
                 }
               ],
-              "canBeHandledOnRecover": true
+              "skillID": 10735
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
               "$type": "SetGlobalValue",
               "key": "_ABILITY_Nahida_IsInBurstState",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Invincible": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachAbilityStateResistance",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "durationRatio": 1,
-              "resistanceListID": 11002,
-              "canBeHandledOnRecover": true
+              "resistanceListID": 11002
             }
           ],
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true,
           "state": "Invincible"
         },
         "Avatar_Nahida_ElementalBurst_WeatherChange": {
-          "duration": 2,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "duration": 2.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.30000001192092896,
+              "duration": 1.5,
+              "transDuration": 0.3,
               "type": "Skill",
-              "duHPRation": 1.5,
               "weatherPattern": "Weather_Nahida_ElementalBurst"
             }
           ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "modifierName": ""
         }
       },
       "onAbilityStart": [
         {
           "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_CreateHollow",
-          "canBeHandledOnRecover": true
+          "modifierName": "Avatar_Nahida_ElementalBurst_CreateHollow"
         }
       ],
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
-      "abilityMixins": [
+      "onAdded": [
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Initialize",
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_CheckAvatarElement"
         },
         {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst",
-            "Nahida_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_EmotionControl",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_Effect",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst",
-            "Nahida_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_Handler",
-          "value": -1
-        },
-        {
-          "$type": "AttachToNormalizedTimeMixin",
-          "stateID": "Nahida_ElementalBurst",
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Camera_PushTarget",
-          "normalizeEnd": 0.699999988079071,
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst",
-            "Nahida_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Invincible",
-          "value": -1
-        },
-        {
-          "$type": "AttachToStateIDMixin",
-          "stateIDs": [
-            "Nahida_ElementalBurst",
-            "Nahida_ElementalBurst_AS"
-          ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_ElementalBurst_WeatherChange",
-          "value": -1
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_GVinitialize"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "CopyGlobalValue",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "srcTarget": "OriginOwner",
-          "srcKey": "_ABILITY_Nahida_Team_MaxMastery",
-          "dstKey": "_ABILITY_Nahida_Team_MaxMastery",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "SetGlobalValueToOverrideMap",
-          "overrideMapKey": "Hollow_MasteryUp_Count",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "globalValueKey": "_ABILITY_Nahida_Team_MaxMastery",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_TeamFormula",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_Fx",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_LifeTimer",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "Hollow_AddChainDmg": 0,
-        "Hollow_AddTime": 0,
-        "Hollow_Duration": 0,
-        "Hollow_Electric_Lv1": 0,
-        "Hollow_Electric_Lv2": 0,
-        "Hollow_Fire_Lv1": 0,
-        "Hollow_Fire_Lv2": 0,
-        "Hollow_MasteryUp_Count": 0,
-        "Hollow_ReduceCD": 0,
-        "Hollow_Water_Lv1": 0,
-        "Hollow_Water_Lv2": 0
-      },
-      "onKill": [
-        {
-          "$type": "SendEffectTrigger",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "parameter": "Die",
-          "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Hollow_Field",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "ApplyModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Delay_RemoveFx",
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "RemoveModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow",
-          "canBeHandledOnRecover": true
-        }
-      ],
       "abilityName": "Avatar_Nahida_ElementalBurst_Hollow_Gadget",
+      "abilitySpecials": {
+        "Hollow_AddChainDmg": 0.0,
+        "Hollow_AddTime": 0.0,
+        "Hollow_Duration": 0.0,
+        "Hollow_Electric_Lv1": 0.0,
+        "Hollow_Electric_Lv2": 0.0,
+        "Hollow_Fire_Lv1": 0.0,
+        "Hollow_Fire_Lv2": 0.0,
+        "Hollow_MasteryUp_Count": 0.0,
+        "Hollow_ReduceCD": 0.0,
+        "Hollow_Water_Lv1": 0.0,
+        "Hollow_Water_Lv2": 0.0
+      },
       "modifiers": {
         "Avatar_Nahida_ElementalBurst_CheckInHollow": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "modifierMixins": [
             {
               "$type": "FieldEntityCountChangeMixin",
-              "actorIceSubHurtDelta": -1,
-              "simpleCountUseLimitRange": true,
               "campTargetType": "All",
-              "LDDLPNDGNDO": true,
+              "ignoreCamp": true,
               "onFieldEnter": [
                 {
                   "$type": "RemoveUniqueModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
                   "otherTargets": {
                     "$type": "SelectTargetsByLCTriggerAll"
-                  },
-                  "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
-                  "canBeHandledOnRecover": true
+                  }
                 },
                 {
                   "$type": "AttachModifier",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
+                  "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
                   "otherTargets": {
                     "$type": "SelectTargetsByLCTriggerAll"
-                  },
-                  "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
-                  "canBeHandledOnRecover": true
+                  }
                 },
                 {
                   "$type": "DebugLog",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": false,
-                  "content": "Enter",
-                  "canBeHandledOnRecover": true
+                  "content": "Enter"
                 }
-              ]
+              ],
+              "simpleCountGlobaValueKey": "",
+              "simpleCountMaxValue": 0.0,
+              "simpleCountMinValue": 0.0
             }
           ],
-          "IAKPBCLBNKF": -1,
+          "modifierName": "",
           "onThinkInterval": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
-              },
-              "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
-              "canBeHandledOnRecover": true
+              }
             },
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
+              "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_InDistance_Keeper",
               "otherTargets": {
                 "$type": "SelectTargetsByLCTriggerAll"
-              },
-              "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_InDistance_Keeper",
-              "canBeHandledOnRecover": true
+              }
             }
           ],
-          "isLimitedProperties": true
+          "thinkInterval": 0.5
         },
         "Avatar_Nahida_ElementalBurst_HairEmission": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 20,
+              "duration": 5.0,
               "materialType": "Hair",
-              "duHPRation": 5,
-              "canBeHandledOnRecover": true
+              "value": 20.0
             }
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
           "onRemoved": [
             {
-              "$type": "ICOIPABINJN",
-              "actorIceSubHurtDelta": -1,
+              "$type": "SetEmissionScaler",
               "doOffStage": true,
-              "value": 1,
               "materialType": "Hair",
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_Nahida_IsInBurstState",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "canBeHandledOnRecover": true
+              "value": 1.0
             },
             {
               "$type": "FireEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_HairEmission_Dissipate",
+              "effectTempleteID": -1.0,
               "predicates": [
                 {
                   "$type": "ByTargetGlobalValue",
+                  "compareType": "NoneOrEqual",
                   "key": "_ABILITY_Nahida_IsInBurstState",
-                  "target": "Target",
-                  "compareType": "NoneOrEqual"
+                  "value": 0.0
                 }
               ],
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_HairEmission_Dissipate",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "scale": 1.0
             }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Hollow_Fx": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
+              "OGLGNHNJHHO": "",
               "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Hollow_Field",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
+              "effectTempleteID": -1.0,
+              "scale": 1.0
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          ]
         },
         "Avatar_Nahida_ElementalBurst_Hollow_InDistance_Keeper": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AddElementDurability",
-              "value": 100,
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
+              "maxValue": 3.4028235e+38,
               "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
-              "canBeHandledOnRecover": true
+              "value": 100.0
             }
           ],
-          "stacking": "Multiple",
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
+          "stacking": "Multiple"
         },
         "Avatar_Nahida_ElementalBurst_Hollow_LifeTimer": {
-          "thinkInterval": 2,
+          "GIJKMFOJHFA": 0.0,
           "duration": [
             "Hollow_Duration",
             "Hollow_AddTime",
             "ADD"
           ],
-          "elementDurability": 100,
-          "minus_one": -1,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
               "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow",
-              "canBeHandledOnRecover": true
+              "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow"
             },
             {
-              "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
+              "$type": "KillSelf"
             }
           ],
-          "IAKPBCLBNKF": -1,
           "onThinkInterval": [
             {
               "$type": "KillSelf",
-              "killSelfType": "Normal",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "predicates": [
                 {
                   "$type": "ByTargetPositionToSelfPosition",
+                  "CIHKOBPDEJF": "",
+                  "LMEABIEHPJG": "",
+                  "compareType": "XYZ",
                   "target": "OriginOwner",
-                  "value": 70,
-                  "compareType": "XYZ"
+                  "value": 70.0
                 }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_ElementalBurst_Hollow_TeamFormula": {
-          "onAdded": [
-            {
-              "$type": "SetOverrideMapValue",
-              "overrideMapKey": "Hollow_AddChainDmg",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Fire_Lv1",
-              "overrideMapKey": "Hollow_AddChainDmg",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Fire",
-                  "target": "OriginOwner",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Fire_Lv2",
-              "overrideMapKey": "Hollow_AddChainDmg",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Fire",
-                  "target": "OriginOwner",
-                  "value": 2
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "overrideMapKey": "Hollow_ReduceCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Electric_Lv1",
-              "overrideMapKey": "Hollow_ReduceCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-                  "target": "OriginOwner",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Electric_Lv2",
-              "overrideMapKey": "Hollow_ReduceCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
-                  "target": "OriginOwner",
-                  "value": 2
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "overrideMapKey": "Hollow_AddTime",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Water_Lv1",
-              "overrideMapKey": "Hollow_AddTime",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Water",
-                  "target": "OriginOwner",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetOverrideMapValue",
-              "value": "Hollow_Water_Lv2",
-              "overrideMapKey": "Hollow_AddTime",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "predicates": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_CheckElemNum_Water",
-                  "target": "OriginOwner",
-                  "value": 2
-                }
-              ],
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Delay_RemoveFx": {
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnNahida": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_IsInHollow",
-              "value": 1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_ReduceChainCD",
-              "value": "Hollow_ReduceCD",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_ElementalBurst_HairEmission",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "stacking": "MultipleRefresh",
-          "useDummyAbility": true,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "ModifyDamageMixin",
-              "actorIceSubHurtDelta": -1,
-              "damagePercentageRatio": "Hollow_AddChainDmg",
-              "predicates": [
-                {
-                  "$type": "PPKMHGEGLHG",
-                  "target": "Target",
-                  "attackType": "Range"
-                }
-              ],
-              "attackTags": [
-                "Elemental_Art"
               ]
             }
           ],
+          "thinkInterval": 2.0
+        },
+        "Avatar_Nahida_ElementalBurst_Hollow_TeamFormula": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddChainDmg",
+              "value": 0.0
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddChainDmg",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+                  "target": "OriginOwner",
+                  "value": 1.0
+                }
+              ],
+              "value": "Hollow_Fire_Lv1"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddChainDmg",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Fire",
+                  "target": "OriginOwner",
+                  "value": 2.0
+                }
+              ],
+              "value": "Hollow_Fire_Lv2"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_ReduceCD",
+              "value": 0.0
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_ReduceCD",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+                  "target": "OriginOwner",
+                  "value": 1.0
+                }
+              ],
+              "value": "Hollow_Electric_Lv1"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_ReduceCD",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Electric",
+                  "target": "OriginOwner",
+                  "value": 2.0
+                }
+              ],
+              "value": "Hollow_Electric_Lv2"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddTime",
+              "value": 0.0
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Water",
+                  "target": "OriginOwner",
+                  "value": 1.0
+                }
+              ],
+              "value": "Hollow_Water_Lv1"
+            },
+            {
+              "$type": "SetOverrideMapValue",
+              "abilityName": "",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "overrideMapKey": "Hollow_AddTime",
+              "predicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_CheckElemNum_Water",
+                  "target": "OriginOwner",
+                  "value": 2.0
+                }
+              ],
+              "value": "Hollow_Water_Lv2"
+            }
+          ]
+        },
+        "Delay_RemoveFx": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
           "onRemoved": [
             {
+              "$type": "RemoveModifier",
+              "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_Fx"
+            }
+          ]
+        },
+        "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnNahida": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "ModifyDamageMixin",
+              "attackTags": [
+                "Elemental_Art"
+              ],
+              "damagePercentageRatio": "Hollow_AddChainDmg",
+              "predicates": [
+                {
+                  "$type": "ByAttackType",
+                  "attackType": "Range"
+                }
+              ]
+            }
+          ],
+          "modifierName": "",
+          "onAdded": [
+            {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_IsInHollow",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Nahida_IsInHollow",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 1.0
             },
             {
               "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_ReduceChainCD",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
-              "canBeHandledOnRecover": true
+              "key": "_ABILITY_Nahida_ReduceChainCD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "Hollow_ReduceCD"
+            },
+            {
+              "$type": "AttachModifier",
+              "modifierName": "Avatar_Nahida_ElementalBurst_HairEmission"
             }
           ],
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Nahida_IsInHollow",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            },
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Nahida_ReduceChainCD",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ],
+          "stacking": "MultipleRefresh",
           "stackingOption": {
-            "HJKNBILJBKK": true,
-            "maxModifierNumForMultipleType": 1
+            "abilitySpecialName": "",
+            "enableMixedUnique": true,
+            "maxModifierNumForMultipleType": 1.0
           },
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          "useDummyAbility": true
         },
         "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 1.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierMixins": [
+            {
+              "$type": "CurLocalAvatarMixinV2",
+              "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_PermanentSkill_Handler"
+            },
+            {
+              "$type": "TriggerWeatherMixin",
+              "duration": 50.0,
+              "type": "Skill",
+              "weatherPattern": "Weather_Nahida_ElementalBurst"
+            },
+            {
+              "$type": "NahidaHollowFlowerMixin",
+              "BKJJNDHHOGA": 2,
+              "createOffset": {
+                "z": -0.2
+              },
+              "destroyRange": 1.5,
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Flower",
+              "effectTrigger": "Die",
+              "interval": 0.3,
+              "maxCount": 5,
+              "maxRange": 1.0
+            }
+          ],
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "target": "CurTeamAvatars",
-              "actorIceSubHurtDelta": -1,
               "doOffStage": true,
               "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnNahida",
               "predicates": [
@@ -4288,55 +3829,21 @@
                   "$type": "ByHasFeatureTag",
                   "featureTagIDs": [
                     10073
-                  ],
-                  "target": "Target"
+                  ]
                 }
               ],
-              "canBeHandledOnRecover": true
+              "target": "CurTeamAvatars"
             }
-          ],
-          "duration": 1,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "CurLocalAvatarMixinV2",
-              "actorIceSubHurtDelta": -1,
-              "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_PermanentSkill_Handler"
-            },
-            {
-              "$type": "TriggerWeatherMixin",
-              "actorIceSubHurtDelta": -1,
-              "transDuration": 0.5,
-              "type": "Skill",
-              "duHPRation": 50,
-              "weatherPattern": "Weather_Nahida_ElementalBurst"
-            },
-            {
-              "$type": "OJMJPPENMDP",
-              "AKLFKABHHGD": 1.5,
-              "interval": 0.30000001192092896,
-              "CLAOAONCGAJ": "Die",
-              "actorIceSubHurtDelta": -1,
-              "HONMBCJIICL": 2,
-              "maxCount": 5,
-              "LDHHDOGDKED": {
-                "z": -0.20000000298023224
-              },
-              "maxRange": 1,
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Flower"
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Nahida_ElementalBurst_Hollow_PermanentSkill_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isUnique": true,
+          "modifierName": "",
           "onAdded": [
             {
               "$type": "AttachModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
               "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_PermanentSkill_MasterUp",
               "predicates": [
                 {
@@ -4344,42 +3851,73 @@
                   "talentParam": "Nahida_PermanentSkill_1",
                   "target": "Caster"
                 }
-              ],
-              "canBeHandledOnRecover": true
+              ]
             }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isUnique": true,
-          "isLimitedProperties": true
+          ]
         },
         "UNIQUE_Nahida_ElementalBurst_Hollow_PermanentSkill_MasterUp": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isUnique": true,
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
           "isLimitedProperties": true,
+          "isUnique": true,
+          "modifierName": "",
           "properties": {
             "Actor_ElemMasteryExtraDelta": "Hollow_MasteryUp_Count"
           }
         }
       },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
+      "onAdded": [
+        {
+          "$type": "CopyGlobalValue",
+          "dstKey": "_ABILITY_Nahida_Team_MaxMastery",
+          "dstTarget": "Self",
+          "srcKey": "_ABILITY_Nahida_Team_MaxMastery",
+          "srcTarget": "OriginOwner"
+        },
+        {
+          "$type": "SetGlobalValueToOverrideMap",
+          "abilityName": "",
+          "globalValueKey": "_ABILITY_Nahida_Team_MaxMastery",
+          "overrideMapKey": "Hollow_MasteryUp_Count"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_TeamFormula"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_Fx"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_Hollow_LifeTimer"
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow"
+        }
+      ],
       "onFieldExit": [
         {
           "$type": "RemoveUniqueModifier",
-          "target": "Target",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
           "modifierName": "UNIQUE_Nahida_ElementalBurst_Hollow_InDistance_OnTeam",
-          "canBeHandledOnRecover": true
+          "target": "Target"
+        }
+      ],
+      "onKill": [
+        {
+          "$type": "SendEffectTrigger",
+          "attachPoint": "",
+          "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalBurst_Hollow_Field",
+          "parameter": "Die"
+        },
+        {
+          "$type": "ApplyModifier",
+          "modifierName": "Delay_RemoveFx"
+        },
+        {
+          "$type": "RemoveModifier",
+          "modifierName": "Avatar_Nahida_ElementalBurst_CheckInHollow"
         }
       ]
     }
@@ -5638,143 +5176,11 @@
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Nahida_Constellation_4_Num",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        },
-        {
-          "$type": "AttachModifier",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "modifierName": "Avatar_Nahida_Constellation_4_Handler",
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "Constellation_4_Lv1": 0,
-        "Constellation_4_Lv2": 0,
-        "Constellation_4_Lv3": 0,
-        "Constellation_4_Lv4": 0
-      },
-      "isDynamicAbility": true,
-      "abilityName": "Avatar_Nahida_Constellation_4",
-      "modifiers": {
-        "Avatar_Nahida_Constellation_4_Handler": {
-          "thinkInterval": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "HHNMPIONIMG",
-              "key": "_ABILITY_Nahida_Constellation_4_Num",
-              "useLimitRange": true,
-              "srcOtherTargets": {
-                "$type": "SelectTargetsByShape",
-                "sortType": "Nearest",
-                "shapeName": "CircleR30H10",
-                "campTargetType": "Enemy",
-                "sizeRatio": 1,
-                "NLNIBNNOOCK": {
-                  "APKLAIJMEIL": {
-                    "HHNLJKNBKPP": 180
-                  },
-                  "value": 10,
-                  "direction": {
-                    "maxAngle": 180
-                  },
-                  "onGroundRaycastUpDist": 2
-                }
-              },
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "JGELKCDJAMN": [
-                {
-                  "$type": "ByTargetGlobalValue",
-                  "key": "_ABILITY_Nahida_RayTag",
-                  "target": "Target",
-                  "value": 1
-                }
-              ],
-              "canBeHandledOnRecover": true,
-              "maxValue": 4
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_Constellation_4_MasteryUp_Lv1": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ElemMasteryDelta": "Constellation_4_Lv1"
-          },
-          "state": "AttackUp"
-        },
-        "Avatar_Nahida_Constellation_4_MasteryUp_Lv2": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ElemMasteryDelta": "Constellation_4_Lv2"
-          },
-          "state": "AttackUp"
-        },
-        "Avatar_Nahida_Constellation_4_MasteryUp_Lv3": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ElemMasteryDelta": "Constellation_4_Lv3"
-          },
-          "state": "AttackUp"
-        },
-        "Avatar_Nahida_Constellation_4_MasteryUp_Lv4": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "reApplyModifierOnStateChange": true,
-          "isLimitedProperties": true,
-          "properties": {
-            "Actor_ElemMasteryDelta": "Constellation_4_Lv4"
-          },
-          "state": "AttackUp"
-        },
-        "Blank": {
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            1.5,
-            2.5,
-            3.5,
-            100
-          ],
-          "actorIceSubHurtDelta": -1,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_Nahida_Constellation_4_Num",
           "modifierNameSteps": [
             "Blank",
             "Avatar_Nahida_Constellation_4_MasteryUp_Lv1",
@@ -5782,349 +5188,365 @@
             "Avatar_Nahida_Constellation_4_MasteryUp_Lv3",
             "Avatar_Nahida_Constellation_4_MasteryUp_Lv4"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_Nahida_Constellation_4_Num"
+          "valueSteps": [
+            -0.5,
+            0.5,
+            1.5,
+            2.5,
+            3.5,
+            100.0
+          ]
+        }
+      ],
+      "abilityName": "Avatar_Nahida_Constellation_4",
+      "abilitySpecials": {
+        "Constellation_4_Lv1": 0.0,
+        "Constellation_4_Lv2": 0.0,
+        "Constellation_4_Lv3": 0.0,
+        "Constellation_4_Lv4": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Avatar_Nahida_Constellation_4_Handler": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onThinkInterval": [
+            {
+              "$type": "SetTargetNumToGlobalValue",
+              "doOffStage": true,
+              "dstTarget": "Self",
+              "key": "_ABILITY_Nahida_Constellation_4_Num",
+              "maxValue": 4.0,
+              "minValue": 0.0,
+              "srcOtherTargets": {
+                "$type": "SelectTargetsByShape",
+                "campTargetType": "Enemy",
+                "shapeName": "CircleR30H10",
+                "sizeRatio": 1.0,
+                "sortType": "Nearest"
+              },
+              "srcPredicates": [
+                {
+                  "$type": "ByTargetGlobalValue",
+                  "key": "_ABILITY_Nahida_RayTag",
+                  "value": 1.0
+                }
+              ],
+              "useLimitRange": true
+            }
+          ],
+          "thinkInterval": 0.5
+        },
+        "Avatar_Nahida_Constellation_4_MasteryUp_Lv1": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemMasteryDelta": "Constellation_4_Lv1"
+          },
+          "state": "AttackUp"
+        },
+        "Avatar_Nahida_Constellation_4_MasteryUp_Lv2": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemMasteryDelta": "Constellation_4_Lv2"
+          },
+          "state": "AttackUp"
+        },
+        "Avatar_Nahida_Constellation_4_MasteryUp_Lv3": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemMasteryDelta": "Constellation_4_Lv3"
+          },
+          "state": "AttackUp"
+        },
+        "Avatar_Nahida_Constellation_4_MasteryUp_Lv4": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "isLimitedProperties": true,
+          "modifierName": "",
+          "properties": {
+            "Actor_ElemMasteryDelta": "Constellation_4_Lv4"
+          },
+          "state": "AttackUp"
+        },
+        "Blank": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": ""
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Nahida_Constellation_4_Num",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
+        },
+        {
+          "$type": "AttachModifier",
+          "modifierName": "Avatar_Nahida_Constellation_4_Handler"
         }
       ]
     }
   },
   {
     "Default": {
-      "onAdded": [
-        {
-          "$type": "SetGlobalValue",
-          "key": "_ABILITY_Nahida_Constellation_6_Num",
-          "actorIceSubHurtDelta": -1,
-          "doOffStage": false,
-          "canBeHandledOnRecover": true
-        }
-      ],
-      "abilitySpecials": {
-        "Attack_Count": 0,
-        "Constellation_6_Dmg_PerAtk": 0,
-        "Constellation_6_Dmg_PerMastery": 0,
-        "Duration": 0
-      },
-      "isDynamicAbility": true,
-      "abilityName": "Avatar_Nahida_Constellation_6",
-      "modifiers": {
-        "Avatar_Nahida_Constellation_6_AttackState": {
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "modifierMixins": [
-            {
-              "$type": "OMEMFBMGDJF",
-              "CAEKDKMDDOC": [
-                {
-                  "$type": "ByTargetIsSelf",
-                  "isSelf": true,
-                  "target": "Target"
-                }
-              ],
-              "actorIceSubHurtDelta": -1,
-              "actionQueue": [
-                {
-                  "$type": "FireEffect",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "scale": 1,
-                  "doOffStage": true,
-                  "born": {
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2
-                  },
-                  "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Ray_Hit",
-                  "effectTempleteID": -1,
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "DamageByAttackValue",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "attackInfo": {
-                    "attackTag": "Elemental_Art",
-                    "attenuationTag": "Nahida_Chain_Constellation",
-                    "HBOOKFMCODC": {
-                      "BPIJOAMNKIH": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      },
-                      "onHitEffectName": "default"
-                    },
-                    "hitPattern": {
-                      "hitImpulseType": "LV2",
-                      "hitHaltTimeScale": 0.05000000074505806,
-                      "BPIJOAMNKIH": {
-                        "GGOHGMFHHEC": true,
-                        "value": 1
-                      },
-                      "onHitEffectName": "default"
-                    },
-                    "INKGMIHAPMA": {
-                      "NDIBGPPKGJP": "Shake"
-                    },
-                    "cameraShake": {
-                      "shakeDistance": 20,
-                      "extension": {
-                        "rangeAttenuation": 0.5,
-                        "baseOnCamera": true,
-                        "baseCycle": 0.11999999731779099,
-                        "cycleDamping": 0.11999999731779099
-                      }
-                    },
-                    "attenuationGroup": "Nahida_Chain_Constellation",
-                    "attackProperty": {
-                      "elementType": "Grass",
-                      "elementDurability": 25,
-                      "enBreak": 30,
-                      "elementRank": 1,
-                      "attackType": "Range",
-                      "damagePercentage": "Constellation_6_Dmg_PerAtk",
-                      "damageExtra": [
-                        "Constellation_6_Dmg_PerMastery",
-                        "FIGHT_PROP_ELEMENT_MASTERY",
-                        "MUL"
-                      ]
-                    }
-                  },
-                  "born": {
-                    "$type": "ConfigBornByAttachPoint",
-                    "offset": {
-                      "x": 0.30000001192092896
-                    },
-                    "APKLAIJMEIL": {
-                      "HHNLJKNBKPP": 180
-                    },
-                    "value": 10,
-                    "direction": {
-                      "maxAngle": 180
-                    },
-                    "onGroundRaycastUpDist": 2,
-                    "attachPointName": "RootNode"
-                  },
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "BGFDEAEDGLB",
-                  "target": "Target",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "parameter": "Attack",
-                  "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Line",
-                  "canBeHandledOnRecover": true
-                },
-                {
-                  "$type": "ApplyModifier",
-                  "target": "Caster",
-                  "actorIceSubHurtDelta": -1,
-                  "doOffStage": true,
-                  "modifierName": "Avatar_Nahida_Constellation_6_ReduceNum",
-                  "canBeHandledOnRecover": true
-                }
-              ],
-              "attackChainReceiverKey": "Nahida_Constellation",
-              "OJEGOBPOFPC": 0.20000000298023224
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_Constellation_6_Fx": {
-          "onAdded": [
-            {
-              "$type": "AttachEffect",
-              "actorIceSubHurtDelta": -1,
-              "scale": 1,
-              "doOffStage": false,
-              "born": {
-                "APKLAIJMEIL": {
-                  "HHNLJKNBKPP": 180
-                },
-                "value": 10,
-                "direction": {
-                  "maxAngle": 180
-                },
-                "onGroundRaycastUpDist": 2
-              },
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_Constellation_6",
-              "effectTempleteID": -1,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 15,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_Constellation_6_ReduceNum": {
-          "stacking": "Unique",
-          "thinkInterval": 0.10000000149011612,
-          "duration": 0.10000000149011612,
-          "elementDurability": 100,
-          "onThinkIntervalIsFixedUpdate": true,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "AddGlobalValue",
-              "key": "_ABILITY_Nahida_Constellation_6_Num",
-              "value": -1,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "onThinkInterval": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Avatar_Nahida_Constellation_6_ReduceNum",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_Constellation_6_Timer": {
-          "duration": [
-            "Duration",
-            1,
-            "ADD"
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_Constellation_6_Num",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Avatar_Nahida_Constellation_6_Trigger": {
-          "onAdded": [
-            {
-              "$type": "SetGlobalValue",
-              "key": "_ABILITY_Nahida_Constellation_6_Num",
-              "value": "Attack_Count",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "AddElementDurability",
-              "value": 100,
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            },
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "modifierName": "Avatar_Nahida_Constellation_6_Timer",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Blank": {
-          "onAdded": [
-            {
-              "$type": "ApplyModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Delay_KillFx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "elementDurability": 100,
-          "minus_one": -1,
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        },
-        "Delay_KillFx": {
-          "onAdded": [
-            {
-              "$type": "SendEffectTrigger",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": false,
-              "parameter": "Die",
-              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_Constellation_6",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "duration": 0.5,
-          "elementDurability": 100,
-          "minus_one": -1,
-          "onRemoved": [
-            {
-              "$type": "RemoveModifier",
-              "actorIceSubHurtDelta": -1,
-              "doOffStage": true,
-              "modifierName": "Avatar_Nahida_Constellation_6_Fx",
-              "canBeHandledOnRecover": true
-            }
-          ],
-          "IAKPBCLBNKF": -1,
-          "isLimitedProperties": true
-        }
-      },
-      "LKLPDIMKLKI": {
-        "elementDurability": 100,
-        "minus_one": -1,
-        "IAKPBCLBNKF": -1,
-        "isLimitedProperties": true
-      },
       "abilityMixins": [
         {
           "$type": "AttachModifierToSelfGlobalValueMixin",
-          "valueSteps": [
-            -0.5,
-            0.5,
-            100
-          ],
-          "actorIceSubHurtDelta": -1,
+          "defaultGlobalValueOnCreate": 0.0,
+          "globalValueKey": "_ABILITY_Nahida_Constellation_6_Num",
           "modifierNameSteps": [
             "Blank",
             "Avatar_Nahida_Constellation_6_AttackState"
           ],
-          "removeAppliedModifier": true,
-          "globalValueKey": "_ABILITY_Nahida_Constellation_6_Num"
+          "valueSteps": [
+            -0.5,
+            0.5,
+            100.0
+          ]
         },
         {
           "$type": "AttachToStateIDMixin",
+          "LPBKMDAAMFD": "",
+          "modifierName": "Avatar_Nahida_Constellation_6_Trigger",
           "stateIDs": [
             "Nahida_ElementalBurst_AS"
+          ]
+        }
+      ],
+      "abilityName": "Avatar_Nahida_Constellation_6",
+      "abilitySpecials": {
+        "Attack_Count": 0.0,
+        "Constellation_6_Dmg_PerAtk": 0.0,
+        "Constellation_6_Dmg_PerMastery": 0.0,
+        "Duration": 0.0
+      },
+      "isDynamicAbility": true,
+      "modifiers": {
+        "Avatar_Nahida_Constellation_6_AttackState": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierMixins": [
+            {
+              "$type": "AttackChainReceiverMixin",
+              "IHACEBIEDDD": [
+                {
+                  "$type": "ByTargetIsSelf"
+                }
+              ],
+              "actionQueue": [
+                {
+                  "$type": "FireEffect",
+                  "OGLGNHNJHHO": "",
+                  "doOffStage": true,
+                  "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Ray_Hit",
+                  "effectTempleteID": -1.0,
+                  "scale": 1.0,
+                  "target": "Target"
+                },
+                {
+                  "$type": "DamageByAttackValue",
+                  "attackInfo": {
+                    "attackProperty": {
+                      "DIEKDGNBHLH": 0.0,
+                      "attackType": "Range",
+                      "damageExtra": [
+                        "Constellation_6_Dmg_PerMastery",
+                        "FIGHT_PROP_ELEMENT_MASTERY",
+                        "MUL"
+                      ],
+                      "damagePercentage": "Constellation_6_Dmg_PerAtk",
+                      "damagePercentageRatio": 0.0,
+                      "elementDurability": 25.0,
+                      "elementType": "Grass",
+                      "strikeType": "Default"
+                    },
+                    "attackTag": "Elemental_Art",
+                    "attenuationGroup": "Nahida_Chain_Constellation",
+                    "attenuationTag": "Nahida_Chain_Constellation",
+                    "hitPattern": {
+                      "FOGPDBKAEMP": "",
+                      "hitHaltTimeScale": 0.05,
+                      "hitImpulseType": "LV2",
+                      "onHitEffectName": "default"
+                    }
+                  },
+                  "born": {
+                    "$type": "ConfigBornByAttachPoint",
+                    "attachPointName": "RootNode",
+                    "offset": {
+                      "x": 0.0,
+                      "y": 0.3,
+                      "z": 0.0
+                    }
+                  },
+                  "doOffStage": true,
+                  "target": "Target"
+                },
+                {
+                  "$type": "SendEffectTriggerToLineEffect",
+                  "attachPoint": "",
+                  "doOffStage": true,
+                  "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_ElementalArt_Line",
+                  "parameter": "Attack",
+                  "target": "Target"
+                },
+                {
+                  "$type": "ApplyModifier",
+                  "doOffStage": true,
+                  "modifierName": "Avatar_Nahida_Constellation_6_ReduceNum",
+                  "target": "Caster"
+                }
+              ],
+              "attackChainReceiverKey": "Nahida_Constellation",
+              "cd": 0.2
+            }
           ],
-          "actorIceSubHurtDelta": -1,
-          "modifierName": "Avatar_Nahida_Constellation_6_Trigger",
-          "value": -1
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Avatar_Nahida_Constellation_6_Fx"
+            }
+          ]
+        },
+        "Avatar_Nahida_Constellation_6_Fx": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 15.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "AttachEffect",
+              "OGLGNHNJHHO": "",
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_Constellation_6",
+              "effectTempleteID": -1.0,
+              "scale": 1.0
+            }
+          ]
+        },
+        "Avatar_Nahida_Constellation_6_ReduceNum": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.1,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "AddGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Nahida_Constellation_6_Num",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": -1.0
+            }
+          ],
+          "onThinkInterval": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Avatar_Nahida_Constellation_6_ReduceNum"
+            }
+          ],
+          "onThinkIntervalIsFixedUpdate": true,
+          "stacking": "Unique",
+          "thinkInterval": 0.1
+        },
+        "Avatar_Nahida_Constellation_6_Timer": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": [
+            "Duration",
+            1.0,
+            "ADD"
+          ],
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onRemoved": [
+            {
+              "$type": "SetGlobalValue",
+              "doOffStage": true,
+              "key": "_ABILITY_Nahida_Constellation_6_Num",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": 0.0
+            }
+          ]
+        },
+        "Avatar_Nahida_Constellation_6_Trigger": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SetGlobalValue",
+              "key": "_ABILITY_Nahida_Constellation_6_Num",
+              "maxValue": 0.0,
+              "minValue": 0.0,
+              "value": "Attack_Count"
+            },
+            {
+              "$type": "AddElementDurability",
+              "maxValue": 3.4028235e+38,
+              "modifierName": "Avatar_Nahida_Constellation_6_Fx",
+              "value": 100.0
+            },
+            {
+              "$type": "ApplyModifier",
+              "modifierName": "Avatar_Nahida_Constellation_6_Timer"
+            }
+          ]
+        },
+        "Blank": {
+          "GIJKMFOJHFA": 0.0,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "ApplyModifier",
+              "doOffStage": true,
+              "modifierName": "Delay_KillFx"
+            }
+          ]
+        },
+        "Delay_KillFx": {
+          "GIJKMFOJHFA": 0.0,
+          "duration": 0.5,
+          "elementDurability": 100.0,
+          "modifierName": "",
+          "onAdded": [
+            {
+              "$type": "SendEffectTrigger",
+              "attachPoint": "",
+              "effectPattern": "Eff_Avatar_Loli_Catalyst_Nahida_Constellation_6",
+              "parameter": "Die"
+            }
+          ],
+          "onRemoved": [
+            {
+              "$type": "RemoveModifier",
+              "doOffStage": true,
+              "modifierName": "Avatar_Nahida_Constellation_6_Fx"
+            }
+          ]
+        }
+      },
+      "onAdded": [
+        {
+          "$type": "SetGlobalValue",
+          "key": "_ABILITY_Nahida_Constellation_6_Num",
+          "maxValue": 0.0,
+          "minValue": 0.0,
+          "value": 0.0
         }
       ]
     }
