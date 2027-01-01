@@ -702,5 +702,7 @@ groups = {
 	{ id = 133403090, pos = { x = 2733.095, y = 364.890, z = 4445.237 }, dynamic_load = true },
 	{ id = 133403160, pos = { x = 2634.483, y = 393.534, z = 4453.137 }, dynamic_load = true },
 	{ id = 997403809, pos = { x = 2269.000, y = 274.000, z = 5066.000 }, dynamic_load = true },
-	{ id = 997405905, pos = { x = 3446.000, y = 451.000, z = 4595.000 }, dynamic_load = true }
+	{ id = 997405905, pos = { x = 3446.000, y = 451.000, z = 4595.000 }, dynamic_load = true },
+	{ id = 133403294, pos = { x = 2359.634, y = 492.215, z = 4738.079 }, dynamic_load = true },
+	{ id = 133403295, pos = { x = 2856.229, y = 499.648, z = 4777.133 }, dynamic_load = true }
 } 

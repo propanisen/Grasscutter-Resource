@@ -158,11 +158,23 @@ def gadget_configs(source):
     return len(configs)
 
 
+def named_groups():
+    """Groups that the actions of quest steps name."""
+    found = set()
+    for path in (ROOT / "BinOutput/Quest").glob("*.json"):
+        for step in json.loads(read(path)).get("subQuests") or []:
+            for action in (step.get("beginExec") or []) + (step.get("finishExec") or []):
+                if "GROUP" in str(action.get("type")):
+                    found |= {int(n) for p in action.get("param") or [] for n in re.findall(r"\b\d{9}\b", str(p))}
+    return found
+
+
 def main():
     source = pathlib.Path(sys.argv[1]).expanduser() / "src"
     scripts = source / "scripts/7.3.0"
     before = set(LIST.read_text().split("\n")) if LIST.exists() else set()
     signals = wanted_signals()
+    wanted_groups = named_groups()
     sent = set()
     for path in (ROOT / "Scripts").rglob("*.lua"):
         if str(path.relative_to(ROOT)) not in before:
@@ -176,7 +188,10 @@ def main():
         if not text.startswith("-- Inferred") or (target.exists() and name not in before):
             continue
         new = (signals.keys() & set(STRING.findall(text))) - sent
-        if not new and path.parent.name not in sys.argv[2:]:
+        group = int(re.search(r"group(\d+)", path.name)[1])
+        # A step whose actions name a group without a script is skipped by the server.
+        missing = group in wanted_groups
+        if not new and not missing and path.parent.name not in sys.argv[2:]:
             continue
         # With a trigger alone the server would take an empty domain for one that can be played.
         empty = not any(str(b.relative_to(ROOT)) not in before
