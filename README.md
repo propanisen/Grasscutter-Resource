@@ -36,6 +36,9 @@ Restart the server after updating the resources.
 | `Scripts/` | Lua scene and quest scripts |
 | `ScriptSceneData/`, `Server/` | Extra data used by quest and scene logic, spawns, drops and the map points for chests, oculi and local specialties |
 | `Server/Wonderlands/` | Own Miliastra Wonderland levels; [how to add one](https://github.com/propanisen/Grasscutter/blob/main/docs/wonderlands.md#share) |
+| `Server/gift_shop.json` | Rare items the gift shop sells |
+| `Server/world_quest_starts.json` | When world quests start that have no start condition in the data |
+| `Server/exploration.json` | Chests and oculi that count for the exploration progress of an area (from Fontaine on with the usual points of their kind), written by `tools/build_exploration.py` |
 | `TextMap/` | Display texts |
 | `scripts/`, `tools/` | Sync, audit and fix scripts used to maintain the pack |
 | `docs/` | Update notes and compatibility notes |
